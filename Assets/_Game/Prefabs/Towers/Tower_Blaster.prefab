@@ -1,36 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &483318556484377512
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6211479590466534938}
-  m_Layer: 0
-  m_Name: FirePoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6211479590466534938
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 483318556484377512}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.335, y: -0.07, z: 4.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2060912407300095193}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &890897193314090600
 GameObject:
   m_ObjectHideFlags: 0
@@ -121,7 +90,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &2501268559016604061
+--- !u!1 &1702027170465659706
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -129,28 +98,31 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6714543210294169222}
+  - component: {fileID: 797106926181206045}
   m_Layer: 0
-  m_Name: FirePoint_R
+  m_Name: VisualRoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6714543210294169222
+--- !u!4 &797106926181206045
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2501268559016604061}
+  m_GameObject: {fileID: 1702027170465659706}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.335, y: -0.07, z: 4.2}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2060912407300095193}
+  m_Children:
+  - {fileID: 3264691018605617461}
+  - {fileID: 4089506189504772525}
+  - {fileID: 5960738217850153193}
+  m_Father: {fileID: 3023685655586562361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4312983305261917825
 GameObject:
@@ -213,6 +185,8 @@ GameObject:
   - component: {fileID: 8150755894119929292}
   - component: {fileID: 6171785530919239617}
   - component: {fileID: 7648450320146695347}
+  - component: {fileID: 1732506748104255211}
+  - component: {fileID: 7465585576592188553}
   m_Layer: 11
   m_Name: Tower_Blaster
   m_TagString: Untagged
@@ -234,7 +208,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1545938571984613011}
-  - {fileID: 6254932753453211911}
+  - {fileID: 797106926181206045}
   - {fileID: 1031697330305464996}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -283,9 +257,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd0df0e63d9bf8c4c971ff3dee67a1b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerAttackController
-  _firePoint: {fileID: 6211479590466534938}
+  _firePoint: {fileID: 1350697886795144176}
   _extraFirePoints:
-  - {fileID: 6714543210294169222}
+  - {fileID: 8380547430494523911}
+  _alternateFirePoints: 0
 --- !u!114 &8150755894119929292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,7 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bef4de42912e67e449d3370c1b010e4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerVisual
-  _turretPivot: {fileID: 1840645465265683637}
+  _turretPivot: {fileID: 7063955739810053255}
   _forwardAxis: {x: 0, y: 0, z: 1}
   _muzzleFlash: {fileID: 0}
 --- !u!114 &6171785530919239617
@@ -317,6 +292,7 @@ MonoBehaviour:
   _attack: {fileID: 51867925757202038}
   _visual: {fileID: 8150755894119929292}
   _rangeIndicator: {fileID: 3340339282784655365}
+  _phaseVisuals: {fileID: 1732506748104255211}
 --- !u!114 &7648450320146695347
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -329,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00a712a95a06d374dace1ad4902798df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerConstructionVFX
-  _visualRoot: {fileID: 6254932753453211911}
+  _visualRoot: {fileID: 797106926181206045}
   _materialPairs:
   - Original: {fileID: 2100000, guid: 02069f9cde99c2c4dacc4040f0db47f3, type: 2}
     Build: {fileID: 2100000, guid: 8f38154ded6dc9a478a630df6f7f91fa, type: 2}
@@ -337,6 +313,16 @@ MonoBehaviour:
     Build: {fileID: 2100000, guid: 8914403f7cec0d84f8b542d4d4039172, type: 2}
   - Original: {fileID: 2100000, guid: b065ffb6c07ce7943a14cab69ecb23a5, type: 2}
     Build: {fileID: 2100000, guid: ef639ca5ea13f7c46959868e515d350a, type: 2}
+  - Original: {fileID: 2100000, guid: d3b74cf07423d2f4595d1f5a14b6e00d, type: 2}
+    Build: {fileID: 2100000, guid: 9d3794e5118f474429729b5151de5140, type: 2}
+  - Original: {fileID: 2100000, guid: 08fe136d84a72b74b893c707e97bc338, type: 2}
+    Build: {fileID: 2100000, guid: 17a3b1314db1f9b4b8bdb56766ab28c3, type: 2}
+  - Original: {fileID: 2100000, guid: 3e40c0c4562c8044a9a354196e211152, type: 2}
+    Build: {fileID: 2100000, guid: 7282e67fc8213ee4db258726ae017907, type: 2}
+  - Original: {fileID: 2100000, guid: 63ffc01fed3a8204da33ad23e35ea66e, type: 2}
+    Build: {fileID: 2100000, guid: aa5406672586ca44faf56fc457193760, type: 2}
+  - Original: {fileID: 2100000, guid: 25fa8ac2d8d9e35439cf08edf9eced17, type: 2}
+    Build: {fileID: 2100000, guid: 5f037345594f01547b5cf61de3a73da8, type: 2}
   _constructionParticles: {fileID: 7747631165901439893}
   _buildDuration: 1.1
   _buildEase: 4
@@ -349,6 +335,63 @@ MonoBehaviour:
   _useParticles: 1
   _effectEnabled: 1
   _previewProgress: 1
+--- !u!114 &1732506748104255211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5611454617830496791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accf48f56f596c640838c9d0d7a84e85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerPhaseVisualController
+  _visualRoot: {fileID: 797106926181206045}
+  _bakedPhases:
+  - {fileID: 6937662532151159678}
+  - {fileID: 8487557181887755238}
+  - {fileID: 2283834823879484066}
+  _bakedSources:
+  - {fileID: 2312578997379638276, guid: 5d0d26da47a01d348bc50e113b01567c, type: 3}
+  - {fileID: 9034625771400890222, guid: 9b447aecf09969246a0ed628d3cab547, type: 3}
+  - {fileID: 7031638436005142502, guid: 466a712abd7fdc345b84e06dcf7a57ed, type: 3}
+  _visual: {fileID: 8150755894119929292}
+  _attack: {fileID: 51867925757202038}
+  _construction: {fileID: 7648450320146695347}
+  _shrinkDuration: 0.15
+  _shrinkScale: 0.85
+  _growDuration: 0.35
+  _overshoot: 1.05
+  _sweepDuration: 0.45
+  _sweepFrom: 0.45
+  _firePause: 0.3
+  _upgradeBurst: {fileID: 11400000, guid: b5ba3ebbbc2f5df44a3176b32c4227bf, type: 2}
+  _phase3BurstScale: 1.5
+  _showLabel: 1
+  _labelFont: {fileID: 11400000, guid: bc513423574e793478d16ce27858de07, type: 2}
+  _labelMaterial: {fileID: 2100000, guid: 48a2a71d677bbc44a8d834e153b7b085, type: 2}
+  _phase2Color: {r: 0.36, g: 0.95, b: 1, a: 1}
+  _phase3Color: {r: 1, g: 0.82, b: 0.3, a: 1}
+  _labelDuration: 0.9
+--- !u!114 &7465585576592188553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5611454617830496791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f248d66fb5b295a4a9410d138cd81804, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerFireMotion
+  _attack: {fileID: 51867925757202038}
+  _phases: {fileID: 1732506748104255211}
+  _kickDistance: 0.12
+  _recoverTime: 0.14
+  _corePulse: 0.06
+  _corePulseTime: 0.16
 --- !u!1 &8497392152554366620
 GameObject:
   m_ObjectHideFlags: 0
@@ -5185,112 +5228,334 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!1001 &7922110833312199134
+--- !u!1001 &1101365405060122129
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3023685655586562361}
+    m_TransformParent: {fileID: 797106926181206045}
     m_Modifications:
-    - target: {fileID: 529306906193240519, guid: 4063295e4c703164a899864faf273f02,
-        type: 3}
-      propertyPath: m_Name
-      value: Model_turret_1_1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.2
+      value: 0.224
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.2
+      value: 0.224
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.2
+      value: 0.224
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+    - target: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7031638436005142502, guid: 466a712abd7fdc345b84e06dcf7a57ed,
+        type: 3}
+      propertyPath: m_Name
+      value: Model_P3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7031638436005142502, guid: 466a712abd7fdc345b84e06dcf7a57ed,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8172108345718197511, guid: 4063295e4c703164a899864faf273f02,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6211479590466534938}
-    - targetCorrespondingSourceObject: {fileID: 8172108345718197511, guid: 4063295e4c703164a899864faf273f02,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6714543210294169222}
+    m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4063295e4c703164a899864faf273f02, type: 3}
---- !u!4 &1840645465265683637 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8393500895467326827, guid: 4063295e4c703164a899864faf273f02,
+  m_SourcePrefab: {fileID: 100100000, guid: 466a712abd7fdc345b84e06dcf7a57ed, type: 3}
+--- !u!114 &2283834823879484066 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1223037000928699571, guid: 466a712abd7fdc345b84e06dcf7a57ed,
     type: 3}
-  m_PrefabInstance: {fileID: 7922110833312199134}
+  m_PrefabInstance: {fileID: 1101365405060122129}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &2060912407300095193 stripped
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e8df3413f22cb4d914c00f08fd5f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerVisualAnchors
+--- !u!4 &5960738217850153193 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 8172108345718197511, guid: 4063295e4c703164a899864faf273f02,
+  m_CorrespondingSourceObject: {fileID: 6768943035277307640, guid: 466a712abd7fdc345b84e06dcf7a57ed,
     type: 3}
-  m_PrefabInstance: {fileID: 7922110833312199134}
+  m_PrefabInstance: {fileID: 1101365405060122129}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &6254932753453211911 stripped
+--- !u!1001 &3547733981706187823
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 797106926181206045}
+    m_Modifications:
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2312578997379638276, guid: 5d0d26da47a01d348bc50e113b01567c,
+        type: 3}
+      propertyPath: m_Name
+      value: Model_P1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5d0d26da47a01d348bc50e113b01567c, type: 3}
+--- !u!4 &1350697886795144176 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 4268570111676256473, guid: 4063295e4c703164a899864faf273f02,
+  m_CorrespondingSourceObject: {fileID: 2558803045821870047, guid: 5d0d26da47a01d348bc50e113b01567c,
     type: 3}
-  m_PrefabInstance: {fileID: 7922110833312199134}
+  m_PrefabInstance: {fileID: 3547733981706187823}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &3264691018605617461 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2049866176515314970, guid: 5d0d26da47a01d348bc50e113b01567c,
+    type: 3}
+  m_PrefabInstance: {fileID: 3547733981706187823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6937662532151159678 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5871447148054568785, guid: 5d0d26da47a01d348bc50e113b01567c,
+    type: 3}
+  m_PrefabInstance: {fileID: 3547733981706187823}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e8df3413f22cb4d914c00f08fd5f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerVisualAnchors
+--- !u!4 &7063955739810053255 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5995455572161874088, guid: 5d0d26da47a01d348bc50e113b01567c,
+    type: 3}
+  m_PrefabInstance: {fileID: 3547733981706187823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8380547430494523911 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5003985436719031848, guid: 5d0d26da47a01d348bc50e113b01567c,
+    type: 3}
+  m_PrefabInstance: {fileID: 3547733981706187823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8774366977106825181
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 797106926181206045}
+    m_Modifications:
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.212
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9034625771400890222, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_Name
+      value: Model_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9034625771400890222, guid: 9b447aecf09969246a0ed628d3cab547,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9b447aecf09969246a0ed628d3cab547, type: 3}
+--- !u!4 &4089506189504772525 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4684878792646178416, guid: 9b447aecf09969246a0ed628d3cab547,
+    type: 3}
+  m_PrefabInstance: {fileID: 8774366977106825181}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8487557181887755238 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 868363563232853051, guid: 9b447aecf09969246a0ed628d3cab547,
+    type: 3}
+  m_PrefabInstance: {fileID: 8774366977106825181}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e8df3413f22cb4d914c00f08fd5f5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerVisualAnchors

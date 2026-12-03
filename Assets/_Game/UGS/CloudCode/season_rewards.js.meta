@@ -1,0 +1,27 @@
+fileFormatVersion: 2
+guid: b6f40e82e2ed0ddba59c420bbc81118c
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: fbc33bd6a5704c0881dc7a9ead54089b, type: 3}
+  Parameters:
+  - Name: action
+    ParameterType: 0
+    Required: 1
+  - Name: entitlementId
+    ParameterType: 0
+    Required: 0
+  - Name: transactionId
+    ParameterType: 0
+    Required: 0
+  - Name: deviceId
+    ParameterType: 0
+    Required: 0
+  - Name: qaSeries
+    ParameterType: 2
+    Required: 0
+  Source: 0

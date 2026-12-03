@@ -16,11 +16,11 @@ namespace AlienDefense.EditorTools
     ///
     /// Level03_Invasion (ContinuousInvasionDefinition, 287 s = 4:47 of combat):
     ///   lanes   Left 0-60 s, Right 60-272 s, Left 160-284 s (left pauses 3 s before the boss so its entry reads)
-    ///   mini bosses  40 s Left x1, 90 s Right x7 (2 s apart), 160 s Left x7 (2 s apart)
+    ///   regulars     4 beach zombies (Level03EnemySetup) ~85 % + the 6 older Level 3 types ~15 % (2026-11-19)
+    ///   mini bosses  40 s Left Ocean Zombie x1, 90 s Right Reef Crusher x5 (3 s apart), 200 s Left Tidal Warlord x4
     ///   final boss   Level03_BossEncounter at 287 s, on the LEFT route (WaveController Boss Path)
-    /// The regular mix (types, weights, unlocks) and the mini boss strength are Level 2's invasion values, reused
-    /// unchanged; no enemy stat is edited. Level_03_Definition gets the invasion, no separate waves, and Level 2's
-    /// Max Alive Enemies (30).
+    /// No enemy stat is edited: the beach characters copy existing definitions. Level_03_Definition gets the
+    /// invasion, no separate waves, and Level 2's Max Alive Enemies (30).
     ///
     /// The warning: WarningLayer under the HUD canvas (first child, so every HUD control draws over it) with a
     /// full-screen vignette Image and the TMP text, BaseThreatWarningView + BaseThreatWarningPresenter on it, and
@@ -34,7 +34,8 @@ namespace AlienDefense.EditorTools
         private const string MiniBossPath = "Assets/_Game/Data/Enemies/EnemyDefinition_Enemy_Armored.asset";
         private const string NormalPath = "Assets/_Game/Data/Enemies/EnemyDefinition_Enemy_Normal.asset";
         private const string TankPath = "Assets/_Game/Data/Enemies/EnemyDefinition_Enemy_Tank.asset";
-        private const int MiniBossLayers = 5;
+        private const string RunnerPath = "Assets/_Game/Data/Enemies/EnemyDefinition_Enemy_Runner.asset";
+        private const string ShieldPath = "Assets/_Game/Data/Enemies/EnemyDefinition_Enemy_Shield.asset";
         private const string ShaderName = "AlienDefense/UI/BaseWarningVignette";
         private const string MaterialPath = "Assets/_Game/Materials/UI/MAT_BaseWarningVignette.mat";
         private const string FontPath = "Assets/_Game/Font/Fredoka-Bold SDF.asset";
@@ -59,6 +60,7 @@ namespace AlienDefense.EditorTools
             }
 
             var report = new List<string>();
+            Level03EnemySetup.EnsureAll(report); // the beach zombies + mini bosses the invasion names
             var invasion = EnsureInvasion(report);
             WireLevelDefinition(invasion, report);
             WireScene(report);
@@ -89,13 +91,33 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_packSizeMax").intValue = 3;
             so.FindProperty("_packStagger").floatValue = 0.8f;
 
-            // Zombie looks per phase (user, 2026-10-09): the first left wave adds zombie 2 (Ghoul), the right lane
-            // at 1:00 adds zombie 4 (Tank) as well, and from then on all of zombies 1, 2, 3, 4, 5, 7 come
-            // (Normal, Ghoul, Runner, Tank, Shield, Armored). The phases follow each other in time, so unlock
-            // times express this: Ghoul from 0 s, Tank from 60 s (Shield already unlocks at 60 s).
+            // Regular mix (user, 2026-11-19): the four beach zombies are the main force (target over the whole run
+            // 25 / 20 / 20 / 20 %), the six older Level 3 types only ~15 % together (MaxConsecutive 1, so they stay
+            // scattered). Weights are relative and interpolated 0 s -> 287 s. Tuned on the MEASURED spawn rate (play
+            // test 2026-11-19: ~1.2 regular spawns/s while uncapped in 0-60 s, ~0.74/s afterwards because the
+            // per-route alive caps bind), which over-weights the opening; expected 24.5 / 19.9 / 19.9 / 20.2 / 15.6 %.
+            // Phases: 0-57 s mostly 01 + 02 with 03 from 12 s; 04 from 57 s (20 %) and rising; 03 + 04 lead the end.
+            // Average regular HP ~137 (old mix ~134) - the stats come from the old types, so difficulty is unchanged.
+            var mix = new List<Mix>
+            {
+                new Mix(Level03EnemySetup.Definition(Level03EnemySetup.Zombie1), 30f, 18f, 0f, 3, 1),
+                new Mix(Level03EnemySetup.Definition(Level03EnemySetup.Zombie2), 24f, 15f, 0f, 3, 1),
+                new Mix(Level03EnemySetup.Definition(Level03EnemySetup.Zombie3), 19f, 27f, 12f, 3, 2),
+                new Mix(Level03EnemySetup.Definition(Level03EnemySetup.Zombie4), 20f, 42f, 57f, 2, 2),
+                new Mix(Load(NormalPath), 4f, 3f, 0f, 1, 1),
+                new Mix(Load(Zombie2EnemySetup.DefinitionPath), 4f, 3f, 0f, 1, 1),
+                new Mix(Load(RunnerPath), 3f, 3f, 0f, 1, 1),
+                new Mix(Load(ShieldPath), 1f, 5f, 30f, 1, 2),
+                new Mix(Load(MiniBossPath), 0f, 5f, 50f, 1, 2), // Armored, as a regular
+                new Mix(Load(TankPath), 0f, 4f, 50f, 1, 2),
+            };
+            mix.RemoveAll(m => m.Enemy == null);
             SerializedProperty enemies = so.FindProperty("_enemies");
-            EnsureEnemy(enemies, AssetDatabase.LoadAssetAtPath<EnemyDefinition>(Zombie2EnemySetup.DefinitionPath), 30f, 20f, 0f, 3, 1);
-            EnsureEnemy(enemies, AssetDatabase.LoadAssetAtPath<EnemyDefinition>(TankPath), 8f, 15f, 60f, 2, 2);
+            enemies.arraySize = mix.Count;
+            for (int i = 0; i < mix.Count; i++)
+            {
+                SetEnemy(enemies.GetArrayElementAtIndex(i), mix[i]);
+            }
 
             SerializedProperty lanes = so.FindProperty("_lanes");
             lanes.arraySize = 3;
@@ -103,49 +125,52 @@ namespace AlienDefense.EditorTools
             SetLane(lanes.GetArrayElementAtIndex(1), "Right", 1, 60f, RightStop);
             SetLane(lanes.GetArrayElementAtIndex(2), "Left (re-assault)", 0, 160f, LeftPause);
 
-            var miniBoss = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(MiniBossPath);
+            // The three beach mini bosses replace the Armored convoys (same total mini boss health: 76 Normal-zombie
+            // layers vs 75 before, same 3 base damage each, about the old 1.17 m/s, never held back by the alive caps).
+            // Left, right, left.
             SerializedProperty bosses = so.FindProperty("_miniBosses");
             bosses.arraySize = 3;
-            // Strength = Level 2's Armored mini boss (health x3.5, speed x0.9, 3 base damage); size x2.
-            SetMiniBoss(bosses.GetArrayElementAtIndex(0), 40f, miniBoss, 0, 1);
-            SetMiniBoss(bosses.GetArrayElementAtIndex(1), 90f, miniBoss, 1, 7);
-            SetMiniBoss(bosses.GetArrayElementAtIndex(2), 160f, miniBoss, 0, 7);
+            SetMiniBoss(bosses.GetArrayElementAtIndex(0), 40f, Level03EnemySetup.MiniBoss1, 0, 1, 5, Level03EnemySetup.MiniBoss1Speed, 2f);
+            SetMiniBoss(bosses.GetArrayElementAtIndex(1), 90f, Level03EnemySetup.MiniBoss2, 1, 5, 7, Level03EnemySetup.MiniBoss2Speed, 3f);
+            SetMiniBoss(bosses.GetArrayElementAtIndex(2), 200f, Level03EnemySetup.MiniBoss3, 0, 4, 9, Level03EnemySetup.MiniBoss3Speed, 3f);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(invasion);
             report.Add("Invasion: " + InvasionPath + " - 287 s; lanes Left 0-60, Right 60-" + RightStop + ", Left 160-" + LeftPause
-                + "; packs of 2-3 every 0.9-0.7 s; max " + MaxAlivePerLane + " regular alive per route; mini bosses 40 s L x1, 90 s R x7, 160 s L x7 (" + (miniBoss != null ? miniBoss.DisplayName : "MISSING") + ", 2 s apart).");
+                + "; packs of 2-3 every 0.9-0.7 s; max " + MaxAlivePerLane + " regular alive per route; " + mix.Count + " regular types (4 beach + "
+                + (mix.Count - 4) + " old); mini bosses 40 s L x1 (5 layers), 90 s R x5 (7 layers), 200 s L x4 (9 layers), 1.17 / 1.08 / 1.17 m/s.");
             return invasion;
         }
 
-        private static void EnsureEnemy(SerializedProperty enemies, EnemyDefinition definition, float startWeight, float endWeight,
-            float unlock, int maxConsecutive, int baseDamage)
+        private readonly struct Mix
         {
-            if (definition == null)
-            {
-                return;
-            }
+            public readonly EnemyDefinition Enemy;
+            public readonly float Start;
+            public readonly float End;
+            public readonly float Unlock;
+            public readonly int MaxConsecutive;
+            public readonly int BaseDamage;
 
-            SerializedProperty entry = null;
-            for (int i = 0; i < enemies.arraySize; i++)
+            public Mix(EnemyDefinition enemy, float start, float end, float unlock, int maxConsecutive, int baseDamage)
             {
-                if (enemies.GetArrayElementAtIndex(i).FindPropertyRelative("Enemy").objectReferenceValue == definition)
-                {
-                    entry = enemies.GetArrayElementAtIndex(i);
-                }
+                Enemy = enemy;
+                Start = start;
+                End = end;
+                Unlock = unlock;
+                MaxConsecutive = maxConsecutive;
+                BaseDamage = baseDamage;
             }
+        }
 
-            if (entry == null)
-            {
-                enemies.arraySize++;
-                entry = enemies.GetArrayElementAtIndex(enemies.arraySize - 1);
-            }
+        private static EnemyDefinition Load(string path) => AssetDatabase.LoadAssetAtPath<EnemyDefinition>(path);
 
-            entry.FindPropertyRelative("Enemy").objectReferenceValue = definition;
-            entry.FindPropertyRelative("StartWeight").floatValue = startWeight;
-            entry.FindPropertyRelative("EndWeight").floatValue = endWeight;
-            entry.FindPropertyRelative("UnlockTime").floatValue = unlock;
-            entry.FindPropertyRelative("MaxConsecutive").intValue = maxConsecutive;
-            entry.FindPropertyRelative("BaseDamage").intValue = baseDamage;
+        private static void SetEnemy(SerializedProperty entry, Mix mix)
+        {
+            entry.FindPropertyRelative("Enemy").objectReferenceValue = mix.Enemy;
+            entry.FindPropertyRelative("StartWeight").floatValue = mix.Start;
+            entry.FindPropertyRelative("EndWeight").floatValue = mix.End;
+            entry.FindPropertyRelative("UnlockTime").floatValue = mix.Unlock;
+            entry.FindPropertyRelative("MaxConsecutive").intValue = mix.MaxConsecutive;
+            entry.FindPropertyRelative("BaseDamage").intValue = mix.BaseDamage;
         }
 
         private static void SetLane(SerializedProperty lane, string label, int path, float start, float end)
@@ -156,22 +181,24 @@ namespace AlienDefense.EditorTools
             lane.FindPropertyRelative("EndTime").floatValue = end;
         }
 
-        private static void SetMiniBoss(SerializedProperty entry, float time, EnemyDefinition enemy, int path, int count)
+        /// <summary>A beach mini boss: its prefab is already full size (Level03EnemySetup fits the model height), so
+        /// Scale 1; health = layers x a Normal zombie, shown as an "xN" layered bar (user, 2026-10-09 rule).</summary>
+        private static void SetMiniBoss(SerializedProperty entry, float time, Campaign.Level04EnemySetup.Spec spec, int path, int count,
+            int layers, float speed, float spacing)
         {
+            EnemyDefinition enemy = Level03EnemySetup.Definition(spec);
             entry.FindPropertyRelative("Time").floatValue = time;
             entry.FindPropertyRelative("Enemy").objectReferenceValue = enemy;
-            entry.FindPropertyRelative("Scale").floatValue = 2f; // clearly bigger than a regular enemy, well below the boss (user, 2026-10-09)
-            // Health = MiniBossLayers regular (Normal) zombies, shown as an "xN" layered bar - easier for the
-            // towers than the old x3.5 Armored, still clearly tougher than any regular enemy (user, 2026-10-09).
+            entry.FindPropertyRelative("Scale").floatValue = 1f;
             var normal = AssetDatabase.LoadAssetAtPath<EnemyDefinition>(NormalPath);
             float normalHealth = normal != null ? normal.MaxHealth : 100f;
-            entry.FindPropertyRelative("HealthMultiplier").floatValue = enemy != null ? MiniBossLayers * normalHealth / enemy.MaxHealth : 1f;
-            entry.FindPropertyRelative("HealthLayers").intValue = MiniBossLayers;
-            entry.FindPropertyRelative("SpeedMultiplier").floatValue = 0.9f;
+            entry.FindPropertyRelative("HealthMultiplier").floatValue = enemy != null ? layers * normalHealth / enemy.MaxHealth : 1f;
+            entry.FindPropertyRelative("HealthLayers").intValue = layers;
+            entry.FindPropertyRelative("SpeedMultiplier").floatValue = speed;
             entry.FindPropertyRelative("BaseDamage").intValue = 3;
             entry.FindPropertyRelative("PathIndex").intValue = path;
             entry.FindPropertyRelative("Count").intValue = count;
-            entry.FindPropertyRelative("Spacing").floatValue = 2f;
+            entry.FindPropertyRelative("Spacing").floatValue = spacing;
         }
 
         private static void WireLevelDefinition(ContinuousInvasionDefinition invasion, List<string> report)

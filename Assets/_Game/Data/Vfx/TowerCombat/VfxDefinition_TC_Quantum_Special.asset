@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc58613ea6542944d92d50efd3a1c0a5, type: 3}
+  m_Name: VfxDefinition_TC_Quantum_Special
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Vfx.VfxDefinition
+  _id: vfx_tc_quantum_special
+  _prefab: {fileID: 8314658507424200675, guid: a51f056fe4291d0408d74bbef4b615a6, type: 3}
+  _lifetime: 0.65000004
+  _poolPrewarmCount: 2
+  _poolDefaultCapacity: 8
+  _poolMaximumSize: 16
+  _maxConcurrent: 6

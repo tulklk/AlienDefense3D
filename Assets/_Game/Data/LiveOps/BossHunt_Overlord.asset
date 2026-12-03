@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00318424188a53c40b2add3ff4f22659, type: 3}
+  m_Name: BossHunt_Overlord
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.LiveOps.BossHuntEncounterDefinition
+  _bossId: boss_overlord
+  _titleKey: bosshunt.boss_overlord.title
+  _title: ALIEN OVERLORD
+  _boss: {fileID: 11400000, guid: 08ba340cee5d86b45ada6126c150fac0, type: 2}
+  _formationTemplate: {fileID: 11400000, guid: da863f9ed8dd58a4ba36d9fe004eea69, type: 2}
+  _escorts:
+  - _enemyDefinition: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+    _count: 8
+  - _enemyDefinition: {fileID: 11400000, guid: 3be98f892cf71594d976d5cba914508e, type: 2}
+    _count: 2
+  _warmupWaves: 2
+  _warmup:
+    Pool:
+    - Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Weight: 3
+      UnlockWave: 1
+    BaseCount: 6
+    CountGrowthPerWave: 2
+    MaxCountPerWave: 14
+    SpawnInterval: 1.1
+    MinSpawnInterval: 0.5
+    IntervalDecayPerWave: 0.025
+    PreparationSeconds: 4
+    Elites:
+    - {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+    EliteStartWave: 4
+    EliteEvery: 3
+    MaxElitesPerWave: 4
+    MilestoneBosses: []
+    MilestoneEvery: 0
+    MaxWaves: 2
+    HealthStepPerWave: 0.12
+    MaxHealthMultiplier: 6
+  _timeLimitSeconds: 300
+  _phases:
+  - HealthPercent: 100
+    TitleKey: bosshunt.phase1
+    Title: PHASE 1
+    Attacks:
+    - Kind: 0
+      Interval: 20
+      FirstDelay: 6
+      TelegraphSeconds: 2.5
+      Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Count: 4
+      Amount: 40
+      Duration: 5
+      TelegraphKey: bosshunt.tg.summon
+      Telegraph: MINIONS INCOMING!
+  - HealthPercent: 65
+    TitleKey: bosshunt.phase2
+    Title: PHASE 2 - SHIELDED
+    Attacks:
+    - Kind: 0
+      Interval: 22
+      FirstDelay: 3
+      TelegraphSeconds: 2.5
+      Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Count: 5
+      Amount: 40
+      Duration: 5
+      TelegraphKey: bosshunt.tg.summon
+      Telegraph: MINIONS INCOMING!
+    - Kind: 2
+      Interval: 22
+      FirstDelay: 12
+      TelegraphSeconds: 5
+      Enemy: {fileID: 0}
+      Count: 4
+      Amount: 10
+      Duration: 5
+      TelegraphKey: bosshunt.tg.strike
+      Telegraph: BASE STRIKE CHARGING - CLEAR THE MINIONS!
+    - Kind: 1
+      Interval: 26
+      FirstDelay: 8
+      TelegraphSeconds: 2
+      Enemy: {fileID: 0}
+      Count: 4
+      Amount: 40
+      Duration: 5
+      TelegraphKey: bosshunt.tg.shield
+      Telegraph: BOSS SHIELD UP!
+  - HealthPercent: 30
+    TitleKey: bosshunt.phase3
+    Title: PHASE 3 - ENRAGED
+    Attacks:
+    - Kind: 3
+      Interval: 999
+      FirstDelay: 0.5
+      TelegraphSeconds: 0
+      Enemy: {fileID: 0}
+      Count: 4
+      Amount: 70
+      Duration: 5
+      TelegraphKey: bosshunt.tg.enrage
+      Telegraph: THE BOSS IS ENRAGED!
+    - Kind: 0
+      Interval: 18
+      FirstDelay: 2
+      TelegraphSeconds: 2.5
+      Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Count: 6
+      Amount: 40
+      Duration: 5
+      TelegraphKey: bosshunt.tg.summon
+      Telegraph: MINIONS INCOMING!
+    - Kind: 2
+      Interval: 18
+      FirstDelay: 10
+      TelegraphSeconds: 4
+      Enemy: {fileID: 0}
+      Count: 4
+      Amount: 14
+      Duration: 5
+      TelegraphKey: bosshunt.tg.strike
+      Telegraph: BASE STRIKE CHARGING - CLEAR THE MINIONS!
+  _tiers:
+  - Difficulty: 0
+    BossHealthMultiplier: 1
+    EnemyHealthMultiplier: 1
+    AttackIntervalMultiplier: 1
+    RecommendedPower: 0
+  - Difficulty: 1
+    BossHealthMultiplier: 1.6
+    EnemyHealthMultiplier: 1.3
+    AttackIntervalMultiplier: 0.85
+    RecommendedPower: 0
+  - Difficulty: 2
+    BossHealthMultiplier: 2.4
+    EnemyHealthMultiplier: 1.7
+    AttackIntervalMultiplier: 0.7
+    RecommendedPower: 0
+  _portrait: {fileID: 0}

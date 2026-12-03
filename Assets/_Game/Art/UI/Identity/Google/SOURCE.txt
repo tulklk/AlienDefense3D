@@ -1,0 +1,7 @@
+T_Google_G_Logo.png - cropped (pixels unchanged, white button fill kept) from Google's official
+"Sign in with Google" branding assets: https://developers.google.com/static/identity/images/signin-assets.zip
+file "Android + Web/PNG @4x/Light/Theme=Light, Show text=No, Shape=Square, Platform=Android+Web@4x.png"
+(downloaded 2026-11-23). Use only per https://developers.google.com/identity/branding-guidelines .
+
+Roboto-Medium.ttf - Roboto v2.138 (https://github.com/googlefonts/roboto/releases), Apache License 2.0
+(Roboto-LICENSE.txt). Google's branding guidelines specify Roboto Medium for Android sign-in buttons.

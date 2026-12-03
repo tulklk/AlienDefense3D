@@ -68,6 +68,22 @@ namespace AlienDefense.Waves
 
         public bool IsValid => _bossDefinition != null;
 
+        /// <summary>In-memory copy of an encounter with another boss / escorts / countdown (Boss Hunt). The source asset is
+        /// never modified.</summary>
+        public static BossEncounterDefinition CreateRuntime(BossEncounterDefinition template, EnemyDefinition boss, EnemySpawnEntry[] escorts,
+            float bossCountdown, bool minionsEnabled)
+        {
+            BossEncounterDefinition copy = template != null ? Instantiate(template) : CreateInstance<BossEncounterDefinition>();
+            copy.hideFlags = HideFlags.HideAndDontSave;
+            copy.name = "Runtime_" + (boss != null ? boss.name : "Boss");
+            if (boss != null) copy._bossDefinition = boss;
+            if (escorts != null) copy._escorts = escorts;
+            copy._bossCountdown = Mathf.Max(0f, bossCountdown);
+            copy._bossMinionsEnabled = minionsEnabled;
+            copy._debugSkipNormalWaves = false;
+            return copy;
+        }
+
         public EnemySpawnEntry GetEscortEntry(int index)
         {
             return _escorts[index];

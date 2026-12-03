@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a483885e10273fc45aa553b6b0cd055a, type: 3}
+  m_Name: UfoEvolution_ufo_mk3
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Evolution.UfoEvolutionData
+  _id: ufo_mk3
+  _displayName: MK-III Cruiser
+  _description: Twin rings, stabiliser fins and a faster hull.
+  _previewSprite: {fileID: 21300000, guid: 0414c2e0f3687f148a155871c6a756ad, type: 3}
+  _branch: 0
+  _tier: 3
+  _previous: {fileID: 11400000, guid: 01ed659d2689e9c4fb28da780af0e973, type: 2}
+  _requiredPlayerLevel: 6
+  _costs:
+  - ItemId: zombie_dna
+    Amount: 400
+  - ItemId: mutant_dna
+    Amount: 10
+  - ItemId: scrap
+    Amount: 60
+  _coinCost: 6000
+  _modifiers:
+  - Stat: 0
+    Op: 1
+    Value: 0.05
+  - Stat: 1
+    Op: 1
+    Value: 0.05
+  - Stat: 7
+    Op: 1
+    Value: 0.05
+  _modelPrefab: {fileID: 0}
+  _accentPrefab: {fileID: 4008913107440116611, guid: 255f31d22241df5419d6388327beb291,
+    type: 3}
+  _visualScale: 1.12
+  _beamVfx: {fileID: 0}
+  _skillName: 
+  _skillDescription: 

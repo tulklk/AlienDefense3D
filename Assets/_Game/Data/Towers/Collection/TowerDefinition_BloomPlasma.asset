@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_BloomPlasma
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_bloom
+  _displayName: Bloom Plasma
+  _icon: {fileID: 21300000, guid: 43720a07af8725049aac0ffdd1c27b7b, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 666b954a5a19915488d942b5ec2c17a4, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: abfd0050186fc824e8e980322e0879d3, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Plants volatile alien spores into enemies, dealing damage over time
+    and spreading destructive energy when targets fall.
+  _cardTagline: Spore damage over time
+  _cardPreviewSprite: {fileID: 21300000, guid: c45ba51d439584a42939c90695d94f45, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_bloom
+  _damageTypeLabel: Poison
+  _prefab: {fileID: 6171785530919239617, guid: 15406d2fe2a388f4cb2f48f93865d338, type: 3}
+  _buildCost: 140
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 2
+  _projectileDefinition: {fileID: 11400000, guid: 38bb0b28e921c0140ac6713e522ae0b3,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 1
+  _element: 6
+  _previewPrefab: {fileID: 7881613568284474743, guid: 82b469014014b664580fb9231617903e,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 4106674698533129799, guid: 9638c483434e6014da9f517c073300f2, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.67757016
+  - Model: {fileID: 437100337090523550, guid: 87a0d5d197880a947a6a8ab90cf931b0, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.71822435
+  - Model: {fileID: 5406719870180866996, guid: 025d7c88fc7d6a34ba59045457a2a9bc, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7588786
+  _mechanics:
+    Kind: 1
+    DamageType: 1
+    CritChance: 0.08
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 11400000, guid: 6572a862285577440bbe5b0bd9c28d73, type: 2}
+    DotSpreadStatus: {fileID: 11400000, guid: bb4c2c4814026194083b17cab38ed713, type: 2}
+    DotFractionPerTick: 0.5
+    DeathBurstFraction: 0.5
+    DeathBurstRadius: 1.6
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 5
+      Value: 0.25
+      Label: Seed Explosion +25%.
+    - Level: 10
+      Kind: 6
+      Value: 1
+      Label: A dying seeded enemy passes its seed on once.
+    UpgradeCostMultiplier: 1.15
+    EffectColor: {r: 0.36078432, g: 1, b: 0.47843137, a: 1}
+    EffectColorSecondary: {r: 0.36078432, g: 1, b: 0.9019608, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 3273e2b19bfae70459ac09b5ec40aeac, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: 'Seed: damage over 4 s; a seeded enemy that dies explodes.'
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 04710d4402ec006428c5edfdaa6fb03a,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 12
+    _damage: 17.5
+    _range: 8.2
+    _attacksPerSecond: 0.741
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 138
+    _energyCost: 17
+    _damage: 28
+    _range: 8.599999
+    _attacksPerSecond: 0.78545994
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 253
+    _energyCost: 52
+    _damage: 43.8
+    _range: 9
+    _attacksPerSecond: 0.85214996
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

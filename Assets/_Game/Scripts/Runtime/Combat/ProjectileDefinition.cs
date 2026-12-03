@@ -45,6 +45,21 @@ namespace AlienDefense.Combat
         [Tooltip("Floating damage number shown over each enemy this projectile (or its splash) actually damages.")]
         private DamagePopupStyle _damagePopupStyle = DamagePopupStyle.None;
 
+        [SerializeField]
+        [Tooltip("Optional. Light hit effect for the extra barrels of a multi-muzzle volley (they land together with the " +
+            "main shot, whose full impact already shows). Empty = the extra barrels' hits show no effect of their own.")]
+        private VfxDefinition _followUpHitVfxDefinition;
+
+        [SerializeField]
+        [Tooltip("Optional. Extra accent layer (shock ring / flare) on top of the impact when the shot comes from a " +
+            "Phase 3 tower or is a critical hit. Visual only.")]
+        private VfxDefinition _accentVfxDefinition;
+
+        [SerializeField, Min(0f)]
+        [Tooltip("0 = the impact plays at its own size. Above 0 = the radius (m) the impact prefab is drawn for: a splash " +
+            "shot scales its impact to its real splash radius, so the blast ring shows the area that is actually hit.")]
+        private float _impactReferenceRadius;
+
         [Header("Pool")]
         [SerializeField, Min(0)]
         private int _poolPrewarmCount = 20;
@@ -65,6 +80,9 @@ namespace AlienDefense.Combat
         public VfxDefinition HitVfxDefinition => _hitVfxDefinition;
         public VfxDefinition KillVfxDefinition => _killVfxDefinition;
         public DamagePopupStyle DamagePopupStyle => _damagePopupStyle;
+        public VfxDefinition FollowUpHitVfxDefinition => _followUpHitVfxDefinition;
+        public VfxDefinition AccentVfxDefinition => _accentVfxDefinition;
+        public float ImpactReferenceRadius => _impactReferenceRadius;
         public int PoolPrewarmCount => _poolPrewarmCount;
         public int PoolDefaultCapacity => _poolDefaultCapacity;
         public int PoolMaximumSize => _poolMaximumSize;

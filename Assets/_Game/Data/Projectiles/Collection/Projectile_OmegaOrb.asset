@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc9f520c77224884386b8c880f4b755a, type: 3}
+  m_Name: Projectile_OmegaOrb
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Combat.ProjectileDefinition
+  _id: projectile_omegaorb
+  _displayName: OmegaOrb
+  _prefab: {fileID: 1762557074918437502, guid: 8b9199eb7384a4a4f86aa104191a8828, type: 3}
+  _speed: 18
+  _maximumLifetime: 5
+  _hitDistance: 0.3
+  _arcHeight: 0
+  _hitVfxDefinition: {fileID: 11400000, guid: 0f6812c90031f594c81c7f3096ac27a5, type: 2}
+  _killVfxDefinition: {fileID: 0}
+  _damagePopupStyle: 2
+  _followUpHitVfxDefinition: {fileID: 0}
+  _accentVfxDefinition: {fileID: 11400000, guid: bc7ab8ed02795424b8efe42847bd27ed,
+    type: 2}
+  _impactReferenceRadius: 2
+  _poolPrewarmCount: 4
+  _poolDefaultCapacity: 8
+  _poolMaximumSize: 120

@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: sawmill
   _displayName: Sawmill
   _description: Produces wood for building and repairing base structures.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 20b965cbbe474d744b7272a5856bc127, type: 3}
   _type: 1
   _plotId: plot_sawmill
   _levels:

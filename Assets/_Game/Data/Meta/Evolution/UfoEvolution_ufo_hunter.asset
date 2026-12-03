@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a483885e10273fc45aa553b6b0cd055a, type: 3}
+  m_Name: UfoEvolution_ufo_hunter
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Evolution.UfoEvolutionData
+  _id: ufo_hunter
+  _displayName: Hunter
+  _description: Fast predator built to chase down big targets.
+  _previewSprite: {fileID: 21300000, guid: 64751a9bf2a45764bacf8ec8bfb5a21c, type: 3}
+  _branch: 1
+  _tier: 4
+  _previous: {fileID: 11400000, guid: 8e0c6aef01728dc45bccec8666cd4f29, type: 2}
+  _requiredPlayerLevel: 10
+  _costs:
+  - ItemId: zombie_dna
+    Amount: 800
+  - ItemId: mutant_dna
+    Amount: 25
+  - ItemId: boss_core
+    Amount: 2
+  _coinCost: 12000
+  _modifiers:
+  - Stat: 0
+    Op: 1
+    Value: 0.15
+  - Stat: 7
+    Op: 1
+    Value: 0.1
+  - Stat: 8
+    Op: 1
+    Value: 0.1
+  _modelPrefab: {fileID: 0}
+  _accentPrefab: {fileID: 5950143766288722393, guid: 23795891b8b827e4ca41699e28ae3ef0,
+    type: 3}
+  _visualScale: 1.18
+  _beamVfx: {fileID: 0}
+  _skillName: Overcharged Beam
+  _skillDescription: the beam pulls twice as fast for a few seconds.

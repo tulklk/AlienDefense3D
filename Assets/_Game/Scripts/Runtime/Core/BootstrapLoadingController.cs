@@ -43,6 +43,11 @@ namespace AlienDefense.Core
         private AlienDefense.Base.BaseBuildingCatalog _baseBuildingCatalog;
 
         [SerializeField]
+        [Tooltip("Optional. Meta-progression content (battle loot; later research, evolutions, missions). Set by " +
+            "AlienDefense/Meta/1. Setup Battle Loot (Phase 1).")]
+        private AlienDefense.Meta.MetaContentCatalog _metaContent;
+
+        [SerializeField]
         private Camera _bootstrapUICamera;
 
         private void Awake()
@@ -102,7 +107,7 @@ namespace AlienDefense.Core
             string targetSceneName = BootstrapLoadContext.TargetSceneName;
             if (BootstrapLoadContext.ShouldInitializeApplication)
             {
-                ApplicationCompositionRoot.EnsureInitialized(_levelCatalog, _playerProfileDefaults, _towerCatalog, _metaItemCatalog, _baseBuildingCatalog);
+                ApplicationCompositionRoot.EnsureInitialized(_levelCatalog, _playerProfileDefaults, _towerCatalog, _metaItemCatalog, _baseBuildingCatalog, _metaContent);
             }
 
             AsyncOperation operation;

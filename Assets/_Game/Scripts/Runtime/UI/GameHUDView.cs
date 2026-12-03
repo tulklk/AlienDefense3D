@@ -44,10 +44,26 @@ namespace AlienDefense.UI
         private Image _baseHealthFillImage;
 
         [SerializeField]
+        [Tooltip("Base bar colour below 30 % health (same thresholds as the base damage VFX).")]
+        private Color _baseCriticalColor = new Color(1f, 0.58f, 0.12f, 1f);
+
+        [SerializeField]
+        [Tooltip("Base bar colour at 15 % health or lower; it pulses at 5 % or lower.")]
+        private Color _baseDangerColor = new Color(1f, 0.16f, 0.12f, 1f);
+
+        [SerializeField]
         private TMP_Text _speedText;
 
         [SerializeField]
         private Button _speedButton;
+
+        [SerializeField]
+        [Tooltip("Optional. The >> icon on the speed button; tinted while the match runs faster than x1.")]
+        private Image _speedIcon;
+
+        [SerializeField]
+        [Tooltip("Icon and label colour while faster than x1.")]
+        private Color _speedFastColor = new Color(1f, 0.85f, 0.2f, 1f);
 
         [SerializeField]
         private Button _pauseButton;
@@ -62,6 +78,9 @@ namespace AlienDefense.UI
         private bool _bannerHiding;
         private float _lastCargoFullPresenceTime = -999f;
         private Vector3 _bannerBaseScale = Vector3.one;
+        private Color _baseNormalColor;
+        private bool _baseNormalColorCaptured;
+        private bool _basePulse;
 
         private void Awake()
         {
@@ -91,6 +110,12 @@ namespace AlienDefense.UI
 
         private void Update()
         {
+            if (_basePulse && _baseHealthFillImage != null && Time.timeScale > 0f)
+            {
+                float t = 0.5f + 0.5f * Mathf.Sin(Time.time * 9f);
+                _baseHealthFillImage.color = Color.Lerp(_baseDangerColor, Color.Lerp(_baseDangerColor, Color.white, 0.55f), t);
+            }
+
             if (!_bannerVisible || _bannerHiding || _cargoFullBanner == null)
             {
                 return;
@@ -116,7 +141,8 @@ namespace AlienDefense.UI
         {
             if (_energyText != null)
             {
-                _energyText.text = current.ToString();
+                // "6/20": what is carried and how much fits (the Capacity skill) - always visible.
+                _energyText.text = max > 0 ? current + "/" + max : current.ToString();
             }
 
             SetEnergyFill(max > 0 ? current / (float)max : 0f);
@@ -205,6 +231,17 @@ namespace AlienDefense.UI
             if (_baseHealthFillImage != null)
             {
                 _baseHealthFillImage.fillAmount = max > 0 ? (float)current / max : 0f;
+                if (!_baseNormalColorCaptured)
+                {
+                    _baseNormalColor = _baseHealthFillImage.color;
+                    _baseNormalColorCaptured = true;
+                }
+
+                // display only: the real health decides (same rules as BaseDamageVfxController)
+                AlienDefense.Base.Damage.BaseDamageState state = AlienDefense.Base.Damage.BaseDamageStates.Evaluate(current, max);
+                _basePulse = state == AlienDefense.Base.Damage.BaseDamageState.NearDestruction;
+                _baseHealthFillImage.color = state == AlienDefense.Base.Damage.BaseDamageState.Normal ? _baseNormalColor
+                    : state == AlienDefense.Base.Damage.BaseDamageState.Critical ? _baseCriticalColor : _baseDangerColor;
             }
         }
 
@@ -213,6 +250,12 @@ namespace AlienDefense.UI
             if (_speedText != null)
             {
                 _speedText.text = "x" + speed;
+                _speedText.color = speed > 1 ? _speedFastColor : Color.white;
+            }
+
+            if (_speedIcon != null)
+            {
+                _speedIcon.color = speed > 1 ? _speedFastColor : Color.white;
             }
         }
 

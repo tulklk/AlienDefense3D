@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1971a3c1c6b87af41be75e6513b4f579, type: 3}
+  m_Name: StatusEffect_PressureWave
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Combat.StatusEffectDefinition
+  _id: status_pressure_wave
+  _displayName: Pressure Wave
+  _icon: {fileID: 0}
+  _type: 0
+  _duration: 4
+  _magnitude: 0.45
+  _tickInterval: 1
+  _stackingRule: 0
+  _maxStacks: 1
+  _tintColor: {r: 0.3, g: 0.9, b: 1, a: 1}
+  _attachedVfxPrefab: {fileID: 4308117336694176072, guid: c1b3205e01bc54c4090c0978e430a450,
+    type: 3}
+  _procEffect: {fileID: 0}
+  _procMinHits: 3
+  _procMaxHits: 6
+  _procCooldown: 0.3
+  _reapplyImmunity: 0
+  _damageTakenMultiplier: 1

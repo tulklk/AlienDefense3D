@@ -18,8 +18,15 @@ MonoBehaviour:
   _speed: 12
   _maximumLifetime: 4
   _hitDistance: 0.3
-  _hitVfxDefinition: {fileID: 11400000, guid: c6f0ae7532071a342af81c4c22c20dc6, type: 2}
+  _arcHeight: 0
+  _hitVfxDefinition: {fileID: 11400000, guid: fd17c202cb68d5b4aa4afb5fcbe8359e, type: 2}
   _killVfxDefinition: {fileID: 11400000, guid: 4e492cbafde498b4694056f208e44c93, type: 2}
+  _damagePopupStyle: 0
+  _followUpHitVfxDefinition: {fileID: 11400000, guid: a37b0de004975404dbe79ddde7b2c5f0,
+    type: 2}
+  _accentVfxDefinition: {fileID: 11400000, guid: 75d16dbaeedabb64ca84f98439a1be87,
+    type: 2}
+  _impactReferenceRadius: 0
   _poolPrewarmCount: 10
-  _poolDefaultCapacity: 20
-  _poolMaximumSize: 80
+  _poolDefaultCapacity: 40
+  _poolMaximumSize: 160

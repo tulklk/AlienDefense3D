@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_013_CrimsonPredator
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_013
+  _displayName: Crimson Predator
+  _description: 'Flying sports hovercraft: red metallic body, cyan headlight blades,
+    twin turbine intakes and a rear wing.'
+  _rarity: 4
+  _sortOrder: 12
+  _icon: {fileID: 21300000, guid: 4a39039416f52124da021a31b2a97ea3, type: 3}
+  _hullPrefab: {fileID: 5766506840461769460, guid: 0c7b4ffd039e2e0479524534b943eb6a,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 33d22ae7e8d0cb648ad47509af4b513a, type: 2}
+  _canopyScale: {x: 0.9, y: 1.04, z: 1.25}
+  _stabilizeHull: 1
+  _themeColor: {r: 1, g: 0.2, b: 0.25, a: 1}
+  _cardItem: {fileID: 11400000, guid: d6cb494c8cf4c2f40a6aceb2e2017427, type: 2}
+  _cardArt: {fileID: 21300000, guid: d1acc6e6efa3aa0448b825447c4eb054, type: 3}
+  _abilities:
+  - Id: ab_013_slipstream
+    DisplayName: Slipstream
+    Description: Flight speed builds up while the saucer keeps moving.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 0d6ad1e3a44ce2d43970ce5858f2ab26, type: 3}
+    GameplaySystem: Speed
+    Trigger: Moving
+    Effect: Flight speed up over 3 s
+    ProposedValue: up to +8%
+    Cooldown: '-'
+    Stacking: Resets when stopping
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_013_predator_instinct
+    DisplayName: Predator Instinct
+    Description: Back-to-back abductions widen the beam for a moment.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: a9064ea6ec284c24f88fb3cc616756bb, type: 3}
+    GameplaySystem: Abduction / Radius
+    Trigger: 2 abductions within 3 s
+    Effect: Beam radius up
+    ProposedValue: +15% for 3 s
+    Cooldown: 8 s
+    Stacking: Refreshes
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_013_redline_overdrive
+    DisplayName: Redline Overdrive
+    Description: Long flights charge a double Missile volley.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 150d20b1b34b0a040bb6d8915828531f, type: 3}
+    GameplaySystem: Speed / Missile skill
+    Trigger: 200 m flown
+    Effect: Next Missile volley doubled
+    ProposedValue: x2 missiles
+    Cooldown: Charge-based
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.2, g: 0.15, b: 0.3, a: 1}
+    Core: {r: 1.25, g: 1.05, b: 1.12, a: 1}
+    Flow: {r: 1.2, g: 0.92, b: 0.96, a: 1}
+    FlowSpeed: 3.2
+    FlowDensity: 26
+    PulseSpeed: 1
+    PulseAmount: 0.06
+    GroundGlow: {r: 1, g: 0.125, b: 0.25, a: 0.2}
+    TopGlow: {r: 1.2, g: 1.04, b: 1.096, a: 0.9}
+    Sparks: {r: 1, g: 0.4, b: 0.5, a: 1}
+    Streaks: {r: 1, g: 0.61, b: 0.675, a: 1}
+    Ring: {r: 1, g: 0.16, b: 0.36, a: 0.9}
+    Ripple: {r: 1, g: 0.88, b: 0.92, a: 0.85}
+    RippleSpeed: 1.6
+    Rim: {fileID: 2100000, guid: 5e0d1bd114d640347ac1fbf42337caa7, type: 2}
+    RimSpin: -32
+    Aura: {fileID: 2100000, guid: f258239c604fc4e4ca936401f6b320fe, type: 2}
+    AuraPulse: 0.5
+    RingFx: {fileID: 5613287085235641329, guid: e2bcca3d3163ffc4fbf35586fd5ac40d,
+      type: 3}
+    TakeoffFx: {fileID: 2358646188989454647, guid: 6ed92bf1a6616f8449e2da179a4b2084,
+      type: 3}
+    ThemeFx: {fileID: 6615121511626555484, guid: 8bdffbdddae9dbf43abf9d7d6efcb9c2,
+      type: 3}
+    Seal: {fileID: 2100000, guid: 4eae615afcb509646bc7a5ac8a7c3c91, type: 2}
+    SealSpin: 30
+    SealInner: {fileID: 2100000, guid: 72264a9cff870a34ab39e42069a56849, type: 2}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: a2f2508325ea4654ab52030e60eba615, type: 3}
+    Handle: {fileID: 21300000, guid: f41ba92036cc5f74499cc5c39bc7c144, type: 3}
+    Emblem: {fileID: 21300000, guid: 4a39039416f52124da021a31b2a97ea3, type: 3}
+    Accent: {r: 1, g: 0.16, b: 0.36, a: 1}
+    Secondary: {r: 1, g: 0.88, b: 0.92, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -62
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.5
+    Runes: {fileID: 21300000, guid: 445ce7d5c60b16a449da65b5091c879d, type: 3}
+    RuneSpin: 28
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 3
+    OrbitSpeed: 120
+    Sweep: {fileID: 21300000, guid: 51ecf62e2f10f404fba1d7274394d46d, type: 3}
+  _specialization: Momentum and mobility
+  _acquisition: 4
+  _proposedAmount: 0
+  _acquisitionApproved: 0

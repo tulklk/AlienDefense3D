@@ -6,7 +6,7 @@ namespace AlienDefense.Save
     public static class ProfileIdentityUtility
     {
         public const int MinDisplayNameLength = 3;
-        public const int MaxDisplayNameLength = 20;
+        public const int MaxDisplayNameLength = 18;
 
         public static void EnsureDisplayIdentity(PlayerProfileSaveData data)
         {
@@ -51,6 +51,12 @@ namespace AlienDefense.Save
             }
 
             string trimmed = raw.Trim();
+            if (trimmed.Length == 0)
+            {
+                error = "Name cannot be empty.";
+                return false;
+            }
+
             if (trimmed.Length < MinDisplayNameLength)
             {
                 error = "Name must be at least " + MinDisplayNameLength + " characters.";
@@ -63,10 +69,27 @@ namespace AlienDefense.Save
                 return false;
             }
 
-            if (trimmed.IndexOf('\n') >= 0 || trimmed.IndexOf('\r') >= 0)
+            // Letters (Unicode - Vietnamese accents included; Fredoka adds those glyphs dynamically), digits, '_' and single
+            // spaces only: no symbols, so no TMP rich text ('<' '>'), e-mail or link can ever be typed as a name.
+            trimmed = trimmed.Normalize(System.Text.NormalizationForm.FormC);
+            bool lastWasSpace = false;
+            for (int i = 0; i < trimmed.Length; i++)
             {
-                error = "Name cannot contain line breaks.";
-                return false;
+                char c = trimmed[i];
+                bool ok = char.IsLetterOrDigit(c) || c == '_' || c == ' ';
+                if (!ok)
+                {
+                    error = "Use letters, numbers, _ and spaces only.";
+                    return false;
+                }
+
+                if (c == ' ' && lastWasSpace)
+                {
+                    error = "Use only one space between words.";
+                    return false;
+                }
+
+                lastWasSpace = c == ' ';
             }
 
             normalized = trimmed;

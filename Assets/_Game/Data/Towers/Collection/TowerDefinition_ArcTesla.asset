@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_ArcTesla
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_arc_tesla
+  _displayName: Arc Tesla
+  _icon: {fileID: 21300000, guid: dc106ebc773c3fd4a9e3a78e13536c62, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 92f479b8e36bcee4aaf0800ae1f21ea7, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Stores electrical energy before releasing devastating high-voltage
+    strikes against priority targets.
+  _cardTagline: High-voltage elite killer
+  _cardPreviewSprite: {fileID: 21300000, guid: 215d405acce6efc419e051c1715c02d3, type: 3}
+  _cardPreview:
+    Yaw: 30
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_tesla
+  _damageTypeLabel: Electric
+  _prefab: {fileID: 6171785530919239617, guid: 20f5c60a26f9f1b4f82fcdec61c79fc6, type: 3}
+  _buildCost: 170
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 4
+  _projectileDefinition: {fileID: 0}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 2
+  _element: 3
+  _previewPrefab: {fileID: 5228644489615143668, guid: b1dbc2c93798cdc4f82d620dd91b7b82,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 7838944734657683862, guid: 9fee0d35815f2384bb9e769a45ded320, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.68396235
+  - Model: {fileID: 2423177651458362835, guid: 5918568ad42bf854ebd16eba5f18c8c6, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.725
+  - Model: {fileID: 6221543330504181272, guid: a7049ed26a1f20746a3fc5ad66c20487, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7660378
+  _mechanics:
+    Kind: 2
+    DamageType: 1
+    CritChance: 0.12
+    Cycle:
+    - DamageMultiplier: 1
+      RadiusMultiplier: 0
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 0
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 0
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 0
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 2
+      RadiusMultiplier: 0
+      Special: 1
+      Status: {fileID: 11400000, guid: 95231c99fa7dfdc44862fcec476be14f, type: 2}
+      Projectile: {fileID: 0}
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 2
+    ChainRange: 2.5
+    ChainMultipliers:
+    - 0.5
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 2
+      Value: 1
+      Label: Supercharge every 4 attacks.
+    - Level: 10
+      Kind: 13
+      Value: 1
+      Label: Supercharged strikes arc to one more enemy.
+    UpgradeCostMultiplier: 1.35
+    EffectColor: {r: 0.49803922, g: 1, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 71ed50115cc78594986af51adf646961, type: 2}
+    ImpactVfx: {fileID: 11400000, guid: c6a5c444fb08b4f45bb686d9a68a0873, type: 2}
+    Signature: 'Arcs 50% to a second enemy. Every 5th attack: Supercharge x2 damage
+      + 0.35 s stun.'
+    SpecialName: Supercharge
+  _muzzleVfxDefinition: {fileID: 11400000, guid: b2fc856539a92e843a464841f99417f5,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 14
+    _damage: 46
+    _range: 9.5
+    _attacksPerSecond: 0.4545
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 162
+    _energyCost: 20
+    _damage: 73.6
+    _range: 9.9
+    _attacksPerSecond: 0.48176995
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 297
+    _energyCost: 61
+    _damage: 115
+    _range: 10.3
+    _attacksPerSecond: 0.522675
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

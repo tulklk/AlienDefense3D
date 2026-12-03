@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using AlienDefense.Combat;
+using AlienDefense.Progression;
 using AlienDefense.Data;
 using AlienDefense.Economy;
 using AlienDefense.Settings;
@@ -18,18 +18,6 @@ namespace AlienDefense.UI
     /// needs to tick.</summary>
     public sealed class PausePanelView : MonoBehaviour
     {
-        /// <summary>One damage-leader line. The bar is scaled against the top contributor, not the total, so the
-        /// first row always fills it.</summary>
-        [Serializable]
-        public struct DamageRow
-        {
-            public GameObject Root;
-            public Image Icon;
-            public TMP_Text NameText;
-            public TMP_Text ValueText;
-            public Image Bar;
-        }
-
         /// <summary>One "abilities and effects" slot: an empty frame until the player picks that skill.</summary>
         [Serializable]
         public struct AbilitySlot
@@ -37,6 +25,9 @@ namespace AlienDefense.UI
             public GameObject Root;
             public Image Icon;
             public TMP_Text RankText;
+
+            [Tooltip("Optional. Highlight frame, shown on active abilities (the auto-firing Missile).")]
+            public GameObject Selected;
         }
 
         /// <summary>A round on/off button; the dimmed icon is the "off" state.</summary>
@@ -80,11 +71,16 @@ namespace AlienDefense.UI
 
         [Header("Damage leaders")]
         [SerializeField]
-        private DamageRow[] _damageRows = new DamageRow[0];
+        [Tooltip("The gold / silver / bronze podium; it owns the \"No statistics yet\" label.")]
+        private DamageLeadersView _leaders;
 
         [SerializeField]
-        [Tooltip("Optional. Shown while nothing has dealt damage yet.")]
-        private GameObject _noStatisticsLabel;
+        [Tooltip("Optional. The small green chart button beside DAMAGE LEADERS.")]
+        private Button _statisticsButton;
+
+        [SerializeField]
+        [Tooltip("Optional. The level's shared Damage Statistics popup.")]
+        private DamageStatisticsPopupView _statisticsPopup;
 
         [Header("Abilities and effects")]
         [SerializeField]
@@ -113,8 +109,9 @@ namespace AlienDefense.UI
 
         private SettingsService _settings;
         private PlayerSkillService _skills;
-        private CombatStatsService _stats;
+        private BattleDamageReport _damage;
         private readonly List<SkillType> _skillOrder = new List<SkillType>();
+        private List<DamageResultEntry> _entries = new List<DamageResultEntry>();
 
         private bool _listenersWired;
 
@@ -140,16 +137,17 @@ namespace AlienDefense.UI
             AddListener(_sfxToggle.Button, HandleSfxToggled);
             AddListener(_musicToggle.Button, HandleMusicToggled);
             AddListener(_vibrationToggle.Button, HandleVibrationToggled);
+            AddListener(_statisticsButton, HandleStatisticsClicked);
         }
 
         /// <summary>Wires the level's services. All optional: without them the panel still opens, with empty stats
         /// and toggles that do nothing.</summary>
-        public void Bind(SettingsService settings, PlayerSkillService skills, CombatStatsService stats)
+        public void Bind(SettingsService settings, PlayerSkillService skills, BattleDamageReport damage)
         {
             WireListeners();
             _settings = settings;
             _skills = skills;
-            _stats = stats;
+            _damage = damage;
 
             if (isActiveAndEnabled)
             {
@@ -160,6 +158,15 @@ namespace AlienDefense.UI
         private void OnEnable()
         {
             Refresh();
+        }
+
+        /// <summary>The pause screen closing (Continue, X, Leave, back button) takes the statistics popup with it.</summary>
+        private void OnDisable()
+        {
+            if (_statisticsPopup != null && _statisticsPopup.IsOpen)
+            {
+                _statisticsPopup.HideImmediate();
+            }
         }
 
         /// <summary>Re-reads the services into the panel. Safe to call at any time.</summary>
@@ -188,54 +195,26 @@ namespace AlienDefense.UI
             }
         }
 
+        /// <summary>Top three of the live totals on the podium; "No statistics yet" before anything has been hit.</summary>
         private void RefreshDamageLeaders()
         {
-            IReadOnlyList<CombatStatsService.Contributor> leaders = _stats != null
-                ? _stats.GetLeaders(_damageRows.Length)
-                : Array.Empty<CombatStatsService.Contributor>();
-
-            float best = leaders.Count > 0 ? Mathf.Max(1f, leaders[0].Damage) : 1f;
-            for (int i = 0; i < _damageRows.Length; i++)
+            _entries = _damage != null ? _damage.Snapshot() : new List<DamageResultEntry>();
+            if (_leaders != null)
             {
-                DamageRow row = _damageRows[i];
-                bool used = i < leaders.Count;
-                if (row.Root != null)
-                {
-                    row.Root.SetActive(used);
-                }
+                _leaders.Show(_entries);
+            }
+        }
 
-                if (!used)
-                {
-                    continue;
-                }
-
-                CombatStatsService.Contributor contributor = leaders[i];
-                if (row.NameText != null)
-                {
-                    row.NameText.text = contributor.Name;
-                }
-
-                if (row.ValueText != null)
-                {
-                    row.ValueText.text = Mathf.RoundToInt(contributor.Damage).ToString("N0");
-                }
-
-                if (row.Icon != null)
-                {
-                    row.Icon.sprite = contributor.Icon;
-                    row.Icon.enabled = contributor.Icon != null;
-                }
-
-                if (row.Bar != null)
-                {
-                    row.Bar.fillAmount = Mathf.Clamp01(contributor.Damage / best);
-                }
+        /// <summary>The full list in the shared popup, drawn over this panel; closing it comes back here.</summary>
+        private void HandleStatisticsClicked()
+        {
+            if (_statisticsPopup == null)
+            {
+                return;
             }
 
-            if (_noStatisticsLabel != null)
-            {
-                _noStatisticsLabel.SetActive(leaders.Count == 0);
-            }
+            _entries = _damage != null ? _damage.Snapshot() : new List<DamageResultEntry>();
+            _statisticsPopup.Open(_entries, _damage != null ? _damage.TotalDamage : 0f);
         }
 
         private void RefreshAbilities()
@@ -269,6 +248,12 @@ namespace AlienDefense.UI
                     int rank = used ? _skills.GetRank(_skillOrder[i]) : 0;
                     slot.RankText.text = rank > 0 ? "x" + rank : string.Empty;
                     slot.RankText.gameObject.SetActive(rank > 0);
+                }
+
+                if (slot.Selected != null)
+                {
+                    // Missile is the one active ability (it fires on its own); the others are passive boosts.
+                    slot.Selected.SetActive(used && _skillOrder[i] == SkillType.Missile);
                 }
             }
         }
@@ -361,6 +346,7 @@ namespace AlienDefense.UI
             RemoveListener(_sfxToggle.Button, HandleSfxToggled);
             RemoveListener(_musicToggle.Button, HandleMusicToggled);
             RemoveListener(_vibrationToggle.Button, HandleVibrationToggled);
+            RemoveListener(_statisticsButton, HandleStatisticsClicked);
         }
 
         private static void AddListener(Button button, UnityEngine.Events.UnityAction action)

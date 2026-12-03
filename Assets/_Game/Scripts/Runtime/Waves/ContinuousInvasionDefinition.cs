@@ -108,6 +108,51 @@ namespace AlienDefense.Waves
             [Min(0f)]
             [Tooltip("Combat seconds when this lane stops spawning NEW regular enemies (enemies already on it carry on).")]
             public float EndTime = 60f;
+
+            [Tooltip("Optional. The only regular types this lane may spawn (picked by the stream's usual weights among " +
+                "them). Empty = every type of the regular stream.")]
+            public EnemyDefinition[] Enemies = Array.Empty<EnemyDefinition>();
+
+            [Min(0f)]
+            [Tooltip("Multiplies the stream's spawn interval on this lane: 1.5 = a pack every 1.5x as long (a quieter " +
+                "lane). 0 or 1 = the stream's interval.")]
+            public float IntervalMultiplier = 1f;
+
+            [Min(0)]
+            [Tooltip("Optional. Regular enemies alive on this lane's route that it may keep. 0 = Max Alive Per Lane.")]
+            public int MaxAlive;
+
+            [Min(0f)]
+            [Tooltip("Optional. Extra multiplier on this lane's interval while an invasion mini boss is alive, so the " +
+                "stream eases off while the player deals with it (2 = half as many packs). 0 or 1 = no change.")]
+            public float MiniBossIntervalMultiplier = 1f;
+
+            public float Interval => IntervalMultiplier > 0f ? IntervalMultiplier : 1f;
+
+            /// <summary>Interval multiplier for this lane given whether an invasion mini boss is alive.</summary>
+            public float IntervalWhile(bool miniBossAlive)
+            {
+                return Interval * (miniBossAlive && MiniBossIntervalMultiplier > 0f ? MiniBossIntervalMultiplier : 1f);
+            }
+
+            /// <summary>True when this lane may spawn <paramref name="enemy"/> (no list = any type).</summary>
+            public bool Allows(EnemyDefinition enemy)
+            {
+                if (Enemies == null || Enemies.Length == 0)
+                {
+                    return true;
+                }
+
+                for (int i = 0; i < Enemies.Length; i++)
+                {
+                    if (Enemies[i] == enemy)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
         }
 
         [Header("Timing")]

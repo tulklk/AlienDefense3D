@@ -15,10 +15,22 @@ MonoBehaviour:
   _id: tower_frost
   _displayName: Frost Tower
   _icon: {fileID: 0}
-  _statsIcon: {fileID: 21300000, guid: 89616168562419746914e74a2ade2aa3, type: 3}
+  _statsIcon: {fileID: 21300000, guid: e19d60d4994a70442af4069a40f6923d, type: 3}
   _statsTypeIcon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
   _choiceCardSprite: {fileID: 21300000, guid: a8750f2a32e295642aac2de34f17d354, type: 3}
   _description: Icy strike with a freeze chance
+  _cardTagline: Freeze and slow enemies
+  _cardPreviewSprite: {fileID: 21300000, guid: ed53d316bcf56ed4e9c614a5d234fea8, type: 3}
+  _cardPreview:
+    Yaw: 215
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
   _upgradeCardItemId: card_ice_dagger
   _damageTypeLabel: Ice
   _prefab: {fileID: 3891672731294487376, guid: 8cbf3f40d8aeb3e4c8bf6f6513640253, type: 3}
@@ -31,29 +43,100 @@ MonoBehaviour:
   _attackBehavior: 1
   _statusEffectOnHit: {fileID: 11400000, guid: 65ccd661d71ef7346b565c6bde456de5, type: 2}
   _splashRadius: 0
-  _muzzleVfxDefinition: {fileID: 0}
+  _rarity: 1
+  _element: 2
+  _previewPrefab: {fileID: 0}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 5601592122141693371, guid: 14f606d2fc7c1ef498513bfef6774953, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.2
+  - Model: {fileID: 8542031921543282980, guid: 91386259d2947ed44ae48eb2df4d4dfc, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.212
+  - Model: {fileID: 4712952987376535552, guid: 1c16dbad98158284aa92f169d0489510, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.224
+  _mechanics:
+    Kind: 0
+    DamageType: 0
+    CritChance: -1
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 0
+    IntervalReduction: 0
+    RangeBonus: {x: 0, y: 0, z: 0}
+    Perks: []
+    UpgradeCostMultiplier: 0
+    EffectColor: {r: 0, g: 1, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 0}
+    ImpactVfx: {fileID: 0}
+    Signature: 
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 2cb95dd2118e05449a272b7bfcbe6b9c,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 11400000, guid: 20a47b47b4972eb4fba21852b7a20377, type: 2}
+  _muzzleVfxPhase3: {fileID: 11400000, guid: 89c4f5349c529564b9a8f0d585262293, type: 2}
   _levels:
   - _upgradeCost: 0
     _energyCost: 10
-    _metaCardCost: 0
     _damage: 6
     _range: 8.4
     _attacksPerSecond: 1.1
     _turretRotationSpeed: 720
-    _activeMuzzles: 1
+    _activeMuzzles: 2
   - _upgradeCost: 130
     _energyCost: 15
-    _metaCardCost: 10
     _damage: 9
     _range: 9
     _attacksPerSecond: 1.2
     _turretRotationSpeed: 720
-    _activeMuzzles: 1
+    _activeMuzzles: 4
   - _upgradeCost: 210
     _energyCost: 45
-    _metaCardCost: 25
     _damage: 13
     _range: 9.6
     _attacksPerSecond: 1.35
     _turretRotationSpeed: 720
-    _activeMuzzles: 2
+    _activeMuzzles: 8

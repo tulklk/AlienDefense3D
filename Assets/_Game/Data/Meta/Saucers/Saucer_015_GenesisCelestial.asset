@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_015_GenesisCelestial
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_015
+  _displayName: Genesis Celestial
+  _description: 'The flagship: iridescent pearl hull, six celestial wings, orbiting
+    energy rings and a crystal reactor.'
+  _rarity: 4
+  _sortOrder: 14
+  _icon: {fileID: 21300000, guid: f89a9b954c5b979408d370dff765ecc8, type: 3}
+  _hullPrefab: {fileID: 8508264301244791017, guid: 4d53a743eeb28f74ca52ff3c469b4b87,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: c9dcce3da617bd14490f2c82a3f1bbc5, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 0.75, g: 0.7, b: 1, a: 1}
+  _cardItem: {fileID: 11400000, guid: 25ab767f283f00c4788d4efc360bc49c, type: 2}
+  _cardArt: {fileID: 21300000, guid: 726cffc9b2d70564e9111554a735f326, type: 3}
+  _abilities:
+  - Id: ab_015_celestial_harmony
+    DisplayName: Celestial Harmony
+    Description: All in-battle XP is slightly increased.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 8af7a6e1e1837ba4c85119d2b7a5f004, type: 3}
+    GameplaySystem: In-battle XP
+    Trigger: Passive
+    Effect: XP gain up
+    ProposedValue: +10%
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_015_astral_wings
+    DisplayName: Astral Wings
+    Description: Beam radius and flight speed are slightly increased.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: b24b444b2d0f4f64e854aaa930ec949f, type: 3}
+    GameplaySystem: Radius / Speed
+    Trigger: Passive
+    Effect: Beam radius and speed up
+    ProposedValue: +5% each
+    Cooldown: '-'
+    Stacking: Through the stat caps
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_015_genesis_nova
+    DisplayName: Genesis Nova
+    Description: Once per battle, a celestial burst clears nearby regular zombies
+      and refills energy.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 4edc2bab90b649745a5ce0700c9cc6ba, type: 3}
+    GameplaySystem: Area effect / energy
+    Trigger: Manual or base < 30% (once)
+    Effect: Defeat regular zombies in 5 m, fill energy
+    ProposedValue: '-'
+    Cooldown: Once per battle
+    Stacking: Bosses unaffected
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: UFO-side area effect + approval (strong)
+  _beam:
+    Enabled: 1
+    Beam: {r: 0.78, g: 0.68, b: 1.3, a: 1}
+    Core: {r: 1.22, g: 1.12, b: 1.32, a: 1}
+    Flow: {r: 0.5, g: 1.1, b: 1.32, a: 1}
+    FlowSpeed: 1.6
+    FlowDensity: 20
+    PulseSpeed: 1
+    PulseAmount: 0.1
+    GroundGlow: {r: 0.6, g: 0.52307695, b: 1, a: 0.2}
+    TopGlow: {r: 1.176, g: 1.096, b: 1.256, a: 0.9}
+    Sparks: {r: 0.8, g: 0.75, b: 1, a: 1}
+    Streaks: {r: 0.87, g: 0.8375, b: 1, a: 1}
+    Ring: {r: 0.82, g: 0.72, b: 1, a: 0.9}
+    Ripple: {r: 0.5, g: 1, b: 1, a: 0.85}
+    RippleSpeed: 1.6
+    Rim: {fileID: 2100000, guid: c4523b8bf7d53ff49a95e20e339ed7a3, type: 2}
+    RimSpin: -32
+    Aura: {fileID: 2100000, guid: 0dd3d4cb54a4f8044a2f8e33596d9488, type: 2}
+    AuraPulse: 0.5
+    RingFx: {fileID: 6362320715674420090, guid: 0d8c24b4d61d4994da822ad924f82075,
+      type: 3}
+    TakeoffFx: {fileID: 3092095811925749710, guid: 631fb30ce8dbda54fa70d74f9ddf6a8d,
+      type: 3}
+    ThemeFx: {fileID: 1345378971553205921, guid: 2253f2a248cbd024383196549625d196,
+      type: 3}
+    Seal: {fileID: 2100000, guid: db4b6e15ac995654c926888fda9a8e56, type: 2}
+    SealSpin: 10
+    SealInner: {fileID: 2100000, guid: b5bfab00b20977144b8de3bafde8c267, type: 2}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 5e748f3652563f046beef9c9baa59053, type: 3}
+    Handle: {fileID: 21300000, guid: 82bf972fd0b9b5a40809145e80e3ca09, type: 3}
+    Emblem: {fileID: 21300000, guid: f89a9b954c5b979408d370dff765ecc8, type: 3}
+    Accent: {r: 0.82, g: 0.72, b: 1, a: 1}
+    Secondary: {r: 0.5, g: 1, b: 1, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -62
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.5
+    Runes: {fileID: 21300000, guid: 445ce7d5c60b16a449da65b5091c879d, type: 3}
+    RuneSpin: 28
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 3
+    OrbitSpeed: 120
+    Sweep: {fileID: 21300000, guid: 51ecf62e2f10f404fba1d7274394d46d, type: 3}
+  _specialization: Advanced celestial technology
+  _acquisition: 5
+  _proposedAmount: 0
+  _acquisitionApproved: 0

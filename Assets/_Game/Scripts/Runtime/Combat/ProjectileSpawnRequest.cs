@@ -17,6 +17,10 @@ namespace AlienDefense.Combat
         /// Above 0 = the target takes Damage directly and everything else in SplashRadius takes this amount.</summary>
         public readonly float SplashDamage;
 
+        /// <summary>Optional: told about the hit after it resolved (see IProjectileHitHandler).</summary>
+        public readonly IProjectileHitHandler HitHandler;
+        public readonly int HitTag;
+
         public ProjectileSpawnRequest(
             Vector3 spawnPosition,
             Quaternion spawnRotation,
@@ -25,8 +29,12 @@ namespace AlienDefense.Combat
             StatusEffectDefinition statusEffectOnHit = null,
             AreaDamageResolver areaDamageResolver = null,
             float splashRadius = 0f,
-            float splashDamage = 0f)
+            float splashDamage = 0f,
+            IProjectileHitHandler hitHandler = null,
+            int hitTag = 0)
         {
+            HitHandler = hitHandler;
+            HitTag = hitTag;
             SpawnPosition = spawnPosition;
             SpawnRotation = spawnRotation;
             Target = target;

@@ -64,6 +64,15 @@ namespace AlienDefense.UI.Shop
         [SerializeField]
         private ShopCrystalCardView _crystalCardPrefab;
 
+        [SerializeField, Tooltip("Special Offers tier row.")]
+        private ShopPackCardView _specialTierCardPrefab;
+
+        [SerializeField, Tooltip("Special Offers \"get all\" strip.")]
+        private ShopPackCardView _specialBundleCardPrefab;
+
+        public ShopPackCardView SpecialTierCardPrefab => _specialTierCardPrefab;
+        public ShopPackCardView SpecialBundleCardPrefab => _specialBundleCardPrefab;
+
         public TMP_Text GemText => _gemText;
         public TMP_Text CoinText => _coinText;
         public Button BackButton => _backButton;

@@ -118,7 +118,20 @@ namespace AlienDefense.EditorTools
             RewardFlyIconView iconPrefab = EnsureIconPrefab();
 
             var fly = Object.FindFirstObjectByType<MainMenuRewardFlyPresenter>(FindObjectsInactive.Include);
-            RectTransform layer = FindOrCreateFlyLayer(presenterRoot, ref report);
+            RectTransform layer;
+            if (fly != null && fly.transform is RectTransform flyRect)
+            {
+                // A later menu rebuild nested the layer inside the objectives panel, under the HUD and the bottom
+                // nav. Move the existing one back to the root canvas instead of creating a second layer.
+                layer = flyRect;
+                LiftToRootCanvas(layer, presenterRoot);
+                report.AppendLine();
+                report.Append("  RewardFlyLayer on the root canvas (full screen, last sibling)");
+            }
+            else
+            {
+                layer = FindOrCreateFlyLayer(presenterRoot, ref report);
+            }
 
             if (fly == null)
             {
@@ -128,7 +141,7 @@ namespace AlienDefense.EditorTools
             }
 
             var serialized = new SerializedObject(fly);
-            AssignIfEmpty(serialized, "_flyLayer", layer);
+            serialized.FindProperty("_flyLayer").objectReferenceValue = layer;
             AssignIfEmpty(serialized, "_iconPrefab", iconPrefab);
             AssignIfEmpty(serialized, "_catalog", AssetDatabase.LoadAssetAtPath<VictoryRewardCatalog>(RewardCatalogPath));
             AssignIfEmpty(serialized, "_resourcePresenter", Object.FindFirstObjectByType<MainMenuResourcePresenter>(FindObjectsInactive.Include));
@@ -186,6 +199,37 @@ namespace AlienDefense.EditorTools
             report.AppendLine();
             report.Append("  created RewardFlyLayer (full screen, raycasts off)");
             return rect;
+        }
+
+        private static void LiftToRootCanvas(RectTransform layer, MainMenuPresenter presenter)
+        {
+            // The layer's own canvas first: MainMenuPresenter itself does not sit under the UI canvas.
+            var canvas = layer.GetComponentInParent<Canvas>(true);
+            if (canvas == null)
+            {
+                canvas = presenter.GetComponentInParent<Canvas>(true);
+            }
+
+            if (canvas != null && layer.parent != canvas.rootCanvas.transform)
+            {
+                layer.SetParent(canvas.rootCanvas.transform, false);
+            }
+
+            layer.anchorMin = Vector2.zero;
+            layer.anchorMax = Vector2.one;
+            layer.pivot = new Vector2(0.5f, 0.5f);
+            layer.offsetMin = Vector2.zero;
+            layer.offsetMax = Vector2.zero;
+            layer.localScale = Vector3.one;
+            layer.SetAsLastSibling();
+            var group = layer.GetComponent<CanvasGroup>();
+            if (group == null)
+            {
+                group = layer.gameObject.AddComponent<CanvasGroup>();
+            }
+
+            group.blocksRaycasts = false;
+            group.interactable = false;
         }
 
         private static RewardFlyIconView EnsureIconPrefab()

@@ -605,7 +605,9 @@ namespace AlienDefense.EditorTools
                 SerializedProperty extras = attackSo.FindProperty("_extraFirePoints");
                 extras.arraySize = 1;
                 extras.GetArrayElementAtIndex(0).objectReferenceValue = rightMuzzle;
-                attackSo.FindProperty("_alternateFirePoints").boolValue = true;
+                // Every barrel fires together, damage shared (2026-11-12: all classic towers fire every tube; the phase
+                // models' muzzles replace these at runtime - see TowerPhaseVisualBuilder.TwinMuzzles).
+                attackSo.FindProperty("_alternateFirePoints").boolValue = false;
                 attackSo.ApplyModifiedPropertiesWithoutUndo();
 
                 var recoil = root.GetComponent<MortarBarrelRecoil>();

@@ -33,12 +33,20 @@ namespace AlienDefense.Player
         private bool _isInitialized;
         private bool _movementEnabled = true;
         private float _speedMultiplier = 1f;
+        private float _metaSpeedMultiplier = 1f;
 
         /// <summary>Runtime-only multiplier on top of PlayerDefinition.MoveSpeed - never mutates the asset
         /// itself. Intended caller: PlayerSkillEffectApplier, driven by the player's current Speed skill rank.</summary>
         public void SetSpeedMultiplier(float multiplier)
         {
             _speedMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        /// <summary>Permanent account bonus (UFO evolution "Move Speed"), separate from the in-level skill multiplier so
+        /// neither caller overwrites the other. Set once at level start by LevelCompositionRoot.</summary>
+        public void SetMetaSpeedMultiplier(float multiplier)
+        {
+            _metaSpeedMultiplier = Mathf.Max(0f, multiplier);
         }
 
         /// <summary>Raw stick input after dead-zone filtering (screen-relative, not world-relative).</summary>
@@ -210,7 +218,7 @@ namespace AlienDefense.Player
 
             Vector3 desiredDirection = ComputeWorldDirection(rawInput);
             CurrentWorldMoveDirection = new Vector2(desiredDirection.x, desiredDirection.z);
-            Vector3 targetVelocity = desiredDirection * (_definition.MoveSpeed * _speedMultiplier);
+            Vector3 targetVelocity = desiredDirection * (_definition.MoveSpeed * _speedMultiplier * _metaSpeedMultiplier);
 
             float rate = targetVelocity.sqrMagnitude > _currentVelocity.sqrMagnitude
                 ? _definition.Acceleration

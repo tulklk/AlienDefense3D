@@ -36,8 +36,21 @@ namespace AlienDefense.UI.MainMenu
         private Tween _punchTween;
         private Tween _countTween;
 
-        /// <summary>Where an incoming reward icon should fly to. Never null for an assigned widget.</summary>
-        public RectTransform FlyTarget => _flyTarget != null ? _flyTarget : (RectTransform)transform;
+        /// <summary>Where an incoming reward icon should fly to: the assigned target, else the pill's own "Icon"
+        /// child (the coin / gem picture - landing on the middle of the pill looked like a miss), else the widget.
+        /// Never null for an assigned widget.</summary>
+        public RectTransform FlyTarget
+        {
+            get
+            {
+                if (_flyTarget == null && transform.Find("Icon") is RectTransform icon)
+                {
+                    _flyTarget = icon;
+                }
+
+                return _flyTarget != null ? _flyTarget : (RectTransform)transform;
+            }
+        }
 
         /// <summary>Fires only while the Add button is interactable (see SetAddButtonEnabled) — callers never
         /// need to check state before wiring/unwiring this.</summary>
@@ -93,9 +106,9 @@ namespace AlienDefense.UI.MainMenu
                 return;
             }
 
-            _punchTween?.Kill();
-            target.localScale = Vector3.one;
+            _punchTween?.Complete(); // a punch ends on its start scale, so back-to-back pulses never drift
             _punchTween = target.DOPunchScale(Vector3.one * (scale - 1f), duration, 1, 0.4f)
+                .SetUpdate(true)
                 .SetLink(gameObject);
         }
 
@@ -117,6 +130,7 @@ namespace AlienDefense.UI.MainMenu
                     _amountText.text = CurrencyFormatter.Format(shown);
                 }, to, duration)
                 .SetEase(Ease.OutCubic)
+                .SetUpdate(true)
                 .SetLink(gameObject);
         }
 

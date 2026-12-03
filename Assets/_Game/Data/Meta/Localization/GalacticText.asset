@@ -1,0 +1,3058 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8345f9c1702219149a08f73580f65f95, type: 3}
+  m_Name: GalacticText
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.UI.Localization.LocalizationTable
+  _entries:
+  - Key: common.continue
+    En: CONTINUE
+    Vi: 
+  - Key: common.gotit
+    En: GOT IT
+    Vi: 
+  - Key: common.retry
+    En: RETRY
+    Vi: 
+  - Key: menu.directive
+    En: DAILY ALIEN DIRECTIVE
+    Vi: 
+  - Key: menu.directive.claim
+    En: Reward ready - tap to claim!
+    Vi: 
+  - Key: menu.directive.done
+    En: All daily directives complete!
+    Vi: 
+  - Key: menu.directive.donesub
+    En: New directives at reset
+    Vi: 
+  - Key: menu.rail.missions
+    En: Missions
+    Vi: 
+  - Key: menu.rail.ranks
+    En: Ranks
+    Vi: 
+  - Key: menu.rail.friends
+    En: Friends
+    Vi: 
+  - Key: social.title
+    En: FRIENDS
+    Vi: 
+  - Key: social.tab.friends
+    En: FRIENDS
+    Vi: 
+  - Key: social.tab.add
+    En: ADD
+    Vi: 
+  - Key: social.tab.requests
+    En: REQUESTS
+    Vi: 
+  - Key: social.tab.blocked
+    En: BLOCKED
+    Vi: 
+  - Key: social.tab.gifts
+    En: GIFTS
+    Vi: 
+  - Key: social.gift.title
+    En: Energy Gifts
+    Vi: 
+  - Key: social.gift.page.send
+    En: SEND
+    Vi: 
+  - Key: social.gift.page.receive
+    En: RECEIVE
+    Vi: 
+  - Key: social.gift.page.receivecount
+    En: RECEIVE ({0})
+    Vi: 
+  - Key: social.gift.sentcount
+    En: 'Sent today: {0}/{1}'
+    Vi: 
+  - Key: social.gift.claimcount
+    En: Claimed {0}/{1}  -  Energy {2}/{3}
+    Vi: 
+  - Key: social.gift.resets
+    En: Resets in {0}
+    Vi: 
+  - Key: social.gift.sendall
+    En: SEND ALL ({0})
+    Vi: 
+  - Key: social.gift.claimall
+    En: CLAIM ALL ({0})
+    Vi: 
+  - Key: social.gift.loading
+    En: Opening the gift bay...
+    Vi: 
+  - Key: social.gift.empty.send
+    En: Add friends to send them energy every day.
+    Vi: 
+  - Key: social.gift.empty.receive
+    En: 'No gifts yet.
+
+      Friends can send you +{0} energy every day.'
+    Vi: 
+  - Key: social.gift.row.sent
+    En: Gift sent today
+    Vi: 
+  - Key: social.gift.row.send
+    En: Send +{0} energy
+    Vi: 
+  - Key: social.gift.row.limit
+    En: Daily limit reached
+    Vi: 
+  - Key: social.gift.btn.limit
+    En: LIMIT
+    Vi: 
+  - Key: social.row.power
+    En: Power {0}
+    Vi: 
+  - Key: social.profile.progress.count
+    En: '{0} levels completed'
+    Vi: 
+  - Key: social.gift.row.claimed
+    En: Claimed
+    Vi: 
+  - Key: social.gift.row.expired
+    En: Expired
+    Vi: 
+  - Key: social.gift.row.expires
+    En: Expires in {0}
+    Vi: 
+  - Key: social.gift.row.amount
+    En: +{0} Energy
+    Vi: 
+  - Key: social.gift.btn.send
+    En: SEND
+    Vi: 
+  - Key: social.gift.btn.sent
+    En: SENT
+    Vi: 
+  - Key: social.gift.btn.claim
+    En: CLAIM
+    Vi: 
+  - Key: social.gift.toast.sent
+    En: Energy gift sent to {0}!
+    Vi: 
+  - Key: social.gift.toast.sentall
+    En: '{0} energy gifts sent!'
+    Vi: 
+  - Key: social.gift.toast.claimed
+    En: +{0} energy received!
+    Vi: 
+  - Key: social.gift.toast.full
+    En: Energy full - the rest stays in your inbox.
+    Vi: 
+  - Key: social.gift.toast.limit
+    En: Daily gift limit reached.
+    Vi: 
+  - Key: social.err.giftsent
+    En: You already sent this friend a gift today.
+    Vi: 
+  - Key: social.err.giftsendlimit
+    En: You have sent all your gifts for today.
+    Vi: 
+  - Key: social.err.giftenergylimit
+    En: You have received the maximum gift energy for today.
+    Vi: 
+  - Key: social.err.giftclaimlimit
+    En: You have claimed all your gifts for today.
+    Vi: 
+  - Key: social.err.energyfull
+    En: Your energy is full. The gift stays in your inbox.
+    Vi: 
+  - Key: social.err.energyserver
+    En: Gift energy can't be added to your online energy yet. Your gifts are kept.
+    Vi: 
+  - Key: social.err.nothing
+    En: Nothing to claim right now.
+    Vi: 
+  - Key: social.err.notowned
+    En: Not unlocked yet.
+    Vi: 
+  - Key: social.err.recovery
+    En: Finishing earlier gifts. Try again in a moment.
+    Vi: 
+  - Key: social.err.giftinbox
+    En: This friend's gift inbox is full.
+    Vi: 
+  - Key: social.err.giftpending
+    En: The gift is on its way and will arrive shortly.
+    Vi: 
+  - Key: social.err.giftfriends
+    En: Gifts can only be sent to friends.
+    Vi: 
+  - Key: social.banner.gift
+    En: ENERGY GIFT!
+    Vi: 
+  - Key: social.banner.gift.one
+    En: A friend sent you energy. Tap to claim.
+    Vi: 
+  - Key: social.banner.gift.many
+    En: '{0} energy gifts are waiting. Tap to claim.'
+    Vi: 
+  - Key: honor.title
+    En: HALL OF HONOR
+    Vi: 
+  - Key: honor.tab.achievements
+    En: ACHIEVEMENTS
+    Vi: 
+  - Key: honor.tab.titles
+    En: TITLES
+    Vi: 
+  - Key: honor.tab.frames
+    En: FRAMES
+    Vi: 
+  - Key: honor.cat.0
+    En: ALL
+    Vi: 
+  - Key: honor.cat.1
+    En: COMBAT
+    Vi: 
+  - Key: honor.cat.2
+    En: CAMPAIGN
+    Vi: 
+  - Key: honor.cat.3
+    En: BASE
+    Vi: 
+  - Key: honor.cat.4
+    En: SOCIAL
+    Vi: 
+  - Key: honor.btn.open
+    En: HONORS
+    Vi: 
+  - Key: honor.btn.claim
+    En: CLAIM
+    Vi: 
+  - Key: honor.btn.equip
+    En: EQUIP
+    Vi: 
+  - Key: honor.btn.equipped
+    En: EQUIPPED
+    Vi: 
+  - Key: honor.btn.claimed
+    En: DONE
+    Vi: 
+  - Key: honor.btn.locked
+    En: LOCKED
+    Vi: 
+  - Key: honor.summary
+    En: Achievements {0}/{1}  -  Titles {2}/{3}  -  Frames {4}/{5}
+    Vi: 
+  - Key: honor.hint.achievements
+    En: Pin up to 3 server-verified achievements to your public profile.
+    Vi: 
+  - Key: honor.hint.titles
+    En: Titles are unlocked by the Galactic server from your progress. Everyone sees
+      your title.
+    Vi: 
+  - Key: honor.hint.frames
+    En: Frames are unlocked by the Galactic server from your progress. Everyone sees
+      your frame.
+    Vi: 
+  - Key: honor.loading
+    En: Loading your collection...
+    Vi: 
+  - Key: honor.unavailable
+    En: Achievements are unavailable right now.
+    Vi: 
+  - Key: honor.empty
+    En: No achievements in this category yet.
+    Vi: 
+  - Key: honor.default
+    En: Owned by every commander
+    Vi: 
+  - Key: honor.owned
+    En: Unlocked
+    Vi: 
+  - Key: honor.claimed
+    En: Reward claimed!
+    Vi: 
+  - Key: honor.claimfail
+    En: This reward cannot be claimed right now.
+    Vi: 
+  - Key: honor.equipped
+    En: '{0} equipped!'
+    Vi: 
+  - Key: honor.pinfull
+    En: Your showcase is full (3). Unpin one first.
+    Vi: 
+  - Key: honor.pinned
+    En: Showcase updated.
+    Vi: 
+  - Key: honor.reward
+    En: 'Reward:'
+    Vi: 
+  - Key: honor.reward.coins
+    En: '{0} Coins'
+    Vi: 
+  - Key: honor.collection
+    En: Available in Collection
+    Vi: 
+  - Key: honor.reward.gems
+    En: '{0} Gems'
+    Vi: 
+  - Key: honor.reward.item
+    En: '{0} x{1}'
+    Vi: 
+  - Key: honor.reward.title
+    En: 'Title: {0}'
+    Vi: 
+  - Key: honor.reward.frame
+    En: 'Frame: {0}'
+    Vi: 
+  - Key: honor.banner.title
+    En: NEW TITLE UNLOCKED!
+    Vi: 
+  - Key: honor.banner.frame
+    En: NEW FRAME UNLOCKED!
+    Vi: 
+  - Key: honor.rarity.0
+    En: COMMON
+    Vi: 
+  - Key: honor.rarity.1
+    En: RARE
+    Vi: 
+  - Key: honor.rarity.2
+    En: EPIC
+    Vi: 
+  - Key: honor.rarity.3
+    En: LEGENDARY
+    Vi: 
+  - Key: honor.rarity.4
+    En: MYTHIC
+    Vi: 
+  - Key: rank.chip.campaign
+    En: CAMPAIGN
+    Vi: 
+  - Key: rank.chip.power
+    En: POWER
+    Vi: 
+  - Key: rank.chip.zombies
+    En: ZOMBIES
+    Vi: 
+  - Key: rank.chip.week
+    En: WEEK
+    Vi: 
+  - Key: rank.chip.month
+    En: MONTH
+    Vi: 
+  - Key: rank.chip.alltime
+    En: ALL-TIME
+    Vi: 
+  - Key: rank.cat.power
+    En: COMBAT POWER
+    Vi: 
+  - Key: rank.cat.zombies
+    En: ZOMBIE SLAYER
+    Vi: 
+  - Key: rank.cat.campaign
+    En: CAMPAIGN
+    Vi: 
+  - Key: rank.period.weekly
+    En: WEEKLY
+    Vi: 
+  - Key: rank.period.monthly
+    En: MONTHLY
+    Vi: 
+  - Key: rank.period.alltime
+    En: ALL-TIME
+    Vi: 
+  - Key: rank.social.resets
+    En: RESETS IN {0}
+    Vi: 
+  - Key: rank.social.live
+    En: LIVE  -  SYNCED {0}
+    Vi: 
+  - Key: rank.social.level
+    En: Lv. {0}
+    Vi: 
+  - Key: rank.social.hidden
+    En: Hidden Commander
+    Vi: 
+  - Key: rank.social.empty
+    En: No commander is on this board yet. Play a battle to post your first score.
+    Vi: 
+  - Key: rank.social.emptyfriends
+    En: None of your friends is on this board yet.
+    Vi: 
+  - Key: rank.social.unranked
+    En: UNRANKED  -  play a battle while online to appear
+    Vi: 
+  - Key: rank.social.unknown
+    En: Your place is not known right now
+    Vi: 
+  - Key: rank.social.offlinemsg
+    En: You are offline, so this ranking cannot load.
+    Vi: 
+  - Key: alliance.status.short
+    En: ALLIANCE
+    Vi: 
+  - Key: social.code.caption
+    En: MY FRIEND CODE
+    Vi: 
+  - Key: social.code.loading
+    En: Connecting...
+    Vi: 
+  - Key: social.btn.copy
+    En: COPY
+    Vi: 
+  - Key: social.btn.share
+    En: SHARE
+    Vi: 
+  - Key: social.btn.privacy
+    En: PRIVACY
+    Vi: 
+  - Key: social.btn.search
+    En: SEARCH
+    Vi: 
+  - Key: social.btn.profile
+    En: PROFILE
+    Vi: 
+  - Key: social.btn.add
+    En: ADD FRIEND
+    Vi: 
+  - Key: social.btn.sent
+    En: REQUEST SENT
+    Vi: 
+  - Key: social.btn.accept
+    En: ACCEPT
+    Vi: 
+  - Key: social.btn.decline
+    En: DECLINE
+    Vi: 
+  - Key: social.btn.cancel
+    En: CANCEL
+    Vi: 
+  - Key: social.btn.cancelreq
+    En: CANCEL REQUEST
+    Vi: 
+  - Key: social.btn.friends
+    En: FRIENDS
+    Vi: 
+  - Key: social.btn.unblock
+    En: UNBLOCK
+    Vi: 
+  - Key: social.btn.unavailable
+    En: UNAVAILABLE
+    Vi: 
+  - Key: social.btn.remove
+    En: REMOVE
+    Vi: 
+  - Key: social.btn.block
+    En: BLOCK
+    Vi: 
+  - Key: social.btn.edit
+    En: EDIT PROFILE
+    Vi: 
+  - Key: social.btn.editname
+    En: EDIT NAME
+    Vi: 
+  - Key: social.menu.profile
+    En: VIEW PROFILE
+    Vi: 
+  - Key: social.menu.remove
+    En: REMOVE FRIEND
+    Vi: 
+  - Key: social.menu.block
+    En: BLOCK PLAYER
+    Vi: 
+  - Key: social.friends.title
+    En: My Friends
+    Vi: 
+  - Key: social.friends.count
+    En: My Friends ({0})
+    Vi: 
+  - Key: social.friends.online
+    En: '{0} Online'
+    Vi: 
+  - Key: social.filter.hint
+    En: Filter your friends...
+    Vi: 
+  - Key: social.filter.none
+    En: No friend matches that filter.
+    Vi: 
+  - Key: social.sort.name
+    En: 'SORT: NAME'
+    Vi: 
+  - Key: social.sort.level
+    En: 'SORT: LEVEL'
+    Vi: 
+  - Key: social.sort.power
+    En: 'SORT: POWER'
+    Vi: 
+  - Key: social.search.hint
+    En: Search player name or Friend Code...
+    Vi: 
+  - Key: social.search.title
+    En: Find commanders
+    Vi: 
+  - Key: social.search.results
+    En: '{0} commanders found'
+    Vi: 
+  - Key: social.search.busy
+    En: Scanning the galaxy...
+    Vi: 
+  - Key: social.search.more
+    En: Loading more...
+    Vi: 
+  - Key: social.req.received
+    En: RECEIVED ({0})
+    Vi: 
+  - Key: social.req.sent
+    En: SENT ({0})
+    Vi: 
+  - Key: social.req.hint
+    En: Tap a commander to view their profile
+    Vi: 
+  - Key: social.blocked.count
+    En: Blocked players ({0})
+    Vi: 
+  - Key: social.blocked.hint
+    En: Blocked players can't find you or send you requests.
+    Vi: 
+  - Key: social.loading
+    En: Contacting your friends...
+    Vi: 
+  - Key: social.empty.friends.btn
+    En: ADD FRIENDS
+    Vi: 
+  - Key: social.empty.requests
+    En: No pending friend requests.
+    Vi: 
+  - Key: social.empty.sent
+    En: No sent requests.
+    Vi: 
+  - Key: social.empty.blocked
+    En: You haven't blocked any players.
+    Vi: 
+  - Key: social.row.wants
+    En: Wants to be your friend
+    Vi: 
+  - Key: social.row.pending
+    En: Pending - waiting for an answer
+    Vi: 
+  - Key: social.row.blocked
+    En: Blocked
+    Vi: 
+  - Key: social.row.private
+    En: Private profile
+    Vi: 
+  - Key: social.state.online
+    En: ONLINE
+    Vi: 
+  - Key: social.state.offline
+    En: OFFLINE
+    Vi: 
+  - Key: social.state.connecting
+    En: CONNECTING...
+    Vi: 
+  - Key: social.state.unavailable
+    En: UNAVAILABLE
+    Vi: 
+  - Key: social.offline.strip
+    En: Offline - showing saved data. Actions are unavailable.
+    Vi: 
+  - Key: social.presence.online
+    En: Online
+    Vi: 
+  - Key: social.presence.menu
+    En: In Menu
+    Vi: 
+  - Key: social.presence.battle
+    En: In Battle
+    Vi: 
+  - Key: social.presence.offline
+    En: Offline
+    Vi: 
+  - Key: social.presence.unknown
+    En: Status unknown
+    Vi: 
+  - Key: social.level
+    En: Lv. {0}
+    Vi: 
+  - Key: social.level.none
+    En: Lv. -
+    Vi: 
+  - Key: social.unavailable
+    En: Unavailable
+    Vi: 
+  - Key: social.profile.title
+    En: PLAYER PROFILE
+    Vi: 
+  - Key: social.profile.strap
+    En: COMMANDER IDENTITY
+    Vi: 
+  - Key: social.profile.power
+    En: COMBAT POWER
+    Vi: 
+  - Key: social.profile.level
+    En: Level {0}
+    Vi: 
+  - Key: social.profile.levelval
+    En: Level {0}
+    Vi: 
+  - Key: social.profile.nolevel
+    En: None yet
+    Vi: 
+  - Key: social.profile.unranked
+    En: Unranked
+    Vi: 
+  - Key: social.profile.progress
+    En: '{0} / {1} levels completed'
+    Vi: 
+  - Key: social.profile.loading
+    En: Loading profile...
+    Vi: 
+  - Key: social.profile.private
+    En: This commander keeps their statistics private.
+    Vi: 
+  - Key: social.profile.stale
+    En: Saved copy - connect to update.
+    Vi: 
+  - Key: social.profile.commander
+    En: Commander
+    Vi: 
+  - Key: social.stat.campaign
+    En: Campaign Cleared
+    Vi: 
+  - Key: social.stat.rank
+    En: Global Rank
+    Vi: 
+  - Key: social.stat.zombies
+    En: Zombies Defeated
+    Vi: 
+  - Key: social.stat.victories
+    En: Total Victories
+    Vi: 
+  - Key: social.stat.achievements
+    En: Achievements
+    Vi: 
+  - Key: social.stat.friends
+    En: Friends
+    Vi: 
+  - Key: social.rel.sent
+    En: Friend request sent
+    Vi: 
+  - Key: social.rel.friends
+    En: You are friends
+    Vi: 
+  - Key: social.remove.title
+    En: REMOVE FRIEND?
+    Vi: 
+  - Key: social.remove.body
+    En: '{0} will be removed from your friends list. They will not be notified.'
+    Vi: 
+  - Key: social.block.title
+    En: BLOCK PLAYER?
+    Vi: 
+  - Key: social.block.body
+    En: '{0} won''t be able to find you or send you requests. If you are friends,
+      the friendship ends.'
+    Vi: 
+  - Key: social.unblock.title
+    En: UNBLOCK PLAYER?
+    Vi: 
+  - Key: social.unblock.body
+    En: '{0} will be able to find you and send you requests again. Your friendship
+      is not restored.'
+    Vi: 
+  - Key: social.toast.refreshed
+    En: Friends list updated.
+    Vi: 
+  - Key: social.toast.copied
+    En: Friend Code copied.
+    Vi: 
+  - Key: social.toast.copyfail
+    En: The code could not be copied.
+    Vi: 
+  - Key: social.toast.invite
+    En: Invitation copied.
+    Vi: 
+  - Key: social.toast.friends
+    En: You and {0} are now friends!
+    Vi: 
+  - Key: social.toast.sent
+    En: Friend request sent.
+    Vi: 
+  - Key: social.toast.declined
+    En: Request declined.
+    Vi: 
+  - Key: social.toast.cancelled
+    En: Request cancelled.
+    Vi: 
+  - Key: social.toast.removed
+    En: Friend removed.
+    Vi: 
+  - Key: social.toast.blocked
+    En: Player blocked.
+    Vi: 
+  - Key: social.toast.unblocked
+    En: Player unblocked.
+    Vi: 
+  - Key: social.share.text
+    En: 'Add me as a friend in {0}!
+
+      My Friend Code: {1}'
+    Vi: 
+  - Key: social.share.title
+    En: Share Friend Code
+    Vi: 
+  - Key: social.banner.request
+    En: NEW FRIEND REQUEST!
+    Vi: 
+  - Key: social.banner.request.text
+    En: '{0} wants to be your friend'
+    Vi: 
+  - Key: social.banner.friend
+    En: NEW FRIEND!
+    Vi: 
+  - Key: social.banner.title
+    En: FRIENDS
+    Vi: 
+  - Key: social.banner.problem
+    En: FRIENDS
+    Vi: 
+  - Key: social.tile.friends
+    En: Friends {0}
+    Vi: 
+  - Key: social.tile.title
+    En: Friends
+    Vi: 
+  - Key: social.privacy.title
+    En: SOCIAL PRIVACY
+    Vi: 
+  - Key: social.privacy.t0
+    En: Allow Friend Requests
+    Vi: 
+  - Key: social.privacy.d0
+    En: Other commanders can send you requests.
+    Vi: 
+  - Key: social.privacy.t1
+    En: Appear in Player Search
+    Vi: 
+  - Key: social.privacy.d1
+    En: Players can find you by name. Your Friend Code always works.
+    Vi: 
+  - Key: social.privacy.t2
+    En: Show Online Status
+    Vi: 
+  - Key: social.privacy.d2
+    En: Friends see when you are online. Nobody else does.
+    Vi: 
+  - Key: social.privacy.t3
+    En: Profile Visibility
+    Vi: 
+  - Key: social.privacy.d3
+    En: Who can see your level, power and statistics.
+    Vi: 
+  - Key: social.privacy.t4
+    En: Public Name
+    Vi: 
+  - Key: social.privacy.d4
+    En: Your Google name is never shown unless you choose it here.
+    Vi: 
+  - Key: social.vis.0
+    En: EVERYONE
+    Vi: 
+  - Key: social.vis.1
+    En: FRIENDS
+    Vi: 
+  - Key: social.vis.2
+    En: PRIVATE
+    Vi: 
+  - Key: social.privacy.saving
+    En: Saving...
+    Vi: 
+  - Key: social.privacy.loading
+    En: Loading your settings...
+    Vi: 
+  - Key: social.privacy.failed
+    En: Not saved. {0}
+    Vi: 
+  - Key: social.privacy.saved
+    En: Saved.
+    Vi: 
+  - Key: social.on
+    En: ON
+    Vi: 
+  - Key: social.off
+    En: OFF
+    Vi: 
+  - Key: social.err.network
+    En: You're offline. Connect to the internet and try again.
+    Vi: 
+  - Key: social.err.session
+    En: Connecting to the Galactic Network. Please try again in a moment.
+    Vi: 
+  - Key: social.err.notfound
+    En: This commander is currently unavailable.
+    Vi: 
+  - Key: social.err.profile
+    En: This profile is currently unavailable.
+    Vi: 
+  - Key: social.err.query
+    En: Enter at least 3 letters, or a full Friend Code.
+    Vi: 
+  - Key: social.err.already
+    En: You are already friends.
+    Vi: 
+  - Key: social.err.sent
+    En: Friend request already sent.
+    Vi: 
+  - Key: social.err.gone
+    En: That request is no longer available.
+    Vi: 
+  - Key: social.err.full
+    En: Your friend list is full.
+    Vi: 
+  - Key: social.err.theirfull
+    En: This commander's friend list is full.
+    Vi: 
+  - Key: social.err.theirinbox
+    En: This commander can't receive more requests right now.
+    Vi: 
+  - Key: social.err.pending
+    En: Too many requests are waiting. Cancel some first.
+    Vi: 
+  - Key: social.err.blocklimit
+    En: Your block list is full.
+    Vi: 
+  - Key: social.err.rate
+    En: Too many requests. Try again later.
+    Vi: 
+  - Key: social.err.privacy
+    En: This commander isn't accepting friend requests.
+    Vi: 
+  - Key: social.err.self
+    En: That's you, Commander!
+    Vi: 
+  - Key: social.err.youblocked
+    En: You blocked this player. Unblock them first.
+    Vi: 
+  - Key: social.err.busy
+    En: Please wait...
+    Vi: 
+  - Key: social.err.disabled
+    En: Friends aren't available in this version.
+    Vi: 
+  - Key: social.err.generic
+    En: Unable to connect. Please try again.
+    Vi: 
+  - Key: social.empty.friends
+    En: 'Your galaxy is a little quiet.
+
+      Add some friends!'
+    Vi: 
+  - Key: social.empty.search
+    En: 'No players found.
+
+      Try another name or Friend Code.'
+    Vi: 
+  - Key: social.search.idle
+    En: 'Search by Friend Code, by full name with tag
+
+      (Nova#12345), or by
+      the beginning of a name.'
+    Vi: 
+  - Key: missions.title
+    En: GALACTIC MISSIONS
+    Vi: 
+  - Key: missions.tab.daily
+    En: DAILY
+    Vi: 
+  - Key: missions.tab.weekly
+    En: WEEKLY
+    Vi: 
+  - Key: missions.tab.campaign
+    En: CAMPAIGN
+    Vi: 
+  - Key: missions.tab.honors
+    En: HONORS
+    Vi: 
+  - Key: missions.cat.daily
+    En: DAILY
+    Vi: 
+  - Key: missions.cat.weekly
+    En: WEEKLY
+    Vi: 
+  - Key: missions.cat.campaign
+    En: CAMPAIGN
+    Vi: 
+  - Key: missions.cat.legacy
+    En: LEGACY
+    Vi: 
+  - Key: missions.empty
+    En: No missions here yet.
+    Vi: 
+  - Key: missions.proposed
+    En: Proposed balance
+    Vi: 
+  - Key: missions.resets
+    En: Resets in {0}
+    Vi: 
+  - Key: missions.completed
+    En: Completed {0}/{1}
+    Vi: 
+  - Key: missions.daily.header
+    En: TODAY'S GALACTIC OBJECTIVES
+    Vi: 
+  - Key: missions.weekly.header
+    En: THIS WEEK'S OPERATIONS
+    Vi: 
+  - Key: missions.claims
+    En: '{0} rewards ready to claim  -  {1} pts'
+    Vi: 
+  - Key: missions.nextcapsule
+    En: 'Next capsule: {0} pts ({1} to go)'
+    Vi: 
+  - Key: missions.allcapsules
+    En: All capsules reached this period!
+    Vi: 
+  - Key: missions.claimall
+    En: CLAIM ALL ({0})
+    Vi: 
+  - Key: missions.track
+    En: GALACTIC REWARD TRACK
+    Vi: 
+  - Key: missions.track.points
+    En: '{0} / {1} pts'
+    Vi: 
+  - Key: missions.ring.done
+    En: DONE
+    Vi: 
+  - Key: missions.state.claimed
+    En: CLAIMED
+    Vi: 
+  - Key: missions.state.locked
+    En: LOCKED
+    Vi: 
+  - Key: missions.state.ready
+    En: READY TO CLAIM
+    Vi: 
+  - Key: missions.state.progress
+    En: IN PROGRESS
+    Vi: 
+  - Key: missions.lock.req
+    En: Clear Level {0} to unlock
+    Vi: 
+  - Key: missions.lock.generic
+    En: Locked
+    Vi: 
+  - Key: missions.secret
+    En: Secret Honor
+    Vi: 
+  - Key: missions.secret.desc
+    En: Keep defending the galaxy to reveal it.
+    Vi: 
+  - Key: missions.legacy.title
+    En: Daily Quest (previous system)
+    Vi: 
+  - Key: missions.legacy.desc
+    En: Completed before the mission update - your reward is kept.
+    Vi: 
+  - Key: missions.claimfail
+    En: CLAIM FAILED
+    Vi: 
+  - Key: missions.claimfail.desc
+    En: This reward is misconfigured. Nothing was lost - try again later.
+    Vi: 
+  - Key: missions.chapters.summary
+    En: CAMPAIGN CHAPTERS  -  {0}/{1} mastered
+    Vi: 
+  - Key: missions.chapters.short
+    En: Chapters mastered {0}/{1}
+    Vi: 
+  - Key: missions.chapter.progress
+    En: '{0}/{1} complete'
+    Vi: 
+  - Key: missions.chapter.mastered
+    En: MASTERED
+    Vi: 
+  - Key: missions.chapter.stamp
+    En: MASTERED
+    Vi: 
+  - Key: missions.chapter.current
+    En: CURRENT
+    Vi: 
+  - Key: missions.chapter.jump
+    En: CURRENT
+    Vi: 
+  - Key: missions.chapter.mastered.title
+    En: CHAPTER MASTERED!
+    Vi: 
+  - Key: missions.chapter.mastered.desc
+    En: 'Chapter {0} - {1}: every mission complete.'
+    Vi: 
+  - Key: missions.legendary
+    En: LEGENDARY HONOR!
+    Vi: 
+  - Key: missions.honors.title
+    En: GALACTIC HONORS
+    Vi: 
+  - Key: missions.honors.summary
+    En: Honor tiers unlocked {0}/{1}
+    Vi: 
+  - Key: missions.honors.complete
+    En: COMPLETE
+    Vi: 
+  - Key: missions.tierline
+    En: 'CURRENT TIER: {0}   NEXT: {1}'
+    Vi: 
+  - Key: missions.progress
+    En: 'Progress: {0} / {1}'
+    Vi: 
+  - Key: missions.target
+    En: 'Target: {0}'
+    Vi: 
+  - Key: tier.bronze
+    En: BRONZE
+    Vi: 
+  - Key: tier.silver
+    En: SILVER
+    Vi: 
+  - Key: tier.gold
+    En: GOLD
+    Vi: 
+  - Key: tier.legendary
+    En: LEGENDARY
+    Vi: 
+  - Key: tier.none
+    En: NOT EARNED
+    Vi: 
+  - Key: tier.max
+    En: MAX
+    Vi: 
+  - Key: reward.coins
+    En: Coins
+    Vi: 
+  - Key: reward.gems
+    En: Gems
+    Vi: 
+  - Key: notify.mission
+    En: MISSION COMPLETE!
+    Vi: 
+  - Key: notify.honor
+    En: ACHIEVEMENT UNLOCKED!
+    Vi: 
+  - Key: notify.ready
+    En: '{0} - reward ready to claim'
+    Vi: 
+  - Key: notify.best
+    En: NEW PERSONAL BEST!
+    Vi: 
+  - Key: notify.best.desc
+    En: 'Level {0}: +{1:N0} ranking points'
+    Vi: 
+  - Key: chapter.1.title
+    En: First Contact
+    Vi: 
+  - Key: chapter.1.theme
+    En: Green Hills
+    Vi: 
+  - Key: chapter.2.title
+    En: Farm Guardian
+    Vi: 
+  - Key: chapter.2.theme
+    En: Zombie Farm
+    Vi: 
+  - Key: chapter.3.title
+    En: Tropical Defender
+    Vi: 
+  - Key: chapter.3.theme
+    En: Tropical Beach
+    Vi: 
+  - Key: chapter.4.title
+    En: City Protector
+    Vi: 
+  - Key: chapter.4.theme
+    En: Futuristic City
+    Vi: 
+  - Key: chapter.5.title
+    En: Atlantis Guardian
+    Vi: 
+  - Key: chapter.5.theme
+    En: Ancient Underwater City
+    Vi: 
+  - Key: rank.title
+    En: GALACTIC RANKINGS
+    Vi: 
+  - Key: rank.tab.personal
+    En: PERSONAL
+    Vi: 
+  - Key: rank.tab.global
+    En: GLOBAL
+    Vi: 
+  - Key: rank.tab.friends
+    En: FRIENDS
+    Vi: 
+  - Key: rank.refresh
+    En: REFRESH
+    Vi: 
+  - Key: rank.edit
+    En: EDIT
+    Vi: 
+  - Key: rank.status.offline
+    En: OFFLINE  -  PERSONAL RECORDS
+    Vi: 
+  - Key: rank.status.connecting
+    En: CONNECTING...
+    Vi: 
+  - Key: rank.status.notconnected
+    En: GLOBAL NETWORK NOT CONNECTED
+    Vi: 
+  - Key: rank.status.error
+    En: CONNECTION LOST
+    Vi: 
+  - Key: rank.status.online
+    En: ONLINE  -  GLOBAL RANKINGS
+    Vi: 
+  - Key: rank.global.connecting
+    En: SCANNING GALACTIC NETWORK
+    Vi: 
+  - Key: rank.global.title
+    En: GLOBAL NETWORK NOT CONNECTED
+    Vi: 
+  - Key: rank.global.msg
+    En: Online rankings are not activated in this build. No other players are shown
+      and nothing is invented. Your victories keep counting in Personal Records.
+    Vi: 
+  - Key: rank.global.timeout
+    En: SERVER DID NOT ANSWER
+    Vi: 
+  - Key: rank.global.error
+    En: NETWORK ERROR
+    Vi: 
+  - Key: rank.global.retry
+    En: Check your connection and try again.
+    Vi: 
+  - Key: rank.global.empty
+    En: NO RANKINGS YET
+    Vi: 
+  - Key: rank.global.emptymsg
+    En: Be the first commander on the board.
+    Vi: 
+  - Key: rank.global.row
+    En: Level {0} cleared  -  {1} perfect
+    Vi: 
+  - Key: rank.friends.title
+    En: FRIENDS RANKING UNAVAILABLE
+    Vi: 
+  - Key: rank.personal.podium
+    En: TOP 3 PERSONAL LEVEL RECORDS
+    Vi: 
+  - Key: rank.personal.list
+    En: YOUR LEVEL RECORDS
+    Vi: 
+  - Key: rank.personal.best
+    En: 'Best: Level {0}  {1:N0} pts'
+    Vi: 
+  - Key: rank.personal.nobest
+    En: 'Best: no record yet'
+    Vi: 
+  - Key: rank.personal.empty
+    En: No records yet - win a campaign level to start your Personal Records.
+    Vi: 
+  - Key: rank.visibility.public
+    En: PUBLIC
+    Vi: 
+  - Key: rank.visibility.private
+    En: PRIVATE
+    Vi: 
+  - Key: rank.campaignscore
+    En: CAMPAIGN SCORE
+    Vi: 
+  - Key: rank.highest
+    En: Level {0} cleared
+    Vi: 
+  - Key: rank.perfects
+    En: '{0} Perfect Clears'
+    Vi: 
+  - Key: rank.levelshort
+    En: LEVEL {0}
+    Vi: 
+  - Key: rank.levelname
+    En: Level {0} - {1}
+    Vi: 
+  - Key: rank.row.detail
+    En: '{0}% HP best  -  {1} wins'
+    Vi: 
+  - Key: rank.row.perfect
+    En: '{0} perfect'
+    Vi: 
+  - Key: rank.row.improved
+    En: Previous best {0:N0}  (+{1:N0})
+    Vi: 
+  - Key: rank.row.earlier
+    En: Recorded from earlier campaign progress
+    Vi: 
+  - Key: rank.row.last
+    En: Last win {0}
+    Vi: 
+  - Key: rank.newrecord
+    En: NEW RECORD
+    Vi: 
+  - Key: rank.podium.open
+    En: AWAITING COMMANDER
+    Vi: 
+  - Key: rank.history.summary
+    En: Best {0:N0}  -  {1}% HP  -  {2} wins  -  {3} perfect
+    Vi: 
+  - Key: rank.history.prev
+    En: Previous best {0:N0}  (+{1:N0})
+    Vi: 
+  - Key: rank.history.earlier
+    En: Earlier victory (before records)
+    Vi: 
+  - Key: rank.history.empty
+    En: No runs recorded yet.
+    Vi: 
+  - Key: rank.history.runs
+    En: BEST RUNS
+    Vi: 
+  - Key: rank.profile.title
+    En: COMMANDER PROFILE
+    Vi: 
+  - Key: rank.profile.rank
+    En: Global rank #{0}
+    Vi: 
+  - Key: rank.profile.offline
+    En: 'Global rank: not connected'
+    Vi: 
+  - Key: rank.profile.source
+    En: PERSONAL RECORDS - OFFLINE
+    Vi: 
+  - Key: rank.profile.sourceon
+    En: GLOBAL PROFILE
+    Vi: 
+  - Key: rank.profile.honors
+    En: HONORS
+    Vi: 
+  - Key: rank.profile.records
+    En: BEST RECORDS
+    Vi: 
+  - Key: rank.profile.empty
+    En: No public records yet - win a level to set your first record.
+    Vi: 
+  - Key: rank.stat.score
+    En: Campaign Score
+    Vi: 
+  - Key: rank.stat.level
+    En: Campaign Progress
+    Vi: 
+  - Key: rank.stat.levelval
+    En: Level {0}
+    Vi: 
+  - Key: rank.stat.wins
+    En: Victories
+    Vi: 
+  - Key: rank.stat.perfect
+    En: Perfect Clears
+    Vi: 
+  - Key: rank.stat.honors
+    En: Honors
+    Vi: 
+  - Key: rank.stat.season
+    En: Season Rank
+    Vi: 
+  - Key: rank.stat.noseason
+    En: Not started
+    Vi: 
+  - Key: rank.name.hint
+    En: '3-18 characters: letters, numbers, _ and single spaces'
+    Vi: 
+  - Key: rank.name.save
+    En: SAVE
+    Vi: 
+  - Key: rank.name.saved
+    En: Nickname saved on this device.
+    Vi: 
+  - Key: rank.name.saved.online
+    En: Nickname saved. The server checks it before it appears publicly.
+    Vi: 
+  - Key: rank.name.invalid
+    En: That nickname is not allowed.
+    Vi: 
+  - Key: rank.privacy.title
+    En: PUBLIC LEADERBOARD VISIBILITY
+    Vi: 
+  - Key: rank.privacy.synced
+    En: Updated on the leaderboard server.
+    Vi: 
+  - Key: rank.privacy.pending
+    En: Saved on this device - NOT synced yet (online rankings are not connected).
+    Vi: 
+  - Key: rank.privacy.saved
+    En: Saved on this device.
+    Vi: 
+  - Key: rank.privacy.publicexplain
+    En: 'PUBLIC: when online rankings launch, your nickname, avatar and campaign
+      score can appear in public rankings and you can earn season rank rewards.'
+    Vi: 
+  - Key: rank.privacy.privateexplain
+    En: 'PRIVATE: you will not appear in public rankings (and cannot earn public
+      rank rewards). Personal Records keep working.'
+    Vi: 
+  - Key: rank.help.title
+    En: HOW RANKING WORKS
+    Vi: 
+  - Key: rank.help.levelpoints
+    En: 'Level points:'
+    Vi: 
+  - Key: rank.help.run
+    En: <b>Run score</b> = level points + {0} per % base HP left + {1} for a Perfect
+      Clear (base untouched).
+    Vi: 
+  - Key: rank.help.example
+    En: 'Example: Level 3 won with 82% HP = 1800 + 820 = {0}.'
+    Vi: 
+  - Key: rank.help.campaign
+    En: <b>Campaign score</b> = the sum of your BEST run on each level. Replaying
+      an easy level can never raise it above that level's best.
+    Vi: 
+  - Key: rank.help.ties
+    En: '<b>Ties</b>: higher level cleared, then more Perfect Clears, then whoever
+      reached it first.'
+    Vi: 
+  - Key: rank.help.offline
+    En: '<b>This build</b>: online rankings are not connected, so you see your own
+      verified victories (Personal Records).'
+    Vi: 
+  - Key: rank.help.proposed
+    En: 'Score formula: PROPOSED - pending approval.'
+    Vi: 
+  - Key: season.title.none
+    En: GALACTIC SEASON  -  NOT STARTED
+    Vi: 
+  - Key: season.none
+    En: Seasons, rank tiers and season rewards start when online rankings launch.
+      No countdown runs until a real season exists.
+    Vi: 
+  - Key: season.title.live
+    En: GALACTIC SEASON {0}
+    Vi: 
+  - Key: season.endsin
+    En: Ends in {0}d {1}h
+    Vi: 
+  - Key: season.tiers
+    En: SEASON RANK TIERS (PROPOSED)
+    Vi: 
+  - Key: season.tier.1
+    En: Bronze Commander
+    Vi: 
+  - Key: season.tier.2
+    En: Silver Commander
+    Vi: 
+  - Key: season.tier.3
+    En: Gold Commander
+    Vi: 
+  - Key: season.tier.4
+    En: Platinum Commander
+    Vi: 
+  - Key: season.tier.5
+    En: Diamond Commander
+    Vi: 
+  - Key: season.tier.6
+    En: Galactic Elite
+    Vi: 
+  - Key: season.tier.7
+    En: Cosmic Legend
+    Vi: 
+  - Key: season.tier.0
+    En: Unranked
+    Vi: 
+  - Key: season.status.live
+    En: SEASON {0}  -  ENDS IN {1}d {2}h
+    Vi: 
+  - Key: rank.status.season.loading
+    En: GALACTIC SEASON  -  SYNCING
+    Vi: 
+  - Key: season.points
+    En: '{0:N0} pts'
+    Vi: 
+  - Key: alliance.title
+    En: GALACTIC ALLIANCE
+    Vi: 
+  - Key: alliance.open
+    En: ALLIANCE
+    Vi: 
+  - Key: alliance.code.caption
+    En: YOUR FRIEND CODE
+    Vi: 
+  - Key: alliance.copy
+    En: COPY
+    Vi: 
+  - Key: alliance.send
+    En: SEND
+    Vi: 
+  - Key: alliance.confirm
+    En: CONFIRM
+    Vi: 
+  - Key: alliance.cancelconfirm
+    En: CANCEL
+    Vi: 
+  - Key: alliance.status.empty
+    En: GALACTIC ALLIANCE  -  NO ALLIES YET
+    Vi: 
+  - Key: alliance.status.one
+    En: GALACTIC ALLIANCE  -  1 ALLY
+    Vi: 
+  - Key: alliance.filter.alltime
+    En: ALL-TIME
+    Vi: 
+  - Key: alliance.filter.season
+    En: SEASON
+    Vi: 
+  - Key: alliance.status.seasonsuffix
+    En: '  -  SEASON'
+    Vi: 
+  - Key: alliance.sticky.noseason
+    En: No season points yet - win a level this season
+    Vi: 
+  - Key: season.btn.rewards
+    En: REWARDS
+    Vi: 
+  - Key: season.btn.legacy
+    En: LEGACY
+    Vi: 
+  - Key: rewards.title
+    En: GALACTIC SEASON REWARDS
+    Vi: 
+  - Key: legacy.title
+    En: GALACTIC LEGACY ARCHIVE
+    Vi: 
+  - Key: dossier.title
+    En: ALIEN COMMANDER DOSSIER
+    Vi: 
+  - Key: promo.caption
+    En: RANK PROMOTED
+    Vi: 
+  - Key: promo.continue
+    En: CONTINUE
+    Vi: 
+  - Key: alliance.status.live
+    En: GALACTIC ALLIANCE  -  {0} ALLIES
+    Vi: 
+  - Key: alliance.row.noscore
+    En: Ally  -  no score yet
+    Vi: 
+  - Key: alliance.sticky.you
+    En: Your place in the alliance
+    Vi: 
+  - Key: alliance.sticky.none
+    En: No verified score yet - win a level online
+    Vi: 
+  - Key: alliance.empty
+    En: No allies yet. Share your friend code or enter a commander's code above.
+    Vi: 
+  - Key: season.tonext
+    En: '{0:N0} to {1}'
+    Vi: 
+  - Key: menu.rail.events
+    En: Events
+    Vi: 
+  - Key: events.title
+    En: EVENT CENTER
+    Vi: 
+  - Key: events.featured
+    En: FEATURED
+    Vi: 
+  - Key: events.retry
+    En: RETRY
+    Vi: 
+  - Key: events.loading
+    En: Loading events...
+    Vi: 
+  - Key: events.offline
+    En: Events need a connection. Check your network and try again.
+    Vi: 
+  - Key: events.none
+    En: No events right now - check back soon!
+    Vi: 
+  - Key: events.locked
+    En: Complete more campaign levels to unlock the Event Center.
+    Vi: 
+  - Key: events.update_required
+    En: A new version is required to enter events. Please update the game.
+    Vi: 
+  - Key: events.section.daily
+    En: DAILY CHALLENGES
+    Vi: 
+  - Key: events.section.weekly
+    En: WEEKLY EVENTS
+    Vi: 
+  - Key: events.section.special
+    En: SPECIAL EVENTS
+    Vi: 
+  - Key: events.section.upcoming
+    En: UPCOMING
+    Vi: 
+  - Key: events.rules
+    En: RULES
+    Vi: 
+  - Key: events.rewards
+    En: REWARDS
+    Vi: 
+  - Key: events.start
+    En: START
+    Vi: 
+  - Key: events.claim
+    En: CLAIM MILESTONES
+    Vi: 
+  - Key: events.starting
+    En: Preparing the battle...
+    Vi: 
+  - Key: events.claiming
+    En: Claiming...
+    Vi: 
+  - Key: events.claim_closed
+    En: The claim window has closed.
+    Vi: 
+  - Key: events.claim_failed
+    En: Could not claim right now - try again.
+    Vi: 
+  - Key: events.maintenance_short
+    En: MAINTENANCE
+    Vi: 
+  - Key: events.update_short
+    En: UPDATE REQUIRED
+    Vi: 
+  - Key: events.entry_closed
+    En: ENTRY CLOSED
+    Vi: 
+  - Key: events.no_tries
+    En: NO TRIES LEFT TODAY
+    Vi: 
+  - Key: events.no_energy
+    En: NOT ENOUGH ENERGY
+    Vi: 
+  - Key: events.no_energy_long
+    En: Not enough energy for this battle.
+    Vi: 
+  - Key: events.err.no_attempts
+    En: No tries left today. Come back after the daily reset.
+    Vi: 
+  - Key: events.err.entry_closed
+    En: This event no longer accepts new battles.
+    Vi: 
+  - Key: events.err.not_started
+    En: This event has not started yet.
+    Vi: 
+  - Key: events.err.requirements
+    En: Complete more campaign levels to enter.
+    Vi: 
+  - Key: events.err.update
+    En: Please update the game to enter events.
+    Vi: 
+  - Key: events.err.maintenance
+    En: Events are under maintenance. Please try again later.
+    Vi: 
+  - Key: events.err.rate
+    En: Too many requests - wait a moment.
+    Vi: 
+  - Key: events.err.generic
+    En: Could not start the battle. Check your connection and try again.
+    Vi: 
+  - Key: events.diff.normal
+    En: NORMAL
+    Vi: 
+  - Key: events.diff.hard
+    En: HARD
+    Vi: 
+  - Key: events.diff.nightmare
+    En: NIGHTMARE
+    Vi: 
+  - Key: mode.result.score
+    En: SCORE
+    Vi: 
+  - Key: mode.result.continue
+    En: CONTINUE
+    Vi: 
+  - Key: missions.tab.event
+    En: EVENT
+    Vi: 
+  - Key: missions.event_locked
+    En: Open the Event Center to start this week's event missions.
+    Vi: 
+  - Key: missions.event_ends
+    En: Event ends in {0}
+    Vi: 
+  - Key: ob.ok
+    En: GOT IT
+    Vi: 
+  - Key: ob.skip
+    En: SKIP TUTORIAL
+    Vi: 
+  - Key: ob.menu_start.title
+    En: WELCOME, COMMANDER!
+    Vi: 
+  - Key: ob.menu_start.body
+    En: Zombies are marching on Earth. Tap START to launch your first defense.
+    Vi: 
+  - Key: ob.battle_move.title
+    En: FLY YOUR UFO
+    Vi: 
+  - Key: ob.battle_move.body
+    En: Drag anywhere to fly. Your tractor beam pulls in energy cubes and zombies
+      below you.
+    Vi: 
+  - Key: ob.battle_build.title
+    En: BUILD A TOWER
+    Vi: 
+  - Key: ob.battle_build.body
+    En: Hover over a glowing build spot and hold still to spend energy on a tower.
+    Vi: 
+  - Key: ob.battle_upgrade.title
+    En: UPGRADE TOWERS
+    Vi: 
+  - Key: ob.battle_upgrade.body
+    En: Hover over one of your towers with enough energy to upgrade it.
+    Vi: 
+  - Key: ob.menu_energy.title
+    En: ENERGY
+    Vi: 
+  - Key: ob.menu_energy.body
+    En: Every battle costs energy. It refills over time, even while the game is closed.
+    Vi: 
+  - Key: ob.menu_upgrade.title
+    En: STRONGER TOWERS
+    Vi: 
+  - Key: ob.menu_upgrade.body
+    En: Spend coins and cards in the Defense tab to make your towers stronger for
+      every battle.
+    Vi: 
+  - Key: ob.menu_missions.title
+    En: MISSIONS
+    Vi: 
+  - Key: ob.menu_missions.body
+    En: Daily and weekly missions pay extra coins and gems. Claim them here.
+    Vi: 
+  - Key: ob.menu_events.title
+    En: EVENTS UNLOCKED!
+    Vi: 
+  - Key: ob.menu_events.body
+    En: Survival, Boss Hunts and daily challenges with their own rewards. Open the
+      Event Center.
+    Vi: 
+  - Key: ob.menu_friends.title
+    En: FRIENDS
+    Vi: 
+  - Key: ob.menu_friends.body
+    En: Add friends with their Friend Code and send each other energy every day.
+    Vi: 
+  - Key: bosshunt.phase1
+    En: PHASE 1
+    Vi: 
+  - Key: bosshunt.phase2
+    En: PHASE 2 - SHIELDED
+    Vi: 
+  - Key: bosshunt.phase3
+    En: PHASE 3 - ENRAGED
+    Vi: 
+  - Key: bosshunt.tg.summon
+    En: MINIONS INCOMING!
+    Vi: 
+  - Key: bosshunt.tg.strike
+    En: BASE STRIKE CHARGING - CLEAR THE MINIONS!
+    Vi: 
+  - Key: bosshunt.tg.shield
+    En: BOSS SHIELD UP!
+    Vi: 
+  - Key: bosshunt.tg.enrage
+    En: THE BOSS IS ENRAGED!
+    Vi: 
+  - Key: mode.endless_survival.title
+    En: ENDLESS SURVIVAL
+    Vi: 
+  - Key: mode.endless_survival.desc
+    En: Hold the line against ever stronger zombie waves. How far can you go?
+    Vi: 
+  - Key: mode.endless_survival.rule0
+    En: Waves never stop - every wave is stronger.
+    Vi: 
+  - Key: mode.endless_survival.rule1
+    En: A milestone boss arrives every 5 waves.
+    Vi: 
+  - Key: mode.endless_survival.rule2
+    En: 'Your score: waves cleared and zombies defeated.'
+    Vi: 
+  - Key: mode.zombie_invasion.title
+    En: ZOMBIE INVASION
+    Vi: 
+  - Key: mode.zombie_invasion.desc
+    En: A massive horde storms the city on three lanes.
+    Vi: 
+  - Key: mode.zombie_invasion.rule0
+    En: 20 heavy waves on every lane.
+    Vi: 
+  - Key: mode.zombie_invasion.rule1
+    En: Survive them all for the invasion bonus.
+    Vi: 
+  - Key: mode.boss_hunt_overlord.title
+    En: 'BOSS HUNT: OVERLORD'
+    Vi: 
+  - Key: mode.boss_hunt_overlord.desc
+    En: Hunt down the Alien Overlord before time runs out.
+    Vi: 
+  - Key: mode.boss_hunt_overlord.rule0
+    En: Defeat the boss within 5 minutes.
+    Vi: 
+  - Key: mode.boss_hunt_overlord.rule1
+    En: 'Watch the warnings: clear its minions before a BASE STRIKE lands.'
+    Vi: 
+  - Key: mode.boss_hunt_overlord.rule2
+    En: Shielded bosses take less damage - wait it out.
+    Vi: 
+  - Key: bosshunt.boss_overlord.title
+    En: ALIEN OVERLORD
+    Vi: 
+  - Key: mode.boss_hunt_farm.title
+    En: 'BOSS HUNT: FARM OWNER'
+    Vi: 
+  - Key: mode.boss_hunt_farm.desc
+    En: The Farm Owner is back - and angrier.
+    Vi: 
+  - Key: mode.boss_hunt_farm.rule0
+    En: Defeat the boss within 5 minutes.
+    Vi: 
+  - Key: mode.boss_hunt_farm.rule1
+    En: Clear the summoned packs to weaken its strikes.
+    Vi: 
+  - Key: bosshunt.boss_farm_owner.title
+    En: THE FARM OWNER
+    Vi: 
+  - Key: mode.daily_challenge_a.title
+    En: DAILY CHALLENGE
+    Vi: 
+  - Key: mode.daily_challenge_a.desc
+    En: Today's rules are the same for every commander.
+    Vi: 
+  - Key: mode.daily_challenge_a.rule0
+    En: Clear all 12 waves.
+    Vi: 
+  - Key: mode.daily_challenge_a.rule1
+    En: Today's modifiers are shown on the event card.
+    Vi: 
+  - Key: mode.daily_challenge_b.title
+    En: DAILY CHALLENGE
+    Vi: 
+  - Key: mode.daily_challenge_b.desc
+    En: Today's rules are the same for every commander.
+    Vi: 
+  - Key: mode.daily_challenge_b.rule0
+    En: Clear all 10 waves.
+    Vi: 
+  - Key: mode.daily_challenge_b.rule1
+    En: Only 6 towers can be built.
+    Vi: 
+  - Key: mode.daily_challenge_c.title
+    En: DAILY CHALLENGE
+    Vi: 
+  - Key: mode.daily_challenge_c.desc
+    En: Survive the clock.
+    Vi: 
+  - Key: mode.daily_challenge_c.rule0
+    En: Keep the base standing for 6 minutes.
+    Vi: 
+  - Key: mode.gold_rush.title
+    En: GOLD RUSH
+    Vi: 
+  - Key: mode.gold_rush.desc
+    En: Every zombie defeated pays gold. Grab as much as you can!
+    Vi: 
+  - Key: mode.gold_rush.rule0
+    En: Gold for every zombie defeated and wave cleared.
+    Vi: 
+  - Key: mode.gold_rush.rule1
+    En: Gold is limited per battle and per day.
+    Vi: 
+  - Key: mode.tower_challenge_a.title
+    En: 'TOWER CHALLENGE: BASICS'
+    Vi: 
+  - Key: mode.tower_challenge_a.desc
+    En: Only the basic arsenal. Make every tower count.
+    Vi: 
+  - Key: mode.tower_challenge_a.rule0
+    En: Only Blaster, Frost and Mortar towers.
+    Vi: 
+  - Key: mode.tower_challenge_a.rule1
+    En: At most 6 towers, upgrades up to level 3.
+    Vi: 
+  - Key: mode.tower_challenge_b.title
+    En: 'TOWER CHALLENGE: CONTROL'
+    Vi: 
+  - Key: mode.tower_challenge_b.desc
+    En: Slow them, shock them, stop them.
+    Vi: 
+  - Key: mode.tower_challenge_b.rule0
+    En: Control towers only (plus the Blaster).
+    Vi: 
+  - Key: mode.tower_challenge_b.rule1
+    En: At most 7 towers.
+    Vi: 
+  - Key: mode.cosmic_treasure.title
+    En: COSMIC TREASURE
+    Vi: 
+  - Key: mode.cosmic_treasure.desc
+    En: Complete the treasure objectives - each one pays once per event.
+    Vi: 
+  - Key: mode.cosmic_treasure.rule0
+    En: 5 treasure objectives - see their rewards before you start.
+    Vi: 
+  - Key: mode.cosmic_treasure.rule1
+    En: Each treasure is paid once per event.
+    Vi: 
+  - Key: mode.obj.ct_kill150
+    En: Defeat 150 zombies
+    Vi: 
+  - Key: mode.obj.ct_wave10
+    En: Clear wave 10
+    Vi: 
+  - Key: mode.obj.ct_hp80
+    En: Win with 80% base HP
+    Vi: 
+  - Key: mode.obj.ct_boss
+    En: Defeat a milestone boss
+    Vi: 
+  - Key: mode.obj.ct_upgrade6
+    En: Upgrade towers 6 times
+    Vi: 
+  - Key: mode.clan_boss_overlord.title
+    En: 'CLAN BOSS: OVERLORD'
+    Vi: 
+  - Key: mode.clan_boss_overlord.desc
+    En: Every clan member chips away at the same weekly boss.
+    Vi: 
+  - Key: mode.clan_boss_overlord.rule0
+    En: The damage you deal is added to your clan's shared boss health bar.
+    Vi: 
+  - Key: mode.clan_boss_overlord.rule1
+    En: 2 tries per day; defeat it together before the week ends.
+    Vi: 
+  - Key: mode.arena_pvp.title
+    En: GALACTIC ARENA
+    Vi: 
+  - Key: mode.arena_pvp.desc
+    En: Beat the defender's score with their own tower lineup.
+    Vi: 
+  - Key: mode.arena_pvp.rule0
+    En: Only the defender's towers can be built.
+    Vi: 
+  - Key: mode.arena_pvp.rule1
+    En: Win by scoring more than the defender's arena score.
+    Vi: 
+  - Key: mode.arena_pvp.rule2
+    En: 'Practice season: no rating changes yet.'
+    Vi: 
+  - Key: events.hub.clan
+    En: CLAN
+    Vi: 
+  - Key: events.hub.arena
+    En: ARENA
+    Vi: 
+  - Key: events.hub.pass
+    En: SEASON PASS
+    Vi: 
+  - Key: common.confirm
+    En: CONFIRM
+    Vi: 
+  - Key: common.cancel
+    En: CANCEL
+    Vi: 
+  - Key: clan.title
+    En: ALIEN CLANS
+    Vi: 
+  - Key: clan.loading
+    En: Contacting the alliance network...
+    Vi: 
+  - Key: clan.offline
+    En: Clans need a connection. Try again.
+    Vi: 
+  - Key: clan.tab.find
+    En: FIND
+    Vi: 
+  - Key: clan.tab.invites
+    En: INVITES
+    Vi: 
+  - Key: clan.tab.create
+    En: CREATE
+    Vi: 
+  - Key: clan.tab.clan
+    En: CLAN
+    Vi: 
+  - Key: clan.tab.members
+    En: MEMBERS
+    Vi: 
+  - Key: clan.tab.boss
+    En: BOSS
+    Vi: 
+  - Key: clan.tab.ranks
+    En: RANKS
+    Vi: 
+  - Key: clan.none
+    En: JOIN AN ALIEN CLAN
+    Vi: 
+  - Key: clan.none.sub
+    En: 'Team up: cooperative missions, a weekly Clan Boss and clan rankings.'
+    Vi: 
+  - Key: clan.search.hint
+    En: 'Clan name or [TAG]'
+    Vi: 
+  - Key: clan.search
+    En: SEARCH
+    Vi: 
+  - Key: clan.recommended
+    En: RECOMMENDED CLANS
+    Vi: 
+  - Key: clan.results
+    En: RESULTS
+    Vi: 
+  - Key: clan.search.empty
+    En: No clans found.
+    Vi: 
+  - Key: clan.full
+    En: FULL
+    Vi: 
+  - Key: clan.join
+    En: JOIN
+    Vi: 
+  - Key: clan.apply
+    En: APPLY
+    Vi: 
+  - Key: clan.inviteonly
+    En: INVITE ONLY
+    Vi: 
+  - Key: clan.invites.empty
+    En: No invitations. Friends who are officers can invite you.
+    Vi: 
+  - Key: clan.invited
+    En: invited you
+    Vi: 
+  - Key: clan.accept
+    En: ACCEPT
+    Vi: 
+  - Key: clan.decline
+    En: DECLINE
+    Vi: 
+  - Key: clan.create.name
+    En: Clan name (3-20)
+    Vi: 
+  - Key: clan.create.tag
+    En: TAG (3-5 letters/digits)
+    Vi: 
+  - Key: clan.emblem
+    En: Emblem
+    Vi: 
+  - Key: clan.desc
+    En: Description
+    Vi: 
+  - Key: clan.policy
+    En: Who can join
+    Vi: 
+  - Key: clan.change
+    En: CHANGE
+    Vi: 
+  - Key: clan.create
+    En: CREATE CLAN
+    Vi: 
+  - Key: clan.members
+    En: members
+    Vi: 
+  - Key: clan.announcement
+    En: ANNOUNCEMENT
+    Vi: 
+  - Key: clan.policy.short
+    En: JOIN RULE
+    Vi: 
+  - Key: clan.missions
+    En: WEEKLY CLAN MISSIONS
+    Vi: 
+  - Key: clan.resets
+    En: resets in
+    Vi: 
+  - Key: clan.mission.done
+    En: All tiers claimed
+    Vi: 
+  - Key: clan.claim
+    En: CLAIM
+    Vi: 
+  - Key: clan.contribute.hint
+    En: Play events to add Clan XP and mission progress - rewards need your own contribution
+      this week.
+    Vi: 
+  - Key: clan.leave
+    En: LEAVE
+    Vi: 
+  - Key: clan.applications
+    En: APPLICATIONS
+    Vi: 
+  - Key: clan.promote
+    En: PROMOTE
+    Vi: 
+  - Key: clan.makeleader
+    En: MAKE LEADER
+    Vi: 
+  - Key: clan.remove
+    En: REMOVE
+    Vi: 
+  - Key: clan.demote
+    En: DEMOTE
+    Vi: 
+  - Key: clan.you
+    En: you
+    Vi: 
+  - Key: clan.invite
+    En: INVITE FRIENDS
+    Vi: 
+  - Key: clan.disband
+    En: DISBAND
+    Vi: 
+  - Key: clan.boss.title
+    En: WEEKLY CLAN BOSS
+    Vi: 
+  - Key: clan.boss.down
+    En: DEFEATED - claim your rewards!
+    Vi: 
+  - Key: clan.boss.left
+    En: Ends in
+    Vi: 
+  - Key: clan.boss.tries
+    En: your tries today
+    Vi: 
+  - Key: clan.boss.shared
+    En: CLAN REWARDS (attack at least once)
+    Vi: 
+  - Key: clan.boss.damage
+    En: boss damage
+    Vi: 
+  - Key: clan.claimed
+    En: CLAIMED
+    Vi: 
+  - Key: clan.boss.personal
+    En: YOUR CONTRIBUTION
+    Vi: 
+  - Key: clan.boss.units
+    En: damage
+    Vi: 
+  - Key: clan.boss.top
+    En: TOP ATTACKERS
+    Vi: 
+  - Key: clan.boss.nobody
+    En: No attacks yet this week.
+    Vi: 
+  - Key: clan.boss.start
+    En: START BATTLE
+    Vi: 
+  - Key: clan.ranks.level
+    En: SHOW LEVEL
+    Vi: 
+  - Key: clan.ranks.weekly
+    En: SHOW WEEKLY
+    Vi: 
+  - Key: clan.ranks.weekly.title
+    En: WEEKLY CLAN XP
+    Vi: 
+  - Key: clan.ranks.level.title
+    En: CLAN LEVEL
+    Vi: 
+  - Key: clan.ranks.empty
+    En: No ranked clans yet.
+    Vi: 
+  - Key: clan.working
+    En: Working...
+    Vi: 
+  - Key: clan.created
+    En: Clan created!
+    Vi: 
+  - Key: clan.leave.leader
+    En: Leave the clan? Leadership passes to the oldest officer (or member). If you
+      are alone, the clan is disbanded.
+    Vi: 
+  - Key: clan.leave.confirm
+    En: Leave the clan? Your weekly contribution stays with the clan.
+    Vi: 
+  - Key: clan.left
+    En: You left the clan.
+    Vi: 
+  - Key: clan.disband.confirm
+    En: DISBAND the clan for everyone? This cannot be undone.
+    Vi: 
+  - Key: clan.disbanded
+    En: Clan disbanded.
+    Vi: 
+  - Key: clan.invite.nofriends
+    En: Add friends in the Friends Center first - only friends can be invited.
+    Vi: 
+  - Key: clan.invite.title
+    En: INVITE A FRIEND
+    Vi: 
+  - Key: clan.invite.one
+    En: INVITE
+    Vi: 
+  - Key: clan.joined
+    En: Welcome to the clan!
+    Vi: 
+  - Key: clan.applied
+    En: Application sent.
+    Vi: 
+  - Key: clan.claimed.ok
+    En: Reward claimed!
+    Vi: 
+  - Key: clan.accepted
+    En: New member accepted.
+    Vi: 
+  - Key: clan.promoted
+    En: Promoted to officer.
+    Vi: 
+  - Key: clan.transfer.confirm
+    En: Make this officer the clan LEADER? You become an officer.
+    Vi: 
+  - Key: clan.transferred
+    En: Leadership transferred.
+    Vi: 
+  - Key: clan.invite.sent
+    En: Invitation sent.
+    Vi: 
+  - Key: clan.demoted
+    En: Demoted to member.
+    Vi: 
+  - Key: clan.remove.confirm
+    En: Remove this member from the clan?
+    Vi: 
+  - Key: clan.removed
+    En: Member removed.
+    Vi: 
+  - Key: clan.boss.preparing
+    En: Preparing the boss battle...
+    Vi: 
+  - Key: clan.boss.missing
+    En: The Clan Boss mode is not in this build.
+    Vi: 
+  - Key: clan.m.battles
+    En: Clan event battles
+    Vi: 
+  - Key: clan.m.kills
+    En: Zombies defeated together
+    Vi: 
+  - Key: clan.m.boss
+    En: Clan Boss damage (%)
+    Vi: 
+  - Key: clan.role.leader
+    En: LEADER
+    Vi: 
+  - Key: clan.role.officer
+    En: OFFICER
+    Vi: 
+  - Key: clan.role.member
+    En: MEMBER
+    Vi: 
+  - Key: clan.policy.open
+    En: Open
+    Vi: 
+  - Key: clan.policy.apply
+    En: Application
+    Vi: 
+  - Key: clan.policy.invite
+    En: Invite only
+    Vi: 
+  - Key: clan.d_casual
+    En: Casual commanders, play at your own pace.
+    Vi: 
+  - Key: clan.d_active
+    En: Active every day - help the clan grow!
+    Vi: 
+  - Key: clan.d_competitive
+    En: 'Competitive: we chase the top ranks.'
+    Vi: 
+  - Key: clan.d_boss
+    En: 'Boss hunters: we never miss a Clan Boss.'
+    Vi: 
+  - Key: clan.d_events
+    En: 'Event lovers: survival, boss hunts, challenges.'
+    Vi: 
+  - Key: clan.d_friendly
+    En: Friendly clan, newcomers welcome.
+    Vi: 
+  - Key: clan.a_welcome
+    En: Welcome to the clan, commander!
+    Vi: 
+  - Key: clan.a_boss
+    En: Attack this week's Clan Boss!
+    Vi: 
+  - Key: clan.a_missions
+    En: Push the clan missions this week!
+    Vi: 
+  - Key: clan.a_events
+    En: Play events to earn Clan XP!
+    Vi: 
+  - Key: clan.a_active
+    En: Stay active - inactive members may be removed.
+    Vi: 
+  - Key: clan.a_respect
+    En: Be kind and respectful to everyone.
+    Vi: 
+  - Key: clan.err.already
+    En: You are already in a clan.
+    Vi: 
+  - Key: clan.err.full
+    En: This clan is full.
+    Vi: 
+  - Key: clan.err.level
+    En: Your level is too low for this clan.
+    Vi: 
+  - Key: clan.err.tag
+    En: That tag is taken - choose another.
+    Vi: 
+  - Key: clan.err.name
+    En: 'Name: 3-20 letters, digits, spaces; no offensive words.'
+    Vi: 
+  - Key: clan.err.tagformat
+    En: 'Tag: 3-5 letters or digits.'
+    Vi: 
+  - Key: clan.err.profile
+    En: Open the Friends Center once to create your public profile first.
+    Vi: 
+  - Key: clan.err.allowed
+    En: Your role does not allow that.
+    Vi: 
+  - Key: clan.err.tries
+    En: No Clan Boss tries left today.
+    Vi: 
+  - Key: clan.err.contrib
+    En: Contribute this week to claim this reward.
+    Vi: 
+  - Key: clan.err.reached
+    En: Not reached yet.
+    Vi: 
+  - Key: clan.err.claimed
+    En: Already claimed.
+    Vi: 
+  - Key: clan.err.rate
+    En: Too many requests - wait a moment.
+    Vi: 
+  - Key: clan.err.friends
+    En: Only friends can be invited.
+    Vi: 
+  - Key: clan.err.generic
+    En: Something went wrong. Try again.
+    Vi: 
+  - Key: arena.title
+    En: GALACTIC ARENA
+    Vi: 
+  - Key: arena.loading
+    En: Scanning the arena...
+    Vi: 
+  - Key: arena.offline
+    En: The arena needs a connection. Try again.
+    Vi: 
+  - Key: arena.tab.opponents
+    En: OPPONENTS
+    Vi: 
+  - Key: arena.tab.defense
+    En: DEFENSE
+    Vi: 
+  - Key: arena.tab.history
+    En: HISTORY
+    Vi: 
+  - Key: arena.tab.friends
+    En: FRIENDS
+    Vi: 
+  - Key: arena.ranked
+    En: RANKED
+    Vi: 
+  - Key: arena.practice
+    En: PRACTICE SEASON - ranked rating is not enabled yet
+    Vi: 
+  - Key: arena.headline
+    En: BEAT THEIR DEFENSE SCORE
+    Vi: 
+  - Key: arena.tries
+    En: tries today
+    Vi: 
+  - Key: arena.setdef
+    En: Set up your DEFENSE first so other commanders can challenge you.
+    Vi: 
+  - Key: arena.players
+    En: COMMANDERS
+    Vi: 
+  - Key: arena.noplayers
+    En: No commanders with a defense near your rating right now - try the AI drones.
+    Vi: 
+  - Key: arena.target
+    En: Score to beat
+    Vi: 
+  - Key: arena.challenge
+    En: CHALLENGE
+    Vi: 
+  - Key: arena.ai
+    En: AI PRACTICE (not real players)
+    Vi: 
+  - Key: arena.practicebtn
+    En: PRACTICE
+    Vi: 
+  - Key: arena.refresh
+    En: REFRESH
+    Vi: 
+  - Key: arena.map
+    En: Arena map
+    Vi: 
+  - Key: arena.lineup
+    En: YOUR LINEUP
+    Vi: 
+  - Key: arena.remove
+    En: REMOVE
+    Vi: 
+  - Key: arena.add
+    En: ADD
+    Vi: 
+  - Key: arena.save
+    En: SAVE DEFENSE
+    Vi: 
+  - Key: arena.nohistory
+    En: No arena battles yet.
+    Vi: 
+  - Key: arena.win
+    En: WIN
+    Vi: 
+  - Key: arena.loss
+    En: LOSS
+    Vi: 
+  - Key: arena.nofriends
+    En: Add friends to challenge their defenses (practice, no rewards).
+    Vi: 
+  - Key: arena.friends.title
+    En: FRIENDS CHALLENGE - practice, no rewards
+    Vi: 
+  - Key: arena.saving
+    En: Saving defense...
+    Vi: 
+  - Key: arena.saved
+    En: Defense saved - other commanders can now challenge it.
+    Vi: 
+  - Key: arena.savefail
+    En: Could not save the defense.
+    Vi: 
+  - Key: arena.preparing
+    En: Preparing the arena battle...
+    Vi: 
+  - Key: arena.missing
+    En: The arena mode is not in this build.
+    Vi: 
+  - Key: arena.map.n
+    En: Map
+    Vi: 
+  - Key: arena.kind.ai
+    En: AI practice
+    Vi: 
+  - Key: arena.kind.friend
+    En: Friends Challenge
+    Vi: 
+  - Key: arena.kind.player
+    En: Commander
+    Vi: 
+  - Key: arena.err.tries
+    En: No arena tries left today.
+    Vi: 
+  - Key: arena.err.nodef
+    En: That commander has no defense set.
+    Vi: 
+  - Key: arena.err.friends
+    En: You can only challenge friends.
+    Vi: 
+  - Key: arena.err.opp
+    En: Opponent list expired - refresh.
+    Vi: 
+  - Key: pass.title
+    En: SEASON PASS
+    Vi: 
+  - Key: pass.loading
+    En: Loading the season...
+    Vi: 
+  - Key: pass.offline
+    En: The Season Pass needs a connection. Try again.
+    Vi: 
+  - Key: pass.tab.rewards
+    En: REWARDS
+    Vi: 
+  - Key: pass.tab.earn
+    En: HOW TO EARN
+    Vi: 
+  - Key: pass.none
+    En: NO ACTIVE SEASON
+    Vi: 
+  - Key: pass.none.sub
+    En: The next season starts soon.
+    Vi: 
+  - Key: pass.ends
+    En: Season ends in
+    Vi: 
+  - Key: pass.claimuntil
+    En: Claim rewards within
+    Vi: 
+  - Key: pass.tier
+    En: TIER
+    Vi: 
+  - Key: pass.max
+    En: MAX TIER
+    Vi: 
+  - Key: pass.claimed
+    En: CLAIMED
+    Vi: 
+  - Key: pass.claim
+    En: CLAIM
+    Vi: 
+  - Key: pass.locked
+    En: LOCKED
+    Vi: 
+  - Key: pass.premium.off
+    En: 'Premium track: not available in this version.'
+    Vi: 
+  - Key: pass.claimall
+    En: CLAIM ALL
+    Vi: 
+  - Key: pass.earn
+    En: SEASON XP
+    Vi: 
+  - Key: pass.earn.events
+    En: 'Event battles: 40-300 XP each (more for victories and Boss Hunts).'
+    Vi: 
+  - Key: pass.earn.clan
+    En: Clan Boss attacks and clan mission rewards.
+    Vi: 
+  - Key: pass.earn.arena
+    En: Arena battles against commanders or AI drones (not Friends Challenge).
+    Vi: 
+  - Key: pass.earn.campaign
+    En: Campaign victories (daily limit).
+    Vi: 
+  - Key: pass.earn.missions
+    En: Daily and weekly mission rewards (daily limit).
+    Vi: 
+  - Key: pass.claiming
+    En: Claiming...
+    Vi: 
+  - Key: pass.received
+    En: Received
+    Vi: 
+  - Key: pass.partial
+    En: some tiers were already claimed
+    Vi: 
+  - Key: mission.d_zombie_hunter.title
+    En: Zombie Hunter
+    Vi: 
+  - Key: mission.d_zombie_hunter.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.d_energy_collector.title
+    En: Energy Collector
+    Vi: 
+  - Key: mission.d_energy_collector.desc
+    En: Absorb {0} Energy with the beam
+    Vi: 
+  - Key: mission.d_tower_engineer.title
+    En: Tower Engineer
+    Vi: 
+  - Key: mission.d_tower_engineer.desc
+    En: Build {0} towers in battle
+    Vi: 
+  - Key: mission.d_tower_upgrader.title
+    En: Tower Upgrader
+    Vi: 
+  - Key: mission.d_tower_upgrader.desc
+    En: Upgrade towers {0} times in battle
+    Vi: 
+  - Key: mission.d_alien_defender.title
+    En: Alien Defender
+    Vi: 
+  - Key: mission.d_alien_defender.desc
+    En: Win {0} campaign level
+    Vi: 
+  - Key: mission.d_boss_slayer.title
+    En: Boss Slayer
+    Vi: 
+  - Key: mission.d_boss_slayer.desc
+    En: Defeat {0} boss or mini boss
+    Vi: 
+  - Key: mission.d_perfect_guardian.title
+    En: Perfect Guardian
+    Vi: 
+  - Key: mission.d_perfect_guardian.desc
+    En: Win a level with {1}%+ base HP
+    Vi: 
+  - Key: mission.d_mission_specialist.title
+    En: Mission Specialist
+    Vi: 
+  - Key: mission.d_mission_specialist.desc
+    En: Complete {0} other daily missions
+    Vi: 
+  - Key: mission.w_zombie_extermination.title
+    En: Zombie Extermination
+    Vi: 
+  - Key: mission.w_zombie_extermination.desc
+    En: Defeat {0} zombies this week
+    Vi: 
+  - Key: mission.w_tower_mastery.title
+    En: Tower Mastery
+    Vi: 
+  - Key: mission.w_tower_mastery.desc
+    En: Build {0} towers this week
+    Vi: 
+  - Key: mission.w_tower_tuning.title
+    En: Tower Tuning
+    Vi: 
+  - Key: mission.w_tower_tuning.desc
+    En: Upgrade towers {0} times this week
+    Vi: 
+  - Key: mission.w_campaign_defender.title
+    En: Campaign Defender
+    Vi: 
+  - Key: mission.w_campaign_defender.desc
+    En: Win {0} campaign levels this week
+    Vi: 
+  - Key: mission.w_boss_hunter.title
+    En: Boss Hunter
+    Vi: 
+  - Key: mission.w_boss_hunter.desc
+    En: Defeat {0} bosses or mini bosses
+    Vi: 
+  - Key: mission.w_perfect_defense.title
+    En: Perfect Defense
+    Vi: 
+  - Key: mission.w_perfect_defense.desc
+    En: Win {0} levels with the base untouched
+    Vi: 
+  - Key: mission.w_energy_specialist.title
+    En: Energy Specialist
+    Vi: 
+  - Key: mission.w_energy_specialist.desc
+    En: Absorb {0} Energy this week
+    Vi: 
+  - Key: mission.w_base_development.title
+    En: Base Development
+    Vi: 
+  - Key: mission.w_base_development.desc
+    En: Complete {0} research levels
+    Vi: 
+  - Key: mission.c_l1_clear.title
+    En: First Contact
+    Vi: 
+  - Key: mission.c_l1_clear.desc
+    En: 'Level 1: defend the Alien Base and win'
+    Vi: 
+  - Key: mission.c_l1_boss.title
+    En: 'First Contact: Boss Defeated'
+    Vi: 
+  - Key: mission.c_l1_boss.desc
+    En: 'Level 1: defeat the final boss in a winning run'
+    Vi: 
+  - Key: mission.c_l1_strategy.title
+    En: 'First Contact: Tower Strategy'
+    Vi: 
+  - Key: mission.c_l1_strategy.desc
+    En: 'Level 1: win after {1}+ tower upgrades in one run'
+    Vi: 
+  - Key: mission.c_l1_perfect.title
+    En: 'First Contact: Perfect Clear'
+    Vi: 
+  - Key: mission.c_l1_perfect.desc
+    En: 'Level 1: win with the base untouched'
+    Vi: 
+  - Key: mission.c_l2_clear.title
+    En: Farm Guardian
+    Vi: 
+  - Key: mission.c_l2_clear.desc
+    En: 'Level 2: defend the Alien Base and win'
+    Vi: 
+  - Key: mission.c_l2_boss.title
+    En: 'Farm Guardian: Boss Defeated'
+    Vi: 
+  - Key: mission.c_l2_boss.desc
+    En: 'Level 2: defeat the final boss in a winning run'
+    Vi: 
+  - Key: mission.c_l2_strategy.title
+    En: 'Farm Guardian: Tower Strategy'
+    Vi: 
+  - Key: mission.c_l2_strategy.desc
+    En: 'Level 2: win after {1}+ tower upgrades in one run'
+    Vi: 
+  - Key: mission.c_l2_perfect.title
+    En: 'Farm Guardian: Perfect Clear'
+    Vi: 
+  - Key: mission.c_l2_perfect.desc
+    En: 'Level 2: win with the base untouched'
+    Vi: 
+  - Key: mission.c_l3_clear.title
+    En: Tropical Defender
+    Vi: 
+  - Key: mission.c_l3_clear.desc
+    En: 'Level 3: defend the Alien Base and win'
+    Vi: 
+  - Key: mission.c_l3_boss.title
+    En: 'Tropical Defender: Boss Defeated'
+    Vi: 
+  - Key: mission.c_l3_boss.desc
+    En: 'Level 3: defeat the final boss in a winning run'
+    Vi: 
+  - Key: mission.c_l3_strategy.title
+    En: 'Tropical Defender: Tower Strategy'
+    Vi: 
+  - Key: mission.c_l3_strategy.desc
+    En: 'Level 3: win after {1}+ tower upgrades in one run'
+    Vi: 
+  - Key: mission.c_l3_perfect.title
+    En: 'Tropical Defender: Perfect Clear'
+    Vi: 
+  - Key: mission.c_l3_perfect.desc
+    En: 'Level 3: win with the base untouched'
+    Vi: 
+  - Key: mission.c_l4_clear.title
+    En: City Protector
+    Vi: 
+  - Key: mission.c_l4_clear.desc
+    En: 'Level 4: defend the Alien Base and win'
+    Vi: 
+  - Key: mission.c_l4_boss.title
+    En: 'City Protector: Boss Defeated'
+    Vi: 
+  - Key: mission.c_l4_boss.desc
+    En: 'Level 4: defeat the final boss in a winning run'
+    Vi: 
+  - Key: mission.c_l4_strategy.title
+    En: 'City Protector: Tower Strategy'
+    Vi: 
+  - Key: mission.c_l4_strategy.desc
+    En: 'Level 4: win after {1}+ tower upgrades in one run'
+    Vi: 
+  - Key: mission.c_l4_perfect.title
+    En: 'City Protector: Perfect Clear'
+    Vi: 
+  - Key: mission.c_l4_perfect.desc
+    En: 'Level 4: win with the base untouched'
+    Vi: 
+  - Key: mission.c_l5_clear.title
+    En: Atlantis Guardian
+    Vi: 
+  - Key: mission.c_l5_clear.desc
+    En: 'Level 5: defend the Alien Base and win'
+    Vi: 
+  - Key: mission.c_l5_boss.title
+    En: 'Atlantis Guardian: Boss Defeated'
+    Vi: 
+  - Key: mission.c_l5_boss.desc
+    En: 'Level 5: defeat the final boss in a winning run'
+    Vi: 
+  - Key: mission.c_l5_strategy.title
+    En: 'Atlantis Guardian: Tower Strategy'
+    Vi: 
+  - Key: mission.c_l5_strategy.desc
+    En: 'Level 5: win after {1}+ tower upgrades in one run'
+    Vi: 
+  - Key: mission.c_l5_perfect.title
+    En: 'Atlantis Guardian: Perfect Clear'
+    Vi: 
+  - Key: mission.c_l5_perfect.desc
+    En: 'Level 5: win with the base untouched'
+    Vi: 
+  - Key: mission.a_first_victory.title
+    En: First Victory
+    Vi: 
+  - Key: mission.a_first_victory.desc
+    En: Win your first battle
+    Vi: 
+  - Key: mission.a_zombie_exterminator_1.title
+    En: Zombie Exterminator
+    Vi: 
+  - Key: mission.a_zombie_exterminator_1.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.a_zombie_exterminator_2.title
+    En: Zombie Exterminator
+    Vi: 
+  - Key: mission.a_zombie_exterminator_2.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.a_zombie_exterminator_3.title
+    En: Zombie Exterminator
+    Vi: 
+  - Key: mission.a_zombie_exterminator_3.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.a_zombie_exterminator_4.title
+    En: Zombie Exterminator
+    Vi: 
+  - Key: mission.a_zombie_exterminator_4.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.a_master_builder_1.title
+    En: Master Builder
+    Vi: 
+  - Key: mission.a_master_builder_1.desc
+    En: Build {0} towers in battle
+    Vi: 
+  - Key: mission.a_master_builder_2.title
+    En: Master Builder
+    Vi: 
+  - Key: mission.a_master_builder_2.desc
+    En: Build {0} towers in battle
+    Vi: 
+  - Key: mission.a_master_builder_3.title
+    En: Master Builder
+    Vi: 
+  - Key: mission.a_master_builder_3.desc
+    En: Build {0} towers in battle
+    Vi: 
+  - Key: mission.a_master_builder_4.title
+    En: Master Builder
+    Vi: 
+  - Key: mission.a_master_builder_4.desc
+    En: Build {0} towers in battle
+    Vi: 
+  - Key: mission.a_perfect_commander_1.title
+    En: Perfect Commander
+    Vi: 
+  - Key: mission.a_perfect_commander_1.desc
+    En: Win {0} levels with the base untouched
+    Vi: 
+  - Key: mission.a_perfect_commander_2.title
+    En: Perfect Commander
+    Vi: 
+  - Key: mission.a_perfect_commander_2.desc
+    En: Win {0} levels with the base untouched
+    Vi: 
+  - Key: mission.a_perfect_commander_3.title
+    En: Perfect Commander
+    Vi: 
+  - Key: mission.a_perfect_commander_3.desc
+    En: Win {0} levels with the base untouched
+    Vi: 
+  - Key: mission.a_perfect_commander_4.title
+    En: Perfect Commander
+    Vi: 
+  - Key: mission.a_perfect_commander_4.desc
+    En: Win {0} levels with the base untouched
+    Vi: 
+  - Key: mission.a_boss_destroyer_1.title
+    En: Boss Destroyer
+    Vi: 
+  - Key: mission.a_boss_destroyer_1.desc
+    En: Defeat {0} bosses or mini bosses
+    Vi: 
+  - Key: mission.a_boss_destroyer_2.title
+    En: Boss Destroyer
+    Vi: 
+  - Key: mission.a_boss_destroyer_2.desc
+    En: Defeat {0} bosses or mini bosses
+    Vi: 
+  - Key: mission.a_boss_destroyer_3.title
+    En: Boss Destroyer
+    Vi: 
+  - Key: mission.a_boss_destroyer_3.desc
+    En: Defeat {0} bosses or mini bosses
+    Vi: 
+  - Key: mission.a_boss_destroyer_4.title
+    En: Boss Destroyer
+    Vi: 
+  - Key: mission.a_boss_destroyer_4.desc
+    En: Defeat {0} bosses or mini bosses
+    Vi: 
+  - Key: mission.a_galactic_collector_1.title
+    En: Galactic Collector
+    Vi: 
+  - Key: mission.a_galactic_collector_1.desc
+    En: Absorb {0} Energy
+    Vi: 
+  - Key: mission.a_galactic_collector_2.title
+    En: Galactic Collector
+    Vi: 
+  - Key: mission.a_galactic_collector_2.desc
+    En: Absorb {0} Energy
+    Vi: 
+  - Key: mission.a_galactic_collector_3.title
+    En: Galactic Collector
+    Vi: 
+  - Key: mission.a_galactic_collector_3.desc
+    En: Absorb {0} Energy
+    Vi: 
+  - Key: mission.a_galactic_collector_4.title
+    En: Galactic Collector
+    Vi: 
+  - Key: mission.a_galactic_collector_4.desc
+    En: Absorb {0} Energy
+    Vi: 
+  - Key: mission.a_ufo_engineer_1.title
+    En: UFO Engineer
+    Vi: 
+  - Key: mission.a_ufo_engineer_1.desc
+    En: Upgrade or craft UFO equipment {0} times
+    Vi: 
+  - Key: mission.a_ufo_engineer_2.title
+    En: UFO Engineer
+    Vi: 
+  - Key: mission.a_ufo_engineer_2.desc
+    En: Upgrade or craft UFO equipment {0} times
+    Vi: 
+  - Key: mission.a_ufo_engineer_3.title
+    En: UFO Engineer
+    Vi: 
+  - Key: mission.a_ufo_engineer_3.desc
+    En: Upgrade or craft UFO equipment {0} times
+    Vi: 
+  - Key: mission.a_ufo_engineer_4.title
+    En: UFO Engineer
+    Vi: 
+  - Key: mission.a_ufo_engineer_4.desc
+    En: Upgrade or craft UFO equipment {0} times
+    Vi: 
+  - Key: mission.a_alien_scientist_1.title
+    En: Alien Scientist
+    Vi: 
+  - Key: mission.a_alien_scientist_1.desc
+    En: Complete {0} research levels
+    Vi: 
+  - Key: mission.a_alien_scientist_2.title
+    En: Alien Scientist
+    Vi: 
+  - Key: mission.a_alien_scientist_2.desc
+    En: Complete {0} research levels
+    Vi: 
+  - Key: mission.a_alien_scientist_3.title
+    En: Alien Scientist
+    Vi: 
+  - Key: mission.a_alien_scientist_3.desc
+    En: Complete {0} research levels
+    Vi: 
+  - Key: mission.a_alien_scientist_4.title
+    En: Alien Scientist
+    Vi: 
+  - Key: mission.a_alien_scientist_4.desc
+    En: Complete {0} research levels
+    Vi: 
+  - Key: mission.a_base_commander_1.title
+    En: Base Commander
+    Vi: 
+  - Key: mission.a_base_commander_1.desc
+    En: Complete {0} base constructions
+    Vi: 
+  - Key: mission.a_base_commander_2.title
+    En: Base Commander
+    Vi: 
+  - Key: mission.a_base_commander_2.desc
+    En: Complete {0} base constructions
+    Vi: 
+  - Key: mission.a_base_commander_3.title
+    En: Base Commander
+    Vi: 
+  - Key: mission.a_base_commander_3.desc
+    En: Complete {0} base constructions
+    Vi: 
+  - Key: mission.a_base_commander_4.title
+    En: Base Commander
+    Vi: 
+  - Key: mission.a_base_commander_4.desc
+    En: Complete {0} base constructions
+    Vi: 
+  - Key: mission.a_earth_defender_1.title
+    En: Earth Defender
+    Vi: 
+  - Key: mission.a_earth_defender_1.desc
+    En: Clear {0} campaign levels
+    Vi: 
+  - Key: mission.a_earth_defender_2.title
+    En: Earth Defender
+    Vi: 
+  - Key: mission.a_earth_defender_2.desc
+    En: Clear {0} campaign levels
+    Vi: 
+  - Key: mission.a_earth_defender_3.title
+    En: Earth Defender
+    Vi: 
+  - Key: mission.a_earth_defender_3.desc
+    En: Clear {0} campaign levels
+    Vi: 
+  - Key: mission.a_earth_defender_4.title
+    En: Earth Defender
+    Vi: 
+  - Key: mission.a_earth_defender_4.desc
+    En: Clear {0} campaign levels
+    Vi: 
+  - Key: mission.a_elite_commander_1.title
+    En: Elite Commander
+    Vi: 
+  - Key: mission.a_elite_commander_1.desc
+    En: Reach commander level {0}
+    Vi: 
+  - Key: mission.a_elite_commander_2.title
+    En: Elite Commander
+    Vi: 
+  - Key: mission.a_elite_commander_2.desc
+    En: Reach commander level {0}
+    Vi: 
+  - Key: mission.a_elite_commander_3.title
+    En: Elite Commander
+    Vi: 
+  - Key: mission.a_elite_commander_3.desc
+    En: Reach commander level {0}
+    Vi: 
+  - Key: mission.a_elite_commander_4.title
+    En: Elite Commander
+    Vi: 
+  - Key: mission.a_elite_commander_4.desc
+    En: Reach commander level {0}
+    Vi: 
+  - Key: mission.a_galactic_warrior_1.title
+    En: Galactic Warrior
+    Vi: 
+  - Key: mission.a_galactic_warrior_1.desc
+    En: Reach {0} Combat Power
+    Vi: 
+  - Key: mission.a_galactic_warrior_2.title
+    En: Galactic Warrior
+    Vi: 
+  - Key: mission.a_galactic_warrior_2.desc
+    En: Reach {0} Combat Power
+    Vi: 
+  - Key: mission.a_galactic_warrior_3.title
+    En: Galactic Warrior
+    Vi: 
+  - Key: mission.a_galactic_warrior_3.desc
+    En: Reach {0} Combat Power
+    Vi: 
+  - Key: mission.a_galactic_warrior_4.title
+    En: Galactic Warrior
+    Vi: 
+  - Key: mission.a_galactic_warrior_4.desc
+    En: Reach {0} Combat Power
+    Vi: 
+  - Key: mission.a_social_commander_1.title
+    En: Social Commander
+    Vi: 
+  - Key: mission.a_social_commander_1.desc
+    En: Have {0} friends in your alliance
+    Vi: 
+  - Key: mission.a_social_commander_2.title
+    En: Social Commander
+    Vi: 
+  - Key: mission.a_social_commander_2.desc
+    En: Have {0} friends in your alliance
+    Vi: 
+  - Key: mission.a_social_commander_3.title
+    En: Social Commander
+    Vi: 
+  - Key: mission.a_social_commander_3.desc
+    En: Have {0} friends in your alliance
+    Vi: 
+  - Key: mission.a_social_commander_4.title
+    En: Social Commander
+    Vi: 
+  - Key: mission.a_social_commander_4.desc
+    En: Have {0} friends in your alliance
+    Vi: 
+  - Key: mission.a_generous_commander_1.title
+    En: Generous Commander
+    Vi: 
+  - Key: mission.a_generous_commander_1.desc
+    En: Send {0} energy gifts to friends
+    Vi: 
+  - Key: mission.a_generous_commander_2.title
+    En: Generous Commander
+    Vi: 
+  - Key: mission.a_generous_commander_2.desc
+    En: Send {0} energy gifts to friends
+    Vi: 
+  - Key: mission.a_generous_commander_3.title
+    En: Generous Commander
+    Vi: 
+  - Key: mission.a_generous_commander_3.desc
+    En: Send {0} energy gifts to friends
+    Vi: 
+  - Key: mission.a_generous_commander_4.title
+    En: Generous Commander
+    Vi: 
+  - Key: mission.a_generous_commander_4.desc
+    En: Send {0} energy gifts to friends
+    Vi: 
+  - Key: mission.a_atlantis_conqueror.title
+    En: Atlantis Conqueror
+    Vi: 
+  - Key: mission.a_atlantis_conqueror.desc
+    En: Win Level 5 - The Lost Atlantis
+    Vi: 
+  - Key: mission.d_event_runner.title
+    En: Event Runner
+    Vi: 
+  - Key: mission.d_event_runner.desc
+    En: Finish {0} event battle
+    Vi: 
+  - Key: mission.d_daily_challenger.title
+    En: Daily Challenger
+    Vi: 
+  - Key: mission.d_daily_challenger.desc
+    En: Win today's Daily Challenge
+    Vi: 
+  - Key: mission.d_gift_collector.title
+    En: Gift Collector
+    Vi: 
+  - Key: mission.d_gift_collector.desc
+    En: Claim {0} energy gifts from friends
+    Vi: 
+  - Key: mission.w_event_veteran.title
+    En: Event Veteran
+    Vi: 
+  - Key: mission.w_event_veteran.desc
+    En: Finish {0} event battles this week
+    Vi: 
+  - Key: mission.w_boss_hunt.title
+    En: Boss Hunt Champion
+    Vi: 
+  - Key: mission.w_boss_hunt.desc
+    En: Defeat {0} Boss Hunt bosses this week
+    Vi: 
+  - Key: mission.w_survivor.title
+    En: Survivor
+    Vi: 
+  - Key: mission.w_survivor.desc
+    En: Clear wave {0} in Endless Survival
+    Vi: 
+  - Key: mission.e_battles.title
+    En: Event Challenger
+    Vi: 
+  - Key: mission.e_battles.desc
+    En: Finish {0} event battles
+    Vi: 
+  - Key: mission.e_zombies.title
+    En: Horde Breaker
+    Vi: 
+  - Key: mission.e_zombies.desc
+    En: Defeat {0} zombies
+    Vi: 
+  - Key: mission.e_survival_10.title
+    En: Hold the Line
+    Vi: 
+  - Key: mission.e_survival_10.desc
+    En: Clear wave {0} in Endless Survival
+    Vi: 
+  - Key: mission.e_survival_25.title
+    En: Last Stand
+    Vi: 
+  - Key: mission.e_survival_25.desc
+    En: Clear wave {0} in Endless Survival
+    Vi: 
+  - Key: mission.e_boss.title
+    En: Overlord Slayer
+    Vi: 
+  - Key: mission.e_boss.desc
+    En: Defeat {0} Boss Hunt boss
+    Vi: 
+  - Key: mission.e_daily.title
+    En: Challenge Accepted
+    Vi: 
+  - Key: mission.e_daily.desc
+    En: Win {0} Daily Challenges
+    Vi: 

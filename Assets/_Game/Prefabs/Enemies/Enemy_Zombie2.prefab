@@ -748,6 +748,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Model
       objectReference: {fileID: 0}
+    - target: {fileID: 1776043751717803897, guid: 183b251d841e02d48918c64ff2abcc85,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 05c2d20e4e054db41b7442ff44922716, type: 2}
     - target: {fileID: 2233156457489569472, guid: 183b251d841e02d48918c64ff2abcc85,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -797,6 +802,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7022547331989276786, guid: 183b251d841e02d48918c64ff2abcc85,
+        type: 3}
+      propertyPath: m_CullingMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

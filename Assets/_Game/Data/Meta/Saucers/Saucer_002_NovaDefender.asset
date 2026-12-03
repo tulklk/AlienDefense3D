@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_002_NovaDefender
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_002
+  _displayName: Nova Defender
+  _description: 'Reinforced guardian disc: six bolted armour modules, orange reactor
+    cores and a gold-trimmed armour belt.'
+  _rarity: 0
+  _sortOrder: 1
+  _icon: {fileID: 21300000, guid: 2b7093f72b395dc4e8727b18ee2a1682, type: 3}
+  _hullPrefab: {fileID: 8617583295957917334, guid: 25287ff23e3ed9741b1ab67da2936c29,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 86cf1181fc8303c4bbfe368c835736e4, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 1, g: 0.45, b: 0.2, a: 1}
+  _cardItem: {fileID: 11400000, guid: 162765a89104fed46bd1b69cb30a3b0d, type: 2}
+  _cardArt: {fileID: 21300000, guid: 9fb1c0a87cd56ac48b74d578dfe935f7, type: 3}
+  _abilities:
+  - Id: ab_002_guardian_protocol
+    DisplayName: Guardian Protocol
+    Description: The base takes less damage from regular zombies.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 65de355acfb18144c9d03c52fd8f1a44, type: 3}
+    GameplaySystem: BaseHealthService
+    Trigger: Passive
+    Effect: Damage from Normal-rank zombies down
+    ProposedValue: -5%
+    Cooldown: '-'
+    Stacking: Multiplies with research
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_002_emergency_shield
+    DisplayName: Emergency Shield
+    Description: When the base first drops below 30%, it is shielded for a moment.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: c5d0b9ffbf09e5c4fa186b894b8893a1, type: 3}
+    GameplaySystem: Base health / BaseDamageState
+    Trigger: Base health < 30% (first time)
+    Effect: Base ignores damage
+    ProposedValue: 4 s
+    Cooldown: Once per battle
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: Base damage immunity window
+  - Id: ab_002_last_bastion
+    DisplayName: Last Bastion
+    Description: Towers near the base fire faster while it is critical.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 3bcfe22985737444bbedb77931138bf3, type: 3}
+    GameplaySystem: Towers / base health
+    Trigger: Base health < 30%
+    Effect: Attack speed of towers within 12 m of the base
+    ProposedValue: +15%
+    Cooldown: While critical
+    Stacking: Highest source only
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: Per-tower attack-speed modifier
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.05, g: 0.2, b: 0.14, a: 1}
+    Core: {r: 1.2, g: 0.8, b: 0.45, a: 1}
+    Flow: {r: 1.1, g: 0.55, b: 0.25, a: 1}
+    FlowSpeed: 1.4
+    FlowDensity: 16
+    PulseSpeed: 1
+    PulseAmount: 0.12
+    GroundGlow: {r: 1, g: 0.19047621, b: 0.13333334, a: 0.2}
+    TopGlow: {r: 1.1600001, g: 0.84000003, b: 0.56, a: 0.9}
+    Sparks: {r: 1, g: 0.5, b: 0.28, a: 1}
+    Streaks: {r: 1, g: 0.675, b: 0.532, a: 1}
+    Ring: {r: 1, g: 0.26, b: 0.2, a: 0.9}
+    Ripple: {r: 1, g: 0.62, b: 0.4, a: 0.85}
+    RippleSpeed: 1
+    Rim: {fileID: 0}
+    RimSpin: -18
+    Aura: {fileID: 0}
+    AuraPulse: 0.4
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 0}
+    ThemeFx: {fileID: 0}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 747daa36065e5c34789569b7a22ad794, type: 3}
+    Handle: {fileID: 21300000, guid: 2528c7538fb180044ba625b335c1656a, type: 3}
+    Emblem: {fileID: 21300000, guid: 2b7093f72b395dc4e8727b18ee2a1682, type: 3}
+    Accent: {r: 1, g: 0.26, b: 0.2, a: 1}
+    Secondary: {r: 1, g: 0.62, b: 0.4, a: 1}
+    Ring: {fileID: 0}
+    RingSpin: -40
+    Halo: {fileID: 0}
+    HaloPulse: 0.4
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Base protection and defensive technology
+  _acquisition: 1
+  _proposedAmount: 25000
+  _acquisitionApproved: 0

@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_OmegaAnnihilator
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_omega
+  _displayName: Omega Annihilator
+  _icon: {fileID: 21300000, guid: 11fcc90cde7cb1c4d921c2c4aadad268, type: 3}
+  _statsIcon: {fileID: 21300000, guid: e144d274c79c05a468d0c4d2f3691bed, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: An adaptive endgame weapon platform that alternates between precision
+    fire, energy bursts and devastating Omega blasts.
+  _cardTagline: Adaptive endgame weapon
+  _cardPreviewSprite: {fileID: 21300000, guid: 01f22386e856a2e4499e5f2926258ab5, type: 3}
+  _cardPreview:
+    Yaw: 35
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_omega
+  _damageTypeLabel: Energy
+  _prefab: {fileID: 6171785530919239617, guid: f2f0b4af6b088e648b8d0ceabc149d8a, type: 3}
+  _buildCost: 220
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 5
+  _projectileDefinition: {fileID: 11400000, guid: a54629ac450c22a4a894364dce56c077,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 3
+  _element: 3
+  _previewPrefab: {fileID: 7075406729346825121, guid: 8c89e227b0865264080d2bbef7c57b22,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 1
+    RotationY: -120
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 1831970039565645345, guid: e492b9075ab91144f872d0ce043c933d, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.58218277
+  - Model: {fileID: 6351635331281362154, guid: 9821aa5686a637f46b7abf58b72ae764, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6171137
+  - Model: {fileID: 5541662234120399735, guid: 0e3be99b30eea6b4ba81cc8bc7175299, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6520447
+  _mechanics:
+    Kind: 1
+    DamageType: 1
+    CritChance: 0.12
+    Cycle:
+    - DamageMultiplier: 0.8
+      RadiusMultiplier: 0
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 0.7
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1.6
+      RadiusMultiplier: 1
+      Special: 1
+      Status: {fileID: 0}
+      Projectile: {fileID: 11400000, guid: 142dcbd205d7c3b499bb34e495472bbb, type: 2}
+    SplashRadius: 2
+    SplashFraction: 0.5
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 1
+      Value: 0.2
+      Label: Omega Blast radius +20%.
+    - Level: 10
+      Kind: 18
+      Value: 0.25
+      Label: Every third Omega Blast deals +25%.
+    UpgradeCostMultiplier: 1.8
+    EffectColor: {r: 1, g: 0.7607843, b: 0.23529412, a: 1}
+    EffectColorSecondary: {r: 0.36078432, g: 0.92156863, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 900c534eb2338644a88dcf65924ed01b, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: '3-shot cycle: Precision Beam (x0.8), Energy Burst (small area), Omega
+      Blast (x1.6); areas deal 50% around the target.'
+    SpecialName: Omega Blast
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 74d22bd810b67e84094068eb177eaacd,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 11400000, guid: f09e95b663d542c4c99dbbd307161f1d, type: 2}
+  _muzzleVfxPhase3: {fileID: 11400000, guid: 27dfb5bb1ab67d74b8555b1abea077b2, type: 2}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 18
+    _damage: 49
+    _range: 10
+    _attacksPerSecond: 0.556
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 198
+    _energyCost: 27
+    _damage: 78.4
+    _range: 10.4
+    _attacksPerSecond: 0.58935994
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 363
+    _energyCost: 80
+    _damage: 122.5
+    _range: 10.8
+    _attacksPerSecond: 0.6394
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1

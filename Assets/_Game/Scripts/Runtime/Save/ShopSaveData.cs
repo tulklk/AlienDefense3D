@@ -31,6 +31,16 @@ namespace AlienDefense.Save
 
         /// <summary>Products whose "new" badge has been seen (Campaign Packs badge).</summary>
         public List<string> SeenProductIds = new List<string>();
+
+        /// <summary>Last daily-reward claim of each privilege card (by product id). Added 2026-11-29; older saves
+        /// read an empty list.</summary>
+        public List<ShopSubscriptionSaveData> PrivilegeClaims = new List<ShopSubscriptionSaveData>();
+
+        /// <summary>Special Offers: the card item id the tower-choice offers pay ("" = the Base card). Added 2026-11-30.</summary>
+        public string SpecialOfferCardId;
+
+        /// <summary>Special Offers gift box: local day (yyyyMMdd) of the last free claim, 0 = never. Added 2026-11-30.</summary>
+        public int SpecialGiftDay;
     }
 
     [Serializable]

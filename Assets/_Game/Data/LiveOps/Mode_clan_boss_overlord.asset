@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad68d3ca8d01f054bbfd923ca0f65da8, type: 3}
+  m_Name: Mode_clan_boss_overlord
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.LiveOps.GameModeDefinition
+  _modeId: clan_boss_overlord
+  _kind: 8
+  _configurationVersion: 1
+  _titleKey: mode.clan_boss_overlord.title
+  _title: 'CLAN BOSS: OVERLORD'
+  _descriptionKey: mode.clan_boss_overlord.desc
+  _description: Every clan member chips away at the same weekly boss.
+  _ruleKeys:
+  - mode.clan_boss_overlord.rule0
+  - mode.clan_boss_overlord.rule1
+  _rules:
+  - The damage you deal is added to your clan's shared boss health bar.
+  - 2 tries per day; defeat it together before the week ends.
+  _mapLevelId: level_01
+  _waveSource: 1
+  _waves:
+    Pool: []
+    BaseCount: 8
+    CountGrowthPerWave: 1.5
+    MaxCountPerWave: 40
+    SpawnInterval: 1.1
+    MinSpawnInterval: 0.45
+    IntervalDecayPerWave: 0.03
+    PreparationSeconds: 4
+    Elites: []
+    EliteStartWave: 4
+    EliteEvery: 3
+    MaxElitesPerWave: 4
+    MilestoneBosses: []
+    MilestoneEvery: 5
+    MaxWaves: 40
+    HealthStepPerWave: 0.12
+    MaxHealthMultiplier: 6
+  _bossHunt: {fileID: 11400000, guid: f837d28b083ee6a48acca088629cd534, type: 2}
+  _victory: 2
+  _targetWaves: 0
+  _timeLimitSeconds: 300
+  _startingResource: -1
+  _healthMultiplier: 1
+  _speedMultiplier: 1
+  _damageMultiplier: 1
+  _allowedTowerIds: []
+  _maxTowers: 0
+  _maxTowerLevel: 0
+  _objectives: []
+  _difficulties: []
+  _defaultEnergyCost: 0
+  _defaultAttemptsPerDay: 3
+  _minPlayerLevel: 1
+  _requiredLevelId: level_02
+  _leaderboardId: 
+  _cardArt: {fileID: 21300000, guid: 59bc2910a00ddd44eb52576053e64fa2, type: 3}
+  _icon: {fileID: 21300000, guid: 74f6d49c0e28e054584c98d57eb5073d, type: 3}
+  _accent: {r: 0.36, g: 0.85, b: 1, a: 1}

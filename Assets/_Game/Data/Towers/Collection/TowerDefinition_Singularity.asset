@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_Singularity
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_singularity
+  _displayName: Singularity
+  _icon: {fileID: 21300000, guid: 0f8f64d9075dcfb4baf8fd48f8d9b971, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 8f53579ff9dde174d95b6e63181cd219, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: f0c7ba2c64e855840bde2928f9f3eaec, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Creates miniature gravitational anomalies that damage and slow entire
+    groups trapped within their influence.
+  _cardTagline: Gravity crowd control
+  _cardPreviewSprite: {fileID: 21300000, guid: 00eb3137208874e48a1cb23a4bca1fed, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_singularity
+  _damageTypeLabel: Gravity
+  _prefab: {fileID: 6171785530919239617, guid: 808517ee6b4a90648922ea7183c28682, type: 3}
+  _buildCost: 220
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 3
+  _projectileDefinition: {fileID: 0}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 3
+  _element: 4
+  _previewPrefab: {fileID: 1807788008811455437, guid: 0bbdc26551b5dd749bfde2ca9f736ac1,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 2102686837620473876, guid: 75658df32f50d1c4d80374b7f54c5b7d, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.59597206
+  - Model: {fileID: 5549593745416770021, guid: b577fbdc0ce46aa4795300db750e157f, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6317304
+  - Model: {fileID: 2324417382714881812, guid: 572b7d939f68e0c4893f43e96d428211, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6674887
+  _mechanics:
+    Kind: 4
+    DamageType: 1
+    CritChance: 0.04
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 6
+    FieldRadius: 3
+    FieldDuration: 3
+    FieldTick: 0.5
+    FieldStatus: {fileID: 11400000, guid: a779e4a58383d1d48859a689d035ee34, type: 2}
+    FieldExtendPerKill: 0.2
+    FieldMaxExtend: 1
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 11
+      Value: 0.1
+      Label: Singularity radius +10%.
+    - Level: 10
+      Kind: 12
+      Value: 1
+      Label: Kills inside extend it twice as much.
+    UpgradeCostMultiplier: 1.65
+    EffectColor: {r: 1, g: 0.24705882, b: 0.7490196, a: 1}
+    EffectColorSecondary: {r: 0.5411765, g: 0.3019608, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 4b046d59a2260354e87ca44a0a455357, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: 'A 3 s black hole: damage every 0.5 s and 35% slow (bosses resist
+      half). Kills inside extend it.'
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 7781cbc17dbe7a24a9a86b7eb9959e07,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 17
+    _damage: 10.5
+    _range: 9
+    _attacksPerSecond: 0.2222
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 198
+    _energyCost: 25
+    _damage: 16.8
+    _range: 9.4
+    _attacksPerSecond: 0.235532
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 363
+    _energyCost: 74
+    _damage: 26.2
+    _range: 9.8
+    _attacksPerSecond: 0.25553
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

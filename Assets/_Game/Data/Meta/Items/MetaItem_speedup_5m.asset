@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dadc9b700f184033be02272dcb7dd652, type: 3}
+  m_Name: MetaItem_speedup_5m
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.MetaItemDefinition
+  _id: speedup_5m
+  _displayName: Speed-Up 5m
+  _description: Cuts 5 minutes off a Base construction. Construction speed-ups arrive
+    in a future update - kept until then.
+  _icon: {fileID: 21300000, guid: 690202a7780eb844c8517e769e88e38f, type: 3}
+  _rarity: 1
+  _kind: 0
+  _headerColor: {r: 1, g: 0.75, b: 0.15, a: 1}
+  _containerRewards: []

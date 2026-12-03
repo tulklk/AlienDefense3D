@@ -1,140 +1,146 @@
 using System;
 using AlienDefense.Core;
+using AlienDefense.Economy;
 using AlienDefense.Meta;
 using AlienDefense.Save;
 using AlienDefense.UI.MainMenu;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace AlienDefense.UI.Profile
 {
-    /// <summary>Owns Profile open/close and data refresh. Cascaded from MainMenuPresenter — does not implement
-    /// IApplicationServicesReceiver (same rule as BaseScreenPresenter).</summary>
+    /// <summary>Opens / closes the Player Profile screen and fills it with real data. Cascaded from MainMenuPresenter
+    /// (Initialize), opened by the TopHUD avatar. Everything is read from the existing services, nothing is
+    /// invented or hard-coded:
+    ///  - name / ID / avatar / lifetime stats: PlayerProfileService (save; TotalTowerDamage + ZombiesKilled are
+    ///    lifetime counters written by CareerStatisticsTracker during levels),
+    ///  - level: PlayerLevels curve on lifetime XP (same as the TopHUD badge),
+    ///  - energy: PlayEnergyService (regenerating play energy, current / max),
+    ///  - power: PlayerPowerCalculator (same formula as the TopHUD),
+    ///  - central building: BaseProgression level of the catalog's central building,
+    ///  - campaign mission: the highest unlocked campaign level number (unchanged semantics).
+    /// The 3D UFO is the shared menu preview (ProfileUfoPreviewController) - the same model, saucer stage and
+    /// equipped parts as the Inventory. No Update, no polling: refreshed on open, on tab switch and after a rename.
+    /// The scene layout is built by ProfileScreenBuilder (menu AlienDefense/Setup/44).</summary>
     public sealed class ProfilePresenter : MonoBehaviour
     {
-        private static readonly Color AccentCyan = new Color(0.3f, 0.8f, 0.95f, 1f);
-        private static readonly Color AccentYellow = new Color(0.95f, 0.85f, 0.2f, 1f);
-        private static readonly Color AccentBlue = new Color(0.2f, 0.45f, 0.85f, 1f);
-        private static readonly Color PanelColor = new Color(0.08f, 0.12f, 0.22f, 0.96f);
+        [SerializeField] private ProfileView _view;
+        [SerializeField] private ProfileUfoPreviewController _ufoPreview;
+        [SerializeField] private ProfileBottomBarView _bottomBar;
+        [SerializeField] private ProfileSettingsView _settings;
+
+        /// <summary>The Settings page (MainMenuPresenter hooks its Account button to the Account Center).</summary>
+        public ProfileSettingsView Settings => _settings;
+        [SerializeField] private GameObject _menuContentRoot;
+        [SerializeField] private GameObject _topHudRoot;
+        [SerializeField] private GameObject _bottomNavigationRoot;
+        [SerializeField] private Sprite _defaultAvatarSprite;
+        [Tooltip("Edit Profile popup host (Galactic Commanders Collection): avatar portrait + change-avatar button. Set by AlienDefense/Cosmetics/4.")]
+        [SerializeField] private AlienDefense.UI.Social.SocialMenuPresenter _socialMenu;
+        [Tooltip("Animated avatar + frame on the card (built by AlienDefense/Cosmetics/4).")]
+        [SerializeField] private AlienDefense.UI.Social.CosmeticAvatarView _cardCosmetic;
+        [SerializeField] private AlienDefense.UI.Social.CosmeticArtLibrary _cosmeticArt;
 
         [SerializeField]
-        private ProfileView _view;
+        [Tooltip("Galactic Identity (menu 48): Edit Name opens its name editor (private + Leaderboard name, Randomize / Use Google Name). Empty = the simple popup below.")]
+        private AlienDefense.UI.Account.AccountCenterPresenter _accountCenter;
 
-        [SerializeField]
-        private ProfileUfoPreviewController _ufoPreview;
-
-        [SerializeField]
-        private ProfileBottomBarView _bottomBar;
-
-        [SerializeField]
-        private ProfileSettingsOverlayView _settingsOverlay;
-
-        [SerializeField]
-        private GameObject _menuContentRoot;
-
-        [SerializeField]
-        private GameObject _topHudRoot;
-
-        [SerializeField]
-        private GameObject _bottomNavigationRoot;
-
-        [SerializeField]
-        private Sprite _defaultAvatarSprite;
+        [SerializeField, Min(0.3f)]
+        [Tooltip("How much of the hero picture the UFO fills (larger = bigger UFO).")]
+        private float _ufoFrameFill = 1.05f;
 
         private ApplicationServices _services;
         private bool _isOpen;
-        private bool _isAnimating;
+        private bool _wired;
         private bool _menuContentWasActive = true;
         private bool _topHudWasActive = true;
         private bool _bottomNavWasActive = true;
-        private bool _initialized;
-        private bool _chromeEnsured;
 
         public bool IsOpen => _isOpen;
 
-        public bool IsAnimating => _isAnimating;
-
-        public void Configure(
-            ProfileView view,
-            ProfileUfoPreviewController ufoPreview,
-            GameObject menuContentRoot,
-            GameObject topHudRoot,
-            Sprite defaultAvatarSprite,
-            ProfileBottomBarView bottomBar = null,
-            ProfileSettingsOverlayView settingsOverlay = null,
-            GameObject bottomNavigationRoot = null)
+        public void Configure(ProfileView view, ProfileUfoPreviewController ufoPreview, ProfileBottomBarView bottomBar,
+            ProfileSettingsView settings, GameObject menuContentRoot, GameObject topHudRoot, GameObject bottomNavigationRoot,
+            Sprite defaultAvatarSprite)
         {
             _view = view;
             _ufoPreview = ufoPreview;
+            _bottomBar = bottomBar;
+            _settings = settings;
             _menuContentRoot = menuContentRoot;
             _topHudRoot = topHudRoot;
-            _defaultAvatarSprite = defaultAvatarSprite;
-            _bottomBar = bottomBar;
-            _settingsOverlay = settingsOverlay;
             _bottomNavigationRoot = bottomNavigationRoot;
+            _defaultAvatarSprite = defaultAvatarSprite;
         }
 
         public void Initialize(ApplicationServices services)
         {
             _services = services;
-            EnsureChrome();
-            _settingsOverlay?.Bind(services?.SettingsService);
+            if (_settings != null) _settings.PlayerIdSource = AuthPlayerId; // the real Unity Authentication id, never the save id
+            if (_view == null)
+            {
+                Debug.LogError("[ProfilePresenter] No ProfileView - run AlienDefense/Setup/44. Build Player Profile Screen.", this);
+                return;
+            }
 
-            if (_view == null || _initialized)
+            _settings?.Bind(services?.SettingsService, services?.PlayerProfileService);
+            if (_wired)
             {
                 return;
             }
 
-            _initialized = true;
-            WireEvents();
-        }
-
-        private void WireEvents()
-        {
-            _view.BackClicked -= Close;
-            _view.BackClicked += Close;
-            _view.EditNameClicked -= HandleEditNameClicked;
+            _wired = true;
             _view.EditNameClicked += HandleEditNameClicked;
-            _view.EditAvatarClicked -= HandleEditAvatarClicked;
             _view.EditAvatarClicked += HandleEditAvatarClicked;
-            _view.CopyIdClicked -= HandleCopyIdClicked;
+            if (_socialMenu != null) _socialMenu.CosmeticsChanged += HandleCosmeticsChanged;
             _view.CopyIdClicked += HandleCopyIdClicked;
-
             if (_view.EditNamePopup != null)
             {
-                _view.EditNamePopup.Cancelled -= HandleEditNameCancelled;
                 _view.EditNamePopup.Cancelled += HandleEditNameCancelled;
-                _view.EditNamePopup.Saved -= HandleEditNameSaved;
                 _view.EditNamePopup.Saved += HandleEditNameSaved;
             }
 
             if (_bottomBar != null)
             {
-                _bottomBar.BackClicked -= Close;
                 _bottomBar.BackClicked += Close;
-                _bottomBar.ProfileClicked -= HandleProfileTabClicked;
-                _bottomBar.ProfileClicked += HandleProfileTabClicked;
-                _bottomBar.SettingsClicked -= HandleSettingsTabClicked;
-                _bottomBar.SettingsClicked += HandleSettingsTabClicked;
+                _bottomBar.ProfileClicked += ShowProfilePage;
+                _bottomBar.SettingsClicked += ShowSettingsPage;
             }
 
-            if (_settingsOverlay != null)
+            if (_settings != null)
             {
-                _settingsOverlay.Closed -= HandleSettingsClosed;
-                _settingsOverlay.Closed += HandleSettingsClosed;
+                _settings.ToastRequested += HandleToast;
+            }
+
+            _names = services != null ? services.PlayerNames : null;
+            if (_names != null)
+            {
+                _names.NameChanged += HandleNameChanged; // the name on the card follows Google / edits / guest names live
+            }
+        }
+
+        private AlienDefense.Online.Identity.IPlayerDisplayNameService _names;
+
+        private void HandleNameChanged()
+        {
+            if (this != null && _isOpen && _view != null)
+            {
+                RefreshAll();
             }
         }
 
         private void OnDestroy()
         {
+            if (!_wired)
+            {
+                return;
+            }
+
+            if (_socialMenu != null) _socialMenu.CosmeticsChanged -= HandleCosmeticsChanged;
+
             if (_view != null)
             {
-                _view.BackClicked -= Close;
                 _view.EditNameClicked -= HandleEditNameClicked;
-                _view.EditAvatarClicked -= HandleEditAvatarClicked;
                 _view.CopyIdClicked -= HandleCopyIdClicked;
-
+                _view.EditAvatarClicked -= HandleEditAvatarClicked;
                 if (_view.EditNamePopup != null)
                 {
                     _view.EditNamePopup.Cancelled -= HandleEditNameCancelled;
@@ -145,15 +151,22 @@ namespace AlienDefense.UI.Profile
             if (_bottomBar != null)
             {
                 _bottomBar.BackClicked -= Close;
-                _bottomBar.ProfileClicked -= HandleProfileTabClicked;
-                _bottomBar.SettingsClicked -= HandleSettingsTabClicked;
+                _bottomBar.ProfileClicked -= ShowProfilePage;
+                _bottomBar.SettingsClicked -= ShowSettingsPage;
             }
 
-            if (_settingsOverlay != null)
+            if (_settings != null)
             {
-                _settingsOverlay.Closed -= HandleSettingsClosed;
+                _settings.ToastRequested -= HandleToast;
+            }
+
+            if (_names != null)
+            {
+                _names.NameChanged -= HandleNameChanged;
             }
         }
+
+        // ------------------------------------------------------------------ open / close
 
         public void Open()
         {
@@ -162,24 +175,15 @@ namespace AlienDefense.UI.Profile
                 return;
             }
 
-            // Clear a stuck animation lock so Avatar can reopen after a failed tween.
-            _isAnimating = false;
-
-            EnsureChrome();
             _isOpen = true;
             CaptureMenuVisibility();
             SetMenuVisible(false);
-            RefreshAll();
-            _settingsOverlay?.Hide();
-            _bottomBar?.Show();
+            _view.EditNamePopup?.Hide();
+            _view.ShowPage(false, false);
             _bottomBar?.SetProfileSelected(true);
-            _view.SetShowcaseActive(true);
-            _ufoPreview?.SetActive(true);
-
-            // Failsafe: panel must be visible even if DOTween never completes.
-            _view.ShowInstant();
-            _isAnimating = true;
-            _view.PlayOpenAnimation(() => _isAnimating = false);
+            RefreshAll();
+            _view.PlayOpen();
+            ShowUfo();
         }
 
         public void Close()
@@ -189,19 +193,87 @@ namespace AlienDefense.UI.Profile
                 return;
             }
 
-            _isAnimating = false;
             _view.EditNamePopup?.Hide();
-            _settingsOverlay?.Hide();
-            _bottomBar?.Hide();
-            _isAnimating = true;
-            _view.PlayCloseAnimation(() =>
+            _settings?.HidePopup();
+            _ufoPreview?.Hide();
+            _view.PlayClose(() =>
             {
-                _ufoPreview?.SetActive(false);
                 RestoreMenuVisibility();
                 _isOpen = false;
-                _isAnimating = false;
             });
         }
+
+        /// <summary>Android back: closes a popup first, then leaves Settings, then the screen. True = handled.</summary>
+        public bool TryHandleBack()
+        {
+            if (!_isOpen)
+            {
+                return false;
+            }
+
+            if (_view.EditNamePopup != null && _view.EditNamePopup.gameObject.activeSelf)
+            {
+                _view.EditNamePopup.Hide();
+                return true;
+            }
+
+            if (_view.IsSettingsShown)
+            {
+                ShowProfilePage();
+                return true;
+            }
+
+            Close();
+            return true;
+        }
+
+        private void ShowProfilePage()
+        {
+            if (!_isOpen) return;
+            _settings?.HidePopup();
+            _bottomBar?.SetProfileSelected(true);
+            RefreshAll();
+            _view.ShowPage(false, true);
+            ShowUfo();
+        }
+
+        private void ShowSettingsPage()
+        {
+            if (!_isOpen) return;
+            _view.EditNamePopup?.Hide();
+            _bottomBar?.SetProfileSelected(false);
+            _settings?.Refresh();
+            _view.ShowPage(true, true);
+            _ufoPreview?.Hide(); // nothing 3D on the Settings page: the preview camera stops rendering
+        }
+
+        /// <summary>The player's current UFO: saucer stage and equipped parts are applied to the shared preview
+        /// model (both are no-ops when already shown), then it renders into the hero picture.</summary>
+        private void ShowUfo()
+        {
+            if (_ufoPreview == null)
+            {
+                return;
+            }
+
+            _ufoPreview.ApplyEvolutionIfChanged(_services?.UfoEvolution?.Current);
+            _ufoPreview.ApplySaucer(_services?.Saucers?.Equipped); // the equipped saucer, never the Hangar selection
+            _ufoPreview.ApplyEquipment(_services?.Inventory);
+            _ufoPreview.ShowShowcase(_ufoFrameFill);
+        }
+
+        private void HandleEditAvatarClicked()
+        {
+            if (_socialMenu != null) _socialMenu.OpenEditProfile();
+        }
+
+        /// <summary>The equipped avatar changed (server-confirmed): the profile card follows while it is visible.</summary>
+        private void HandleCosmeticsChanged()
+        {
+            if (_view != null && _view.isActiveAndEnabled) RefreshAll();
+        }
+
+        // ------------------------------------------------------------------ data
 
         public void RefreshAll()
         {
@@ -211,378 +283,111 @@ namespace AlienDefense.UI.Profile
                 return;
             }
 
-            if (_defaultAvatarSprite == null)
+            bool editable = _socialMenu != null && _socialMenu.CanEditCosmetics;
+            Sprite avatar = editable && _socialMenu.EquippedAvatarSprite != null ? _socialMenu.EquippedAvatarSprite : _defaultAvatarSprite;
+            _view.SetIdentity(_services.PlayerNames != null ? _services.PlayerNames.CommanderName : profile.DisplayName, AuthPlayerId() ?? "Not signed in", avatar, editable);
+            if (_cardCosmetic != null && _cosmeticArt != null && _socialMenu != null)
             {
-                _defaultAvatarSprite = TryFindHudAvatarSprite();
+                string avatarId = _socialMenu.EquippedAvatarId, frameId = _socialMenu.EquippedFrameId;
+                _cardCosmetic.Set(_cosmeticArt.Avatar(avatarId), _cosmeticArt.Frame(frameId));
+                _cardCosmetic.Fx?.SetReducedMotion(profile.CurrentSettings.ReducedMotion); // Settings > Reduced Motion = static art
+                _cardCosmetic.SetEffects(avatarId, frameId); // full tier on the own profile
             }
+            _view.SetLevel(_services.PlayerLevels != null ? _services.PlayerLevels.Evaluate(profile.PlayerExperience).Level : 1);
 
-            if (_defaultAvatarSprite == null)
+            PlayEnergyService energy = _services.PlayEnergy;
+            if (energy != null)
             {
-                _defaultAvatarSprite = _view.CurrentAvatarSprite;
+                _view.SetEnergy(energy.GetCurrent(DateTime.UtcNow), energy.Max);
             }
-
-            if (_defaultAvatarSprite == null)
-            {
-                _defaultAvatarSprite = TryLoadPotraitSprite();
-            }
-
-            _view.SetIdentity(profile.DisplayName, profile.ProfileId, _defaultAvatarSprite);
-            _view.SetLevel(_services.PlayerLevels.Evaluate(profile.PlayerExperience).Level);
-            _view.SetEnergyUnavailable();
 
             int power = PlayerPowerCalculator.Compute(profile, _services.TowerCatalog, _services.BaseProgression, _services.Inventory);
-            string campaign = ResolveCampaignLabel(profile);
             _view.SetStats(
                 CurrencyFormatter.Format(power),
-                profile.GetUnlockedTowerCount().ToString(),
-                campaign,
+                "Lv. " + CentralBuildingLevel(),
+                CampaignMission(profile).ToString(),
                 CurrencyFormatter.Format(profile.TotalTowerDamage),
                 CurrencyFormatter.Format(profile.ZombiesKilled));
         }
 
-        private void EnsureChrome()
+        private int CentralBuildingLevel()
         {
-            if (_bottomNavigationRoot == null)
+            AlienDefense.Base.BaseProgressionService progression = _services?.BaseProgression;
+            if (progression == null || progression.Catalog == null)
             {
-                _bottomNavigationRoot = GameObject.Find("BottomNavigationSlot");
+                return 0;
             }
 
-            if (_menuContentRoot == null)
-            {
-                _menuContentRoot = GameObject.Find("MenuContentRoot");
-            }
-
-            if (_topHudRoot == null)
-            {
-                _topHudRoot = GameObject.Find("TopHUD");
-            }
-
-            Transform profileRoot = _view != null ? _view.transform : null;
-            if (profileRoot == null)
-            {
-                return;
-            }
-
-            if (!_chromeEnsured)
-            {
-                PatchFonts(profileRoot);
-                _chromeEnsured = true;
-            }
-
-            if (_bottomBar == null)
-            {
-                _bottomBar = BuildBottomBar(profileRoot);
-            }
-
-            if (_settingsOverlay == null)
-            {
-                _settingsOverlay = BuildSettingsOverlay(profileRoot);
-            }
-
-            if (_initialized)
-            {
-                WireEvents();
-            }
-
-            _settingsOverlay?.Bind(_services?.SettingsService);
+            return Mathf.Max(0, progression.GetLevel(progression.Catalog.CentralBuildingId));
         }
 
-        private static void PatchFonts(Transform root)
+        /// <summary>The highest unlocked campaign level's number ("level_03" -> 3); completed count as a fallback.</summary>
+        private static int CampaignMission(PlayerProfileService profile)
         {
-            TMP_FontAsset font = FindUiFont();
-            if (font == null)
+            string id = profile.HighestUnlockedLevelId;
+            if (!string.IsNullOrEmpty(id))
             {
-                return;
-            }
-
-            TextMeshProUGUI[] texts = root.GetComponentsInChildren<TextMeshProUGUI>(true);
-            for (int i = 0; i < texts.Length; i++)
-            {
-                texts[i].font = font;
-                texts[i].isOrthographic = true;
-            }
-        }
-
-        private static TMP_FontAsset FindUiFont()
-        {
-            TextMeshProUGUI[] all = UnityEngine.Object.FindObjectsByType<TextMeshProUGUI>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            for (int i = 0; i < all.Length; i++)
-            {
-                if (all[i] != null && all[i].font != null && all[i].font.name.IndexOf("Fredoka", StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    return all[i].font;
-                }
-            }
-
-            return TMP_Settings.defaultFontAsset;
-        }
-
-        private static Sprite TryFindHudAvatarSprite()
-        {
-            PlayerProfileWidgetView widget = UnityEngine.Object.FindFirstObjectByType<PlayerProfileWidgetView>(
-                FindObjectsInactive.Include);
-            if (widget == null)
-            {
-                return null;
-            }
-
-            Image[] images = widget.GetComponentsInChildren<Image>(true);
-            for (int i = 0; i < images.Length; i++)
-            {
-                if (images[i] != null && images[i].gameObject.name.Contains("Avatar") && images[i].sprite != null)
-                {
-                    return images[i].sprite;
-                }
-            }
-
-            return null;
-        }
-
-        private static Sprite TryLoadPotraitSprite()
-        {
-#if UNITY_EDITOR
-            Sprite editorSprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(
-                "Assets/_Game/Art/Sprite/MainMenu/Avatar/Potrait.png");
-            if (editorSprite != null)
-            {
-                return editorSprite;
-            }
-#endif
-            return Resources.Load<Sprite>("MainMenu/Avatar/Potrait");
-        }
-
-        private ProfileBottomBarView BuildBottomBar(Transform profileRoot)
-        {
-            Transform existing = profileRoot.Find("ProfileBottomBar");
-            if (existing != null)
-            {
-                ProfileBottomBarView existingView = existing.GetComponent<ProfileBottomBarView>();
-                if (existingView != null)
-                {
-                    return existingView;
-                }
-
-                UnityEngine.Object.Destroy(existing.gameObject);
-            }
-
-            var root = new GameObject("ProfileBottomBar", typeof(RectTransform));
-            root.transform.SetParent(profileRoot, false);
-            RectTransform rootRect = root.GetComponent<RectTransform>();
-            rootRect.anchorMin = new Vector2(0f, 0f);
-            rootRect.anchorMax = new Vector2(1f, 0f);
-            rootRect.pivot = new Vector2(0.5f, 0f);
-            rootRect.sizeDelta = new Vector2(0f, 200f);
-
-            var row = new GameObject("Row", typeof(RectTransform), typeof(HorizontalLayoutGroup));
-            row.transform.SetParent(root.transform, false);
-            Stretch(row.GetComponent<RectTransform>(), 24f, 16f, 24f, 24f);
-            HorizontalLayoutGroup layout = row.GetComponent<HorizontalLayoutGroup>();
-            layout.spacing = 24f;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childForceExpandWidth = true;
-            layout.padding = new RectOffset(32, 32, 12, 12);
-
-            Button back = BuildCircleButton(row.transform, "BackButton", "<", Color.white, AccentCyan);
-            Button profile = BuildTileButton(row.transform, "ProfileButton", "Profile", AccentYellow, out Image profileTile);
-            Button settings = BuildTileButton(row.transform, "SettingsButton", "Settings", AccentBlue, out Image settingsTile);
-
-            ProfileBottomBarView view = root.AddComponent<ProfileBottomBarView>();
-            view.Wire(root, back, profile, settings, profileTile, settingsTile);
-            return view;
-        }
-
-        private ProfileSettingsOverlayView BuildSettingsOverlay(Transform profileRoot)
-        {
-            Transform existing = profileRoot.Find("SettingsOverlay");
-            if (existing != null)
-            {
-                ProfileSettingsOverlayView existingView = existing.GetComponent<ProfileSettingsOverlayView>();
-                if (existingView != null)
-                {
-                    return existingView;
-                }
-
-                UnityEngine.Object.Destroy(existing.gameObject);
-            }
-
-            var root = new GameObject("SettingsOverlay", typeof(RectTransform));
-            root.transform.SetParent(profileRoot, false);
-            Stretch(root.GetComponent<RectTransform>(), 0f, 0f, 0f, 0f);
-
-            var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
-            dim.transform.SetParent(root.transform, false);
-            Stretch(dim.GetComponent<RectTransform>(), 0f, 0f, 0f, 0f);
-            dim.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
-
-            var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
-            panel.transform.SetParent(root.transform, false);
-            RectTransform panelRect = panel.GetComponent<RectTransform>();
-            panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-            panelRect.sizeDelta = new Vector2(560f, 420f);
-            panel.GetComponent<Image>().color = PanelColor;
-            VerticalLayoutGroup vlg = panel.GetComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(28, 28, 28, 28);
-            vlg.spacing = 18f;
-            vlg.childControlWidth = true;
-            vlg.childForceExpandWidth = true;
-
-            CreateLabel(panel.transform, "Title", "Settings", 34f, FontStyles.Bold);
-            BuildToggleRow(panel.transform, "SfxRow", "SFX", out Button sfxBtn, out Image sfxIcon, out TMP_Text sfxLabel);
-            BuildToggleRow(panel.transform, "MusicRow", "Music", out Button musicBtn, out Image musicIcon, out TMP_Text musicLabel);
-            BuildToggleRow(panel.transform, "VibrationRow", "Vibration", out Button vibBtn, out Image vibIcon, out TMP_Text vibLabel);
-            Button close = BuildWideButton(panel.transform, "CloseButton", "Close", AccentCyan);
-
-            ProfileSettingsOverlayView view = root.AddComponent<ProfileSettingsOverlayView>();
-            view.Wire(root, close, sfxBtn, musicBtn, vibBtn, sfxIcon, musicIcon, vibIcon, sfxLabel, musicLabel, vibLabel);
-            return view;
-        }
-
-        private static Button BuildCircleButton(Transform parent, string name, string glyph, Color bg, Color glyphColor)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredWidth = 96f;
-            go.GetComponent<LayoutElement>().preferredHeight = 96f;
-            go.GetComponent<LayoutElement>().flexibleWidth = 0f;
-            go.GetComponent<Image>().color = bg;
-            TMP_Text label = CreateLabel(go.transform, "Label", glyph, 40f, FontStyles.Bold);
-            label.color = glyphColor;
-            label.alignment = TextAlignmentOptions.Center;
-            return go.GetComponent<Button>();
-        }
-
-        private static Button BuildTileButton(Transform parent, string name, string caption, Color bg, out Image tile)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredWidth = 160f;
-            go.GetComponent<LayoutElement>().preferredHeight = 140f;
-            go.GetComponent<LayoutElement>().flexibleWidth = 1f;
-            tile = go.GetComponent<Image>();
-            tile.color = bg;
-            TMP_Text label = CreateLabel(go.transform, "Label", caption, 26f, FontStyles.Bold);
-            label.alignment = TextAlignmentOptions.Center;
-            return go.GetComponent<Button>();
-        }
-
-        private static void BuildToggleRow(Transform parent, string name, string label, out Button button, out Image icon, out TMP_Text labelText)
-        {
-            var row = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
-            row.transform.SetParent(parent, false);
-            row.GetComponent<LayoutElement>().preferredHeight = 72f;
-            row.GetComponent<Image>().color = new Color(0.05f, 0.08f, 0.14f, 0.9f);
-            HorizontalLayoutGroup layout = row.GetComponent<HorizontalLayoutGroup>();
-            layout.padding = new RectOffset(16, 16, 8, 8);
-            layout.spacing = 16f;
-            layout.childAlignment = TextAnchor.MiddleLeft;
-            layout.childForceExpandWidth = true;
-
-            var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-            iconGo.transform.SetParent(row.transform, false);
-            iconGo.GetComponent<LayoutElement>().preferredWidth = 48f;
-            iconGo.GetComponent<LayoutElement>().preferredHeight = 48f;
-            icon = iconGo.GetComponent<Image>();
-            icon.color = Color.white;
-
-            labelText = CreateLabel(row.transform, "Label", label + "  ON", 26f, FontStyles.Normal);
-            button = row.GetComponent<Button>();
-        }
-
-        private static Button BuildWideButton(Transform parent, string name, string caption, Color color)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 64f;
-            go.GetComponent<Image>().color = color;
-            TMP_Text label = CreateLabel(go.transform, "Label", caption, 28f, FontStyles.Bold);
-            label.alignment = TextAlignmentOptions.Center;
-            return go.GetComponent<Button>();
-        }
-
-        private static TMP_Text CreateLabel(Transform parent, string name, string text, float size, FontStyles style)
-        {
-            var go = new GameObject(name, typeof(RectTransform), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 40f;
-            var tmp = go.AddComponent<TextMeshProUGUI>();
-            tmp.text = text;
-            tmp.fontSize = size;
-            tmp.fontStyle = style;
-            tmp.color = Color.white;
-            tmp.isOrthographic = true;
-            TMP_FontAsset font = FindUiFont();
-            if (font != null)
-            {
-                tmp.font = font;
-            }
-
-            return tmp;
-        }
-
-        private static void Stretch(RectTransform rect, float left, float bottom, float right, float top)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(left, bottom);
-            rect.offsetMax = new Vector2(-right, -top);
-        }
-
-        private static string ResolveCampaignLabel(PlayerProfileService profile)
-        {
-            if (!string.IsNullOrEmpty(profile.HighestUnlockedLevelId))
-            {
-                string id = profile.HighestUnlockedLevelId;
                 int underscore = id.LastIndexOf('_');
-                if (underscore >= 0 && underscore < id.Length - 1)
+                if (underscore >= 0 && int.TryParse(id.Substring(underscore + 1), out int number))
                 {
-                    return id.Substring(underscore + 1).TrimStart('0');
+                    return Mathf.Max(1, number);
                 }
-
-                return id;
             }
 
-            return profile.GetCompletedLevelCount().ToString();
+            return Mathf.Max(0, profile.GetCompletedLevelCount());
         }
 
-        private void HandleProfileTabClicked()
-        {
-            _settingsOverlay?.Hide();
-            _bottomBar?.SetProfileSelected(true);
-            RefreshAll();
-        }
-
-        private void HandleSettingsTabClicked()
-        {
-            _bottomBar?.SetProfileSelected(false);
-            _settingsOverlay?.Show();
-        }
-
-        private void HandleSettingsClosed()
-        {
-            _bottomBar?.SetProfileSelected(true);
-        }
+        // ------------------------------------------------------------------ name / id
 
         private void HandleEditNameClicked()
         {
-            PlayerProfileService profile = _services?.PlayerProfileService;
-            if (profile == null || _view?.EditNamePopup == null)
+            if (_accountCenter != null && _accountCenter.IsAvailable && _accountCenter.HasNameEditor)
             {
+                _accountCenter.OpenEditName(); // one name editor for the whole game
                 return;
             }
 
-            _view.EditNamePopup.Show(profile.DisplayName);
+            PlayerProfileService profile = _services?.PlayerProfileService;
+            if (profile != null)
+            {
+                AlienDefense.Online.Identity.IPlayerDisplayNameService names = _services.PlayerNames;
+                _view.EditNamePopup?.Show(names != null ? names.CommanderName : profile.DisplayName,
+                    names != null ? AlienDefense.Online.Identity.CommanderNamePolicy.MaxLength : 0);
+            }
         }
 
         private void HandleEditNameCancelled()
         {
-            _view?.EditNamePopup?.Hide();
+            _view.EditNamePopup?.Hide();
         }
 
-        private void HandleEditNameSaved(string raw)
+        private async void HandleEditNameSaved(string raw)
         {
             PlayerProfileService profile = _services?.PlayerProfileService;
-            if (profile == null || _view?.EditNamePopup == null)
+            if (profile == null || _view.EditNamePopup == null)
             {
+                return;
+            }
+
+            // Online builds: the commander name is the account's public name, renamed through the name service
+            // (validated, rate-limited, mirrored into the profile). Offline it says so instead of diverging.
+            AlienDefense.Online.Identity.IPlayerDisplayNameService names = _services.PlayerNames;
+            if (names != null)
+            {
+                _view.EditNamePopup.SetError(null);
+                _view.EditNamePopup.SetBusy(true);
+                AlienDefense.Online.Identity.NameChangeResult result = await names.RenameAsync(raw);
+                if (this == null || _view == null || _view.EditNamePopup == null) return; // screen closed meanwhile
+                _view.EditNamePopup.SetBusy(false);
+                if (!result.Succeeded)
+                {
+                    _view.EditNamePopup.SetError(result.Message);
+                    return;
+                }
+
+                _view.EditNamePopup.Hide();
+                RefreshAll();
+                _view.ShowToast(result.Status == AlienDefense.Online.Identity.NameChangeStatus.Changed ? "Commander name updated!" : "Name unchanged.");
                 return;
             }
 
@@ -594,24 +399,36 @@ namespace AlienDefense.UI.Profile
 
             _view.EditNamePopup.Hide();
             RefreshAll();
+            _view.ShowToast("Name saved!");
         }
 
-        private void HandleEditAvatarClicked()
+        /// <summary>The Unity Authentication Player ID of the signed-in account (what support / admin mail targets). The local
+        /// save's ProfileId is NOT a player identity and is never shown as one. Null while signed out / offline.</summary>
+        private string AuthPlayerId()
         {
-            Debug.Log("[Profile] Avatar edit is not available yet.");
+            var auth = _services?.PlayerAuthentication;
+            return auth != null && auth.IsAuthorized && !string.IsNullOrEmpty(auth.PlayerId) ? auth.PlayerId : null;
         }
 
         private void HandleCopyIdClicked()
         {
-            PlayerProfileService profile = _services?.PlayerProfileService;
-            if (profile == null || string.IsNullOrEmpty(profile.ProfileId))
+            string id = AuthPlayerId();
+            if (id == null)
             {
+                _view.ShowToast("Sign in to get your Player ID.");
                 return;
             }
 
-            GUIUtility.systemCopyBuffer = profile.ProfileId;
-            _view?.ShowToast("ID copied");
+            GUIUtility.systemCopyBuffer = id;
+            _view.ShowToast("Player ID copied!");
         }
+
+        private void HandleToast(string message)
+        {
+            _view?.ShowToast(message);
+        }
+
+        // ------------------------------------------------------------------ main menu chrome
 
         private void CaptureMenuVisibility()
         {
@@ -622,38 +439,16 @@ namespace AlienDefense.UI.Profile
 
         private void RestoreMenuVisibility()
         {
-            if (_menuContentRoot != null)
-            {
-                _menuContentRoot.SetActive(_menuContentWasActive);
-            }
-
-            if (_topHudRoot != null)
-            {
-                _topHudRoot.SetActive(_topHudWasActive);
-            }
-
-            if (_bottomNavigationRoot != null)
-            {
-                _bottomNavigationRoot.SetActive(_bottomNavWasActive);
-            }
+            if (_menuContentRoot != null) _menuContentRoot.SetActive(_menuContentWasActive);
+            if (_topHudRoot != null) _topHudRoot.SetActive(_topHudWasActive);
+            if (_bottomNavigationRoot != null) _bottomNavigationRoot.SetActive(_bottomNavWasActive);
         }
 
         private void SetMenuVisible(bool visible)
         {
-            if (_menuContentRoot != null)
-            {
-                _menuContentRoot.SetActive(visible);
-            }
-
-            if (_topHudRoot != null)
-            {
-                _topHudRoot.SetActive(visible);
-            }
-
-            if (_bottomNavigationRoot != null)
-            {
-                _bottomNavigationRoot.SetActive(visible);
-            }
+            if (_menuContentRoot != null) _menuContentRoot.SetActive(visible);
+            if (_topHudRoot != null) _topHudRoot.SetActive(visible);
+            if (_bottomNavigationRoot != null) _bottomNavigationRoot.SetActive(visible);
         }
     }
 }

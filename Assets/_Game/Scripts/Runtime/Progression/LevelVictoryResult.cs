@@ -21,6 +21,14 @@ namespace AlienDefense.Progression
         TeslaCard = 7,
         ReactorBlueprint = 8,
         AntiGravityBlueprint = 9,
+
+        // Battle loot (abduction / kill drops, see BattleLootTable). Stored as meta inventory items.
+        ZombieDna = 10,
+        MutantDna = 11,
+        BossCore = 12,
+        BioSample = 13,
+        AlienTech = 14,
+        Scrap = 15,
     }
 
     public readonly struct VictoryReward
@@ -91,6 +99,34 @@ namespace AlienDefense.Progression
         /// <summary>True when there is another level to go to.</summary>
         public bool HasNextLevel { get; }
 
+        /// <summary>True for a lost match: the same panel layout then reads "Defeat" and shows the base HP left.
+        /// Nothing is granted on a loss, so <see cref="Rewards"/> is empty unless the game ever adds loss rewards.</summary>
+        public bool IsDefeat { get; }
+
+        /// <summary>Titles of the Galactic Missions this win completed (shown as a strip on the victory panel; the
+        /// rewards are claimed later in the Missions screen). Empty when none.</summary>
+        public IReadOnlyList<string> CompletedMissionTitles { get; private set; } = System.Array.Empty<string>();
+
+        public void AttachCompletedMissions(IReadOnlyList<string> titles)
+        {
+            CompletedMissionTitles = titles ?? (IReadOnlyList<string>)System.Array.Empty<string>();
+        }
+
+        /// <summary>Achievement (honor) tiers this win unlocked - a subset shown separately on the strip.</summary>
+        public IReadOnlyList<string> UnlockedHonorTitles { get; private set; } = System.Array.Empty<string>();
+
+        /// <summary>This win raised the level's personal best score (by <see cref="PersonalBestImprovement"/>).</summary>
+        public bool IsNewPersonalBest { get; private set; }
+        public int PersonalBestImprovement { get; private set; }
+
+        public void AttachGalacticResult(IReadOnlyList<string> missionTitles, IReadOnlyList<string> honorTitles, bool newBest, int improvement)
+        {
+            AttachCompletedMissions(missionTitles);
+            UnlockedHonorTitles = honorTitles ?? (IReadOnlyList<string>)System.Array.Empty<string>();
+            IsNewPersonalBest = newBest;
+            PersonalBestImprovement = improvement;
+        }
+
         /// <summary>Remaining base HP as a whole 0-100 percent (100 only when the base is untouched).</summary>
         public int RemainingHpPercent
         {
@@ -121,7 +157,8 @@ namespace AlienDefense.Progression
             IReadOnlyList<VictoryReward> rewards,
             IReadOnlyList<DamageResultEntry> damageSources,
             float totalDamage,
-            bool hasNextLevel)
+            bool hasNextLevel,
+            bool isDefeat = false)
         {
             LevelId = levelId;
             LevelDisplayName = levelDisplayName;
@@ -133,6 +170,7 @@ namespace AlienDefense.Progression
             DamageSources = damageSources ?? System.Array.Empty<DamageResultEntry>();
             TotalDamage = Mathf.Max(0f, totalDamage);
             HasNextLevel = hasNextLevel;
+            IsDefeat = isDefeat;
         }
     }
 }

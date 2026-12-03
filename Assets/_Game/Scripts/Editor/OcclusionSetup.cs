@@ -395,6 +395,7 @@ namespace AlienDefense.EditorTools
 
         private static readonly string[] SoftSceneryNames = { "Tree", "Palm", "Cactus", "Bush", "Shrub", "Rock", "Stone", "Boulder", "Umbrella",
             "buoy", "Scarecrow", "Lifeguard", "boat-sail", "boat-fishing", "boat-tug", "boat-row", "boat-speed", "ship-", "MarketStall", "Zombie",
+            "StreetLamp", "TrafficLight", // campaign kit poles (Level 04+): thin, must not fade the UFO
         };
 
         /// <summary>Trees, palms, bushes, rocks, parasols, boats and other small or thin things never hide the UFO as far as the game is concerned: flying

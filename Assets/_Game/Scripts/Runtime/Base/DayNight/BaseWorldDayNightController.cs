@@ -143,6 +143,16 @@ namespace AlienDefense.Base.DayNight
 
         public DayPeriod CurrentPeriod => _period;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Development only (device performance tests): force day or night, or null to follow the clock.</summary>
+        public void DebugForcePeriod(bool? night)
+        {
+            _debugOverrideEnabled = night.HasValue;
+            _debugHour = night == true ? 22f : 12f;
+            _nextCheck = 0f;
+        }
+#endif
+
         private void Awake()
         {
             _block = new MaterialPropertyBlock();

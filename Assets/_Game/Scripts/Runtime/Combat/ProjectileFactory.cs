@@ -60,6 +60,8 @@ namespace AlienDefense.Combat
                 request.SplashDamage,
                 definition.KillVfxDefinition);
             projectile.SetArc(definition.ArcHeight);
+            projectile.SetImpactVisuals(definition.FollowUpHitVfxDefinition, definition.AccentVfxDefinition, definition.ImpactReferenceRadius);
+            projectile.SetHitHandler(request.HitHandler, request.HitTag);
             projectile.gameObject.SetActive(true);
 
             return projectile;

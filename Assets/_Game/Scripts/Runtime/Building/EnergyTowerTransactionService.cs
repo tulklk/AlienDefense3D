@@ -34,6 +34,11 @@ namespace AlienDefense.Building
         public event Action<BuildNode, TowerController> BuildCompleted;
         public event Action<TowerController> TowerUpgraded;
 
+        /// <summary>Game-mode tower rules (Tower Challenge: tower cap, Daily Challenge: no upgrades...). Null = allowed. Checked
+        /// before anything is paid, so a refused build or upgrade costs nothing.</summary>
+        public Func<TowerDefinition, bool> BuildGuard { get; set; }
+        public Func<TowerController, bool> UpgradeGuard { get; set; }
+
         public EnergyTowerTransactionService(EnergyWalletService energyWallet, TowerFactory towerFactory, GameFlowController gameFlow)
         {
             _energyWallet = energyWallet;
@@ -42,6 +47,9 @@ namespace AlienDefense.Building
         }
 
         public int CurrentWalletEnergy => _energyWallet != null ? _energyWallet.CurrentEnergy : 0;
+
+        /// <summary>How much Energy the player can carry (the Capacity skill's rank).</summary>
+        public int WalletCapacity => _energyWallet != null ? _energyWallet.MaxEnergy : 0;
 
         /// <summary>The Energy cost to build a fresh tower of this definition - always its level-1 cost.</summary>
         public int GetBuildCost(TowerDefinition definition)
@@ -154,6 +162,11 @@ namespace AlienDefense.Building
                 return false;
             }
 
+            if (BuildGuard != null && !BuildGuard(definition))
+            {
+                return false;
+            }
+
             int cost = GetBuildCost(definition);
             if (!CanAffordBuild(node, definition))
             {
@@ -166,7 +179,7 @@ namespace AlienDefense.Building
                 return false;
             }
 
-            if (!TryPay(node, null, cost))
+            if (!TryPay(node, null, cost, out int leftover))
             {
                 _towerFactory.Destroy(tower);
                 return false;
@@ -174,6 +187,7 @@ namespace AlienDefense.Building
 
             node.AssignTower(tower);
             tower.SetBuildNodeOwner(node);
+            SettleLeftover(node, tower, leftover);
 
             // Visual only - the tower is already fully active.
             if (tower.TryGetComponent(out TowerConstructionVFX construction))
@@ -197,6 +211,11 @@ namespace AlienDefense.Building
                 return false;
             }
 
+            if (UpgradeGuard != null && !UpgradeGuard(tower))
+            {
+                return false;
+            }
+
             int cost = GetUpgradeCost(tower);
             if (cost <= 0 || !CanAffordUpgrade(tower))
             {
@@ -206,7 +225,7 @@ namespace AlienDefense.Building
             BuildNode node = OwnerNode(tower);
             int depositBefore = GetDeposit(node);
             int walletBefore = _energyWallet.CurrentEnergy;
-            if (!TryPay(node, tower, cost))
+            if (!TryPay(node, tower, cost, out int leftover))
             {
                 return false;
             }
@@ -228,14 +247,18 @@ namespace AlienDefense.Building
                 return false;
             }
 
+            SettleLeftover(node, tower, leftover);
             TowerUpgraded?.Invoke(tower);
             return true;
         }
 
-        /// <summary>Pays <paramref name="cost"/> from the node's deposit first, the rest from the wallet. Any
-        /// deposit left over (paid toward a pricier action than the one chosen) goes back to the wallet.</summary>
-        private bool TryPay(BuildNode node, TowerController tower, int cost)
+        /// <summary>Pays <paramref name="cost"/> from the node's deposit first, the rest from the wallet - never more
+        /// than the cost in total, never below zero. <paramref name="leftover"/> is the deposit not needed (an empty
+        /// node may hold more than the tower chosen costs); the caller settles it with SettleLeftover once the
+        /// build/upgrade has really happened.</summary>
+        private bool TryPay(BuildNode node, TowerController tower, int cost, out int leftover)
         {
+            leftover = 0;
             int deposit = GetDeposit(node);
             int fromWallet = Math.Max(0, cost - deposit);
             if (_energyWallet == null || _energyWallet.CurrentEnergy < fromWallet)
@@ -254,13 +277,36 @@ namespace AlienDefense.Building
                 return false;
             }
 
-            int leftover = deposit - (cost - fromWallet);
-            if (leftover > 0)
+            leftover = Math.Max(0, deposit - (cost - fromWallet));
+            return true;
+        }
+
+        /// <summary>Unused deposit goes back to the wallet as far as its capacity allows; whatever does not fit stays on
+        /// the node as a head start on <paramref name="tower"/>'s next level, so no Energy is ever thrown away (a plain
+        /// wallet Add would clip it at the cap).</summary>
+        private void SettleLeftover(BuildNode node, TowerController tower, int leftover)
+        {
+            if (leftover <= 0 || _energyWallet == null)
             {
-                _energyWallet.Add(leftover);
+                return;
             }
 
-            return true;
+            int room = Math.Max(0, _energyWallet.MaxEnergy - _energyWallet.CurrentEnergy);
+            int toWallet = Math.Min(room, leftover);
+            int toNode = leftover - toWallet;
+            if (toNode > 0 && node != null && tower != null && !tower.IsMaxLevel)
+            {
+                RestoreDeposit(node, toNode, tower);
+            }
+            else
+            {
+                toWallet = leftover; // nothing to save it toward: hand it all back (clipped at the cap)
+            }
+
+            if (toWallet > 0)
+            {
+                _energyWallet.Add(toWallet);
+            }
         }
 
         private void RestoreDeposit(BuildNode node, int amount, TowerController tower)

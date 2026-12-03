@@ -11,7 +11,7 @@ namespace AlienDefense.Tests.EditMode
         [Test]
         public void Collect_AddsWalletValueAndExperienceValue_Independently()
         {
-            var wallet = new EnergyWalletService();
+            var wallet = new EnergyWalletService(0, 1000); // default cap is 10 (Capacity skill rank 0)
             var progression = new PlayerLevelProgressionService();
             var collection = new EnergyCollectionService(wallet, progression);
 

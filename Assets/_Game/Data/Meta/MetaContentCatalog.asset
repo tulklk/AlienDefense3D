@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e85b33133438e9428d7fe2d4955f20b, type: 3}
+  m_Name: MetaContentCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.MetaContentCatalog
+  _battleLoot: {fileID: 11400000, guid: b55aeb00aeda2c84781921468a8547bc, type: 2}
+  _research: {fileID: 11400000, guid: 9e335bf9fd5125f4eb75851d647fa032, type: 2}
+  _ufoEvolution: {fileID: 11400000, guid: 099b4fd3fdae9c9488069347a669fd8b, type: 2}
+  _statCaps:
+  - Stat: 0
+    MaxPercentBonus: 0.6
+  - Stat: 1
+    MaxPercentBonus: 0.4
+  - Stat: 2
+    MaxPercentBonus: 0.6
+  - Stat: 3
+    MaxPercentBonus: 0.8
+  - Stat: 4
+    MaxPercentBonus: 0.8
+  - Stat: 5
+    MaxPercentBonus: 0.6
+  - Stat: 6
+    MaxPercentBonus: 0.8
+  - Stat: 7
+    MaxPercentBonus: 0.3
+  - Stat: 8
+    MaxPercentBonus: 0.5
+  _missions: {fileID: 11400000, guid: 91fb706f72243214b8f54bb16b7ea572, type: 2}
+  _leaderboard: {fileID: 11400000, guid: c82c44b6dd9e2804f90dcbab32d971b0, type: 2}
+  _galacticText: {fileID: 11400000, guid: 6f4b4e469a4f4db43ae3f85d5345337c, type: 2}
+  _gameModes: {fileID: 11400000, guid: 6504867a792151947b234f769d813061, type: 2}
+  _saucers: {fileID: 11400000, guid: 55a4d8cfcdcf9e1488db89cb0745c873, type: 2}
+  _mail: {fileID: 11400000, guid: f965ced10e9374a4abf187fb679a01c2, type: 2}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e0ac91e8a88955449eca8c505101522, type: 3}
+  m_Name: GameModeCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.LiveOps.GameModeCatalog
+  _modes:
+  - {fileID: 11400000, guid: e76a828fe97cd4740be10fb376056fa9, type: 2}
+  - {fileID: 11400000, guid: 0dae633243a99644f814a322624f9b2b, type: 2}
+  - {fileID: 11400000, guid: 395509d82e4fdf84e9925b5fc76c3220, type: 2}
+  - {fileID: 11400000, guid: c58fbf8d9b0b89e4097e297b248fdf49, type: 2}
+  - {fileID: 11400000, guid: 1ca2ebe3bebbdaa4eb2cd9161a79ce8c, type: 2}
+  - {fileID: 11400000, guid: 655c485355914b542bf1f24f79640473, type: 2}
+  - {fileID: 11400000, guid: 27ae9646abd6e5f408b2053fecdbd35d, type: 2}
+  - {fileID: 11400000, guid: 8dd03f22d21d27e4893c19fa31d997ca, type: 2}
+  - {fileID: 11400000, guid: f0915e9f1e4a37b4db188bdfa6d7c63f, type: 2}
+  - {fileID: 11400000, guid: a5413effa67128f4cb51a61e0aedb7c4, type: 2}
+  - {fileID: 11400000, guid: fe71a70214244ae43b48d0f69ed8ecc8, type: 2}
+  - {fileID: 11400000, guid: f90ecc56cae686548bb135462c47ac7e, type: 2}
+  - {fileID: 11400000, guid: 6766fdb608317684db72fb679e3f9fcf, type: 2}
+  _battleHudPrefab: {fileID: 5331242115498859807, guid: 6dae6011ab70d594089c1684b4296ac5,
+    type: 3}
+  _resultPanelPrefab: {fileID: 5928356053667396146, guid: 983243aec32898947aa539058fe3b4b2,
+    type: 3}
+  _battleHintPrefab: {fileID: 2674151739496346680, guid: 2aecf38e753a3a444930094e59a92927,
+    type: 3}

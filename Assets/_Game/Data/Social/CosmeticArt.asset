@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f01a7aed8a6b04b45adf85b0bb57c4e6, type: 3}
+  m_Name: CosmeticArt
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.UI.Social.CosmeticArtLibrary
+  _frames:
+  - Id: f_gold
+    Sprite: {fileID: 21300000, guid: 66fb537d949f19140b60044a842bc6a5, type: 3}
+  - Id: f_basic
+    Sprite: {fileID: 21300000, guid: 578731863dfd12f4fa7d4e0634319dde, type: 3}
+  - Id: f_holo
+    Sprite: {fileID: 21300000, guid: 98bf4e72a191e724abfd18c6d8ac6648, type: 3}
+  - Id: f_hazard
+    Sprite: {fileID: 21300000, guid: 2e408845c1f5f4343981c6e05b77fb57, type: 3}
+  - Id: f_inferno
+    Sprite: {fileID: 21300000, guid: a0cad1d28b4e6f04a86923fb7b3b07d1, type: 3}
+  - Id: f_frost
+    Sprite: {fileID: 21300000, guid: 71b69b9e93aeeca46bbb93d718312943, type: 3}
+  - Id: f_toxic
+    Sprite: {fileID: 21300000, guid: d2bafca8c380a7d45b4b11309b011ba8, type: 3}
+  - Id: f_desert
+    Sprite: {fileID: 21300000, guid: a7aa59dbf51734047b34197b48061df5, type: 3}
+  - Id: f_jungle
+    Sprite: {fileID: 21300000, guid: 10361a3051210084da672f4f10a67324, type: 3}
+  - Id: f_bronze
+    Sprite: {fileID: 21300000, guid: 5526a51700ea55c4a827777874ed13bf, type: 3}
+  - Id: f_phantom
+    Sprite: {fileID: 21300000, guid: 65b444e5163b9e4408123345f63e96de, type: 3}
+  - Id: f_dragon
+    Sprite: {fileID: 21300000, guid: 4e8c468e27595a94bbf7893ae901e620, type: 3}
+  - Id: f_nebula
+    Sprite: {fileID: 21300000, guid: e68b57681ebb4c144a7b0c678c3449c2, type: 3}
+  - Id: f_champion
+    Sprite: {fileID: 21300000, guid: 5bc9489c343596442bea8d3035760c86, type: 3}
+  - Id: f_shadow
+    Sprite: {fileID: 21300000, guid: b678abda3a313bd47a4c9591ce0bab31, type: 3}
+  - Id: f_silver
+    Sprite: {fileID: 21300000, guid: e08b69f4661a6f644bf8805d9ca6d9c0, type: 3}
+  - Id: f_giver
+    Sprite: {fileID: 21300000, guid: a51a98acc2b681845913367ad2fb43d6, type: 3}
+  - Id: f_alliance
+    Sprite: {fileID: 21300000, guid: a849e660048b13445b42bd538253e22d, type: 3}
+  - Id: f_genesis
+    Sprite: {fileID: 21300000, guid: 480f50415f2991a4eb18d004eead9661, type: 3}
+  - Id: f_celestial
+    Sprite: {fileID: 21300000, guid: 1d62283ca100af84e83d65f868d8b01b, type: 3}
+  _avatars:
+  - Id: a_001
+    Sprite: {fileID: 21300000, guid: 1e79e2fc1de83c1438e693983836f254, type: 3}
+  - Id: a_002
+    Sprite: {fileID: 21300000, guid: 5af2e94b4e08ee94a87e9b7f7908ae4a, type: 3}
+  - Id: a_003
+    Sprite: {fileID: 21300000, guid: 1bf9c92d3177a2e438ebcd5db8af840d, type: 3}
+  - Id: a_004
+    Sprite: {fileID: 21300000, guid: 60fe2d249d1b55d49bedc07a68320e75, type: 3}
+  - Id: a_005
+    Sprite: {fileID: 21300000, guid: 101ea3caf66dc9f4e89edbff05187c0a, type: 3}
+  - Id: a_006
+    Sprite: {fileID: 21300000, guid: a9674836e58e7b84095cdc7e2334f531, type: 3}
+  - Id: a_007
+    Sprite: {fileID: 21300000, guid: b6c1dccc915b25c41acfa192809bda5c, type: 3}
+  - Id: a_008
+    Sprite: {fileID: 21300000, guid: 5161f97ac1f727147babaeeafd14154d, type: 3}
+  - Id: a_009
+    Sprite: {fileID: 21300000, guid: 70cf07ccbaddeea418b0baa3371ce2bb, type: 3}
+  - Id: a_010
+    Sprite: {fileID: 21300000, guid: 31a3e16a15a030643b46e7536eebc49f, type: 3}
+  - Id: a_011
+    Sprite: {fileID: 21300000, guid: 03c1c726e4e32814ebcf3382c8017559, type: 3}
+  - Id: a_012
+    Sprite: {fileID: 21300000, guid: 5c18e004a993a1441b5910018637e763, type: 3}
+  - Id: a_013
+    Sprite: {fileID: 21300000, guid: 79734eedd77daf14c9ac489052cd3799, type: 3}
+  - Id: a_014
+    Sprite: {fileID: 21300000, guid: 9d1f7dbc01546c840a6d2bd752f9679c, type: 3}
+  - Id: a_015
+    Sprite: {fileID: 21300000, guid: 439ba0cbb469cff43b722702401eae81, type: 3}
+  - Id: a_016
+    Sprite: {fileID: 21300000, guid: f950b7ae785b1b94b85f867f7b2c8edf, type: 3}
+  - Id: a_017
+    Sprite: {fileID: 21300000, guid: ec9a960c4f982a345981c21b659c07c4, type: 3}
+  - Id: a_018
+    Sprite: {fileID: 21300000, guid: 91d37f6e2c018dd4aa4b2c241b954c00, type: 3}
+  - Id: a_019
+    Sprite: {fileID: 21300000, guid: d7ef7115aaefab74fa0bb9f80d0894da, type: 3}
+  - Id: a_020
+    Sprite: {fileID: 21300000, guid: 0f17c4c65c74ba541af58b0cad941e00, type: 3}
+  _frameGeometry: 3
+  _emblems:
+  - Id: a_first_victory
+    Sprite: {fileID: 21300000, guid: d532a351b46abf94cafac0a9b4dbdca6, type: 3}
+  - Id: zombie_exterminator
+    Sprite: {fileID: 21300000, guid: ac45ceef79366e94a9114e4a4f81138d, type: 3}
+  - Id: master_builder
+    Sprite: {fileID: 21300000, guid: 265076005a6c4b845aa96f5362cf3d8c, type: 3}
+  - Id: perfect_commander
+    Sprite: {fileID: 21300000, guid: 77c328d7c6474284da0f9b84a4880aab, type: 3}
+  - Id: boss_destroyer
+    Sprite: {fileID: 21300000, guid: c57d2d2e9ea08e14ba04764ac1f8b80c, type: 3}
+  - Id: galactic_collector
+    Sprite: {fileID: 21300000, guid: 6cddc660a93a2764880f895a29f39598, type: 3}
+  - Id: ufo_engineer
+    Sprite: {fileID: 21300000, guid: ee3de80e54d9fc042a3999e89df54dca, type: 3}
+  - Id: alien_scientist
+    Sprite: {fileID: 21300000, guid: 82240c247b6d2c84e923ed95d25b7d16, type: 3}
+  - Id: base_commander
+    Sprite: {fileID: 21300000, guid: d7b4a5138227b3e44aa24fafba531b3b, type: 3}
+  - Id: a_atlantis_conqueror
+    Sprite: {fileID: 21300000, guid: 97d06541009721b448b1d70642fe17e2, type: 3}
+  - Id: earth_defender
+    Sprite: {fileID: 21300000, guid: d1d0965c2f7b5ad4f901406990834313, type: 3}
+  - Id: elite_commander
+    Sprite: {fileID: 21300000, guid: d6b0cf5ffd29b2248ad0adc443526c6e, type: 3}
+  - Id: galactic_warrior
+    Sprite: {fileID: 21300000, guid: db1a040f0f223ec4f899f57d00cf861a, type: 3}
+  - Id: social_commander
+    Sprite: {fileID: 21300000, guid: 734ada2c8a762d341998dd0f23c502fe, type: 3}
+  - Id: generous_commander
+    Sprite: {fileID: 21300000, guid: bfc851556e2b13648b2ef191f7537260, type: 3}
+  _titlePlate: {fileID: 21300000, guid: bae936c94be76c246889815c21e1b6d3, type: 3}
+  _giftChest: {fileID: 21300000, guid: da64c2c23194af848bc9ad40728f645f, type: 3}
+  _bolt: {fileID: 21300000, guid: 1821161d7d79b7644b367db78b48e084, type: 3}
+  _lock: {fileID: 21300000, guid: e0bb7ded6caec6149a00d1a34a534ec1, type: 3}
+  _pin: {fileID: 21300000, guid: 582702d92c22d6d4bab875d8bc6b4c08, type: 3}
+  _fallbackEmblem: {fileID: 21300000, guid: e9576110e6c8b54498c5231dac9cdebc, type: 3}

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad68d3ca8d01f054bbfd923ca0f65da8, type: 3}
+  m_Name: Mode_tower_challenge_b
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.LiveOps.GameModeDefinition
+  _modeId: tower_challenge_b
+  _kind: 6
+  _configurationVersion: 1
+  _titleKey: mode.tower_challenge_b.title
+  _title: 'TOWER CHALLENGE: CONTROL'
+  _descriptionKey: mode.tower_challenge_b.desc
+  _description: Slow them, shock them, stop them.
+  _ruleKeys:
+  - mode.tower_challenge_b.rule0
+  - mode.tower_challenge_b.rule1
+  _rules:
+  - Control towers only (plus the Blaster).
+  - At most 7 towers.
+  _mapLevelId: level_02
+  _waveSource: 1
+  _waves:
+    Pool:
+    - Enemy: {fileID: 11400000, guid: 3be98f892cf71594d976d5cba914508e, type: 2}
+      Weight: 3
+      UnlockWave: 1
+    - Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Weight: 2.3333333
+      UnlockWave: 3
+    - Enemy: {fileID: 11400000, guid: aff01f1bf4fef2940ad14e6a4dbf6391, type: 2}
+      Weight: 1.6666666
+      UnlockWave: 5
+    - Enemy: {fileID: 11400000, guid: 43cdf1b094682e5498489602d5005976, type: 2}
+      Weight: 1
+      UnlockWave: 7
+    BaseCount: 8
+    CountGrowthPerWave: 1.2
+    MaxCountPerWave: 26
+    SpawnInterval: 1.1
+    MinSpawnInterval: 0.5
+    IntervalDecayPerWave: 0.025
+    PreparationSeconds: 4
+    Elites:
+    - {fileID: 11400000, guid: aff01f1bf4fef2940ad14e6a4dbf6391, type: 2}
+    - {fileID: 11400000, guid: 43cdf1b094682e5498489602d5005976, type: 2}
+    EliteStartWave: 4
+    EliteEvery: 3
+    MaxElitesPerWave: 4
+    MilestoneBosses:
+    - {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+    - {fileID: 11400000, guid: 3be98f892cf71594d976d5cba914508e, type: 2}
+    - {fileID: 11400000, guid: 43cdf1b094682e5498489602d5005976, type: 2}
+    - {fileID: 11400000, guid: aff01f1bf4fef2940ad14e6a4dbf6391, type: 2}
+    MilestoneEvery: 6
+    MaxWaves: 12
+    HealthStepPerWave: 0.12
+    MaxHealthMultiplier: 6
+  _bossHunt: {fileID: 0}
+  _victory: 0
+  _targetWaves: 12
+  _timeLimitSeconds: 0
+  _startingResource: -1
+  _healthMultiplier: 1
+  _speedMultiplier: 1
+  _damageMultiplier: 1
+  _allowedTowerIds:
+  - tower_blaster
+  - tower_cryo
+  - tower_frost
+  - tower_arc_tesla
+  - tower_storm_coil
+  _maxTowers: 7
+  _maxTowerLevel: 0
+  _objectives: []
+  _difficulties:
+  - Difficulty: 0
+    HealthMultiplier: 1
+    SpeedMultiplier: 1
+    DamageMultiplier: 1
+    RecommendedPower: 0
+  _defaultEnergyCost: 5
+  _defaultAttemptsPerDay: 3
+  _minPlayerLevel: 1
+  _requiredLevelId: level_03
+  _leaderboardId: 
+  _cardArt: {fileID: 21300000, guid: 2db5515b8e5c8f24abbe330772250423, type: 3}
+  _icon: {fileID: 21300000, guid: 74f6d49c0e28e054584c98d57eb5073d, type: 3}
+  _accent: {r: 0.35, g: 0.9, b: 0.95, a: 1}

@@ -1,23 +1,24 @@
-using System.Collections.Generic;
 using AlienDefense.UI;
 using TMPro;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace AlienDefense.EditorTools
 {
-    /// <summary>Lays out the victory screen's Damage Statistics popup like the reference (user, 2026-10-11): on the
-    /// damagestatistispanel sprite, a fire badge + "All Damage: 2.4K" in the top box, and in the big box one row per
-    /// damage source - round icon, damage-type badge + name, five stars, a rounded dark bar with a yellow fill and the
-    /// percent on it, the damage value on the right, a thin divider between rows. Everything is anchored to the
-    /// sprite's own boxes (fractions of the panel), so it lines up whatever size the panel is. Rows keep the same
-    /// VictoryPanelView.StatRow fields, so the runtime fills them as before. Safe to run again.</summary>
+    /// <summary>Builds the level's one shared Damage Statistics popup (DamageStatisticsPopupView) like the reference:
+    /// on the damagestatistispanel sprite (green "Damage Statistics" banner + X baked in), a fire badge + "All Damage:
+    /// 2.4K" in the top box, and in the big box one scrolling row per damage source - icon, damage-type badge + name,
+    /// five stars, a rounded dark bar with a yellow fill and the percent on it, the damage value on the right, a thin
+    /// divider between rows. Everything is anchored to the sprite's own boxes (fractions of the panel), so it lines up
+    /// whatever size the panel is. The pause, victory and defeat panels all open this one instance.
+    /// Called by BattleUiBuilder; safe to run again (the old popup is replaced).</summary>
     public static class DamageStatisticsPopupBuilder
     {
         private const string StatsDir = "Assets/_Game/Art/Sprite/Play/WinPanel/Reward/Stats";
+        private const string PanelSprite = "Assets/_Game/Art/Sprite/Play/WinPanel/damagestatistispanel.png";
+        private const string CloseSprite = "Assets/_Game/Art/Sprite/Play/PausePanel/closebtn.png";
+        private const string UfoIconPath = "Assets/_Game/Art/Sprite/Play/WinPanel/Reward/Stats/TowerCards/TowerCard_UFO.png"; // TowerStatsIconBaker
         private const string FireIcon = "Assets/_Game/Art/Sprite/Play/HUD/icon_damage_fire.png";
         private const string LightningIcon = "Assets/_Game/Art/Sprite/MainMenu/Avatar/lightningicon.png";
         private const string FontPath = "Assets/_Game/Font/Fredoka-Bold SDF.asset";
@@ -26,12 +27,9 @@ namespace AlienDefense.EditorTools
         private const int StarCount = 5;
         private const float RowHeight = 150f;
 
-        private static readonly string[] Scenes =
-        {
-            "Assets/_Game/Scenes/Levels/Level_01.unity",
-            "Assets/_Game/Scenes/Levels/Level_02.unity",
-            "Assets/_Game/Scenes/Levels/Level_03.unity",
-        };
+        // damagestatistispanel.png is 1024 x 1536; the baked X sits at about (0.92, 0.08) from the top-left.
+        private const float PanelWidth = 860f;
+        private const float PanelHeight = 1290f;
 
         private static readonly Color TrackColor = new Color(0.05f, 0.09f, 0.2f, 1f);
         private static readonly Color FillColor = new Color(1f, 0.8f, 0.16f, 1f);
@@ -41,38 +39,59 @@ namespace AlienDefense.EditorTools
         private static Material _fontMaterial;
         private static Sprite _rounded;
 
-        [MenuItem("Tools/Tower Defense/UI/Rebuild Damage Statistics Popup (Levels 1-3)")]
-        public static void RebuildFromMenu()
+        /// <summary>Replaces any popup under <paramref name="safeArea"/> with a fresh one and returns it (inactive).</summary>
+        public static DamageStatisticsPopupView BuildShared(Transform safeArea)
         {
-            Debug.Log(RebuildAll());
-        }
-
-        public static string RebuildAll()
-        {
-            if (EditorApplication.isPlaying)
-            {
-                return "[DamageStatisticsPopupBuilder] Stop Play mode first.";
-            }
-
             AssignTowerTypeIcons();
-            var report = new List<string>();
-            foreach (string path in Scenes)
-            {
-                Scene scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
-                var view = Object.FindFirstObjectByType<VictoryPanelView>(FindObjectsInactive.Include);
-                if (view == null)
-                {
-                    report.Add(scene.name + ": no VictoryPanelView");
-                    continue;
-                }
+            _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+            _fontMaterial = AssetDatabase.LoadAssetAtPath<Material>(FontMaterialPath);
+            _rounded = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
 
-                report.Add(scene.name + ": " + Rebuild(view));
-                EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
+            Transform old = safeArea.Find("DamageStatisticsPopup");
+            if (old != null)
+            {
+                Object.DestroyImmediate(old.gameObject);
             }
 
-            AssetDatabase.SaveAssets();
-            return "[DamageStatisticsPopupBuilder] Done.\n" + string.Join("\n", report);
+            var root = new GameObject("DamageStatisticsPopup", typeof(RectTransform), typeof(CanvasGroup));
+            root.transform.SetParent(safeArea, false);
+            Stretch((RectTransform)root.transform, 0f);
+            var view = root.AddComponent<DamageStatisticsPopupView>();
+            var so = new SerializedObject(view);
+
+            // dimmed backdrop: blocks the panel underneath, a tap on it closes the popup
+            Image shade = NewImage(root.transform, "Shade", null);
+            shade.color = new Color(0f, 0f, 0f, 0.6f);
+            shade.raycastTarget = true;
+            Stretch(shade.rectTransform, 0f);
+            var shadeButton = shade.gameObject.AddComponent<Button>();
+            shadeButton.transition = Selectable.Transition.None;
+
+            Image panel = NewImage(root.transform, "Panel", AssetDatabase.LoadAssetAtPath<Sprite>(PanelSprite));
+            panel.raycastTarget = true; // taps on the panel do not reach the shade
+            Place(panel.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 30f),
+                new Vector2(PanelWidth, PanelHeight));
+
+            // the sprite's own X, made pressable (same art laid over it, so the press scale shows)
+            Image close = NewImage(panel.transform, "CloseButton", AssetDatabase.LoadAssetAtPath<Sprite>(CloseSprite));
+            close.raycastTarget = true;
+            Place(close.rectTransform, new Vector2(0.92f, 0.918f), new Vector2(0.92f, 0.918f), new Vector2(0.5f, 0.5f), Vector2.zero,
+                new Vector2(128f, 128f));
+            var closeButton = close.gameObject.AddComponent<Button>();
+            closeButton.targetGraphic = close;
+            close.gameObject.AddComponent<UiPressScale>();
+
+            so.FindProperty("_group").objectReferenceValue = root.GetComponent<CanvasGroup>();
+            so.FindProperty("_panel").objectReferenceValue = panel.rectTransform;
+            so.FindProperty("_closeButton").objectReferenceValue = closeButton;
+            so.FindProperty("_shadeButton").objectReferenceValue = shadeButton;
+            so.FindProperty("_fallbackIcon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(UfoIconPath);
+            BuildContent(panel.rectTransform, so);
+
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(view);
+            root.SetActive(false);
+            return view;
         }
 
         /// <summary>Mortar burns (fire badge), Blaster is an energy weapon (lightning). No badge art exists for
@@ -97,28 +116,8 @@ namespace AlienDefense.EditorTools
             EditorUtility.SetDirty(tower);
         }
 
-        public static string Rebuild(VictoryPanelView view)
+        private static void BuildContent(RectTransform panel, SerializedObject so)
         {
-            _font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
-            _fontMaterial = AssetDatabase.LoadAssetAtPath<Material>(FontMaterialPath);
-            _rounded = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
-
-            var so = new SerializedObject(view);
-            var panel = so.FindProperty("_statsPopupPanel").objectReferenceValue as RectTransform;
-            if (panel == null)
-            {
-                return "no stats popup panel";
-            }
-
-            foreach (string old in new[] { "TotalHolder", "StatScroll", "StatList" })
-            {
-                Transform t = panel.Find(old);
-                if (t != null)
-                {
-                    Object.DestroyImmediate(t.gameObject);
-                }
-            }
-
             // ---- "All Damage" in the sprite's top box.
             RectTransform totalBox = Box(panel, "TotalHolder", new Vector2(0.116f, 0.768f), new Vector2(0.884f, 0.852f));
             var totalRow = new GameObject("TotalRow", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
@@ -138,7 +137,7 @@ namespace AlienDefense.EditorTools
             var fireLayout = fire.gameObject.AddComponent<LayoutElement>();
             fireLayout.preferredWidth = fireLayout.preferredHeight = 72f;
             TMP_Text total = NewText(totalRow.transform, "TotalText", "All Damage: 0", 42f, TextAlignmentOptions.MidlineLeft);
-            so.FindProperty("_statsTotalText").objectReferenceValue = total;
+            so.FindProperty("_totalText").objectReferenceValue = total;
 
             // ---- Rows in the sprite's big box.
             RectTransform listBox = Box(panel, "StatList", new Vector2(0.116f, 0.115f), new Vector2(0.884f, 0.755f));
@@ -179,16 +178,17 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_noStarSprite").objectReferenceValue = noStar;
             so.FindProperty("_untieredTypeIcon").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(DamageTypeIconPainter.FistPath);
 
-            SerializedProperty rows = so.FindProperty("_statRows");
+            SerializedProperty rows = so.FindProperty("_rows");
             rows.arraySize = RowCount;
             for (int i = 0; i < RowCount; i++)
             {
                 BuildRow(content.transform, i, rows.GetArrayElementAtIndex(i), noStar);
             }
 
-            so.ApplyModifiedPropertiesWithoutUndo();
-            EditorUtility.SetDirty(view);
-            return "rows " + RowCount + " rebuilt (" + StarCount + " stars, rounded bars)";
+            so.FindProperty("_scroll").objectReferenceValue = scroll;
+            TMP_Text empty = NewText(listBox, "NoStatisticsLabel", "No statistics yet", 40f, TextAlignmentOptions.Center);
+            Stretch(empty.rectTransform, 0f);
+            so.FindProperty("_emptyLabel").objectReferenceValue = empty.gameObject;
         }
 
         private static void BuildRow(Transform content, int index, SerializedProperty row, Sprite noStar)
@@ -324,7 +324,7 @@ namespace AlienDefense.EditorTools
             text.fontStyle = FontStyles.Bold;
             text.color = Color.white;
             text.alignment = alignment;
-            text.enableWordWrapping = false;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;
             return text;
         }

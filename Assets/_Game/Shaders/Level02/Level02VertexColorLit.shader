@@ -2,6 +2,8 @@
 // colour per face in their vertex colours, so a whole building - or a whole cliff chunk - is one draw with one shared
 // material. Main light (with its shadows) + ambient SH + fog, a ShadowCaster and a DepthOnly pass. SRP-Batcher
 // compatible, mobile-friendly: no textures at all.
+// Optional wind sway (farm crops): vertices whose colour alpha is below 1 bend sideways by (1 - alpha) * _WindStrength.
+// Every older mesh has alpha 1 and the default _WindStrength is 0, so nothing else moves.
 Shader "AlienDefense/Level02/VertexColorLit"
 {
     Properties
@@ -9,6 +11,9 @@ Shader "AlienDefense/Level02/VertexColorLit"
         _BaseColor ("Tint", Color) = (1, 1, 1, 1)
         _AmbientBoost ("Ambient Boost", Range(0, 2)) = 1.0
         _ShadowStrength ("Received Shadow Strength", Range(0, 1)) = 0.6
+        _WindStrength ("Wind Strength (m)", Range(0, 1)) = 0
+        _WindSpeed ("Wind Speed", Range(0, 6)) = 1.6
+        _WindFrequency ("Wind Spatial Frequency", Range(0, 2)) = 0.6
     }
 
     SubShader
@@ -22,7 +27,19 @@ Shader "AlienDefense/Level02/VertexColorLit"
             half4 _BaseColor;
             half _AmbientBoost;
             half _ShadowStrength;
+            half _WindStrength;
+            half _WindSpeed;
+            half _WindFrequency;
         CBUFFER_END
+
+        // Sideways sway in world space; sway = 1 - vertex alpha (0 for every rigid mesh).
+        float3 ApplyWind(float3 positionWS, half sway)
+        {
+            float phase = _Time.y * _WindSpeed + dot(positionWS.xz, float2(0.37, 0.23)) * _WindFrequency * 6.0;
+            float wave = sin(phase) + 0.45 * sin(phase * 2.3 + 1.7);
+            positionWS.xz += float2(0.8, 0.45) * (wave * _WindStrength * sway);
+            return positionWS;
+        }
         ENDHLSL
 
         Pass
@@ -63,9 +80,10 @@ Shader "AlienDefense/Level02/VertexColorLit"
                 Varyings output;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
-                VertexPositionInputs positions = GetVertexPositionInputs(input.positionOS.xyz);
-                output.positionCS = positions.positionCS;
-                output.positionWS = positions.positionWS;
+                float3 positionWS = ApplyWind(TransformObjectToWorld(input.positionOS.xyz), 1.0h - input.color.a);
+                float4 positionCS = TransformWorldToHClip(positionWS);
+                output.positionCS = positionCS;
+                output.positionWS = positionWS;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 // Vertex colours are authored as sRGB; Unity does not convert them, so do it here in Linear projects.
                 half4 vertexColor = input.color;
@@ -73,7 +91,7 @@ Shader "AlienDefense/Level02/VertexColorLit"
                 vertexColor.rgb = SRGBToLinear(vertexColor.rgb);
             #endif
                 output.color = vertexColor * _BaseColor;
-                output.fogFactor = ComputeFogFactor(positions.positionCS.z);
+                output.fogFactor = ComputeFogFactor(positionCS.z);
                 return output;
             }
 
@@ -159,13 +177,14 @@ Shader "AlienDefense/Level02/VertexColorLit"
             struct DepthAttributes
             {
                 float4 positionOS : POSITION;
+                half4 color : COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             float4 DepthVert(DepthAttributes input) : SV_POSITION
             {
                 UNITY_SETUP_INSTANCE_ID(input);
-                return TransformObjectToHClip(input.positionOS.xyz);
+                return TransformWorldToHClip(ApplyWind(TransformObjectToWorld(input.positionOS.xyz), 1.0h - input.color.a));
             }
 
             half DepthFrag() : SV_Target

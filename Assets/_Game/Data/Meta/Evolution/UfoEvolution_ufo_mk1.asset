@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a483885e10273fc45aa553b6b0cd055a, type: 3}
+  m_Name: UfoEvolution_ufo_mk1
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Evolution.UfoEvolutionData
+  _id: ufo_mk1
+  _displayName: MK-I Saucer
+  _description: The starting UFO. Evolve it to unlock permanent bonuses.
+  _previewSprite: {fileID: 21300000, guid: e4b2c907c94e0b24daccdd6f403a4775, type: 3}
+  _branch: 0
+  _tier: 1
+  _previous: {fileID: 0}
+  _requiredPlayerLevel: 1
+  _costs: []
+  _coinCost: 0
+  _modifiers: []
+  _modelPrefab: {fileID: 0}
+  _accentPrefab: {fileID: 0}
+  _visualScale: 1
+  _beamVfx: {fileID: 0}
+  _skillName: 
+  _skillDescription: 

@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_006_InfernoPhoenix
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_006
+  _displayName: Inferno Phoenix
+  _description: Fire saucer with molten seams, a thermal reactor core and five swept
+    phoenix fins.
+  _rarity: 2
+  _sortOrder: 5
+  _icon: {fileID: 21300000, guid: 6c2dadbb28d5dae48b6d2779eda44e7c, type: 3}
+  _hullPrefab: {fileID: 3748391149248151106, guid: de94b7f3b9a1f784486071a3340a2eb4,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 708e17f20cfe18c4395983d4e4cd14c9, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 1, g: 0.45, b: 0.1, a: 1}
+  _cardItem: {fileID: 11400000, guid: f1cb3e5b57dfde04fadaa40cff0a9aa5, type: 2}
+  _cardArt: {fileID: 21300000, guid: defbb77ce88d4a7479ae211eca4df9dc, type: 3}
+  _abilities:
+  - Id: ab_006_ember_missile
+    DisplayName: Ember Missile
+    Description: Missile skill shots set targets on fire.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: d2a626831a9c7004d99a1ba9eb438d9c, type: 3}
+    GameplaySystem: Missile skill / Burn status
+    Trigger: Missile hit
+    Effect: Apply Burn
+    ProposedValue: 2 s
+    Cooldown: '-'
+    Stacking: Burn refreshes
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_006_thermal_surge
+    DisplayName: Thermal Surge
+    Description: Upgrading a Fire tower boosts all Fire towers for a moment.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: a615a4779a48c2347adaca6197732683, type: 3}
+    GameplaySystem: Tower upgrade / Fire element
+    Trigger: Fire tower upgraded
+    Effect: Fire tower damage up
+    ProposedValue: +15% for 6 s
+    Cooldown: 10 s
+    Stacking: Refreshes
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_006_phoenix_ascension
+    DisplayName: Phoenix Ascension
+    Description: When the base is nearly destroyed, missiles fire twice as fast.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 39886390f9a5f3e4bbbe0e4ac9a14f17, type: 3}
+    GameplaySystem: Missile skill / base health
+    Trigger: Base health < 15% (once)
+    Effect: Missile fire rate x2
+    ProposedValue: 10 s
+    Cooldown: Once per battle
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.2, g: 0.45, b: 0.08, a: 1}
+    Core: {r: 1.35, g: 0.95, b: 0.4, a: 1}
+    Flow: {r: 1.25, g: 0.7, b: 0.2, a: 1}
+    FlowSpeed: 1.9
+    FlowDensity: 18
+    PulseSpeed: 1
+    PulseAmount: 0.12
+    GroundGlow: {r: 1, g: 0.37499997, b: 0.06666666, a: 0.2}
+    TopGlow: {r: 1.28, g: 0.96, b: 0.52, a: 0.9}
+    Sparks: {r: 1, g: 0.6, b: 0.15, a: 1}
+    Streaks: {r: 1, g: 0.74, b: 0.4475, a: 1}
+    Ring: {r: 1, g: 0.62, b: 0.12, a: 0.9}
+    Ripple: {r: 1, g: 0.85, b: 0.4, a: 0.85}
+    RippleSpeed: 1.3
+    Rim: {fileID: 2100000, guid: 50e52c97fe5ec644b90843cee3aea735, type: 2}
+    RimSpin: -20
+    Aura: {fileID: 2100000, guid: 5da961e5d17933041b55eef34d13ad5e, type: 2}
+    AuraPulse: 0.35
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 8799013289640257740, guid: 5e8c63efb42e9ee4598e816622bfda27,
+      type: 3}
+    ThemeFx: {fileID: 3029618803318158053, guid: 1a742286ca8ffa64b900f5c78b2517b6,
+      type: 3}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 3ccb7d487c7c5e64193ee404c907e9e0, type: 3}
+    Handle: {fileID: 21300000, guid: 252e91377e1e39f47b94c29051434639, type: 3}
+    Emblem: {fileID: 21300000, guid: 6c2dadbb28d5dae48b6d2779eda44e7c, type: 3}
+    Accent: {r: 1, g: 0.62, b: 0.12, a: 1}
+    Secondary: {r: 1, g: 0.85, b: 0.4, a: 1}
+    Ring: {fileID: 21300000, guid: f281def36af8bf24e83f7b0f0617648b, type: 3}
+    RingSpin: -46
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.35
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Fire abilities
+  _acquisition: 3
+  _proposedAmount: 60
+  _acquisitionApproved: 0

@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "minAppVersion": "0.0.0",
+  "flags": {
+    "events": true,
+    "survival": true,
+    "zombieInvasion": true,
+    "bossHunt": true,
+    "dailyChallenge": true,
+    "goldRush": true,
+    "towerChallenge": true,
+    "cosmicTreasure": true,
+    "weekend": true,
+    "eventMissions": true,
+    "onboarding": true,
+    "analytics": false,
+    "rankRewards": false
+  },
+  "announcements": [
+    {
+      "id": "phase4_dev_welcome",
+      "title": "EVENT CENTER (DEV)",
+      "body": "Development build: events, boss hunts and daily challenges are being tested. Rewards may be rebalanced.",
+      "startsAt": 0,
+      "endsAt": 0,
+      "priority": 1
+    }
+  ],
+  "maintenance": { "active": false, "title": "", "body": "", "endsAt": 0 },
+  "unlocks": { "events": 2, "friends": 1, "missions": 1, "bossHunt": 3 }
+}

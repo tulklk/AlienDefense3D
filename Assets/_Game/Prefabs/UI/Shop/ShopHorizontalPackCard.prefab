@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -60, y: -40}
-  m_SizeDelta: {x: 260, y: 210}
+  m_AnchoredPosition: {x: -30, y: -4}
+  m_SizeDelta: {x: 300, y: 250}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &4186438261404082452
 CanvasRenderer:
@@ -1486,9 +1486,9 @@ RectTransform:
   - {fileID: 711257969868972021}
   - {fileID: 2856763965217344979}
   - {fileID: 1604327393558663020}
+  - {fileID: 5486671427588736938}
   - {fileID: 4052022698311076250}
   - {fileID: 8663487716205673965}
-  - {fileID: 5486671427588736938}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1556,6 +1556,10 @@ MonoBehaviour:
   _statusText: {fileID: 0}
   _lockOverlay: {fileID: 0}
   _lockText: {fileID: 0}
+  _dailyRoot: {fileID: 0}
+  _dailyRow: {fileID: 0}
+  _claimButton: {fileID: 0}
+  _claimLabel: {fileID: 0}
 --- !u!1001 &4056229610028443916
 PrefabInstance:
   m_ObjectHideFlags: 0

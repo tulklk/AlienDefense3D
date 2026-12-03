@@ -19,7 +19,7 @@ namespace AlienDefense.UI.Defense
         [SerializeField] private TMP_Text _critTooltipText;
         [SerializeField] private Button _critTooltipDismiss;
         [SerializeField] private Transform _towerGrid;
-        [SerializeField] private TowerCollectionCardView _towerCardTemplate;
+        [SerializeField] private TowerCardView _towerCardTemplate;
         [SerializeField] private Transform _upgradeCardGrid;
         [SerializeField] private UpgradeCardView _upgradeCardTemplate;
         [SerializeField] private GameObject _noCardsLabel;
@@ -33,7 +33,7 @@ namespace AlienDefense.UI.Defense
         public TMP_Text CritTooltipText => _critTooltipText;
         public Button CritTooltipDismiss => _critTooltipDismiss;
         public Transform TowerGrid => _towerGrid;
-        public TowerCollectionCardView TowerCardTemplate => _towerCardTemplate;
+        public TowerCardView TowerCardTemplate => _towerCardTemplate;
         public Transform UpgradeCardGrid => _upgradeCardGrid;
         public UpgradeCardView UpgradeCardTemplate => _upgradeCardTemplate;
         public GameObject NoCardsLabel => _noCardsLabel;

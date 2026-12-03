@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_012_SolarBlossom
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_012
+  _displayName: Solar Blossom
+  _description: 'Solar flower saucer: two rings of mechanical petals breathing around
+    a radiant sun core.'
+  _rarity: 4
+  _sortOrder: 11
+  _icon: {fileID: 21300000, guid: 121c881ca966e644eaab3ef700c84aa0, type: 3}
+  _hullPrefab: {fileID: 6318338414110242942, guid: f97d2dd97c99d114fb964be2ee46e12a,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 0570ea42d629b3143a0c6c078405b812, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 1, g: 0.75, b: 0.3, a: 1}
+  _cardItem: {fileID: 11400000, guid: 513a47dbb4de00740b54b57377ea9880, type: 2}
+  _cardArt: {fileID: 21300000, guid: f14cda53890d72646ae71570cfb38af0, type: 3}
+  _abilities:
+  - Id: ab_012_solar_harvest
+    DisplayName: Solar Harvest
+    Description: The saucer carries a little more energy.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 1ee6a37f22e1cb0459c296489be57ce8, type: 3}
+    GameplaySystem: Capacity skill
+    Trigger: Passive
+    Effect: Energy capacity up
+    ProposedValue: +1
+    Cooldown: '-'
+    Stacking: Adds to the Capacity skill
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_012_radiant_core
+    DisplayName: Radiant Core
+    Description: Levelling up in battle refunds some energy.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: b7caa8a645ae99e4681bbac291a6ca53, type: 3}
+    GameplaySystem: In-battle XP levels / energy
+    Trigger: UFO level up
+    Effect: Gain energy
+    ProposedValue: +2
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_012_supernova_bloom
+    DisplayName: Supernova Bloom
+    Description: A full energy hold slowly repairs the base.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 6a627dc5550d371458ecf6ae8f82ea59, type: 3}
+    GameplaySystem: Energy capacity / base health
+    Trigger: Energy full for 5 s
+    Effect: Heal the base
+    ProposedValue: 1% max HP
+    Cooldown: 30 s
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: Base healing (no heal API today)
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.25, g: 0.75, b: 0.3, a: 1}
+    Core: {r: 1.3, g: 1.12, b: 0.82, a: 1}
+    Flow: {r: 1.25, g: 0.55, b: 0.78, a: 1}
+    FlowSpeed: 1.3
+    FlowDensity: 14
+    PulseSpeed: 1
+    PulseAmount: 0.12
+    GroundGlow: {r: 1, g: 0.6, b: 0.24000001, a: 0.2}
+    TopGlow: {r: 1.24, g: 1.096, b: 0.856, a: 0.9}
+    Sparks: {r: 1, g: 0.78, b: 0.45, a: 1}
+    Streaks: {r: 1, g: 0.857, b: 0.6425, a: 1}
+    Ring: {r: 1, g: 0.58, b: 0.68, a: 0.9}
+    Ripple: {r: 1, g: 0.86, b: 0.45, a: 0.85}
+    RippleSpeed: 1.6
+    Rim: {fileID: 2100000, guid: 3c1ff0a699bfd764d984994eabe185f5, type: 2}
+    RimSpin: -32
+    Aura: {fileID: 2100000, guid: 96857e4e5ed7c9547a7ed8721faa91ec, type: 2}
+    AuraPulse: 0.5
+    RingFx: {fileID: 6616070941676637132, guid: a8f00a7c6ca384342b722e5d2f6690cb,
+      type: 3}
+    TakeoffFx: {fileID: 8770201209712777529, guid: 97a59e7812dd3a844a2c2c18bfd54dcf,
+      type: 3}
+    ThemeFx: {fileID: 1620000219268200841, guid: 57589240db9e2f24db4c5d7ff22da789,
+      type: 3}
+    Seal: {fileID: 2100000, guid: 5be538fe4f759174b8e5ab9736ca9987, type: 2}
+    SealSpin: 14
+    SealInner: {fileID: 2100000, guid: e3271a420b259c44cb112cf42d1f3b1a, type: 2}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 665cbf03b23c2884d9e0e51b59c893fc, type: 3}
+    Handle: {fileID: 21300000, guid: f1d78f2c99047864a9d01034ed1b49ea, type: 3}
+    Emblem: {fileID: 21300000, guid: 121c881ca966e644eaab3ef700c84aa0, type: 3}
+    Accent: {r: 1, g: 0.58, b: 0.68, a: 1}
+    Secondary: {r: 1, g: 0.86, b: 0.45, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -62
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.5
+    Runes: {fileID: 21300000, guid: 445ce7d5c60b16a449da65b5091c879d, type: 3}
+    RuneSpin: 28
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 3
+    OrbitSpeed: 120
+    Sweep: {fileID: 21300000, guid: 51ecf62e2f10f404fba1d7274394d46d, type: 3}
+  _specialization: Energy support and recovery
+  _acquisition: 4
+  _proposedAmount: 0
+  _acquisitionApproved: 0

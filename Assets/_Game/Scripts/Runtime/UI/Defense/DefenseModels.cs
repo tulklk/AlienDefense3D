@@ -51,6 +51,79 @@ namespace AlienDefense.UI.Defense
         public const string TipBurst = "How many barrels fire in one attack. Barrels that fire together share the shot damage.";
         public const string TipFreeze = "Hits needed on the same enemy before it freezes solid.";
         public const string TipBaseHealth = "Base health in every level. Each Base level adds {0} of the level's own value.";
+
+        // 3D review status (locked / event towers).
+        public const string Rarity = "Rarity";
+        public const string HowToGet = "How to get";
+        public const string Availability = "Availability";
+        public const string EventStatus = "EVENT STATUS";
+        public const string HowToUnlock = "HOW TO UNLOCK";
+        public const string EventNotAvailable = "Event is not available";
+        public const string EventComingSoon = "Event coming soon";
+        public const string EventEnded = "Event has ended";
+        public const string AvailableDuring = "Available during {0}";
+        public const string EventDetailInactive = "Event towers cannot be upgraded while the event is inactive.";
+        public const string EventShort = "{0} event";
+        public const string UnlockBanner = "Unlock: {0}";
+        public const string EventDetailEnded = "This event is over. It may come back later.";
+        public const string GoToRewards = "Go to Rewards";
+        public const string GoToEngineer = "Go to Engineer";
+        public const string GoToResearch = "Go to Research";
+        public const string GoToCampaign = "Go to Campaign";
+        public const string LockedBanner = "LOCKED";
+        public const string EventTower = "Event Tower";
+        public const string UnlockWithCoins = "Unlock for {0} Coins";
+        public const string UnlockWithCoinsDetail = "Tap Unlock below once you have enough Coins.";
+        public const string NotUpgradableLocked = "Locked towers can be viewed but not upgraded or deployed.";
+        public const string Status = "Status";
+        public const string StatusActive = "Live";
+        public const string StatusSoon = "Coming soon";
+        public const string StatusEnded = "Ended";
+        public const string AboutFallback = "More about this tower is coming soon.";
+
+        // Mechanic towers.
+        public const string AreaDamage = "Area damage";
+        public const string Radius = "Radius";
+        public const string DotDamage = "DOT damage";
+        public const string Duration = "Duration";
+        public const string ChainTargets = "Chain targets";
+        public const string ChainDamage = "Chain damage";
+        public const string FreezeChance = "Freeze chance";
+        public const string FreezeDurationLabel = "Freeze duration";
+        public const string SlowingGravity = "Slowing gravity";
+        public const string PulseInterval = "Pulse interval";
+        public const string PulseDamage = "Pulse damage";
+        public const string MissileDamage = "Missile damage";
+        public const string SplashDamage = "Splash damage";
+        public const string BossBonus = "Boss bonus";
+        public const string Heat = "Heat";
+        public const string SeedBurst = "Seed burst";
+        public const string Overcharge = "Overcharge";
+        public const string FieldDuration = "Field duration";
+        public const string Mastery = "Mastery Lv.{0}";
+        public const string MasteryLocked = "<color=#9FB4D8>Locked</color>";
+        public const string MasteryActive = "<color=#7DFF6A>Active</color>";
+        public const string TipChain = "Lightning can jump to additional enemies within chain range.";
+        public const string TipFreezeChance = "Chance for each attack to completely stop an enemy temporarily. Bosses break free sooner.";
+        public const string TipSlowingGravity = "Reduces movement speed of enemies within the gravity field. Bosses resist half of it.";
+        public const string TipBossBonus = "Deals increased damage against Boss-class enemies (mini bosses and the final boss).";
+        public const string TipDot = "Damage dealt every second by the seed, for its whole duration.";
+        public const string TipHeat = "Shots before the barrels overheat, then the cool-down.";
+        public const string TipPulse = "Every enemy burned charges the reactor; when full it releases a Plasma Pulse.";
+        public const string TipSpecial = "Every {0} attacks the tower fires its signature shot.";
+        public const string TipArea = "Damage dealt to every enemy in the radius.";
+        public const string TipAnnounced = "This tower is not in the game yet - its full stats arrive with it.";
+    }
+
+    /// <summary>What the review's status strip and status panel say about an entry.</summary>
+    public enum DefenseEntryStatus
+    {
+        None = 0,          // owned tower / Base: no strip
+        LockedCoins = 1,   // real tower, bought with coins (the Unlock button stays)
+        LockedSource = 2,  // announced tower unlocked elsewhere (Engineer House, research, campaign, boss)
+        EventActive = 3,
+        EventComingSoon = 4,
+        EventEnded = 5,
     }
 
     /// <summary>One line of a stat panel, already formatted for display.</summary>
@@ -85,7 +158,29 @@ namespace AlienDefense.UI.Defense
         public readonly List<DefenseStat> Full = new List<DefenseStat>();
         /// <summary>Model shown in the 3D showcase (a visual-only branch). Null = the 2D icon is shown instead.</summary>
         public GameObject PreviewModel;
+        public TowerPreviewSettings Preview;
+        /// <summary>Element colour for the showcase's rim light (a = 0: neutral light, e.g. the Base).</summary>
+        public Color PreviewAccent;
         public TowerDefinition Tower;
+
+        /// <summary>Announced tower (event / Engineer House...): viewable, never bought or upgraded here.</summary>
+        public bool IsAnnounced;
+        /// <summary>Index in DefenseMetaConfig's announced cards; -1 for real entries.</summary>
+        public int AnnouncedIndex = -1;
+        public TowerUnlockSource UnlockSource;
+        public DefenseEntryStatus Status;
+        /// <summary>Short line on the strip under the level plate ("Event is not available").</summary>
+        public string StatusBanner;
+        public string StatusTitle;
+        public string StatusRequirement;
+        public string StatusDetail;
+        public Color StatusAccent = Color.white;
+        /// <summary>Label of the status panel's button; null = no button.</summary>
+        public string StatusAction;
+        public bool StatusActionEnabled;
+
+        /// <summary>Level-up / unlock panel: only for real entries (towers and the Base).</summary>
+        public bool CanProgress => !IsAnnounced;
     }
 
     /// <summary>Stat icons the builder hands out (assigned in the Inspector by DefenseTabBuilder).</summary>
@@ -146,7 +241,10 @@ namespace AlienDefense.UI.Defense
             switch (mode)
             {
                 case TargetingMode.Closest: return "Nearest";
-                case TargetingMode.Strongest: return "Strongest";
+                case TargetingMode.Strongest: return "Highest HP";
+                case TargetingMode.LargestCrowd: return "Largest Crowd";
+                case TargetingMode.BossFocus: return "Boss Focus";
+                case TargetingMode.Smart: return "Smart";
                 default: return "First";
             }
         }
@@ -159,6 +257,12 @@ namespace AlienDefense.UI.Defense
             entry.Full.Clear();
             if (tower == null || tower.LevelCount <= 0)
             {
+                return;
+            }
+
+            if (tower.HasMechanics)
+            {
+                BuildMechanic(entry, tower, levelIndex, config, critDamage, icons);
                 return;
             }
 
@@ -248,6 +352,242 @@ namespace AlienDefense.UI.Defense
             }
         }
 
+        /// <summary>Core and Full for a mechanic tower, chosen from its data (never by name): the three numbers that
+        /// define how it fights on Core, every relevant line on Full (no empty rows), mastery perks last. Numbers are
+        /// the tower as first built in a level at the player's permanent level - the same ones the level uses.</summary>
+        private static void BuildMechanic(DefenseEntry entry, TowerDefinition tower, int levelIndex, DefenseMetaConfig config,
+            float critDamage, DefenseStatIcons icons)
+        {
+            TowerMechanics m = tower.Mechanics;
+            TowerLevelData now = tower.GetLevel(0);
+            float damage = now.Damage * tower.GetPermanentDamageMultiplier(levelIndex, config);
+            bool canGrow = entry.IsUnlocked && !entry.IsMaxLevel && config != null;
+            string damageDelta = canGrow ? Delta(damage, now.Damage * tower.GetPermanentDamageMultiplier(levelIndex + 1, config), Number) : null;
+            float interval = 1f / (now.AttacksPerSecond * m.GetAttackSpeedMultiplier(levelIndex));
+            float range = now.Range * m.GetRangeMultiplier(levelIndex);
+            float crit = m.CritChance >= 0f ? m.CritChance : config != null ? config.CritChance : 0f;
+            bool hasSpecial = m.TryGetSpecial(out TowerShotStep special, out int cycleLength);
+            string specialName = string.IsNullOrEmpty(m.SpecialName) ? "Special" : m.SpecialName;
+
+            var shot = new DefenseStat { Icon = icons.Damage, Label = DefenseStrings.ShotDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipShotDamage };
+            var speed = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.AttackInterval, Value = Seconds(interval) };
+            var reach = new DefenseStat { Icon = icons.Range, Label = m.Kind == TowerMechanicKind.Aura ? DefenseStrings.Radius : DefenseStrings.FireRange, Value = Number(range) };
+            var type = new DefenseStat { Icon = entry.TypeIcon, Label = DefenseStrings.DamageType, Value = string.IsNullOrEmpty(tower.DamageTypeLabel) ? m.DamageType.ToString() : tower.DamageTypeLabel, Tooltip = DefenseStrings.TipDamageType };
+            var target = new DefenseStat { Icon = icons.Target, Label = DefenseStrings.Target, Value = m.Kind == TowerMechanicKind.Aura ? "All in Radius" : TargetName(tower.DefaultTargetingMode), Tooltip = DefenseStrings.TipTarget };
+
+            entry.Full.Add(type);
+            entry.Full.Add(target);
+            switch (m.Kind)
+            {
+                case TowerMechanicKind.Field:
+                {
+                    float perSecond = damage / Mathf.Max(0.05f, m.FieldTick);
+                    float radius = m.FieldRadius * (1f + m.GetPerk(TowerPerkKind.FieldRadius, levelIndex));
+                    float slow = m.FieldStatus != null ? 1f - m.FieldStatus.Magnitude : 0f;
+                    var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipArea };
+                    var gravity = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowingGravity, Value = "-" + Percent(slow), Tooltip = DefenseStrings.TipSlowingGravity };
+                    var size = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.Radius, Value = Number(radius) };
+                    entry.Core.Add(area);
+                    entry.Core.Add(gravity);
+                    entry.Core.Add(size);
+                    entry.Full.Add(area);
+                    entry.Full.Add(gravity);
+                    entry.Full.Add(size);
+                    entry.Full.Add(new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.FieldDuration, Value = Seconds(m.FieldDuration) });
+                    entry.Full.Add(speed);
+                    entry.Full.Add(reach);
+                    break;
+                }
+
+                case TowerMechanicKind.Aura:
+                {
+                    float perSecond = damage * now.AttacksPerSecond * m.GetAttackSpeedMultiplier(levelIndex);
+                    float cooldown = Mathf.Max(0.5f, m.PulseCooldown - m.GetPerk(TowerPerkKind.PulseCooldown, levelIndex));
+                    var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipArea };
+                    var pulse = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.PulseInterval, Value = Seconds(cooldown), Tooltip = DefenseStrings.TipPulse };
+                    entry.Core.Add(area);
+                    entry.Core.Add(pulse);
+                    entry.Core.Add(reach);
+                    entry.Full.Add(area);
+                    entry.Full.Add(new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.PulseDamage, Value = Number(damage * m.PulseDamageMultiplier), Tooltip = DefenseStrings.TipPulse });
+                    entry.Full.Add(pulse);
+                    entry.Full.Add(reach);
+                    break;
+                }
+
+                case TowerMechanicKind.Chain:
+                {
+                    float firstJump = m.ChainMultipliers != null && m.ChainMultipliers.Length > 0 ? m.ChainMultipliers[0] : 0.5f;
+                    int targets = m.ChainTargets + Mathf.RoundToInt(m.GetPerk(TowerPerkKind.ChainTargets, levelIndex));
+                    var chainCount = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.ChainTargets, Value = targets.ToString(CultureInfo.InvariantCulture), Tooltip = DefenseStrings.TipChain };
+                    var chainDamage = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.ChainDamage, Value = Number(damage * firstJump), Tooltip = DefenseStrings.TipChain };
+                    entry.Core.Add(shot);
+                    entry.Core.Add(hasSpecial ? chainDamage : chainCount);
+                    entry.Core.Add(speed);
+                    entry.Full.Add(shot);
+                    entry.Full.Add(speed);
+                    entry.Full.Add(chainCount);
+                    entry.Full.Add(chainDamage);
+                    if (m.OverchargeChance > 0f)
+                    {
+                        entry.Full.Add(new DefenseStat { Icon = icons.Bonus, Label = DefenseStrings.Overcharge, Value = Percent(m.OverchargeChance) });
+                    }
+
+                    entry.Full.Add(reach);
+                    break;
+                }
+
+                default:
+                {
+                    float splashRadius = m.SplashRadius;
+                    if (m.DotStatus != null)
+                    {
+                        float perSecond = damage * m.DotFractionPerTick / Mathf.Max(0.05f, m.DotStatus.TickInterval);
+                        var dot = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.DotDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipDot };
+                        var duration = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.Duration, Value = Seconds(m.DotStatus.Duration) };
+                        entry.Core.Add(shot);
+                        entry.Core.Add(dot);
+                        entry.Core.Add(duration);
+                        entry.Full.Add(shot);
+                        entry.Full.Add(speed);
+                        entry.Full.Add(dot);
+                        entry.Full.Add(duration);
+                        if (m.DeathBurstFraction > 0f)
+                        {
+                            entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.SeedBurst, Value = Number(damage * m.DeathBurstFraction * (1f + m.GetPerk(TowerPerkKind.DeathBurst, levelIndex))) });
+                        }
+                    }
+                    else if (m.FreezeStatus != null)
+                    {
+                        float freezeTime = m.FreezeStatus.Duration + m.GetPerk(TowerPerkKind.FreezeDuration, levelIndex);
+                        var chance = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeChance, Value = Percent(m.FreezeChance), Tooltip = DefenseStrings.TipFreezeChance };
+                        var length = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeDurationLabel, Value = Seconds(freezeTime) };
+                        entry.Core.Add(shot);
+                        entry.Core.Add(chance);
+                        entry.Core.Add(length);
+                        entry.Full.Add(shot);
+                        entry.Full.Add(speed);
+                        entry.Full.Add(chance);
+                        entry.Full.Add(length);
+                        if (m.HitStatus != null && m.HitStatus.Type == StatusEffectType.Slow)
+                        {
+                            entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowPower, Value = Percent(1f - m.HitStatus.Magnitude) });
+                        }
+                    }
+                    else if (m.AreaStatus != null && splashRadius > 0f)
+                    {
+                        var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipArea };
+                        var size = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.Radius, Value = Number(splashRadius) };
+                        entry.Core.Add(area);
+                        entry.Core.Add(speed);
+                        entry.Core.Add(size);
+                        entry.Full.Add(area);
+                        entry.Full.Add(speed);
+                        entry.Full.Add(size);
+                        if (m.AreaStatus.Type == StatusEffectType.Slow)
+                        {
+                            entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowPower, Value = Percent(1f - m.AreaStatus.Magnitude) });
+                        }
+                    }
+                    else if (m.BossBonus > 0f)
+                    {
+                        float splash = m.SplashFraction > 0f ? damage * m.SplashFraction : 0f;
+                        var missile = new DefenseStat { Icon = icons.Damage, Label = DefenseStrings.MissileDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipShotDamage };
+                        var splashStat = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.SplashDamage, Value = Number(splash) };
+                        entry.Core.Add(missile);
+                        entry.Core.Add(splashStat);
+                        entry.Core.Add(speed);
+                        entry.Full.Add(missile);
+                        entry.Full.Add(splashStat);
+                        entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaRadius, Value = Number(splashRadius) });
+                        entry.Full.Add(speed);
+                    }
+                    else if (hasSpecial)
+                    {
+                        var blast = new DefenseStat
+                        {
+                            Icon = icons.Burst, Label = specialName, Value = Number(damage * special.DamageMultiplier),
+                            Tooltip = string.Format(CultureInfo.InvariantCulture, DefenseStrings.TipSpecial, cycleLength),
+                        };
+                        entry.Core.Add(shot);
+                        entry.Core.Add(blast);
+                        entry.Core.Add(speed);
+                        entry.Full.Add(shot);
+                        entry.Full.Add(blast);
+                        entry.Full.Add(speed);
+                        if (splashRadius > 0f)
+                        {
+                            entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaRadius, Value = Number(splashRadius * special.RadiusMultiplier) });
+                        }
+                    }
+                    else
+                    {
+                        entry.Core.Add(shot);
+                        entry.Core.Add(speed);
+                        entry.Core.Add(reach);
+                        entry.Full.Add(shot);
+                        entry.Full.Add(speed);
+                    }
+
+                    if (m.BurstShots > 0)
+                    {
+                        entry.Full.Add(new DefenseStat
+                        {
+                            Icon = icons.Burst, Label = DefenseStrings.Heat,
+                            Value = Mathf.RoundToInt(m.BurstShots * (1f + m.GetPerk(TowerPerkKind.BurstShots, levelIndex))) + " / " +
+                                    Seconds(m.BurstCooldown * (1f - m.GetPerk(TowerPerkKind.BurstCooldown, levelIndex))),
+                            Tooltip = DefenseStrings.TipHeat,
+                        });
+                    }
+
+                    if (!entry.Core.Contains(reach))
+                    {
+                        entry.Full.Add(reach);
+                    }
+
+                    break;
+                }
+            }
+
+            if (hasSpecial && m.Kind != TowerMechanicKind.Projectile)
+            {
+                entry.Full.Add(new DefenseStat
+                {
+                    Icon = icons.Burst, Label = specialName, Value = Number(damage * special.DamageMultiplier),
+                    Tooltip = string.Format(CultureInfo.InvariantCulture, DefenseStrings.TipSpecial, cycleLength),
+                });
+            }
+
+            if (m.BossBonus > 0f)
+            {
+                entry.Full.Add(new DefenseStat { Icon = icons.Bonus, Label = DefenseStrings.BossBonus, Value = "+" + Percent(m.BossBonus + m.GetPerk(TowerPerkKind.BossBonus, levelIndex)), Tooltip = DefenseStrings.TipBossBonus });
+            }
+
+            entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritChance, Value = Percent(crit) });
+            entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritDamageShort, Value = Percent(critDamage) });
+
+            if (m.Perks != null)
+            {
+                for (int i = 0; i < m.Perks.Length; i++)
+                {
+                    TowerPerk perk = m.Perks[i];
+                    if (string.IsNullOrEmpty(perk.Label))
+                    {
+                        continue;
+                    }
+
+                    bool active = levelIndex + 1 >= perk.Level;
+                    entry.Full.Add(new DefenseStat
+                    {
+                        Icon = icons.Bonus,
+                        Label = string.Format(CultureInfo.InvariantCulture, DefenseStrings.Mastery, perk.Level),
+                        Value = active ? DefenseStrings.MasteryActive : DefenseStrings.MasteryLocked,
+                        Tooltip = perk.Label,
+                    });
+                }
+            }
+        }
+
         /// <summary>Fills Core and Full for the UFO Base.</summary>
         public static void BuildBase(DefenseEntry entry, BaseDefenseUpgradeService service, DefenseMetaConfig config,
             int referenceHealth, DefenseStatIcons icons)
@@ -274,6 +614,64 @@ namespace AlienDefense.UI.Defense
             entry.Core.Add(bonusStat);
             entry.Full.Add(healthStat);
             entry.Full.Add(bonusStat);
+        }
+
+        public static string ElementName(TowerElement element)
+        {
+            return element.ToString();
+        }
+
+        /// <summary>Fills Core and Full for an announced tower: only facts the card data really holds (damage type,
+        /// rarity, how to get it, event status) plus any designer-entered ShowcaseStat lines. No invented numbers.</summary>
+        public static void BuildAnnounced(DefenseEntry entry, DefenseMetaConfig.ComingSoonCard card, string howToGet,
+            Sprite sourceIcon, DefenseStatIcons icons)
+        {
+            entry.Core.Clear();
+            entry.Full.Clear();
+            var damageType = new DefenseStat
+            {
+                Icon = entry.TypeIcon, Label = DefenseStrings.DamageType, Value = ElementName(card.Element), Tooltip = DefenseStrings.TipDamageType,
+            };
+            var rarity = new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.Rarity, Value = card.Rarity.ToString() };
+            var source = new DefenseStat { Icon = sourceIcon, Label = DefenseStrings.HowToGet, Value = howToGet, Tooltip = DefenseStrings.TipAnnounced };
+
+            entry.Full.Add(damageType);
+            entry.Full.Add(rarity);
+            entry.Full.Add(source);
+            bool isEvent = card.IsEvent || card.UnlockSource == TowerUnlockSource.Event;
+            if (isEvent)
+            {
+                string state = card.EventState == TowerEventState.ComingSoon ? DefenseStrings.StatusSoon
+                    : card.EventState == TowerEventState.Ended ? DefenseStrings.StatusEnded
+                    : DefenseStrings.StatusActive;
+                entry.Full.Add(new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.Status, Value = state });
+            }
+
+            entry.Core.Add(damageType);
+            entry.Core.Add(rarity);
+            if (card.Stats != null)
+            {
+                for (int i = 0; i < card.Stats.Length; i++)
+                {
+                    DefenseMetaConfig.ShowcaseStat line = card.Stats[i];
+                    if (string.IsNullOrEmpty(line.Label))
+                    {
+                        continue;
+                    }
+
+                    var stat = new DefenseStat { Icon = line.Icon, Label = line.Label, Value = line.Value, Tooltip = line.Tooltip };
+                    entry.Full.Add(stat);
+                    if (line.Core && entry.Core.Count < 4)
+                    {
+                        entry.Core.Add(stat);
+                    }
+                }
+            }
+
+            if (entry.Core.Count < 3)
+            {
+                entry.Core.Add(source);
+            }
         }
     }
 }

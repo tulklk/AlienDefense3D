@@ -258,7 +258,7 @@ namespace AlienDefense.Building
             _channelTimer = 0f;
         }
 
-        /// <summary>Deposit + wallet covers this node's next action (the cheapest tower on an Available node).</summary>
+        /// <summary>Deposit + wallet covers this node's next action (at least one tower on offer, on an Available node).</summary>
         private bool CanAffordNode(BuildNode node)
         {
             if (node == null || _energyTransactions == null)
@@ -271,8 +271,9 @@ namespace AlienDefense.Building
                 : _energyTransactions.CanAffordUpgrade(node.CurrentTower);
         }
 
-        /// <summary>Energy this node's next action costs: the catalog's cheapest tower while Available (which tower
-        /// isn't chosen until the popup), the tower's next level while Occupied, 0 if there is nothing to pay for.</summary>
+        /// <summary>How much Energy this node takes. Occupied: the tower's next level. Available: up to the most
+        /// expensive tower on offer (from the TowerDefinitions), so a player can keep charging an empty node after it
+        /// is ready and save up for a Rare/Epic/Legendary tower. 0 = nothing to pay for.</summary>
         private int GetNodeCost(BuildNode node)
         {
             if (node == null || _energyTransactions == null)
@@ -282,10 +283,22 @@ namespace AlienDefense.Building
 
             if (node.State == BuildNodeState.Available)
             {
-                return _towerChoicePresenter != null ? _towerChoicePresenter.CheapestBuildCost() : 0;
+                return _towerChoicePresenter != null ? _towerChoicePresenter.MostExpensiveBuildCost() : 0;
             }
 
             return node.State == BuildNodeState.Occupied ? _energyTransactions.GetUpgradeCost(node.CurrentTower) : 0;
+        }
+
+        /// <summary>The charge at which the node acts. Available: the cheapest tower (the Choose Tower popup opens -
+        /// the minimum, not the price of every tower). Occupied: the full upgrade cost.</summary>
+        private int GetNodeThreshold(BuildNode node)
+        {
+            if (node != null && node.State == BuildNodeState.Available)
+            {
+                return _towerChoicePresenter != null ? _towerChoicePresenter.CheapestBuildCost() : 0;
+            }
+
+            return GetNodeCost(node);
         }
 
         /// <summary>Runs once a node's ring has filled, in order: pour whatever Energy the player is carrying - even
@@ -301,7 +314,11 @@ namespace AlienDefense.Building
             int cost = GetNodeCost(node);
             int remaining = cost > 0 ? Mathf.Max(0, cost - _energyTransactions.GetDeposit(node)) : 0;
             int toPour = Mathf.Min(remaining, CurrentWalletEnergy());
-            bool alreadyPaid = cost > 0 && remaining == 0; // e.g. a build whose popup couldn't complete last time
+
+            // Already charged past its threshold (e.g. the player closed the popup to save up): visiting again
+            // re-opens it even with nothing left to pour.
+            int threshold = GetNodeThreshold(node);
+            bool alreadyPaid = cost > 0 && threshold > 0 && _energyTransactions.GetDeposit(node) >= threshold;
 
             if (node == null || _energyTransactions == null || cost <= 0 || (toPour <= 0 && !alreadyPaid))
             {
@@ -327,8 +344,9 @@ namespace AlienDefense.Building
 
             node.ChannelUI?.SetChannelProgress(0f);
 
-            // Only a fully paid node acts; otherwise the deposit simply waits for the next visit.
-            bool paidInFull = GetNodeCost(node) > 0 && _energyTransactions.GetDeposit(node) >= GetNodeCost(node);
+            // Only a node charged to its threshold acts; otherwise the deposit simply waits for the next visit.
+            int need = GetNodeThreshold(node);
+            bool paidInFull = need > 0 && _energyTransactions.GetDeposit(node) >= need;
             if (IsChannelable(node) && paidInFull && CanAffordNode(node))
             {
                 if (node.State == BuildNodeState.Available)
@@ -529,11 +547,16 @@ namespace AlienDefense.Building
                     continue;
                 }
 
-                // "{deposited}/{cost}", plus the green arrow when what the player carries finishes the job.
+                // Empty node: "{deposited}/{minimum}" until it can open Choose Tower, then "{deposited}/{storage}" in
+                // green - it is ready, and still takes Energy for a stronger tower. Occupied: "{deposited}/{upgrade}".
+                // The green arrow = what the player carries reaches the next step.
                 int cost = node.State == BuildNodeState.Disabled ? 0 : GetNodeCost(node);
+                int threshold = node.State == BuildNodeState.Disabled ? 0 : GetNodeThreshold(node);
                 int deposited = cost > 0 ? _energyTransactions.GetDeposit(node) : 0;
-                bool canComplete = cost > 0 && deposited + CurrentWalletEnergy() >= cost;
-                node.ChannelUI.SetCost(deposited, cost, canComplete);
+                bool ready = threshold > 0 && deposited >= threshold;
+                int shownGoal = ready ? cost : threshold;
+                bool canComplete = cost > 0 && deposited + CurrentWalletEnergy() >= shownGoal;
+                node.ChannelUI.SetCost(deposited, shownGoal, canComplete, ready && node.State == BuildNodeState.Available);
 
                 node.ChannelUI.SetRingVisible(IsChannelable(node));
             }

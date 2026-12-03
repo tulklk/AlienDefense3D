@@ -19,12 +19,11 @@ MonoBehaviour:
   _subtitle: 'Purchase and get:'
   _description: 
   _benefits: "\u2022 Free Towers in Every Battle +3\n\u2022 Battle Speed-Up x2"
-  _art: {fileID: 21300000, guid: 35d6d62b9697fed4d931ad33d74c7d04, type: 3}
-  _secondaryArt: {fileID: 5467285981904437857, guid: 59df879583b65884dbbd7b3dc14a999a,
-    type: 3}
+  _art: {fileID: 21300000, guid: b3cc2009fe410ca48a7b660d839fe772, type: 3}
+  _secondaryArt: {fileID: 0}
   _theme: {r: 0.13333334, g: 0.65882355, b: 0.56078434, a: 1}
   _themeDark: {r: 0.05882353, g: 0.37254903, b: 0.33333334, a: 1}
-  _priceVnd: 119000
+  _priceVnd: 27000
   _originalPriceVnd: 0
   _discountPercent: 0
   _purchaseLimit: 0
@@ -40,9 +39,13 @@ MonoBehaviour:
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 5
     ItemId: 
     Amount: 30
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  _towerChoice: 0
+  _dailyRewards: []

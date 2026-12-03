@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_PumpkinSoul
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_pumpkin
+  _displayName: Pumpkin Soul Cannon
+  _icon: {fileID: 21300000, guid: 2f515fc81e6442143ac77faca4646463, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 1ecbb5dafedc2d940a75f12a9387508b, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: f0c7ba2c64e855840bde2928f9f3eaec, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Launches cursed soul pumpkins into dense enemy groups, dealing area
+    damage and briefly slowing survivors.
+  _cardTagline: Cursed splash & crowd control
+  _cardPreviewSprite: {fileID: 21300000, guid: 1c402d1191d4508498c68a49e8d289c3, type: 3}
+  _cardPreview:
+    Yaw: 30
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_pumpkin
+  _damageTypeLabel: Soul
+  _prefab: {fileID: 6171785530919239617, guid: af37c79f966d11540b91fe5ec4fb3aef, type: 3}
+  _buildCost: 170
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 3
+  _projectileDefinition: {fileID: 11400000, guid: 4eaaf1e2c24f64a48bea0a858c83e4b7,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 2
+  _element: 4
+  _previewPrefab: {fileID: 7447218636280806605, guid: c8c7b945da60f9842a52e79830850fd1,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 5895751923633269136, guid: 405699df54c3bce408cb8cc9b8136ecb, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.5788006
+  - Model: {fileID: 895582633197247563, guid: 5b1afbbd7a91c454bba0ba3cca06682c, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6135286
+  - Model: {fileID: 7871981485865340750, guid: 4efe10be1fb85224997ec88064528607, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6482567
+  _mechanics:
+    Kind: 1
+    DamageType: 1
+    CritChance: 0.08
+    Cycle:
+    - DamageMultiplier: 1
+      RadiusMultiplier: 1
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 1
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1
+      RadiusMultiplier: 1
+      Special: 0
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    - DamageMultiplier: 1.3
+      RadiusMultiplier: 1.5
+      Special: 1
+      Status: {fileID: 0}
+      Projectile: {fileID: 0}
+    SplashRadius: 2.4
+    SplashFraction: 0
+    AreaStatus: {fileID: 11400000, guid: 5dfefca62ad33804ba5498003a132f62, type: 2}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 1
+      Value: 0.15
+      Label: Soul Burst radius +15%.
+    - Level: 10
+      Kind: 2
+      Value: 1
+      Label: Soul Burst every 3 shots.
+    UpgradeCostMultiplier: 1.35
+    EffectColor: {r: 1, g: 0.5411765, b: 0.16470589, a: 1}
+    EffectColorSecondary: {r: 0.72156864, g: 0.36078432, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 5c1428493859d7d4c94353e2cfdda056, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: 'Every 4th shot is a Soul Burst: +30% damage, +50% radius. Hits slow
+      20%.'
+    SpecialName: Soul Burst
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 2df0a5c210bfbe54da5b6db17e4de553,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 14
+    _damage: 48
+    _range: 8.6
+    _attacksPerSecond: 0.333
+    _turretRotationSpeed: 540
+    _activeMuzzles: 2
+  - _upgradeCost: 162
+    _energyCost: 20
+    _damage: 76.8
+    _range: 9
+    _attacksPerSecond: 0.35298
+    _turretRotationSpeed: 540
+    _activeMuzzles: 2
+  - _upgradeCost: 297
+    _energyCost: 61
+    _damage: 120
+    _range: 9.400001
+    _attacksPerSecond: 0.38295
+    _turretRotationSpeed: 540
+    _activeMuzzles: 2

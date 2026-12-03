@@ -63,6 +63,25 @@ namespace AlienDefense.UI.Defense
         [SerializeField] private GameObject _maxLabel;
         [SerializeField] private TMP_Text _bonusText;
 
+        [Header("Lock / event status (built by AlienDefense/Setup/38)")]
+        [Tooltip("Strip under the level plate: \"Event is not available\", \"LOCKED\"...")]
+        [SerializeField] private GameObject _statusStrip;
+        [SerializeField] private Image _statusStripImage;
+        [SerializeField] private TMP_Text _statusStripText;
+        [Tooltip("The level-up / unlock panel; hidden for view-only (announced) towers.")]
+        [SerializeField] private GameObject _upgradePanel;
+        [Tooltip("Replaces the upgrade panel for view-only towers: how to get it + Go button.")]
+        [SerializeField] private GameObject _statusPanel;
+        [SerializeField] private TMP_Text _statusTitle;
+        [SerializeField] private TMP_Text _statusRequirement;
+        [SerializeField] private TMP_Text _statusDetail;
+        [SerializeField] private Button _statusButton;
+        [SerializeField] private CanvasGroup _statusButtonGroup;
+        [SerializeField] private TMP_Text _statusButtonLabel;
+        [Tooltip("Core cell row top / height (content units) without and with the status strip.")]
+        [SerializeField] private Vector2 _cellRowNormal = new Vector2(606f, 300f);
+        [SerializeField] private Vector2 _cellRowWithStatus = new Vector2(652f, 262f);
+
         [Header("Full Stats")]
         [SerializeField] private TMP_Text _fullLevel;
         [SerializeField] private Transform _fullGrid;
@@ -70,6 +89,10 @@ namespace AlienDefense.UI.Defense
 
         [Header("About")]
         [SerializeField] private TMP_Text _aboutText;
+        [Tooltip("About page picture: the same 3D review render (RawImage) ...")]
+        [SerializeField] private RawImage _aboutPreview3D;
+        [Tooltip("... or the card picture when the entry has no model.")]
+        [SerializeField] private Image _aboutPreviewIcon;
 
         [Header("Force gain (after a level-up)")]
         [SerializeField] private CanvasGroup _force;
@@ -99,6 +122,8 @@ namespace AlienDefense.UI.Defense
         public event Action PreviousRequested;
         public event Action NextRequested;
         public event Action LevelUpRequested;
+        /// <summary>The status panel's "Go to ..." button (view-only towers).</summary>
+        public event Action StatusActionRequested;
 
         public bool IsOpen => gameObject.activeSelf;
 
@@ -117,6 +142,7 @@ namespace AlienDefense.UI.Defense
             if (_previousButton != null) _previousButton.onClick.AddListener(() => PreviousRequested?.Invoke());
             if (_nextButton != null) _nextButton.onClick.AddListener(() => NextRequested?.Invoke());
             if (_levelUpButton != null) _levelUpButton.onClick.AddListener(() => LevelUpRequested?.Invoke());
+            if (_statusButton != null) _statusButton.onClick.AddListener(() => StatusActionRequested?.Invoke());
             if (_tooltipDismiss != null) _tooltipDismiss.onClick.AddListener(HideTooltip);
             for (int i = 0; i < _tabButtons.Length; i++)
             {
@@ -208,11 +234,14 @@ namespace AlienDefense.UI.Defense
 
             if (_title != null) _title.text = entry.Title;
 
-            string level = string.Format(DefenseStrings.LevelFormat, entry.LevelIndex + 1);
-            if (_coreLevel != null) _coreLevel.text = entry.IsUnlocked ? level : DefenseStrings.Locked;
-            if (_fullLevel != null) _fullLevel.text = entry.IsUnlocked ? level : DefenseStrings.Locked;
+            string level = entry.IsUnlocked ? string.Format(DefenseStrings.LevelFormat, entry.LevelIndex + 1)
+                : entry.UnlockSource == TowerUnlockSource.Event ? DefenseStrings.EventTower
+                : DefenseStrings.Locked;
+            if (_coreLevel != null) _coreLevel.text = level;
+            if (_fullLevel != null) _fullLevel.text = level;
 
-            // 3D showcase when the entry has a model and a renderer is wired; otherwise the 2D icon as before.
+            // The real 3D model whenever the entry has one - locked and event towers included, in full colour (the
+            // status strip says what is locked; the tower itself should look worth unlocking). 2D icon otherwise.
             _has3D = _previewRenderer != null && _preview3D != null && entry.PreviewModel != null;
             if (_preview3D != null)
             {
@@ -220,21 +249,38 @@ namespace AlienDefense.UI.Defense
                 if (_has3D)
                 {
                     _preview3D.texture = _previewRenderer.Texture;
-                    _preview3D.color = entry.IsUnlocked ? Color.white : new Color(0.62f, 0.72f, 0.9f, 1f);
+                    _preview3D.color = Color.white;
                 }
             }
 
             if (_previewRenderer != null)
             {
-                _previewRenderer.Show(_has3D ? entry.PreviewModel : null);
+                _previewRenderer.Show(_has3D ? entry.PreviewModel : null, entry.Preview, entry.PreviewAccent);
             }
 
             if (_preview != null)
             {
                 _preview.sprite = entry.Icon;
                 _preview.enabled = !_has3D && entry.Icon != null;
-                _preview.color = entry.IsUnlocked ? Color.white : new Color(0.78f, 0.88f, 1f, 0.75f);
+                _preview.color = Color.white;
             }
+
+            if (_aboutPreview3D != null)
+            {
+                _aboutPreview3D.gameObject.SetActive(_has3D);
+                if (_has3D)
+                {
+                    _aboutPreview3D.texture = _previewRenderer.Texture;
+                }
+            }
+
+            if (_aboutPreviewIcon != null)
+            {
+                _aboutPreviewIcon.sprite = entry.Icon;
+                _aboutPreviewIcon.enabled = !_has3D && entry.Icon != null;
+            }
+
+            BindStatus(entry);
 
             UpdatePreviewCamera();
 
@@ -251,9 +297,64 @@ namespace AlienDefense.UI.Defense
 
             FillCells(_corePool, entry.Core);
             FillCells(_fullPool, entry.Full);
-            if (_aboutText != null) _aboutText.text = entry.About;
+            if (_aboutText != null) _aboutText.text = string.IsNullOrEmpty(entry.About) ? DefenseStrings.AboutFallback : entry.About;
 
-            BindUpgradePanel(entry);
+            if (_upgradePanel != null) _upgradePanel.SetActive(entry.CanProgress);
+            if (entry.CanProgress)
+            {
+                BindUpgradePanel(entry);
+            }
+            else if (_bonusText != null)
+            {
+                _bonusText.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>Locked / event state, shown inside the review (never as a gate before it): a strip under the level
+        /// plate and, for view-only towers, a panel with how to get it and a "Go to ..." button.</summary>
+        private void BindStatus(DefenseEntry entry)
+        {
+            bool hasStatus = entry.Status != DefenseEntryStatus.None && !string.IsNullOrEmpty(entry.StatusBanner);
+            if (_statusStrip != null) _statusStrip.SetActive(hasStatus);
+            if (hasStatus && _statusStripText != null) _statusStripText.text = entry.StatusBanner;
+            if (hasStatus && _statusStripImage != null)
+            {
+                Color tint = Color.Lerp(new Color(0.03f, 0.1f, 0.26f), entry.StatusAccent, 0.18f);
+                tint.a = 0.82f;
+                _statusStripImage.color = tint;
+            }
+
+            if (_coreCellRow is RectTransform cells)
+            {
+                Vector2 box = hasStatus ? _cellRowWithStatus : _cellRowNormal;
+                cells.anchoredPosition = new Vector2(cells.anchoredPosition.x, -box.x);
+                cells.sizeDelta = new Vector2(cells.sizeDelta.x, box.y);
+            }
+
+            bool showPanel = !entry.CanProgress;
+            if (_statusPanel != null) _statusPanel.SetActive(showPanel);
+            if (!showPanel)
+            {
+                return;
+            }
+
+            if (_statusTitle != null) _statusTitle.text = entry.StatusTitle;
+            if (_statusRequirement != null)
+            {
+                _statusRequirement.text = entry.StatusRequirement;
+                _statusRequirement.color = entry.StatusAccent;
+            }
+
+            if (_statusDetail != null) _statusDetail.text = entry.StatusDetail;
+            bool hasButton = !string.IsNullOrEmpty(entry.StatusAction);
+            if (_statusButton != null)
+            {
+                _statusButton.gameObject.SetActive(hasButton);
+                _statusButton.interactable = hasButton && entry.StatusActionEnabled;
+            }
+
+            if (_statusButtonGroup != null) _statusButtonGroup.alpha = entry.StatusActionEnabled ? 1f : 0.45f;
+            if (_statusButtonLabel != null && hasButton) _statusButtonLabel.text = entry.StatusAction;
         }
 
         private void BindUpgradePanel(DefenseEntry entry)
@@ -334,12 +435,14 @@ namespace AlienDefense.UI.Defense
             pool.End();
         }
 
-        /// <summary>The showcase camera only renders while its picture is on screen: popup open, Core Stats page.</summary>
+        /// <summary>The showcase camera only renders while its picture is on screen: popup open, on Core Stats or
+        /// About (both show the same render; Full Stats has no picture).</summary>
         private void UpdatePreviewCamera()
         {
             if (_previewRenderer != null)
             {
-                _previewRenderer.SetVisible(gameObject.activeSelf && _has3D && _page == Page.Core);
+                bool pictured = _page == Page.Core || (_page == Page.About && _aboutPreview3D != null);
+                _previewRenderer.SetVisible(gameObject.activeSelf && _has3D && pictured);
             }
         }
 

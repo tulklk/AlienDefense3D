@@ -13,46 +13,61 @@ MonoBehaviour:
   m_Name: SkillDefinition_Capacity
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Data.SkillDefinition
   _type: 3
-  _displayName: "T\u1EA3i"
+  _displayName: Capacity
   _icon: {fileID: 21300000, guid: 7503ec734f4797f479566dc1246d8357, type: 3}
   _ranks:
-  - Description: "T\u1EA3i 20"
+  - Description: Capacity 20
     RadiusMultiplier: 0
     SpeedBonusPercent: 0
     CapacityMax: 20
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1EA3i 30"
+  - Description: Capacity 30
     RadiusMultiplier: 0
     SpeedBonusPercent: 0
     CapacityMax: 30
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1EA3i 40"
+  - Description: Capacity 40
     RadiusMultiplier: 0
     SpeedBonusPercent: 0
     CapacityMax: 40
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1EA3i 50"
+  - Description: Capacity 50
     RadiusMultiplier: 0
     SpeedBonusPercent: 0
     CapacityMax: 50
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1EA3i 60"
+  - Description: Capacity 60
     RadiusMultiplier: 0
     SpeedBonusPercent: 0
     CapacityMax: 60
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0

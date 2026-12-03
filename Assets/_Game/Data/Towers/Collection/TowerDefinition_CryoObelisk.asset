@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_CryoObelisk
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_cryo
+  _displayName: Cryo Obelisk
+  _icon: {fileID: 21300000, guid: 6983a07045e14b14b82071e3310c5838, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 6cd5a638b604f9b4db3c1a6b6898fda7, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Bombards enemies with extreme cold, slowing their advance and occasionally
+    freezing them completely.
+  _cardTagline: Heavy freeze control
+  _cardPreviewSprite: {fileID: 21300000, guid: 670d9ccd23ce81a4e813fa2aee55da49, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_cryo
+  _damageTypeLabel: Ice
+  _prefab: {fileID: 6171785530919239617, guid: 34372df18ef70c04e9ec59eacfb3749b, type: 3}
+  _buildCost: 140
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 0
+  _projectileDefinition: {fileID: 11400000, guid: 379bddf2551eb3a4da2870024b5a7ca2,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 1
+  _element: 2
+  _previewPrefab: {fileID: 8531072653095121139, guid: c2e3905894167444eb8c65ab47fcadcb,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 5640069775228528587, guid: 1e04bb38bdb8b8049aafdc9169396485, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6775701
+  - Model: {fileID: 1295709471377439764, guid: 71b32463dc13662478515a38e5d215d1, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7182243
+  - Model: {fileID: 8020354629507755863, guid: eff07b4ba77b632499bf105c7b7cb646, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7588785
+  _mechanics:
+    Kind: 1
+    DamageType: 1
+    CritChance: 0.1
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 11400000, guid: a0a6971c373dd134eba233d8563993a7, type: 2}
+    FreezeStatus: {fileID: 11400000, guid: b566473f2dc2a8546b7980d9b38678d1, type: 2}
+    FreezeChance: 0.18
+    MasteryFreezeStatus: {fileID: 11400000, guid: a0b895a6428839b449228e0695e3c473,
+      type: 2}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 9
+      Value: 0.2
+      Label: Freeze lasts +0.2 s.
+    - Level: 10
+      Kind: 10
+      Value: 0.1
+      Label: Frozen enemies take +10% damage from every tower.
+    UpgradeCostMultiplier: 1.15
+    EffectColor: {r: 0.62352943, g: 0.9019608, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 0}
+    ImpactVfx: {fileID: 0}
+    Signature: Chill slows 28%; 18% freeze chance; 4 hits in a row always freeze.
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 7c9b6191f1652444e8aa3fb3c77e3163,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 12
+    _damage: 21.8
+    _range: 8.4
+    _attacksPerSecond: 0.69
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 138
+    _energyCost: 17
+    _damage: 34.9
+    _range: 8.799999
+    _attacksPerSecond: 0.73139995
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 253
+    _energyCost: 52
+    _damage: 54.5
+    _range: 9.2
+    _attacksPerSecond: 0.7935
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

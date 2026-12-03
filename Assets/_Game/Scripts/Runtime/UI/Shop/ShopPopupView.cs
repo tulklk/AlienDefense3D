@@ -114,7 +114,7 @@ namespace AlienDefense.UI.Shop
                 string amount = reward.Type == ShopRewardType.VipDays || reward.Type == ShopRewardType.PrivilegeDays
                     ? rewards[i].Amount + "d"
                     : ShopFormat.Compact(rewards[i].Amount);
-                view.Bind(catalog.GetIcon(reward), amount, reward.Tag, ShopPackCardView.TileColor(reward.Type), catalog.GetName(reward));
+                view.Bind(catalog.GetIcon(reward), amount, reward.Tag, reward.Tint.a > 0f ? reward.Tint : ShopPackCardView.TileColor(reward.Type), catalog.GetName(reward));
                 view.PlayPop(0.18f + i * 0.08f);
             }
 

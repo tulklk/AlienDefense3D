@@ -102,9 +102,42 @@ namespace AlienDefense.UI.Shop
         [SerializeField]
         private TMP_Text _lockText;
 
+        [Header("Calculated value badge (Special Offers, optional)")]
+        [SerializeField, Tooltip("Shown only when ShopService.GetValuePercent is above 100 (computed from ShopValueTable).")]
+        private GameObject _valueRoot;
+
+        [SerializeField]
+        private TMP_Text _valueText;
+
+        [SerializeField, Tooltip("\"{0}% Value\" or \"{0}%\".")]
+        private string _valueFormat = "{0}% Value";
+
+        [Header("Daily claim (privilege cards, optional)")]
+        [SerializeField, Tooltip("\"Claim EVERY day\" block: shown when the product has daily rewards.")]
+        private GameObject _dailyRoot;
+
+        [SerializeField]
+        private Transform _dailyRow;
+
+        [SerializeField, Tooltip("Shown while the card is active: claims today's daily rewards.")]
+        private Button _claimButton;
+
+        [SerializeField]
+        private TMP_Text _claimLabel;
+
+        private readonly List<ShopRewardIconView> _dailyViews = new List<ShopRewardIconView>();
+        private Action<ShopItemData> _onClaim;
+
+        /// <summary>Daily-reward claim for privilege cards (the presenter grants and shows the popup).</summary>
+        public void SetClaimHandler(Action<ShopItemData> onClaim)
+        {
+            _onClaim = onClaim;
+        }
+
         private readonly List<ShopRewardIconView> _rewardViews = new List<ShopRewardIconView>();
         private ShopItemData _item;
         private ShopService _service;
+        private bool ShowCountdown => _service?.Catalog != null && _service.Catalog.ShowOfferCountdown;
         private Action<ShopItemData> _onBuy;
         private ShopItemState _shownState = (ShopItemState)(-1);
 
@@ -126,6 +159,14 @@ namespace AlienDefense.UI.Shop
             if (_buyButton != null)
             {
                 _buyButton.onClick.AddListener(HandleBuy);
+            }
+
+            if (_claimButton != null)
+            {
+                _claimButton.onClick.AddListener(() =>
+                {
+                    if (_item != null) _onClaim?.Invoke(_item);
+                });
             }
 
             if (_buyImage != null)
@@ -159,20 +200,39 @@ namespace AlienDefense.UI.Shop
             SetSprite(_art, item.Art);
             SetSprite(_secondaryArt, item.SecondaryArt);
 
+            bool claims = service?.Catalog != null && service.Catalog.ShowValueClaims; // no unapproved value % / reference price
             if (_ribbon != null)
             {
-                _ribbon.SetActive(item.DiscountPercent > 0);
+                _ribbon.SetActive(claims && item.DiscountPercent > 0);
             }
 
-            SetText(_ribbonText, item.DiscountPercent > 0 ? item.DiscountPercent + "%" : null);
-            SetText(_originalPrice, item.OriginalPriceVnd > 0 ? "<s>" + ShopFormat.Vnd(item.OriginalPriceVnd) + "</s>" : null);
+            SetText(_ribbonText, claims && item.DiscountPercent > 0 ? item.DiscountPercent + "%" : null);
+            SetText(_originalPrice, claims && item.OriginalPriceVnd > 0 ? "<s>" + ShopFormat.Vnd(item.OriginalPriceVnd) + "</s>" : null);
+            int value = service != null ? service.GetValuePercent(item) : 0; // calculated, never typed in
+            if (_valueRoot != null)
+            {
+                _valueRoot.SetActive(value > 0);
+            }
+
+            SetText(_valueText, value > 0 ? string.Format(_valueFormat, value) : null);
             BuildRewards();
             Refresh(DateTime.UtcNow);
         }
 
         private void BuildRewards()
         {
-            if (_rewardRow == null || _rewardTemplate == null)
+            if (_rewardTemplate == null)
+            {
+                return;
+            }
+
+            BuildMainRewards();
+            BuildDailyRewards();
+        }
+
+        private void BuildMainRewards()
+        {
+            if (_rewardRow == null)
             {
                 return;
             }
@@ -186,7 +246,7 @@ namespace AlienDefense.UI.Shop
             ShopCatalog catalog = _service.Catalog;
             for (int i = 0; i < _item.RewardCount; i++)
             {
-                ShopRewardData reward = _item.GetReward(i);
+                ShopRewardData reward = _service.ResolveReward(_item, _item.GetReward(i));
                 if (reward.Type == ShopRewardType.Gems && !_gemsInRow)
                 {
                     continue;
@@ -199,8 +259,35 @@ namespace AlienDefense.UI.Shop
 
                 ShopRewardIconView view = Instantiate(_rewardTemplate, _rewardRow);
                 view.gameObject.SetActive(true);
-                view.Bind(catalog.GetIcon(reward), FormatAmount(reward), reward.Tag, TileColor(reward.Type));
+                view.Bind(catalog.GetIcon(reward), FormatAmount(reward), reward.Tag, reward.Tint.a > 0f ? reward.Tint : TileColor(reward.Type));
                 _rewardViews.Add(view);
+            }
+        }
+
+        private void BuildDailyRewards()
+        {
+            ShopCatalog catalog = _service.Catalog;
+            foreach (ShopRewardIconView view in _dailyViews)
+            {
+                Destroy(view.gameObject);
+            }
+
+            _dailyViews.Clear();
+            if (_dailyRoot != null)
+            {
+                _dailyRoot.SetActive(_item.DailyRewardCount > 0);
+            }
+
+            if (_dailyRow != null)
+            {
+                for (int i = 0; i < _item.DailyRewardCount; i++)
+                {
+                    ShopRewardData reward = _item.GetDailyReward(i);
+                    ShopRewardIconView view = Instantiate(_rewardTemplate, _dailyRow);
+                    view.gameObject.SetActive(true);
+                    view.Bind(catalog.GetIcon(reward), FormatAmount(reward), reward.Tag, reward.Tint.a > 0f ? reward.Tint : TileColor(reward.Type));
+                    _dailyViews.Add(view);
+                }
             }
         }
 
@@ -239,7 +326,8 @@ namespace AlienDefense.UI.Shop
                     SetText(_buyLabel, "Expired");
                     break;
                 case ShopItemState.Locked:
-                    SetText(_buyLabel, "Locked");
+                    // cards without an overlay line (campaign packs) carry the unlock hint on the price bar
+                    SetText(_buyLabel, _lockText == null && !string.IsNullOrEmpty(_item.LockedLabel) ? _item.LockedLabel : "Locked");
                     break;
                 default:
                     SetText(_buyLabel, _service.GetPriceLabel(_item));
@@ -291,23 +379,33 @@ namespace AlienDefense.UI.Shop
 
             if (_timerRoot != null)
             {
-                _timerRoot.SetActive(_item.LimitedTime);
+                _timerRoot.SetActive(_item.LimitedTime && ShowCountdown);
             }
 
-            if (_timerText != null && _item.LimitedTime)
+            if (_timerText != null && _item.LimitedTime && ShowCountdown)
             {
                 _timerText.text = ShopFormat.Countdown(_service.GetOfferTimeLeft(nowUtc));
             }
 
             bool active = state == ShopItemState.Active;
+            bool canClaim = active && _service.CanClaimPrivilegeDaily(_item, nowUtc);
+            if (_claimButton != null)
+            {
+                _claimButton.gameObject.SetActive(canClaim);
+            }
+
+            SetText(_claimLabel, canClaim ? "Claim today's reward" : null);
             if (_statusRoot != null)
             {
-                _statusRoot.SetActive(active);
+                _statusRoot.SetActive(active && !canClaim);
             }
 
             if (_statusText != null && active)
             {
-                _statusText.text = "ACTIVE  -  Remaining: " + ShopFormat.Remaining(_service.GetPrivilegeTimeLeft(_item.ProductId, nowUtc));
+                string left = ShopFormat.Remaining(_service.GetPrivilegeTimeLeft(_item.ProductId, nowUtc));
+                _statusText.text = _item.DailyRewardCount > 0 && _service.HasClaimedPrivilegeToday(_item, nowUtc)
+                    ? "Claimed today  -  " + left + " left"
+                    : "ACTIVE  -  Remaining: " + left;
             }
         }
 

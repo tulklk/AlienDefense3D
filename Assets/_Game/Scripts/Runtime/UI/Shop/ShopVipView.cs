@@ -18,6 +18,9 @@ namespace AlienDefense.UI.Shop
             public TMP_Text Time;
             public TMP_Text Gems;
             public TMP_Text Label;
+
+            [Tooltip("Optional: the duration after the clock icon (10d 0h). When set, Time shows only 'Time:'.")]
+            public TMP_Text Duration;
         }
 
         [SerializeField]
@@ -29,8 +32,11 @@ namespace AlienDefense.UI.Shop
         [SerializeField]
         private Image _avatar;
 
-        [SerializeField]
+        [SerializeField, Tooltip("Shown while Premium is NOT active (the sleeping Deactivated badge).")]
         private GameObject _sleepMark;
+
+        [SerializeField, Tooltip("Optional: shown while Premium IS active (crown badge + status).")]
+        private GameObject _activeMark;
 
         [SerializeField]
         private Button _giftButton;
@@ -109,9 +115,14 @@ namespace AlienDefense.UI.Shop
                     _plans[i].Label.text = "Reward\nfor " + plan.DurationDays + " days";
                 }
 
+                if (_plans[i].Duration != null)
+                {
+                    _plans[i].Duration.text = plan.DurationDays + "d 0h";
+                }
+
                 if (_plans[i].Time != null)
                 {
-                    _plans[i].Time.text = "Time: " + plan.DurationDays + "d 0h";
+                    _plans[i].Time.text = _plans[i].Duration != null ? "Time:" : "Time: " + plan.DurationDays + "d 0h";
                 }
             }
 
@@ -131,12 +142,17 @@ namespace AlienDefense.UI.Shop
             _lastClaimable = claimable;
             if (_statusLabel != null)
             {
-                _statusLabel.text = active ? "VIP Active" : "Deactivated";
+                _statusLabel.text = active ? "Premium Active" : "Deactivated";
             }
 
             if (_sleepMark != null)
             {
                 _sleepMark.SetActive(!active);
+            }
+
+            if (_activeMark != null)
+            {
+                _activeMark.SetActive(active);
             }
 
             if (_avatar != null)

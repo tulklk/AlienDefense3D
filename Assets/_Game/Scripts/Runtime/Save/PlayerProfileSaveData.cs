@@ -43,12 +43,23 @@ namespace AlienDefense.Save
         /// <summary>0 = never initialised (an older save or a new profile): the player starts with a full bar.</summary>
         public long PlayEnergyUpdatedUtcTicks;
 
+        /// <summary>Energy refills bought with Gems on the local day <see cref="GemEnergyRefillDay"/> (yyyyMMdd), for
+        /// the daily limit (ResourceRefillConfig). Additive fields: older saves read 0 = none used. Added 2026-11-29.</summary>
+        public int GemEnergyRefillDay;
+        public int GemEnergyRefillCount;
+
         /// <summary>Most recent victory reward transactions (level id + run id). A run whose id is already here
         /// has been paid, so a repeated victory callback can never pay it twice. Capped, oldest dropped.</summary>
         public List<string> RewardTransactions = new List<string>();
         public int VipTier;
         public string DisplayName;
         public int AvatarId;
+
+        /// <summary>Frame cosmetic id chosen while the online cosmetics service is off (local starter frames only); empty = default.</summary>
+        public string FrameId;
+
+        /// <summary>Collection cosmetics bought with the device wallet (coins / diamonds). Free ones are implicit. Never shrinks.</summary>
+        public List<string> OwnedCosmetics = new List<string>();
         public PlayerStatisticsSaveData Statistics = new PlayerStatisticsSaveData();
         public DailyRewardSaveData DailyReward = new DailyRewardSaveData();
         public DailyQuestSaveData DailyQuest = new DailyQuestSaveData();
@@ -62,5 +73,31 @@ namespace AlienDefense.Save
         /// <summary>Inventory entries the player has not looked at yet ("eq:id", "art:id:rarity", "item:id") - the
         /// red "!" badges. Absent in older saves (nothing is new).</summary>
         public List<string> InventoryNew = new List<string>();
+
+        /// <summary>Research Center levels. Added in save version 7 (older saves: nothing researched).</summary>
+        public ResearchSaveData Research = new ResearchSaveData();
+
+        /// <summary>UFO evolution path. Added in save version 8 (older saves: the starting UFO).</summary>
+        public UfoEvolutionSaveData UfoEvolution = new UfoEvolutionSaveData();
+
+        /// <summary>Towers unlocked but not opened yet on the Defense tab (the NEW badge). Added in save version 9
+        /// (older saves: nothing new).</summary>
+        public List<string> NewTowerIds = new List<string>();
+
+        /// <summary>Galactic Missions (daily / weekly / campaign / achievements). Added in save version 10 (older
+        /// saves: nothing tracked yet; lifetime counters are back-filled from Statistics once).</summary>
+        public MissionsSaveData Missions = new MissionsSaveData();
+
+        /// <summary>Personal leaderboard records of this device. Added in save version 10.</summary>
+        public LeaderboardSaveData Leaderboard = new LeaderboardSaveData();
+
+        /// <summary>v12: owner (Unity Player ID + UGS environment) and commander-name sources. See AccountSaveData.</summary>
+        public AccountSaveData Account = new AccountSaveData();
+
+        /// <summary>Galactic Saucer Collection (2026-11-28). Absent in older saves = only the default saucer, equipped.</summary>
+        public SaucerSaveData Saucers = new SaucerSaveData();
+
+        /// <summary>Galactic Mail Center per-account mail state (2026-11-30). Absent in older saves = no mail state yet.</summary>
+        public MailSaveData Mail = new MailSaveData();
     }
 }

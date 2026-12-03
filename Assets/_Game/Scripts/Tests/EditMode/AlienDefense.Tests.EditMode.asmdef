@@ -3,10 +3,14 @@
     "rootNamespace": "AlienDefense.Tests.EditMode",
     "references": [
         "AlienDefense.Runtime",
+        "AlienDefense.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Leaderboards"
     ],
     "includePlatforms": [
         "Editor"

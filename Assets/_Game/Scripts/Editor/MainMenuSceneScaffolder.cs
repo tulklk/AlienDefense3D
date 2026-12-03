@@ -98,12 +98,8 @@ namespace AlienDefense.EditorTools
                 dailyRewardPanel, vipPanel,
                 playPanel, shopPanel, upgradePanel, defensePanel, basePanel);
 
-            ProfilePanelBuilder.BuildProfileOverlay(
-                safeArea,
-                compositionRootObject,
-                shellRegions.MenuContentRoot.gameObject,
-                shellRegions.TopHud.gameObject);
-
+            // The Profile screen is built by ProfileScreenBuilder (menu 44) into an existing MainMenu - it needs the
+            // menu's UFO preview world, so run 44 after this scaffold (and the later preview/equipment menus).
             var mainMenuPresenter = compositionRootObject.GetComponent<MainMenuPresenter>();
             var profilePresenter = compositionRootObject.GetComponent<AlienDefense.UI.Profile.ProfilePresenter>();
             if (mainMenuPresenter != null && profilePresenter != null)
@@ -982,6 +978,19 @@ namespace AlienDefense.EditorTools
             BottomNavTabView playTab = BuildNavTab(nav.transform, "PlayTab", "PLAY", tabHeight, LoadBottomNavSprite("Tab/play.png"), normalTile, selectedTile, BottomNavIconIdleAnimation.BounceUpDown);
             BottomNavTabView baseTab = BuildNavTab(nav.transform, "BaseTab", "Base", tabHeight, LoadBottomNavSprite("Tab/base.png"), normalTile, selectedTile, BottomNavIconIdleAnimation.BounceUpDown);
             BottomNavTabView defenseTab = BuildNavTab(nav.transform, "DefenseTab", "Defense", tabHeight, LoadBottomNavSprite("Tab/tower.png"), normalTile, selectedTile, BottomNavIconIdleAnimation.None);
+
+            // Selected tile like the reference (wide, framed, popping above the bar). Run AlienDefense/UI/Polish
+            // Bottom Nav Selected Tab afterwards for the draw order (nav over content, content modals over nav).
+            Sprite framedSelected = AssetDatabase.LoadAssetAtPath<Sprite>(BottomNavPolishTool.SelectedSpritePath);
+            if (framedSelected == null)
+            {
+                framedSelected = BottomNavPolishTool.PaintSelectedTile();
+            }
+
+            foreach (BottomNavTabView tab in new[] { shopTab, upgradeTab, playTab, baseTab, defenseTab })
+            {
+                BottomNavPolishTool.Apply(tab, framedSelected);
+            }
 
             var view = nav.AddComponent<BottomNavigationView>();
             var serialized = new SerializedObject(view);

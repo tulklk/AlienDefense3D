@@ -32,6 +32,11 @@ namespace AlienDefense.Vfx
                 return;
             }
 
+            if (definition.MaxConcurrent > 0 && pool.ActiveCount >= definition.MaxConcurrent)
+            {
+                return; // visual budget full: skip this copy rather than stacking another one
+            }
+
             PooledVfx vfx = pool.Get();
             if (vfx == null)
             {

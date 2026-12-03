@@ -15,10 +15,22 @@ MonoBehaviour:
   _id: tower_blaster
   _displayName: Blaster Tower
   _icon: {fileID: 0}
-  _statsIcon: {fileID: 21300000, guid: ca64ad7e57207e240b8398ddc4aa4703, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 0acf043cd288a4a409254c6d0b876d86, type: 3}
   _statsTypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
   _choiceCardSprite: {fileID: 21300000, guid: 510020cd8c8d015419f8c3c73e74bf60, type: 3}
   _description: Twin rockets that arc up and crash down on the target
+  _cardTagline: Rapid single-target fire
+  _cardPreviewSprite: {fileID: 21300000, guid: bd0cdc940120b4547ba548eb11302ff2, type: 3}
+  _cardPreview:
+    Yaw: 215
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
   _upgradeCardItemId: card_turret
   _damageTypeLabel: Lightning
   _prefab: {fileID: 6171785530919239617, guid: e94c20233ffb9ee4881e7b06070cb7ef, type: 3}
@@ -26,34 +38,105 @@ MonoBehaviour:
   _sellPercentage: 0.5
   _unlockCost: 200
   _defaultTargetingMode: 0
-  _projectileDefinition: {fileID: 11400000, guid: 0f625146d34f8fc4091fa6f4a613eedc,
+  _projectileDefinition: {fileID: 11400000, guid: 76b5e34ad5c92644d95214337c980ab5,
     type: 2}
   _attackBehavior: 0
   _statusEffectOnHit: {fileID: 0}
   _splashRadius: 0
-  _muzzleVfxDefinition: {fileID: 0}
+  _rarity: 0
+  _element: 3
+  _previewPrefab: {fileID: 0}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 2312578997379638276, guid: 5d0d26da47a01d348bc50e113b01567c, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.2
+  - Model: {fileID: 9034625771400890222, guid: 9b447aecf09969246a0ed628d3cab547, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.212
+  - Model: {fileID: 7031638436005142502, guid: 466a712abd7fdc345b84e06dcf7a57ed, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.224
+  _mechanics:
+    Kind: 0
+    DamageType: 0
+    CritChance: -1
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 0
+    IntervalReduction: 0
+    RangeBonus: {x: 0, y: 0, z: 0}
+    Perks: []
+    UpgradeCostMultiplier: 0
+    EffectColor: {r: 0, g: 1, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 0}
+    ImpactVfx: {fileID: 0}
+    Signature: 
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: cd22c9298b109d946864e0fbff84939c,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 11400000, guid: 965486a99d16bf14fa82880b75c0e699, type: 2}
+  _muzzleVfxPhase3: {fileID: 11400000, guid: 88ffaa921d4246648a87fb062bf53e24, type: 2}
   _levels:
   - _upgradeCost: 0
     _energyCost: 10
-    _metaCardCost: 0
     _damage: 20
     _range: 8
     _attacksPerSecond: 1
     _turretRotationSpeed: 720
-    _activeMuzzles: 1
+    _activeMuzzles: 2
   - _upgradeCost: 90
     _energyCost: 15
-    _metaCardCost: 10
     _damage: 32
     _range: 8.8
     _attacksPerSecond: 1.2
     _turretRotationSpeed: 720
-    _activeMuzzles: 1
+    _activeMuzzles: 4
   - _upgradeCost: 160
     _energyCost: 45
-    _metaCardCost: 25
     _damage: 50
     _range: 9.6
     _attacksPerSecond: 1.4
     _turretRotationSpeed: 720
-    _activeMuzzles: 2
+    _activeMuzzles: 8

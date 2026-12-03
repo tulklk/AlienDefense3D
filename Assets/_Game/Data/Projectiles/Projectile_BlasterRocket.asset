@@ -23,5 +23,5 @@ MonoBehaviour:
   _killVfxDefinition: {fileID: 0}
   _damagePopupStyle: 1
   _poolPrewarmCount: 8
-  _poolDefaultCapacity: 24
-  _poolMaximumSize: 80
+  _poolDefaultCapacity: 48
+  _poolMaximumSize: 160

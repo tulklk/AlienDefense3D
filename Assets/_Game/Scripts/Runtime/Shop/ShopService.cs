@@ -235,6 +235,12 @@ namespace AlienDefense.Shop
                 return false;
             }
 
+            if (PaysGems(item, false))
+            {
+                UnityEngine.Debug.LogWarning("[ShopService] '" + item.ProductId + "' not delivered: its Gems need the server wallet (no server receipt validation).");
+                return false; // not recorded: nothing charged by the store layer, nothing lost
+            }
+
             bool bonus = IsFirstPurchaseBonusAvailable(item);
             _profile.BeginBatch();
             try
@@ -246,7 +252,7 @@ namespace AlienDefense.Shop
 
                 for (int i = 0; i < item.RewardCount; i++)
                 {
-                    ShopRewardData reward = item.GetReward(i);
+                    ShopRewardData reward = ResolveReward(item, item.GetReward(i));
                     int amount = reward.Amount;
                     switch (reward.Type)
                     {
@@ -282,6 +288,143 @@ namespace AlienDefense.Shop
             return true;
         }
 
+        // ------------------------------------------------------------------ special offers
+
+        /// <summary>The card the tower-choice offers pay: the player's pick, else the Base card.</summary>
+        public string SpecialOfferCardId
+        {
+            get
+            {
+                string id = _profile.SpecialOfferCardId;
+                return string.IsNullOrEmpty(id) ? AlienDefense.Meta.MetaItemIds.CardUfo : id;
+            }
+        }
+
+        /// <summary>Stores the pick ("Tap to change the Tower"). The caller only offers cards the player owns.</summary>
+        public void SetSpecialOfferCard(string cardId)
+        {
+            string stored = string.IsNullOrEmpty(cardId) || cardId == AlienDefense.Meta.MetaItemIds.CardUfo ? string.Empty : cardId;
+            if (_profile.SpecialOfferCardId == stored)
+            {
+                return;
+            }
+
+            _profile.SetSpecialOfferCardId(stored);
+            Changed?.Invoke();
+        }
+
+        /// <summary>The reward as it is shown and paid: on a tower-choice offer the Base card becomes the picked card.</summary>
+        public ShopRewardData ResolveReward(ShopItemData item, ShopRewardData reward)
+        {
+            if (item != null && item.TowerChoice && reward.Type == ShopRewardType.Item
+                && reward.ItemId == AlienDefense.Meta.MetaItemIds.CardUfo)
+            {
+                string card = SpecialOfferCardId;
+                if (card != reward.ItemId)
+                {
+                    reward.ItemId = card;
+                    reward.Icon = null; // the catalog icon of the picked card
+                    reward.Label = null;
+                }
+            }
+
+            return reward;
+        }
+
+        /// <summary>Calculated "% Value": gem-equivalent of the rewards (ShopValueTable) against the Gems the same money
+        /// buys in the Crystals tab at the best Crystals rate at or below this price, rounded DOWN to 10 %.
+        /// 0 = no badge (no table, no comparable Crystals pack, or not more than 100 %).</summary>
+        public int GetValuePercent(ShopItemData item)
+        {
+            ShopValueTable table = _catalog.ValueTable;
+            if (item == null || table == null || item.PriceVnd <= 0)
+            {
+                return 0;
+            }
+
+            double rate = BestCrystalGemsPerVnd(item.PriceVnd);
+            if (rate <= 0d)
+            {
+                return 0;
+            }
+
+            double value = 0d;
+            for (int i = 0; i < item.RewardCount; i++)
+            {
+                value += table.GetGemValue(ResolveReward(item, item.GetReward(i)));
+            }
+
+            int percent = (int)Math.Floor(value / (rate * item.PriceVnd) * 10d) * 10;
+            return percent > 100 ? percent : 0;
+        }
+
+        /// <summary>Best Gems-per-VND among Crystals packs priced at or below <paramref name="priceVnd"/>; the cheapest
+        /// pack's rate when every pack costs more.</summary>
+        public double BestCrystalGemsPerVnd(int priceVnd)
+        {
+            double best = 0d, cheapestRate = 0d;
+            int cheapest = int.MaxValue;
+            _catalog.GetItems(ShopCategory.Crystals, _scratch);
+            foreach (ShopItemData pack in _scratch)
+            {
+                if (pack.PriceVnd <= 0 || pack.GemAmount <= 0)
+                {
+                    continue;
+                }
+
+                double rate = (double)pack.GemAmount / pack.PriceVnd;
+                if (pack.PriceVnd <= priceVnd && rate > best)
+                {
+                    best = rate;
+                }
+
+                if (pack.PriceVnd < cheapest)
+                {
+                    cheapest = pack.PriceVnd;
+                    cheapestRate = rate;
+                }
+            }
+
+            return best > 0d ? best : cheapestRate;
+        }
+
+        public static int LocalDayKey(DateTime local) => local.Year * 10000 + local.Month * 100 + local.Day;
+
+        /// <summary>The Special Offers gift box: free once per local day.</summary>
+        public bool CanClaimSpecialGift(DateTime nowLocal) =>
+            _catalog.SpecialGiftGems > 0 && _profile.SpecialGiftDay != LocalDayKey(nowLocal);
+
+        /// <summary>Time until the gift box refills (next local midnight); zero while a gift waits.</summary>
+        public TimeSpan GetSpecialGiftTimeLeft(DateTime nowLocal) =>
+            CanClaimSpecialGift(nowLocal) ? TimeSpan.Zero : nowLocal.Date.AddDays(1) - nowLocal;
+
+        public bool TryClaimSpecialGift(DateTime nowLocal, List<ShopGrantedReward> granted)
+        {
+            int gems = _catalog.SpecialGiftGems;
+            if (!CanClaimSpecialGift(nowLocal) || !_profile.TryClaimSpecialGift(LocalDayKey(nowLocal), gems))
+            {
+                return false;
+            }
+
+            granted?.Add(new ShopGrantedReward(new ShopRewardData { Type = ShopRewardType.Gems, Amount = gems }, gems));
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Mail 5.0: true when the item pays Gems but this account's Gems are server-authoritative (no server path).</summary>
+        private bool PaysGems(ShopItemData item, bool daily)
+        {
+            if (item == null || !_profile.GemsAreServerAuthoritative) return false;
+            int n = daily ? item.DailyRewardCount : item.RewardCount;
+            for (int i = 0; i < n; i++)
+            {
+                ShopRewardData r = daily ? item.GetDailyReward(i) : item.GetReward(i);
+                if (r.Type == ShopRewardType.Gems && r.Amount > 0) return true;
+            }
+
+            return false;
+        }
+
         // ------------------------------------------------------------------ VIP + privileges
 
         public bool IsVipActive(DateTime nowUtc) => _profile.IsVipActive(nowUtc);
@@ -293,6 +436,56 @@ namespace AlienDefense.Shop
         public TimeSpan GetPrivilegeTimeLeft(string productId, DateTime nowUtc) => TimeLeft(productId, nowUtc);
 
         public bool CanClaimVipDaily(DateTime nowUtc) => IsVipActive(nowUtc) && !_profile.HasClaimedVipDailyToday(nowUtc);
+
+        /// <summary>A privilege card with daily rewards, active, not yet claimed this UTC day.</summary>
+        public bool CanClaimPrivilegeDaily(ShopItemData item, DateTime nowUtc) =>
+            item != null && item.DailyRewardCount > 0 && IsPrivilegeActive(item.ProductId, nowUtc)
+            && !_profile.HasClaimedPrivilegeToday(item.ProductId, nowUtc);
+
+        public bool HasClaimedPrivilegeToday(ShopItemData item, DateTime nowUtc) =>
+            item != null && _profile.HasClaimedPrivilegeToday(item.ProductId, nowUtc);
+
+        /// <summary>Grants the card's daily rewards once per UTC day while it is active.</summary>
+        public bool TryClaimPrivilegeDaily(ShopItemData item, DateTime nowUtc, List<ShopGrantedReward> granted)
+        {
+            if (!CanClaimPrivilegeDaily(item, nowUtc) || PaysGems(item, true))
+            {
+                return false; // PaysGems: kept claimable today - its Gems need the server wallet
+            }
+
+            _profile.BeginBatch();
+            try
+            {
+                _profile.MarkPrivilegeClaimed(item.ProductId, nowUtc);
+                for (int i = 0; i < item.DailyRewardCount; i++)
+                {
+                    ShopRewardData reward = item.GetDailyReward(i);
+                    switch (reward.Type)
+                    {
+                        case ShopRewardType.Gems:
+                            _profile.AddGems(reward.Amount);
+                            break;
+                        case ShopRewardType.Coins:
+                            _profile.AddMetaCurrency(reward.Amount);
+                            break;
+                        case ShopRewardType.Item:
+                            _profile.AddItem(reward.ItemId, reward.Amount);
+                            break;
+                        default:
+                            continue; // durations / queues are never daily rewards
+                    }
+
+                    granted?.Add(new ShopGrantedReward(reward, reward.Amount));
+                }
+            }
+            finally
+            {
+                _profile.EndBatch();
+            }
+
+            Changed?.Invoke();
+            return true;
+        }
 
         public bool TryClaimVipDaily(DateTime nowUtc, List<ShopGrantedReward> granted)
         {
@@ -322,6 +515,19 @@ namespace AlienDefense.Shop
             {
                 case ShopCategory.Vip:
                     return CanClaimVipDaily(nowUtc);
+                case ShopCategory.WeeklyMonthlyCards:
+                    _catalog.GetItems(ShopCategory.WeeklyMonthlyCards, _scratch);
+                    foreach (ShopItemData item in _scratch)
+                    {
+                        if (CanClaimPrivilegeDaily(item, nowUtc))
+                        {
+                            return true; // a daily reward waits to be claimed
+                        }
+                    }
+
+                    return false;
+                case ShopCategory.SpecialOffers:
+                    return CanClaimSpecialGift(nowUtc.ToLocalTime()); // the free gift box waits
                 case ShopCategory.ResourcePacks:
                     return _profile.ShopOfferCycleStartUtcTicks > 0
                         && _profile.ShopSeenOfferCycleUtcTicks != _profile.ShopOfferCycleStartUtcTicks;

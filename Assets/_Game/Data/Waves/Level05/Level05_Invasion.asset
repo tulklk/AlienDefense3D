@@ -1,0 +1,522 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30050ce8beabf0a4eb18c26fae02fb17, type: 3}
+  m_Name: Level05_Invasion
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Waves.ContinuousInvasionDefinition
+  _bossCountdown: 1380
+  _spawnIntervalStart: 1.1
+  _spawnIntervalEnd: 0.8
+  _enemies:
+  - Enemy: {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    StartWeight: 30
+    EndWeight: 20
+    UnlockTime: 0
+    MaxConsecutive: 3
+    BaseDamage: 1
+  - Enemy: {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    StartWeight: 18
+    EndWeight: 16
+    UnlockTime: 0
+    MaxConsecutive: 3
+    BaseDamage: 1
+  - Enemy: {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    StartWeight: 10
+    EndWeight: 16
+    UnlockTime: 240
+    MaxConsecutive: 2
+    BaseDamage: 2
+  - Enemy: {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    StartWeight: 8
+    EndWeight: 16
+    UnlockTime: 300
+    MaxConsecutive: 2
+    BaseDamage: 2
+  - Enemy: {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    StartWeight: 4
+    EndWeight: 10
+    UnlockTime: 420
+    MaxConsecutive: 1
+    BaseDamage: 3
+  - Enemy: {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    StartWeight: 6
+    EndWeight: 14
+    UnlockTime: 360
+    MaxConsecutive: 2
+    BaseDamage: 1
+  _lanes:
+  - Label: P1 Awakening A
+    PathIndex: 0
+    StartTime: 0
+    EndTime: 240
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    IntervalMultiplier: 2.2
+    MaxAlive: 7
+    MiniBossIntervalMultiplier: 1
+  - Label: P1 Awakening B
+    PathIndex: 1
+    StartTime: 120
+    EndTime: 240
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    IntervalMultiplier: 2.6
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1
+  - Label: P2 Breach A
+    PathIndex: 0
+    StartTime: 240
+    EndTime: 540
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.8
+    MaxAlive: 7
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P2 Breach B
+    PathIndex: 1
+    StartTime: 240
+    EndTime: 540
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    IntervalMultiplier: 1.9
+    MaxAlive: 7
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P2 Breach C
+    PathIndex: 2
+    StartTime: 240
+    EndTime: 540
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.9
+    MaxAlive: 7
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P2 Breach D
+    PathIndex: 3
+    StartTime: 360
+    EndTime: 540
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 2.1
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P2 Breach E
+    PathIndex: 4
+    StartTime: 480
+    EndTime: 540
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 2.3
+    MaxAlive: 5
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P3 Push A
+    PathIndex: 0
+    StartTime: 540
+    EndTime: 690
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.3
+    MaxAlive: 10
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P3 Push C
+    PathIndex: 2
+    StartTime: 540
+    EndTime: 690
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.3
+    MaxAlive: 10
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P3 Armour B
+    PathIndex: 1
+    StartTime: 540
+    EndTime: 690
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    IntervalMultiplier: 1.8
+    MaxAlive: 7
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P3 Light D
+    PathIndex: 3
+    StartTime: 540
+    EndTime: 690
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    IntervalMultiplier: 2.6
+    MaxAlive: 4
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P3 Light E
+    PathIndex: 4
+    StartTime: 540
+    EndTime: 690
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 2.6
+    MaxAlive: 4
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P3 Push B
+    PathIndex: 1
+    StartTime: 690
+    EndTime: 840
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    IntervalMultiplier: 1.4
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P3 Push D
+    PathIndex: 3
+    StartTime: 690
+    EndTime: 840
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 1.4
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P3 Push E
+    PathIndex: 4
+    StartTime: 690
+    EndTime: 840
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 1.5
+    MaxAlive: 8
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P3 Light A
+    PathIndex: 0
+    StartTime: 690
+    EndTime: 840
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    IntervalMultiplier: 2.6
+    MaxAlive: 4
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P3 Light C
+    PathIndex: 2
+    StartTime: 690
+    EndTime: 840
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 2.6
+    MaxAlive: 4
+    MiniBossIntervalMultiplier: 1.6
+  - Label: P4 Surprise D
+    PathIndex: 3
+    StartTime: 840
+    EndTime: 990
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 1.2
+    MaxAlive: 11
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P4 Surprise E
+    PathIndex: 4
+    StartTime: 840
+    EndTime: 990
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 1.25
+    MaxAlive: 10
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P4 Hold A
+    PathIndex: 0
+    StartTime: 840
+    EndTime: 990
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 2
+    MaxAlive: 5
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P4 Hold B
+    PathIndex: 1
+    StartTime: 840
+    EndTime: 990
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    IntervalMultiplier: 2
+    MaxAlive: 5
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P4 Hold C
+    PathIndex: 2
+    StartTime: 840
+    EndTime: 990
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 2
+    MaxAlive: 5
+    MiniBossIntervalMultiplier: 1.5
+  - Label: P4 Storm A
+    PathIndex: 0
+    StartTime: 990
+    EndTime: 1140
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.3
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1.7
+  - Label: P4 Storm B
+    PathIndex: 1
+    StartTime: 990
+    EndTime: 1140
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    IntervalMultiplier: 1.3
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1.7
+  - Label: P4 Storm C
+    PathIndex: 2
+    StartTime: 990
+    EndTime: 1140
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.3
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1.7
+  - Label: P4 Hold D
+    PathIndex: 3
+    StartTime: 990
+    EndTime: 1140
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 1.9
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1.7
+  - Label: P4 Hold E
+    PathIndex: 4
+    StartTime: 990
+    EndTime: 1140
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 2.1
+    MaxAlive: 5
+    MiniBossIntervalMultiplier: 1.7
+  - Label: P5 Last Defense A
+    PathIndex: 0
+    StartTime: 1140
+    EndTime: 1320
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.1
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1
+  - Label: P5 Last Defense B
+    PathIndex: 1
+    StartTime: 1140
+    EndTime: 1320
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.1
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1
+  - Label: P5 Last Defense C
+    PathIndex: 2
+    StartTime: 1140
+    EndTime: 1320
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.1
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1
+  - Label: P5 Last Defense D
+    PathIndex: 3
+    StartTime: 1140
+    EndTime: 1320
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 1.15
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1
+  - Label: P5 Last Defense E
+    PathIndex: 4
+    StartTime: 1140
+    EndTime: 1320
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 1.15
+    MaxAlive: 9
+    MiniBossIntervalMultiplier: 1
+  - Label: P6 Lead-in A
+    PathIndex: 0
+    StartTime: 1320
+    EndTime: 1376
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.6
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1
+  - Label: P6 Lead-in B
+    PathIndex: 1
+    StartTime: 1320
+    EndTime: 1376
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.6
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1
+  - Label: P6 Lead-in C
+    PathIndex: 2
+    StartTime: 1320
+    EndTime: 1376
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 9fbe530179be023449c7d922e2a1edf7, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    IntervalMultiplier: 1.6
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1
+  - Label: P6 Lead-in D
+    PathIndex: 3
+    StartTime: 1320
+    EndTime: 1376
+    Enemies:
+    - {fileID: 11400000, guid: 92bb8d2db3f2f6d418a1e8dcc63b05e3, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    IntervalMultiplier: 1.6
+    MaxAlive: 6
+    MiniBossIntervalMultiplier: 1
+  - Label: P6 Lead-in E
+    PathIndex: 4
+    StartTime: 1320
+    EndTime: 1368
+    Enemies:
+    - {fileID: 11400000, guid: cfbbba91d351f5c4dbea10ee069b8ecc, type: 2}
+    - {fileID: 11400000, guid: 5348559cdc20e8847b477f7cfc7a9f60, type: 2}
+    - {fileID: 11400000, guid: 41f806644161e8a4c8f6d648b59e2f90, type: 2}
+    - {fileID: 11400000, guid: 411ec7dbd9c43aa4882d7ed34dc41294, type: 2}
+    IntervalMultiplier: 2
+    MaxAlive: 4
+    MiniBossIntervalMultiplier: 1
+  _maxAlivePerLane: 10
+  _packSizeMin: 2
+  _packSizeMax: 3
+  _packStagger: 0.55
+  _miniBosses:
+  - Time: 420
+    Enemy: {fileID: 11400000, guid: 0962e27e74cf8d34eab7e2d69570a8c7, type: 2}
+    Scale: 1
+    HealthMultiplier: 8
+    SpeedMultiplier: 0.6
+    BaseDamage: 3
+    PathIndex: 0
+    Count: 1
+    Spacing: 2
+    HealthLayers: 8
+  - Time: 720
+    Enemy: {fileID: 11400000, guid: 015b443dce3bb91418c206442289ff97, type: 2}
+    Scale: 1
+    HealthMultiplier: 10
+    SpeedMultiplier: 0.7
+    BaseDamage: 4
+    PathIndex: 1
+    Count: 1
+    Spacing: 2
+    HealthLayers: 10
+  - Time: 1020
+    Enemy: {fileID: 11400000, guid: 102eac6f8cf363c4faf8fe79390bec09, type: 2}
+    Scale: 1
+    HealthMultiplier: 14
+    SpeedMultiplier: 0.65
+    BaseDamage: 5
+    PathIndex: 3
+    Count: 1
+    Spacing: 2
+    HealthLayers: 14
+  _debugLogs: 1

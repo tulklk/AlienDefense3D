@@ -15,7 +15,7 @@ MonoBehaviour:
   _id: weapon_workshop
   _displayName: Weapon Workshop
   _description: Unlocking and tuning new combat abilities.
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 4ab31410b69119a458f8553b02461671, type: 3}
   _type: 2
   _plotId: plot_workshop
   _levels:

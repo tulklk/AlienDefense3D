@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -40,6 +41,8 @@ namespace AlienDefense.UI.MainMenu
         [SerializeField]
         private CanvasGroup _canvasGroup;
 
+        private Tween _xpPulseTween;
+
         public event Action AvatarClicked;
 
         private void Awake()
@@ -58,6 +61,7 @@ namespace AlienDefense.UI.MainMenu
 
         private void OnDestroy()
         {
+            _xpPulseTween?.Kill();
             if (_avatarButton != null)
             {
                 _avatarButton.onClick.RemoveListener(HandleAvatarClicked);
@@ -67,6 +71,31 @@ namespace AlienDefense.UI.MainMenu
             {
                 _extraButton.onClick.RemoveListener(HandleAvatarClicked);
             }
+        }
+
+        /// <summary>Where incoming XP lands: the XP bar (its frame, not the fill, which is narrow while the bar is
+        /// low), else the whole widget.</summary>
+        public RectTransform XpFlyTarget
+        {
+            get
+            {
+                if (_xpFillImage == null)
+                {
+                    return (RectTransform)transform;
+                }
+
+                return _xpFillImage.transform.parent as RectTransform ?? _xpFillImage.rectTransform;
+            }
+        }
+
+        /// <summary>XP just landed: a short punch on the bar. Purely cosmetic.</summary>
+        public void PlayXpArrivalPulse(float scale = 1.15f, float duration = 0.18f)
+        {
+            RectTransform target = XpFlyTarget;
+            _xpPulseTween?.Complete();
+            _xpPulseTween = target.DOPunchScale(Vector3.one * (scale - 1f), duration, 1, 0.4f)
+                .SetUpdate(true)
+                .SetLink(gameObject);
         }
 
         public void SetLevel(int level, float xpProgress01, string secondaryText, string xpText = null)

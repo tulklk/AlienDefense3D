@@ -39,10 +39,9 @@ MonoBehaviour:
   _baseDescription: 'UFO Base is the central hub of your alien fleet. Protect it
     at all costs: when its health runs out, the level is lost. Every Base level raises
     its health in every level.'
-  _baseIcon: {fileID: 5280109439331579606, guid: 6930a5a1fa6121a458c4b445d23e6f29,
-    type: 3}
+  _baseIcon: {fileID: 21300000, guid: 345e96e3c1bfdd94b84b4c7918e6f92a, type: 3}
   _baseTypeIcon: {fileID: 21300000, guid: 01c4adb718f71c14ebd8a4acb21a16ef, type: 3}
-  _basePreviewModel: {fileID: 919132149155446097, guid: 98c64a4a8d0f21543bf9aa69d5c25346,
+  _basePreviewModel: {fileID: 1714559475909937325, guid: b58bca9dbb15bee47878d816c6e7ef45,
     type: 3}
   _baseCardItemId: card_ufo
   _baseHealthBonusPerLevel: 0.1
@@ -57,72 +56,292 @@ MonoBehaviour:
     Cards: 150
   - Coins: 8000
     Cards: 250
+  _testUnlockAnnouncedTowers: 1
   _comingSoonCards:
   - Label: 'Event
 
       activity'
-    Icon: {fileID: 21300000, guid: 89616168562419746914e74a2ade2aa3, type: 3}
-    TypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+    Icon: {fileID: 21300000, guid: 2f515fc81e6442143ac77faca4646463, type: 3}
+    TypeIcon: {fileID: 21300000, guid: f0c7ba2c64e855840bde2928f9f3eaec, type: 3}
     IsEvent: 1
+    DisplayName: Pumpkin Soul Cannon
+    Rarity: 2
+    Element: 4
+    UnlockSource: 3
+    RequirementTitle: HALLOWEEN
+    RequirementValue: 
+    EventState: 0
+    PreviewPrefab: {fileID: 7447218636280806605, guid: c8c7b945da60f9842a52e79830850fd1,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Launches cursed soul pumpkins into dense enemy groups, dealing area
+      damage and briefly slowing survivors.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 70f49d71c0e852645b0b0c38b62f7cbd, type: 2}
   - Label: 'Event
 
       activity'
-    Icon: {fileID: 21300000, guid: ca64ad7e57207e240b8398ddc4aa4703, type: 3}
+    Icon: {fileID: 21300000, guid: 988765878ee52734eb6a63316a3bb817, type: 3}
+    TypeIcon: {fileID: 21300000, guid: 3d7111fea8457e64aa4d4fe24286fb4c, type: 3}
+    IsEvent: 1
+    DisplayName: Graveyard Gatling
+    Rarity: 1
+    Element: 0
+    UnlockSource: 3
+    RequirementTitle: HALLOWEEN
+    RequirementValue: 
+    EventState: 0
+    PreviewPrefab: {fileID: 1311004883388605318, guid: e9272e129aa3aa64c8c4558fe4b39127,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Unleashes a relentless stream of rounds against a single target,
+      excelling at sustained damage against bosses and elites.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 981802ce929aa3a4ab2b50767c234331, type: 2}
+  - Label: 'Event
+
+      activity'
+    Icon: {fileID: 21300000, guid: 43720a07af8725049aac0ffdd1c27b7b, type: 3}
+    TypeIcon: {fileID: 21300000, guid: abfd0050186fc824e8e980322e0879d3, type: 3}
+    IsEvent: 1
+    DisplayName: Bloom Plasma
+    Rarity: 1
+    Element: 6
+    UnlockSource: 3
+    RequirementTitle: SPRING FEST
+    RequirementValue: 
+    EventState: 1
+    PreviewPrefab: {fileID: 7881613568284474743, guid: 82b469014014b664580fb9231617903e,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Plants volatile alien spores into enemies, dealing damage over time
+      and spreading destructive energy when targets fall.
+    Stats: []
+    Tower: {fileID: 11400000, guid: a3334bb65b5c09549b054ecdb03defa6, type: 2}
+  - Label: 'Event
+
+      activity'
+    Icon: {fileID: 21300000, guid: ead60b159714c8347956c6bbc282855e, type: 3}
+    TypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+    IsEvent: 1
+    DisplayName: Storm Coil
+    Rarity: 2
+    Element: 3
+    UnlockSource: 3
+    RequirementTitle: WINTER
+    RequirementValue: 
+    EventState: 1
+    PreviewPrefab: {fileID: 4224280683848303856, guid: 7ee9c5a852bca674f8893e3596c2edc2,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Discharges chained lightning that jumps between nearby enemies,
+      becoming increasingly effective against clustered waves.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 0f0dd9318f836e64080ced7869bc3f2d, type: 2}
+  - Label: 'Event
+
+      activity'
+    Icon: {fileID: 21300000, guid: 6983a07045e14b14b82071e3310c5838, type: 3}
     TypeIcon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
     IsEvent: 1
+    DisplayName: Cryo Obelisk
+    Rarity: 1
+    Element: 2
+    UnlockSource: 3
+    RequirementTitle: WINTER
+    RequirementValue: 
+    EventState: 2
+    PreviewPrefab: {fileID: 8531072653095121139, guid: c2e3905894167444eb8c65ab47fcadcb,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Bombards enemies with extreme cold, slowing their advance and occasionally
+      freezing them completely.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 458bf0448a98b6a4288a50c1013a9497, type: 2}
   - Label: 'Event
 
       activity'
-    Icon: {fileID: 21300000, guid: c4f2ce2d00e9bfc4a99338fda520e6bf, type: 3}
-    TypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
+    Icon: {fileID: 21300000, guid: 0f8f64d9075dcfb4baf8fd48f8d9b971, type: 3}
+    TypeIcon: {fileID: 21300000, guid: f0c7ba2c64e855840bde2928f9f3eaec, type: 3}
     IsEvent: 1
-  - Label: 'Event
+    DisplayName: Singularity
+    Rarity: 3
+    Element: 4
+    UnlockSource: 3
+    RequirementTitle: GALAXY
+    RequirementValue: 
+    EventState: 0
+    PreviewPrefab: {fileID: 1807788008811455437, guid: 0bbdc26551b5dd749bfde2ca9f736ac1,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Creates miniature gravitational anomalies that damage and slow entire
+      groups trapped within their influence.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 4824acf45ed95294d81dec7672d10232, type: 2}
+  - Label: 'Unlock in
 
-      activity'
-    Icon: {fileID: 21300000, guid: 89616168562419746914e74a2ade2aa3, type: 3}
+      Engineer''s
+
+      House'
+    Icon: {fileID: 21300000, guid: dc106ebc773c3fd4a9e3a78e13536c62, type: 3}
     TypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
-    IsEvent: 1
-  - Label: 'Event
-
-      activity'
-    Icon: {fileID: 21300000, guid: ca64ad7e57207e240b8398ddc4aa4703, type: 3}
-    TypeIcon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
-    IsEvent: 1
-  - Label: 'Event
-
-      activity'
-    Icon: {fileID: 21300000, guid: c4f2ce2d00e9bfc4a99338fda520e6bf, type: 3}
-    TypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
-    IsEvent: 1
+    IsEvent: 0
+    DisplayName: Arc Tesla
+    Rarity: 2
+    Element: 3
+    UnlockSource: 1
+    RequirementTitle: ENGINEER HOUSE
+    RequirementValue: LV. 3
+    EventState: 0
+    PreviewPrefab: {fileID: 5228644489615143668, guid: b1dbc2c93798cdc4f82d620dd91b7b82,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Stores electrical energy before releasing devastating high-voltage
+      strikes against priority targets.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 11158b69e4c81304baa00539ae20b323, type: 2}
   - Label: 'Unlock in
 
       Engineer''s
 
       House'
-    Icon: {fileID: 21300000, guid: 89616168562419746914e74a2ade2aa3, type: 3}
+    Icon: {fileID: 21300000, guid: d77beae838acb0d47b921fbf69194975, type: 3}
+    TypeIcon: {fileID: 21300000, guid: 51ff7ce8f4e7275409a75b3b48bcef67, type: 3}
+    IsEvent: 0
+    DisplayName: Plasma Reactor
+    Rarity: 2
+    Element: 5
+    UnlockSource: 5
+    RequirementTitle: RESEARCH
+    RequirementValue: PLASMA TECH
+    EventState: 0
+    PreviewPrefab: {fileID: 3452528387001792440, guid: d0ee9eed2590b8e40b6e043b8d9ef392,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Radiates unstable plasma energy around itself, continuously damaging
+      every enemy that enters its field.
+    Stats: []
+    Tower: {fileID: 11400000, guid: b07f32958b31b4843a303e933517b789, type: 2}
+  - Label: 'Unlock in
+
+      Engineer''s
+
+      House'
+    Icon: {fileID: 21300000, guid: 75275d7edd9307f4c89cbb4db6174c6b, type: 3}
+    TypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
+    IsEvent: 0
+    DisplayName: Quantum Missile
+    Rarity: 3
+    Element: 1
+    UnlockSource: 2
+    RequirementTitle: CLEAR
+    RequirementValue: LEVEL 8
+    EventState: 0
+    PreviewPrefab: {fileID: 7860561310302238562, guid: c53991da5575fe64184df342833abd4a,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: Launches long-range quantum warheads designed to annihilate bosses
+      and heavily armored targets.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 8b42f28a982341c42ba8bc14a088ed7b, type: 2}
+  - Label: 'Unlock in
+
+      Engineer''s
+
+      House'
+    Icon: {fileID: 21300000, guid: 11fcc90cde7cb1c4d921c2c4aadad268, type: 3}
     TypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
     IsEvent: 0
-  - Label: 'Unlock in
-
-      Engineer''s
-
-      House'
-    Icon: {fileID: 21300000, guid: ca64ad7e57207e240b8398ddc4aa4703, type: 3}
-    TypeIcon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
-    IsEvent: 0
-  - Label: 'Unlock in
-
-      Engineer''s
-
-      House'
-    Icon: {fileID: 21300000, guid: c4f2ce2d00e9bfc4a99338fda520e6bf, type: 3}
-    TypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
-    IsEvent: 0
-  - Label: 'Unlock in
-
-      Engineer''s
-
-      House'
-    Icon: {fileID: 21300000, guid: 89616168562419746914e74a2ade2aa3, type: 3}
-    TypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
-    IsEvent: 0
+    DisplayName: Omega Annihilator
+    Rarity: 3
+    Element: 3
+    UnlockSource: 4
+    RequirementTitle: DEFEAT
+    RequirementValue: FINAL BOSS
+    EventState: 0
+    PreviewPrefab: {fileID: 7075406729346825121, guid: 8c89e227b0865264080d2bbef7c57b22,
+      type: 3}
+    Preview:
+      Scale: 0
+      YOffset: 0
+      OverrideRotation: 0
+      RotationY: 0
+      CameraDistanceMultiplier: 0
+      DisableAutoRotate: 0
+      EnableVfx: 0
+    Description: An adaptive endgame weapon platform that alternates between precision
+      fire, energy bursts and devastating Omega blasts.
+    Stats: []
+    Tower: {fileID: 11400000, guid: 98b4584735a2afa46a4bc702adb256f3, type: 2}
+  _baseRarity: 3
+  _basePreview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 1
+    RotationY: 160
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0

@@ -56,6 +56,9 @@ namespace AlienDefense.Meta
     /// spend, grant inside one profile batch, then raise Changed.</summary>
     public sealed partial class InventoryService
     {
+        /// <summary>An owned equipment piece gained a level (coins + material spent). Missions count it.</summary>
+        public event Action<EquipmentDefinition> EquipmentLevelUpgraded;
+
         public MetaItemCatalog Catalog => _catalog;
         public int Coins => _profile != null ? _profile.MetaCurrency : 0;
         public int GetOwnedAmount(string itemId) => _profile != null ? _profile.GetItemAmount(itemId) : 0;
@@ -135,6 +138,7 @@ namespace AlienDefense.Meta
             }
 
             Changed?.Invoke();
+            EquipmentLevelUpgraded?.Invoke(plan.Definition);
             return true;
         }
 
@@ -304,6 +308,19 @@ namespace AlienDefense.Meta
             if (!IsReady || !_catalog.TryGet(containerId, out MetaItemDefinition container) || container.Kind != MetaItemKind.Container)
             {
                 return false;
+            }
+
+            if (_profile.GemsAreServerAuthoritative)
+            {
+                foreach (ContainerReward r in container.ContainerRewards)
+                {
+                    if (r.Kind == ContainerRewardKind.Gems && r.Chance > 0f)
+                    {
+                        // a client-side roll cannot pay server Gems: keep the container (nothing spent, nothing lost)
+                        Debug.LogWarning("[InventoryService] '" + containerId + "' kept: it can roll Gems and Gems need the server wallet.");
+                        return false;
+                    }
+                }
             }
 
             count = Mathf.Min(count, _profile.GetItemAmount(containerId));

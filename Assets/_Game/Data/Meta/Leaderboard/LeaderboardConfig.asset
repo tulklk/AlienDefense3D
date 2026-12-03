@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e7ac65ad4943484f8e72dd5e5333dba, type: 3}
+  m_Name: LeaderboardConfig
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Leaderboards.LeaderboardConfig
+  _levels:
+  - LevelId: level_01
+    BasePoints: 1000
+    MinCombatSeconds: 60
+  - LevelId: level_02
+    BasePoints: 1400
+    MinCombatSeconds: 60
+  - LevelId: level_03
+    BasePoints: 1800
+    MinCombatSeconds: 60
+  - LevelId: level_04
+    BasePoints: 2300
+    MinCombatSeconds: 60
+  - LevelId: level_05
+    BasePoints: 3000
+    MinCombatSeconds: 600
+  _formulaVersion: 2
+  _submissionEnvironments:
+  - development
+  - production
+  _pointsPerHpPercent: 10
+  _perfectClearBonus: 500
+  _maxRunsPerLevel: 10
+  _pageSize: 50
+  _requestTimeoutSeconds: 10
+  _refreshCooldownSeconds: 15
+  _seasonRewards:
+  - Id: top1
+    MinRank: 1
+    MaxRank: 1
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 20000
+      HideUntilUnlocked: 0
+  - Id: top2_3
+    MinRank: 2
+    MaxRank: 3
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 200
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 12000
+      HideUntilUnlocked: 0
+  - Id: top4_10
+    MinRank: 4
+    MaxRank: 10
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 120
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 8000
+      HideUntilUnlocked: 0
+  - Id: top11_50
+    MinRank: 11
+    MaxRank: 50
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 60
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 5000
+      HideUntilUnlocked: 0
+  - Id: top51_100
+    MinRank: 51
+    MaxRank: 100
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 30
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 3000
+      HideUntilUnlocked: 0
+  - Id: participation
+    MinRank: 101
+    MaxRank: 1000000
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 2000
+      HideUntilUnlocked: 0
+  _formulaApproved: 1
+  _note: OFFICIAL formula v2 (approved 2026-11-21) - RunScore = Base + floor(Base x HP% / 200) + (HP 100 ? floor(Base / 4) : 0). CampaignScore = sum of each level's best RunScore. Server (Cloud Code) is authoritative. Season rewards NOT active.

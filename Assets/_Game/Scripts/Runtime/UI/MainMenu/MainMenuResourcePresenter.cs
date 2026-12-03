@@ -10,7 +10,9 @@ namespace AlienDefense.UI.MainMenu
 {
     /// <summary>Drives TopHUD's 4 widgets. Coin (MetaCurrency) and Gem are both real, persisted resources now
     /// (Gem earned via first-time-perfect level clears / Daily Reward day 7, spent on VIP and in the Shop) — both
-    /// widgets show the real amount and their "+" button opens the Shop screen. Player level and
+    /// widgets show the real amount. "+" buttons: Coins -> Resource Refill popup, Energy -> Energy Refill popup (both
+    /// ResourceRefillPresenter), Gems -> the Shop's Resource Packs tab. Without a refill presenter Coins falls back to
+    /// the Shop and the Energy "+" stays disabled. Player level and
     /// the XP bar come from PlayerLevelCurve over the saved XP, Power from PlayerPowerCalculator, and Energy from
     /// the lobby PlayEnergyService ("50/60" plus the refill countdown under the pill).
     ///
@@ -31,10 +33,14 @@ namespace AlienDefense.UI.MainMenu
         [SerializeField]
         private ResourceWidgetView _coinWidget;
 
+        [SerializeField, Tooltip("Optional. Resource Refill / Energy Refill popups behind the Coin and Energy \"+\" buttons.")]
+        private ResourceRefillPresenter _refill;
+
         private ApplicationServices _services;
         private int _coinCountFrom;
         private int _gemCountFrom;
         private MenuShellPresenter _menuShell;
+        private BottomNavTabView _inventoryTab;
         private float _nextEnergyRefresh;
         private int _shownEnergy = -1;
         private int _shownSeconds = -1;
@@ -45,9 +51,14 @@ namespace AlienDefense.UI.MainMenu
             _menuShell = menuShell;
 
             Refresh();
+            if (_services?.Wallet != null) _services.Wallet.Changed += Refresh; // server Gems balance (Mail 4.0)
 
-            WireShopButton(_coinWidget);
-            WireShopButton(_premiumCurrencyWidget);
+            Wire(_coinWidget, HandleCoinAdd);
+            Wire(_premiumCurrencyWidget, HandleGemAdd);
+            if (_refill != null && _services?.PlayEnergy != null)
+            {
+                Wire(_energyWidget, HandleEnergyAdd);
+            }
         }
 
         public void Refresh()
@@ -89,9 +100,22 @@ namespace AlienDefense.UI.MainMenu
             _playerProfileWidget.SetLevel(progress.Level, progress.Progress01, CurrencyFormatter.Format(power), xpText);
         }
 
-        /// <summary>Which TopHUD widget a reward of this kind belongs to: coins and gems to their pills; XP, cards
-        /// and blueprints have no pill of their own, so they fly into the profile badge. A missing widget falls back
-        /// to the Coin pill rather than leaving an icon stranded mid-screen.</summary>
+        /// <summary>The bottom-nav Inventory tab: upgrade cards, blueprints and loot fly DOWN into it, since that is
+        /// where the player finds them. Set by MainMenuPresenter; without it they fall back to the profile badge.</summary>
+        public void SetInventoryTab(BottomNavTabView inventoryTab)
+        {
+            _inventoryTab = inventoryTab;
+        }
+
+        /// <summary>True for rewards that land in the Inventory tab rather than a TopHUD widget.</summary>
+        public static bool IsInventoryReward(VictoryRewardType type)
+        {
+            return type != VictoryRewardType.Coins && type != VictoryRewardType.Gems && type != VictoryRewardType.Experience;
+        }
+
+        /// <summary>Where a reward of this kind lands: coins and gems on their pill's icon, XP on the XP bar, and
+        /// everything that goes into the inventory (cards, blueprints, loot) on the bottom-nav Inventory tab. A
+        /// missing widget falls back to the Coin pill rather than leaving an icon stranded mid-screen.</summary>
         public RectTransform GetFlyTarget(VictoryRewardType type)
         {
             switch (type)
@@ -100,8 +124,14 @@ namespace AlienDefense.UI.MainMenu
                     return _premiumCurrencyWidget != null ? _premiumCurrencyWidget.FlyTarget : FallbackTarget();
                 case VictoryRewardType.Coins:
                     return FallbackTarget();
+                case VictoryRewardType.Experience:
+                    return _playerProfileWidget != null ? _playerProfileWidget.XpFlyTarget : FallbackTarget();
                 default:
-                    // XP, upgrade cards and blueprints belong to the player profile (its inventory), not a currency pill.
+                    if (_inventoryTab != null && _inventoryTab.isActiveAndEnabled)
+                    {
+                        return _inventoryTab.FlyTarget;
+                    }
+
                     return _playerProfileWidget != null ? (RectTransform)_playerProfileWidget.transform : FallbackTarget();
             }
         }
@@ -169,6 +199,12 @@ namespace AlienDefense.UI.MainMenu
                     break;
                 case VictoryRewardType.Coins:
                     _coinWidget?.PlayArrivalPulse();
+                    break;
+                case VictoryRewardType.Experience:
+                    _playerProfileWidget?.PlayXpArrivalPulse();
+                    break;
+                default:
+                    _inventoryTab?.PlayArrivalPulse();
                     break;
             }
         }
@@ -245,7 +281,7 @@ namespace AlienDefense.UI.MainMenu
             return minutes > 0 ? minutes + "m " + seconds.ToString("00") + "s" : seconds + "s";
         }
 
-        private void WireShopButton(ResourceWidgetView widget)
+        private static void Wire(ResourceWidgetView widget, Action handler)
         {
             if (widget == null)
             {
@@ -253,24 +289,55 @@ namespace AlienDefense.UI.MainMenu
             }
 
             widget.SetAddButtonEnabled(true);
-            widget.AddButtonClicked += HandleAddButtonClicked;
+            widget.AddButtonClicked -= handler; // Initialize may run again after a scene hand-off
+            widget.AddButtonClicked += handler;
         }
 
-        private void HandleAddButtonClicked()
+        /// <summary>Coins "+": the Resource Refill popup (falls back to the Shop without one).</summary>
+        public void HandleCoinAdd()
         {
-            _menuShell?.SwitchTab(MenuTab.Shop);
+            if (_refill != null)
+            {
+                _refill.OpenCoins();
+                return;
+            }
+
+            _menuShell?.OpenShopAt(AlienDefense.Shop.ShopCategory.ResourcePacks);
+        }
+
+        /// <summary>Gems "+": straight to the Shop's Resource Packs tab (no popup).</summary>
+        public void HandleGemAdd()
+        {
+            if (_refill != null && _refill.IsOpen)
+            {
+                return;
+            }
+
+            _menuShell?.OpenShopAt(AlienDefense.Shop.ShopCategory.ResourcePacks);
+        }
+
+        /// <summary>Play Energy "+": the Energy Refill popup.</summary>
+        public void HandleEnergyAdd()
+        {
+            _refill?.OpenEnergy();
         }
 
         private void OnDestroy()
         {
+            if (_services?.Wallet != null) _services.Wallet.Changed -= Refresh;
             if (_coinWidget != null)
             {
-                _coinWidget.AddButtonClicked -= HandleAddButtonClicked;
+                _coinWidget.AddButtonClicked -= HandleCoinAdd;
             }
 
             if (_premiumCurrencyWidget != null)
             {
-                _premiumCurrencyWidget.AddButtonClicked -= HandleAddButtonClicked;
+                _premiumCurrencyWidget.AddButtonClicked -= HandleGemAdd;
+            }
+
+            if (_energyWidget != null)
+            {
+                _energyWidget.AddButtonClicked -= HandleEnergyAdd;
             }
         }
     }

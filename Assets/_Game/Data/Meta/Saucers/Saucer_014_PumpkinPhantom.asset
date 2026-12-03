@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_014_PumpkinPhantom
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_014
+  _displayName: Pumpkin Phantom
+  _description: Seasonal pumpkin saucer with a glowing carved face, curling vines
+    and a purple-green magic drive.
+  _rarity: 4
+  _sortOrder: 13
+  _icon: {fileID: 21300000, guid: f60229b5823b2c84dbaa0b5f5df40216, type: 3}
+  _hullPrefab: {fileID: 6745160354251772863, guid: 826654c91b779684289615cf838d45d0,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 8f65f2b3cff0fa64d8d102c547f7c777, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 1
+  _themeColor: {r: 1, g: 0.55, b: 0.1, a: 1}
+  _cardItem: {fileID: 11400000, guid: 7443b460b138fe745ac7051142955a75, type: 2}
+  _cardArt: {fileID: 21300000, guid: 441952751e8f77b4d9fb8d4815ece117, type: 3}
+  _abilities:
+  - Id: ab_014_lantern_glow
+    DisplayName: Lantern Glow
+    Description: Absorbing props sometimes drops an extra energy orb.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: cc33ff7e079c9d74f8741655a0d352e9, type: 3}
+    GameplaySystem: Prop absorption / energy pickups
+    Trigger: Prop absorbed
+    Effect: Chance to drop 1 energy
+    ProposedValue: 5%
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events
+    Dependency: Energy economy approval (drop value is fixed today)
+  - Id: ab_014_haunted_embers
+    DisplayName: Haunted Embers
+    Description: Fire towers leave a short burn on their targets.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: 8b4cec0e84dc17648a05f9609aad9861, type: 3}
+    GameplaySystem: Fire element / Burn
+    Trigger: Fire tower hit
+    Effect: Apply Burn
+    ProposedValue: 1.5 s
+    Cooldown: '-'
+    Stacking: Burn refreshes
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_014_phantom_lantern
+    DisplayName: Phantom Lantern
+    Description: Once per wave, a spectral lantern fires homing bolts.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 7701ea8c2ae485f49a96c06256ec8330, type: 3}
+    GameplaySystem: Area damage
+    Trigger: Once per wave
+    Effect: Homing bolts at up to 5 zombies
+    ProposedValue: 60 damage each
+    Cooldown: Per wave
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: UFO-side homing projectiles
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.1, g: 0.5, b: 0.08, a: 1}
+    Core: {r: 0.6, g: 1.25, b: 0.3, a: 1}
+    Flow: {r: 0.75, g: 0.32, b: 1.15, a: 1}
+    FlowSpeed: 1.3
+    FlowDensity: 16
+    PulseSpeed: 1
+    PulseAmount: 0.16
+    GroundGlow: {r: 1, g: 0.45454544, b: 0.07272727, a: 0.2}
+    TopGlow: {r: 0.68, g: 1.2, b: 0.44, a: 0.9}
+    Sparks: {r: 0.7, g: 1, b: 0.3, a: 1}
+    Streaks: {r: 0.805, g: 1, b: 0.545, a: 1}
+    Ring: {r: 1, g: 0.45, b: 0.05, a: 0.9}
+    Ripple: {r: 0.6, g: 1, b: 0.3, a: 0.85}
+    RippleSpeed: 1.6
+    Rim: {fileID: 2100000, guid: d8b4b80745de83745ba749a3c3e5544e, type: 2}
+    RimSpin: -32
+    Aura: {fileID: 2100000, guid: 73fe4dc8617215f45afb9f50ae4e8d80, type: 2}
+    AuraPulse: 0.5
+    RingFx: {fileID: 7893389880075220646, guid: 7813be35ec867064f8e8b4abedf8ce9e,
+      type: 3}
+    TakeoffFx: {fileID: 1391517283687420759, guid: 4e6ed3088fae0674baf60be803da5333,
+      type: 3}
+    ThemeFx: {fileID: 5342324797723174067, guid: ea06f54d530a7554e941eed18c6887dc,
+      type: 3}
+    Seal: {fileID: 2100000, guid: 2fd9a5f96cd4ccc408cae396e7cead57, type: 2}
+    SealSpin: 18
+    SealInner: {fileID: 2100000, guid: e16db3d1af1cf78498142de6ea1a4c8f, type: 2}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 04446ff4f49c17d46922dd4c2872277d, type: 3}
+    Handle: {fileID: 21300000, guid: d7921c976cda1a94397a3c608d956ed7, type: 3}
+    Emblem: {fileID: 21300000, guid: f60229b5823b2c84dbaa0b5f5df40216, type: 3}
+    Accent: {r: 1, g: 0.45, b: 0.05, a: 1}
+    Secondary: {r: 0.6, g: 1, b: 0.3, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -62
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.5
+    Runes: {fileID: 21300000, guid: 445ce7d5c60b16a449da65b5091c879d, type: 3}
+    RuneSpin: 28
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 3
+    OrbitSpeed: 120
+    Sweep: {fileID: 21300000, guid: 51ecf62e2f10f404fba1d7274394d46d, type: 3}
+  _specialization: Seasonal fire and supernatural energy
+  _acquisition: 4
+  _proposedAmount: 0
+  _acquisitionApproved: 0

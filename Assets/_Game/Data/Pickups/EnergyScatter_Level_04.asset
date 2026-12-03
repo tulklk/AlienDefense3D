@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af8e82025390133498db4dfdac4c8a8b, type: 3}
+  m_Name: EnergyScatter_Level_04
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Pickups.EnergyScatterDefinition
+  _clusterSize: 10
+  _clusterRadius: 1.4
+  _pickupSpacing: 0.45
+  _clusterSpacing: 8
+  _initialClusters: 16
+  _maxClusters: 20
+  _topUpInterval: 4
+  _roadShare: 0.4
+  _roadLateralSpread: 1.5
+  _useAllEnemyPaths: 1
+  _zoneShare: 0.3
+  _zones:
+  - Label: A Centre Left
+    From: {x: 15, y: -4.1}
+    To: {x: 44, y: -4.1}
+    Spread: 0.5
+    Weight: 1
+  - Label: B Centre Right
+    From: {x: 15, y: 4.1}
+    To: {x: 44, y: 4.1}
+    Spread: 0.5
+    Weight: 1
+  - Label: C Base Left
+    From: {x: 58, y: -19.5}
+    To: {x: 67, y: -19.5}
+    Spread: 1.5
+    Weight: 0.75
+  - Label: D Base Right
+    From: {x: 64, y: 20.5}
+    To: {x: 72, y: 20.5}
+    Spread: 1.5
+    Weight: 0.75
+  _boundsPadding: 4
+  _groundOffset: 0.35
+  _minGroundY: 1.8
+  _energyPerPickup: 1
+  _experienceReward: 0

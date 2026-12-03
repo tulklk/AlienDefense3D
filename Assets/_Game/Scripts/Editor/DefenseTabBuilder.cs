@@ -92,6 +92,7 @@ namespace AlienDefense.EditorTools
             BuildPage(defensePanel, view);
             TowerPreviewRenderer previewRenderer = TowerPreviewWorldBuilder.Build(scene);
             TowerDetailPopupView popup = BuildPopup(safeArea, previewRenderer);
+            string reviewReport = TowerReviewBuilder.UpgradePopup(popup, previewRenderer); // status strip / panel, About 3D, drag
 
             var so = new SerializedObject(presenter);
             so.FindProperty("_view").objectReferenceValue = view;
@@ -112,7 +113,7 @@ namespace AlienDefense.EditorTools
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            return "[DefenseTabBuilder] Defense tab built. " + dataReport;
+            return "[DefenseTabBuilder] Defense tab built. " + dataReport + " " + reviewReport;
         }
 
         // ------------------------------------------------------------------ data
@@ -128,7 +129,7 @@ namespace AlienDefense.EditorTools
                 var so = new SerializedObject(config);
                 so.FindProperty("_baseIcon").objectReferenceValue = LoadSprite(Art + "MainMenu/Tab/base.png");
                 so.FindProperty("_baseTypeIcon").objectReferenceValue = DefenseUiSpritePainter.Load("icon_stat_heart");
-                so.FindProperty("_basePreviewModel").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Models/Building/centralbuilding/centralbuilding.fbx");
+                so.FindProperty("_basePreviewModel").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(TowerReviewBuilder.PlayerBasePrefabPath);
                 SerializedProperty costs = so.FindProperty("_baseLevelCosts");
                 int[] coins = { 500, 1000, 2000, 4000, 8000 };
                 int[] cards = { 20, 40, 80, 150, 250 };
@@ -143,11 +144,11 @@ namespace AlienDefense.EditorTools
                 report += "Created " + ConfigPath + " (crit 10% / 150% +2% per level; Base +10% health per level, 5 level-ups). ";
             }
 
-            // The Base's showcase model (the central building), only while unset.
+            // The Base's showcase model (the levels' PlayerBase prefab, made by 38. Build Tower 3D Review), only while unset.
             var baseModelSo = new SerializedObject(config);
             if (baseModelSo.FindProperty("_basePreviewModel").objectReferenceValue == null)
             {
-                baseModelSo.FindProperty("_basePreviewModel").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Models/Building/centralbuilding/centralbuilding.fbx");
+                baseModelSo.FindProperty("_basePreviewModel").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(TowerReviewBuilder.PlayerBasePrefabPath);
                 baseModelSo.ApplyModifiedPropertiesWithoutUndo();
                 EditorUtility.SetDirty(config);
             }
@@ -300,13 +301,18 @@ namespace AlienDefense.EditorTools
             float columnGap = 16f;
             float cardWidth = Mathf.Floor((1080f - SidePadding * 2f - columnGap * 3f) / 4f);
             var gridLayout = grid.gameObject.AddComponent<GridLayoutGroup>();
-            gridLayout.cellSize = new Vector2(cardWidth, Mathf.Round(cardWidth * 1.3f));
+            gridLayout.cellSize = new Vector2(cardWidth, Mathf.Round(cardWidth / 0.73f));
             gridLayout.spacing = new Vector2(columnGap, 24f);
             gridLayout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             gridLayout.constraintCount = 4;
             gridLayout.childAlignment = TextAnchor.UpperLeft;
             gridLayout.padding = new RectOffset(0, 0, 12, 4);
             grid.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            grid.gameObject.AddComponent<ResponsiveCardGrid>(); // 4 columns, 3 on narrow screens
+            LayoutElement gridFill = grid.gameObject.AddComponent<LayoutElement>(); // no 4 x cell minimum width (see TowerCardBuilder)
+            gridFill.minWidth = 0f;
+            gridFill.preferredWidth = 0f;
+            gridFill.flexibleWidth = 1f;
 
             // Upgrade Cards.
             RectTransform cardsHeader = Row("UpgradeCardsHeader", content, 74f);
@@ -362,7 +368,7 @@ namespace AlienDefense.EditorTools
             // Templates.
             RectTransform templates = Rect("Templates", root);
             templates.sizeDelta = Vector2.zero;
-            TowerCollectionCardView towerTemplate = BuildTowerCardTemplate(templates, gridLayout.cellSize);
+            TowerCardView towerTemplate = BuildTowerCardTemplate(templates, gridLayout.cellSize);
             UpgradeCardView upgradeTemplate = BuildUpgradeCardTemplate(templates, upgradeCard);
 
             var so = new SerializedObject(view);
@@ -412,80 +418,22 @@ namespace AlienDefense.EditorTools
             return "Added 6 event + 4 Engineer's House announced cards (display only). ";
         }
 
-        private static TowerCollectionCardView BuildTowerCardTemplate(Transform parent, Vector2 size)
+        /// <summary>The card is the TowerCard prefab ("Alien Tech Display Case", built by AlienDefense/Setup/36. Build
+        /// Tower Cards); the grid gets a prefab instance as its pool template.</summary>
+        private static TowerCardView BuildTowerCardTemplate(Transform parent, Vector2 size)
         {
-            RectTransform card = Rect("TowerCardTemplate", parent);
-            card.sizeDelta = size;
-            Image background = card.gameObject.AddComponent<Image>();
-            background.sprite = DefenseUiSpritePainter.Load("card_blue");
-            background.type = Image.Type.Sliced;
-            var button = card.gameObject.AddComponent<Button>();
-            button.transition = Selectable.Transition.None;
-            card.gameObject.AddComponent<UiPressScale>();
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TowerCardBuilder.PrefabPath);
+            if (prefab == null)
+            {
+                Debug.LogWarning("[DefenseTabBuilder] TowerCard prefab missing - run AlienDefense/Setup/36. Build Tower Cards.");
+                return null;
+            }
 
-            Image icon = Img("TowerIcon", card, null, false);
-            icon.rectTransform.anchorMin = new Vector2(0f, 0f);
-            icon.rectTransform.anchorMax = new Vector2(1f, 1f);
-            icon.rectTransform.offsetMin = new Vector2(14f, 22f);
-            icon.rectTransform.offsetMax = new Vector2(-14f, -58f);
-            icon.preserveAspect = true;
-
-            Image strip = Img("LevelStrip", card, DefenseUiSpritePainter.Load("strip_green"), true);
-            strip.rectTransform.anchorMin = new Vector2(0f, 1f);
-            strip.rectTransform.anchorMax = new Vector2(1f, 1f);
-            strip.rectTransform.pivot = new Vector2(0.5f, 1f);
-            strip.rectTransform.anchoredPosition = new Vector2(0f, -12f);
-            strip.rectTransform.sizeDelta = new Vector2(-28f, 46f);
-            Image arrow = Img("UpgradeArrow", strip.rectTransform, LoadSprite(Art + "Play/HUD/icon-arrow-up-green.png"), false);
-            arrow.rectTransform.anchorMin = arrow.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            arrow.rectTransform.anchoredPosition = new Vector2(16f, 2f);
-            arrow.rectTransform.sizeDelta = new Vector2(50f, 56f);
-            arrow.preserveAspect = true;
-            TMP_Text level = Text("LevelText", strip.rectTransform, "Lvl. 1", 32f, _valueMaterial, Color.white, true);
-            level.rectTransform.offsetMin = new Vector2(24f, 0f);
-
-            Image badge = Img("TypeBadge", card, DefenseUiSpritePainter.Load("badge_round"), false);
-            badge.rectTransform.anchorMin = badge.rectTransform.anchorMax = new Vector2(0f, 0f);
-            badge.rectTransform.anchoredPosition = new Vector2(22f, 18f);
-            badge.rectTransform.sizeDelta = new Vector2(74f, 74f);
-            Image typeIcon = Img("Icon", badge.rectTransform, null, false);
-            Stretch(typeIcon.rectTransform, 13f, 13f);
-            typeIcon.preserveAspect = true;
-
-            Image padlock = Img("LockIcon", card, LoadSprite(Art + "MainMenu/Level/LockIcon.png"), false);
-            padlock.rectTransform.anchorMin = padlock.rectTransform.anchorMax = new Vector2(1f, 1f);
-            padlock.rectTransform.anchoredPosition = new Vector2(-22f, -30f);
-            padlock.rectTransform.sizeDelta = new Vector2(68f, 76f);
-            padlock.preserveAspect = true;
-
-            TMP_Text lockLabel = Text("LockLabel", card, "Unlock\n200", 34f, _valueMaterial, Color.white, false);
-            lockLabel.rectTransform.anchorMin = new Vector2(0f, 1f);
-            lockLabel.rectTransform.anchorMax = new Vector2(1f, 1f);
-            lockLabel.rectTransform.pivot = new Vector2(0.5f, 1f);
-            lockLabel.rectTransform.anchoredPosition = new Vector2(-20f, -18f);
-            lockLabel.rectTransform.sizeDelta = new Vector2(-70f, 112f);
-            lockLabel.enableAutoSizing = true; // "Unlock in Engineer's House" is three lines
-            lockLabel.fontSizeMin = 20f;
-            lockLabel.fontSizeMax = 34f;
-
-            var view = card.gameObject.AddComponent<TowerCollectionCardView>();
-            var so = new SerializedObject(view);
-            so.FindProperty("_button").objectReferenceValue = button;
-            so.FindProperty("_background").objectReferenceValue = background;
-            so.FindProperty("_towerIcon").objectReferenceValue = icon;
-            so.FindProperty("_levelStrip").objectReferenceValue = strip.gameObject;
-            so.FindProperty("_levelText").objectReferenceValue = level;
-            so.FindProperty("_upgradeArrow").objectReferenceValue = arrow.gameObject;
-            so.FindProperty("_typeIcon").objectReferenceValue = typeIcon;
-            so.FindProperty("_lockIcon").objectReferenceValue = padlock.gameObject;
-            so.FindProperty("_lockLabel").objectReferenceValue = lockLabel;
-            so.FindProperty("_normalBackground").objectReferenceValue = DefenseUiSpritePainter.Load("card_blue");
-            so.FindProperty("_specialBackground").objectReferenceValue = DefenseUiSpritePainter.Load("card_purple");
-            so.FindProperty("_lockedBackground").objectReferenceValue = DefenseUiSpritePainter.Load("card_locked");
-            so.FindProperty("_eventBackground").objectReferenceValue = DefenseUiSpritePainter.Load("card_pink");
-            so.ApplyModifiedPropertiesWithoutUndo();
-            card.gameObject.SetActive(false);
-            return view;
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+            instance.name = "TowerCardTemplate";
+            ((RectTransform)instance.transform).sizeDelta = size;
+            instance.SetActive(false);
+            return instance.GetComponent<TowerCardView>();
         }
 
         private static UpgradeCardView BuildUpgradeCardTemplate(Transform parent, float size)
@@ -494,7 +442,11 @@ namespace AlienDefense.EditorTools
             card.sizeDelta = new Vector2(size, size);
             Image icon = card.gameObject.AddComponent<Image>(); // the card art carries its own frame
             icon.preserveAspect = true;
-            icon.raycastTarget = false;
+            icon.raycastTarget = true; // tap = open the tower this card upgrades
+            Button button = card.gameObject.AddComponent<Button>();
+            button.targetGraphic = icon;
+            button.transition = Selectable.Transition.None;
+            card.gameObject.AddComponent<UiPressScale>();
             TMP_Text quantity = Text("Quantity", card, "0", 36f, _valueMaterial, Color.white, false);
             quantity.rectTransform.anchorMin = new Vector2(0f, 0f);
             quantity.rectTransform.anchorMax = new Vector2(1f, 0f);
@@ -507,6 +459,7 @@ namespace AlienDefense.EditorTools
             var so = new SerializedObject(view);
             so.FindProperty("_icon").objectReferenceValue = icon;
             so.FindProperty("_quantity").objectReferenceValue = quantity;
+            so.FindProperty("_button").objectReferenceValue = button;
             so.ApplyModifiedPropertiesWithoutUndo();
             card.gameObject.SetActive(false);
             return view;

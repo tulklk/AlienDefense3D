@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- "Continue with Google" (Galactic Identity 7.0): Android Credential Manager + Sign in with Google (Google ID token)
+     for GoogleIdTokenBridge.java. Resolved by External Dependency Manager into Assets/Plugins/Android/mainTemplate.gradle. -->
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="androidx.credentials:credentials:1.3.0">
+      <repositories>
+        <repository>https://maven.google.com/</repository>
+      </repositories>
+    </androidPackage>
+    <androidPackage spec="androidx.credentials:credentials-play-services-auth:1.3.0">
+      <repositories>
+        <repository>https://maven.google.com/</repository>
+      </repositories>
+    </androidPackage>
+    <androidPackage spec="com.google.android.libraries.identity.googleid:googleid:1.1.1">
+      <repositories>
+        <repository>https://maven.google.com/</repository>
+      </repositories>
+    </androidPackage>
+  </androidPackages>
+</dependencies>

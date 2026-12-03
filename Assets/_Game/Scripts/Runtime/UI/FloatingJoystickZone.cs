@@ -65,6 +65,9 @@ namespace AlienDefense.UI
         [Tooltip("Return the ring to its authored spot on release. Off leaves it wherever it was last used.")]
         private bool _returnToDefaultOnRelease = true;
 
+        /// <summary>The joystick ring this zone moves (skinned per saucer by SaucerJoystickSkinView).</summary>
+        public RectTransform Joystick => _joystick;
+
         private Canvas _canvas;
         private RectTransform _joystickParent;
         private Vector2 _defaultPosition;

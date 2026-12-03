@@ -47,6 +47,9 @@ namespace AlienDefense.Pickups
         private EnergyPickupRegistry _registry;
         private LevelBounds _levelBounds;
         private IReadOnlyList<Transform> _roadWaypoints;
+        private readonly List<IReadOnlyList<Transform>> _roads = new List<IReadOnlyList<Transform>>();
+        private readonly List<float> _roadLengths = new List<float>();
+        private float _roadLengthTotal;
         private Terrain[] _terrains;
 
         private readonly RaycastHit[] _probeHits = new RaycastHit[8];
@@ -62,12 +65,14 @@ namespace AlienDefense.Pickups
             EnergyDropService dropService,
             EnergyPickupRegistry registry,
             IReadOnlyList<Transform> roadWaypoints,
-            LevelBounds levelBounds)
+            LevelBounds levelBounds,
+            IReadOnlyList<IReadOnlyList<Transform>> allRoads = null)
         {
             _dropService = dropService;
             _registry = registry;
             _roadWaypoints = roadWaypoints;
             _levelBounds = levelBounds;
+            CollectRoads(allRoads);
 
             // Terrain.activeTerrains allocates a fresh array per call, so it is cached rather than re-queried.
             _terrains = Terrain.activeTerrains;
@@ -100,7 +105,55 @@ namespace AlienDefense.Pickups
             }
         }
 
-        private bool HasRoad => _roadWaypoints != null && _roadWaypoints.Count >= 2;
+        private bool HasRoad => _roads.Count > 0;
+
+        /// <summary>The roads road clusters use: the main one only (original behaviour) unless the definition opts in
+        /// to every enemy path; each kept with its length so longer roads get proportionally more clusters.</summary>
+        private void CollectRoads(IReadOnlyList<IReadOnlyList<Transform>> allRoads)
+        {
+            _roads.Clear();
+            _roadLengths.Clear();
+            _roadLengthTotal = 0f;
+
+            bool useAll = _definition != null && _definition.UseAllEnemyPaths && allRoads != null && allRoads.Count > 0;
+            if (useAll)
+            {
+                for (int i = 0; i < allRoads.Count; i++)
+                {
+                    AddRoad(allRoads[i]);
+                }
+            }
+            else
+            {
+                AddRoad(_roadWaypoints);
+            }
+        }
+
+        private void AddRoad(IReadOnlyList<Transform> road)
+        {
+            if (road == null || road.Count < 2)
+            {
+                return;
+            }
+
+            float length = 0f;
+            for (int i = 1; i < road.Count; i++)
+            {
+                if (road[i - 1] != null && road[i] != null)
+                {
+                    length += Vector3.Distance(road[i - 1].position, road[i].position);
+                }
+            }
+
+            if (length <= 0.01f)
+            {
+                return;
+            }
+
+            _roads.Add(road);
+            _roadLengths.Add(length);
+            _roadLengthTotal += length;
+        }
 
         private void Update()
         {
@@ -159,9 +212,22 @@ namespace AlienDefense.Pickups
         /// reads as its own heap.</summary>
         private bool TryFindClusterCentre(out Vector3 centre)
         {
-            // Re-rolled per attempt so a crowded road can still fall back to open ground.
-            bool useRoad = HasRoad && Random.value < _definition.RoadShare;
-            Vector3 candidate = useRoad ? SampleRoadPoint() : SampleOpenPoint();
+            // Re-rolled per attempt so a crowded road / zone can still fall back to open ground.
+            float roll = Random.value;
+            float zoneShare = _definition.ZoneShare;
+            Vector3 candidate;
+            if (roll < zoneShare)
+            {
+                candidate = SampleZonePoint();
+            }
+            else if (HasRoad && roll < zoneShare + _definition.RoadShare * (1f - zoneShare))
+            {
+                candidate = SampleRoadPoint();
+            }
+            else
+            {
+                candidate = SampleOpenPoint();
+            }
 
             if (!IsReachable(candidate, _definition.ClusterRadius) ||
                 !TryResolveGroundHeight(candidate, out float groundY) || IsBlocked(candidate, groundY) ||
@@ -235,9 +301,24 @@ namespace AlienDefense.Pickups
         /// lateral spread.</summary>
         private Vector3 SampleRoadPoint()
         {
-            int segment = Random.Range(0, _roadWaypoints.Count - 1);
-            Transform from = _roadWaypoints[segment];
-            Transform to = _roadWaypoints[segment + 1];
+            IReadOnlyList<Transform> road = _roads[0];
+            if (_roads.Count > 1)
+            {
+                float pick = Random.value * _roadLengthTotal;
+                for (int i = 0; i < _roads.Count; i++)
+                {
+                    road = _roads[i];
+                    pick -= _roadLengths[i];
+                    if (pick <= 0f)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            int segment = Random.Range(0, road.Count - 1);
+            Transform from = road[segment];
+            Transform to = road[segment + 1];
 
             if (from == null || to == null)
             {
@@ -255,6 +336,51 @@ namespace AlienDefense.Pickups
 
             Vector3 lateral = Vector3.Cross(Vector3.up, direction.normalized);
             return along + lateral * Random.Range(-_definition.RoadLateralSpread, _definition.RoadLateralSpread);
+        }
+
+        /// <summary>A point in one of the definition's distribution zones (picked by weight): on its From-To segment,
+        /// pushed sideways by up to its Spread.</summary>
+        private Vector3 SampleZonePoint()
+        {
+            float total = 0f;
+            for (int i = 0; i < _definition.ZoneCount; i++)
+            {
+                EnergyScatterDefinition.ScatterZone z = _definition.GetZone(i);
+                total += z != null ? z.Weight : 0f;
+            }
+
+            if (total <= 0f)
+            {
+                return SampleOpenPoint();
+            }
+
+            float pick = Random.value * total;
+            EnergyScatterDefinition.ScatterZone zone = null;
+            for (int i = 0; i < _definition.ZoneCount; i++)
+            {
+                zone = _definition.GetZone(i);
+                if (zone == null)
+                {
+                    continue;
+                }
+
+                pick -= zone.Weight;
+                if (pick <= 0f)
+                {
+                    break;
+                }
+            }
+
+            if (zone == null)
+            {
+                return SampleOpenPoint();
+            }
+
+            Vector2 along = Vector2.Lerp(zone.From, zone.To, Random.value);
+            Vector2 direction = zone.To - zone.From;
+            Vector2 side = direction.sqrMagnitude > 0.0001f ? new Vector2(-direction.y, direction.x).normalized : Random.insideUnitCircle.normalized;
+            Vector2 p = along + side * Random.Range(-zone.Spread, zone.Spread);
+            return new Vector3(p.x, 0f, p.y);
         }
 
         private Vector3 SampleOpenPoint()

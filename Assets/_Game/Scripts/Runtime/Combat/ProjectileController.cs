@@ -92,9 +92,35 @@ namespace AlienDefense.Combat
             _arcProgress = 0f;
         }
 
+        private IProjectileHitHandler _hitHandler;
+        private int _hitTag;
+
+        private VfxDefinition _followUpHitVfx;
+        private VfxDefinition _accentVfx;
+        private float _impactReferenceRadius;
+
+        /// <summary>Optional, after Initialize: the impact's extra layers (see ProjectileDefinition). Visual only.</summary>
+        public void SetImpactVisuals(VfxDefinition followUpHitVfx, VfxDefinition accentVfx, float impactReferenceRadius)
+        {
+            _followUpHitVfx = followUpHitVfx;
+            _accentVfx = accentVfx;
+            _impactReferenceRadius = impactReferenceRadius;
+        }
+
+        /// <summary>Optional, after Initialize: who to tell once the hit has resolved (see IProjectileHitHandler).</summary>
+        public void SetHitHandler(IProjectileHitHandler handler, int tag)
+        {
+            _hitHandler = handler;
+            _hitTag = tag;
+        }
+
         /// <summary>Called by the owning pool when this instance is returned, including prewarm.</summary>
         public void HandleReturnedToPool()
         {
+            _hitHandler = null;
+            _followUpHitVfx = null;
+            _accentVfx = null;
+            _impactReferenceRadius = 0f;
             _isInitialized = false;
             _hasHit = false;
             _elapsedLifetime = 0f;
@@ -267,9 +293,46 @@ namespace AlienDefense.Combat
                 _target.StatusController?.ApplyStatus(_statusEffectOnHit, _damageInfo.Source);
             }
 
-            _vfxService?.Play(_hitVfx, visualHitPosition, transform.rotation);
+            PlayImpact(visualHitPosition);
+            _hitHandler?.OnProjectileHit(_hitTag, _target, transform.position, _damageInfo);
 
             Despawn();
+        }
+
+        /// <summary>The visible hit. A follow-up barrel of a volley gets the light effect only; the main shot grows a
+        /// little per tower phase, a splash shot is sized to its real splash radius, and a Phase 3 or critical shot
+        /// adds the accent layer. Damage has already been applied - nothing here changes it.</summary>
+        private void PlayImpact(Vector3 position)
+        {
+            if (_vfxService == null)
+            {
+                return;
+            }
+
+            if (_damageInfo.IsFollowUp)
+            {
+                _vfxService.Play(_followUpHitVfx, position, transform.rotation);
+                return;
+            }
+
+            int tier = Mathf.Clamp(_damageInfo.VisualTier, 1, 3);
+            float scale = 1f + 0.15f * (tier - 1);
+            if (_damageInfo.IsCritical)
+            {
+                scale *= 1.2f;
+            }
+
+            if (_impactReferenceRadius > 0f && _splashRadius > 0f)
+            {
+                // the blast ring shows the real area (crits / phase 3 add the accent layer instead of a bigger ring)
+                scale = Mathf.Clamp(_splashRadius / _impactReferenceRadius, 0.7f, 2.6f);
+            }
+
+            _vfxService.Play(_hitVfx, position, transform.rotation, scale);
+            if (_accentVfx != null && (tier >= 3 || _damageInfo.IsCritical))
+            {
+                _vfxService.Play(_accentVfx, position, transform.rotation, scale);
+            }
         }
 
         private void Despawn()

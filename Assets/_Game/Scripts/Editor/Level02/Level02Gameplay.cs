@@ -198,6 +198,7 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_highlightBossEnemies").boolValue = true; // mini bosses + final boss get a bigger orange dot
             so.FindProperty("_boundsPaddingFactor").floatValue = 1.04f;
             so.ApplyModifiedPropertiesWithoutUndo();
+            MinimapEnemyMarkerSetup.Apply(controller); // orange enemy dots, skull icon for (mini) bosses, no active route
 
             // Same panel colours as Level_01.
             Transform minimapRoot = pathGraphic != null ? pathGraphic.transform : controller.transform;

@@ -1,0 +1,43 @@
+﻿Folder,Filename,Width,Height,Usage,Notes
+RankBadges,T_Ranking_Bronze.png,512,512,Season rank: Bronze,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_Silver.png,512,512,Season rank: Silver,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_Gold.png,512,512,Season rank: Gold,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_Platinum.png,512,512,Season rank: Platinum,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_Diamond.png,512,512,Season rank: Diamond,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_GalacticElite.png,512,512,Season rank: GalacticElite,Background isolated from generated artwork; inspect in Unity
+RankBadges,T_Ranking_CosmicLegend.png,512,512,Season rank: CosmicLegend,Background isolated from generated artwork; inspect in Unity
+Podiums,T_Ranking_Podium_Gold.png,512,512,"Fixed top-three podium, baked position numeral",Background isolated from generated artwork; inspect in Unity
+Podiums,T_Ranking_Podium_Silver.png,512,512,"Fixed top-three podium, baked position numeral",Background isolated from generated artwork; inspect in Unity
+Podiums,T_Ranking_Podium_Bronze.png,512,512,"Fixed top-three podium, baked position numeral",Background isolated from generated artwork; inspect in Unity
+Medals,T_Ranking_Medal_Gold.png,256,256,Fixed top-three medal,Background isolated from generated artwork; inspect in Unity
+Medals,T_Ranking_Medal_Silver.png,256,256,Fixed top-three medal,Background isolated from generated artwork; inspect in Unity
+Medals,T_Ranking_Medal_Bronze.png,256,256,Fixed top-three medal,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_Trophy.png,256,256,"MainMenu and Rankings header, standalone trophy",Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_Crown.png,256,256,Winner crown,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_Leaderboard.png,256,256,Leaderboard icon,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_Players.png,256,256,Players icon,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_SeasonCalendar.png,256,256,Season calendar,Background isolated from generated artwork; inspect in Unity
+Season,T_Ranking_SeasonEmblem.png,512,512,"Season emblem, not an earned rank",Background isolated from generated artwork; inspect in Unity
+Season,T_Ranking_ComingSoonCalendar.png,512,512,Optional coming soon illustration,Background isolated from generated artwork; inspect in Unity
+Season,T_Ranking_EmptyUFO.png,512,512,Empty leaderboard artwork,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Countdown.png,256,256,Countdown,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Refresh.png,256,256,Refresh,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Information.png,256,256,Information,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Completed.png,256,256,Completed,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Locked.png,256,256,Locked,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_NotEarned.png,256,256,NotEarned,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Alert.png,256,256,Alert,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Help.png,256,256,Help button,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Next.png,256,256,Next,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Previous.png,256,256,Previous,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Expand.png,256,256,Expand,Background isolated from generated artwork; inspect in Unity
+StatusIcons,T_Ranking_Collapse.png,256,256,Collapse,Background isolated from generated artwork; inspect in Unity
+TabIcons,T_Ranking_Tab_Personal.png,256,256,Optional Personal tab icon,Background isolated from generated artwork; inspect in Unity
+TabIcons,T_Ranking_Tab_Global.png,256,256,Optional Global tab icon,Background isolated from generated artwork; inspect in Unity
+TabIcons,T_Ranking_Tab_Season.png,256,256,Optional Season tab icon,Background isolated from generated artwork; inspect in Unity
+AvatarFrames,T_Ranking_Frame_Default.png,256,256,Optional avatar frame; do not replace player avatar,Background isolated from generated artwork; inspect in Unity
+AvatarFrames,T_Ranking_Frame_Purple.png,256,256,Optional avatar frame; do not replace player avatar,Background isolated from generated artwork; inspect in Unity
+AvatarFrames,T_Ranking_Frame_Gold.png,256,256,Optional avatar frame; do not replace player avatar,Background isolated from generated artwork; inspect in Unity
+AvatarFrames,T_Ranking_Frame_Elite.png,256,256,Optional avatar frame; do not replace player avatar,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_PerfectClear.png,256,256,Perfect clear shield,Background isolated from generated artwork; inspect in Unity
+CommonIcons,T_Ranking_Star.png,256,256,Star decoration,Background isolated from generated artwork; inspect in Unity

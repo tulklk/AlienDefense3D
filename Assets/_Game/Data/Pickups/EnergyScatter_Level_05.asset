@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af8e82025390133498db4dfdac4c8a8b, type: 3}
+  m_Name: EnergyScatter_Level_05
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Pickups.EnergyScatterDefinition
+  _clusterSize: 10
+  _clusterRadius: 1.4
+  _pickupSpacing: 0.45
+  _clusterSpacing: 8
+  _initialClusters: 16
+  _maxClusters: 20
+  _topUpInterval: 4
+  _roadShare: 0.4
+  _roadLateralSpread: 1.5
+  _useAllEnemyPaths: 1
+  _zoneShare: 0.3
+  _zones:
+  - Label: Lane_A_Coral
+    From: {x: -35.264454, y: -25.579336}
+    To: {x: -6.0262413, y: -42.660835}
+    Spread: 2.5
+    Weight: 1
+  - Label: Lane_B_Research
+    From: {x: -35, y: 2}
+    To: {x: -10, y: 1.0000001}
+    Spread: 2.5
+    Weight: 1
+  - Label: Lane_C_Neon
+    From: {x: -36.36154, y: 33.00083}
+    To: {x: -5.173807, y: 45.93798}
+    Spread: 2.5
+    Weight: 1
+  - Label: Lane_D_Industrial
+    From: {x: 14.920424, y: -65.038315}
+    To: {x: 41.24572, y: -79.446045}
+    Spread: 2.5
+    Weight: 1
+  - Label: Lane_E_Abyssal
+    From: {x: 17.143993, y: 63.51855}
+    To: {x: 44.40315, y: 78.207214}
+    Spread: 2.5
+    Weight: 1
+  _boundsPadding: 4
+  _groundOffset: 0.35
+  _minGroundY: 1.8
+  _energyPerPickup: 1
+  _experienceReward: 0

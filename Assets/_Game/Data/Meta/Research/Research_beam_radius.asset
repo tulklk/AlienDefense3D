@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9b4e1620e0cc744945bc77ff3440ac, type: 3}
+  m_Name: Research_beam_radius
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Research.ResearchNodeData
+  _id: beam_radius
+  _displayName: Beam Radius
+  _description: Widens the tractor beam's capture area.
+  _icon: {fileID: 21300000, guid: 94357bde3e700f8478b611dace072b59, type: 3}
+  _category: 1
+  _maxLevel: 20
+  _costs:
+  - ItemId: zombie_dna
+    BaseAmount: 35
+    Exponent: 1.2
+    FromLevel: 1
+  - ItemId: scrap
+    BaseAmount: 3
+    Exponent: 1
+    FromLevel: 3
+  - ItemId: mutant_dna
+    BaseAmount: 1
+    Exponent: 0.6
+    FromLevel: 8
+  _coinCostPerLevel: 200
+  _requirements:
+  - Node: {fileID: 11400000, guid: 1a77061b1e0b62945b435b57fc0ba7d9, type: 2}
+    Level: 3
+  _requiredCenterLevel: 1
+  _effects:
+  - Stat: 1
+    Op: 1
+    ValuePerLevel: 0.015

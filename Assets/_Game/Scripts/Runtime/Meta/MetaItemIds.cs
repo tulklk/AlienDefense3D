@@ -21,5 +21,13 @@ namespace AlienDefense.Meta
         public const string AntiGravityBlueprint = "anti_gravity_blueprint";
         public const string ResearchResource = "research_resource";
         public const string RareAtom = "rare_atom";
+
+        // Battle loot resources (BattleLootTable). Research, evolution and crew costs spend these.
+        public const string ZombieDna = "zombie_dna";
+        public const string MutantDna = "mutant_dna";
+        public const string BossCore = "boss_core";
+        public const string BioSample = "bio_sample";
+        public const string AlienTech = "alien_tech";
+        public const string Scrap = "scrap";
     }
 }

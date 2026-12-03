@@ -6,87 +6,65 @@ using UnityEngine.UI;
 
 namespace AlienDefense.UI
 {
-    /// <summary>Immutable per-card data TowerChoicePresenter hands to TowerChoiceView.Show - never mutated, never
-    /// read back (index is round-tripped through CardClicked instead).</summary>
-    public readonly struct TowerCardData
-    {
-        public readonly string Name;
-        public readonly string Description;
-        public readonly string CostLabel;
-        public readonly Sprite Icon;
-
-        /// <summary>Full card artwork (TowerDefinition.ChoiceCardSprite). When the panel has a card Image for this
-        /// slot the whole card is drawn from this one sprite - the name, art and description are painted into it,
-        /// so the separate name/description/cost labels are left empty rather than printed twice.</summary>
-        public readonly Sprite CardSprite;
-        public readonly bool Affordable;
-
-        /// <summary>The tower's permanent level from the Defense tab ("Lvl. 3"), printed on the card's empty bar.
-        /// Null = left blank.</summary>
-        public readonly string LevelLabel;
-
-        public TowerCardData(string name, string description, string costLabel, Sprite icon, bool affordable, Sprite cardSprite = null,
-            string levelLabel = null)
-        {
-            Name = name;
-            Description = description;
-            CostLabel = costLabel;
-            Icon = icon;
-            Affordable = affordable;
-            CardSprite = cardSprite;
-            LevelLabel = levelLabel;
-        }
-    }
-
-    /// <summary>Pure display for the "Choose Tower" panel shown after a successful build-channel (see
-    /// PlayerBuildNodeProximityController) - a bottom sheet with three portrait tower cards (this project's whole
-    /// catalog is 3 towers). No business logic: never decides which towers to offer, never spends Energy or spawns
-    /// anything - see TowerChoicePresenter.
+    /// <summary>Pure display for the "Choose Tower" bottom sheet shown after a successful build channel (see
+    /// PlayerBuildNodeProximityController): up to three TowerChoiceCardView slots side by side, the Refresh button and
+    /// the Gem total. No business logic - it never decides which towers to offer, never spends Energy or builds; see
+    /// TowerChoicePresenter.
     ///
-    /// Every label is optional: with the card artwork assigned (_cardImages) the sprite already carries the name and
-    /// description, so the panel built by TowerChoicePanelBuilder leaves the text fields empty. The older
-    /// text-and-icon layout still works if those fields are wired instead.</summary>
+    /// The three cards are fixed instances that get rebound on every deal (no Instantiate / Destroy). Each card's
+    /// button listener is added once in Awake. While a pick or a reroll animates, taps are ignored, so one tap can
+    /// never build twice or reroll on top of a reroll.</summary>
     public sealed class TowerChoiceView : MonoBehaviour
     {
         [SerializeField]
         private GameObject _root;
 
         [SerializeField]
-        [Tooltip("Optional. Full card artwork per slot - preferred over the icon + labels below.")]
-        private Image[] _cardImages = new Image[3];
+        [Tooltip("The card slots, left to right. Built by AlienDefense/Setup/HUD/Build Tower Choice Cards.")]
+        private TowerChoiceCardView[] _cards = new TowerChoiceCardView[3];
 
         [SerializeField]
-        [Tooltip("Optional. Only used by the older layout where the card art carries no text.")]
-        private TMP_Text[] _nameTexts = new TMP_Text[3];
-
-        [SerializeField]
-        [Tooltip("Optional.")]
-        private TMP_Text[] _descriptionTexts = new TMP_Text[3];
-
-        [SerializeField]
-        [Tooltip("Optional.")]
-        private TMP_Text[] _costTexts = new TMP_Text[3];
-
-        [SerializeField]
-        [Tooltip("Optional.")]
-        private Image[] _iconImages = new Image[3];
-
-        [SerializeField]
-        [Tooltip("Optional. The permanent (Defense tab) level printed on each card's bar.")]
-        private TMP_Text[] _levelTexts = new TMP_Text[3];
-
-        [SerializeField]
-        private Button[] _cardButtons = new Button[3];
-
-        [SerializeField]
-        [Tooltip("Optional - the reference UI's 'Free' reshuffle button. This project's catalog is fixed at 3 " +
-            "towers, so it stays hidden unless Show Reroll Button is ticked and something wires it up.")]
+        [Tooltip("Optional - the green Refresh button (reroll).")]
         private Button _rerollButton;
 
         [SerializeField]
-        [Tooltip("The button re-reads the choices (their Energy affordability); the catalog is fixed at 3 towers, so " +
-            "the three cards themselves cannot change.")]
         private bool _showRerollButton = true;
+
+        [Header("Energy (buying towers)")]
+        [SerializeField]
+        [Tooltip("\"Available ⚡ 13\" above the cards.")]
+        private TMP_Text _energyText;
+
+        [SerializeField]
+        [Tooltip("Small line under it: \"Node 10 + Bag 3 (Bag max 10)\".")]
+        private TMP_Text _energyDetailText;
+
+        [SerializeField]
+        [Tooltip("Optional. Closes the panel without building; the node keeps its Energy for a stronger tower later.")]
+        private Button _closeButton;
+
+        [SerializeField]
+        [Tooltip("Optional. Short message above the cards (\"Need 4 more Energy\").")]
+        private CanvasGroup _toastGroup;
+
+        [SerializeField]
+        private TMP_Text _toastText;
+
+        [SerializeField, Range(0.6f, 2.5f)]
+        private float _toastDuration = 1.3f;
+
+        [SerializeField]
+        [Tooltip("Optional. One-time explanation bubble (title, body, GOT IT).")]
+        private GameObject _tutorialRoot;
+
+        [SerializeField]
+        private TMP_Text _tutorialTitle;
+
+        [SerializeField]
+        private TMP_Text _tutorialBody;
+
+        [SerializeField]
+        private Button _tutorialButton;
 
         [Header("Gems")]
         [SerializeField]
@@ -111,82 +89,310 @@ namespace AlienDefense.UI
         [SerializeField, Range(0.05f, 0.4f)]
         private float _closeDuration = 0.16f;
 
+        [SerializeField, Range(0.05f, 0.3f)]
+        [Tooltip("Card pop when a tower is picked, before the panel closes.")]
+        private float _selectDuration = 0.18f;
+
+        [SerializeField, Range(0.05f, 0.3f)]
+        [Tooltip("Reroll: old cards fade out...")]
+        private float _rerollOutDuration = 0.13f;
+
+        [SerializeField, Range(0.05f, 0.4f)]
+        [Tooltip("...then the new ones pop in.")]
+        private float _cardInDuration = 0.2f;
+
+        [SerializeField, Range(0f, 0.1f)]
+        private float _cardStagger = 0.05f;
+
         public event Action<int> CardClicked;
 
-        /// <summary>Raised by the Free button; the presenter decides what refreshing means.</summary>
+        /// <summary>Raised by the Refresh button; the presenter decides what refreshing means.</summary>
         public event Action RerollClicked;
 
+        /// <summary>Raised by the close (Continue) button.</summary>
+        public event Action CloseClicked;
+
+        private Tween _toastTween;
+        private Action _tutorialClosed;
+
         private Tween _panelTween;
+        private Tween _flowTween;
         private float _panelRestY;
         private bool _panelRestCaptured;
+        private bool _busy;
+
+        /// <summary>How many tower cards the panel can show at once.</summary>
+        public int SlotCount => _cards != null ? _cards.Length : 0;
 
         private void Awake()
         {
-            for (int i = 0; i < _cardButtons.Length; i++)
+            for (int i = 0; i < SlotCount; i++)
             {
-                if (_cardButtons[i] == null)
+                if (_cards[i] == null || _cards[i].Button == null)
                 {
                     continue;
                 }
 
                 int capturedIndex = i;
-                _cardButtons[i].onClick.AddListener(() => CardClicked?.Invoke(capturedIndex));
+                _cards[i].Button.onClick.AddListener(() => HandleCardButton(capturedIndex));
             }
 
             if (_rerollButton != null)
             {
                 _rerollButton.gameObject.SetActive(_showRerollButton);
-                _rerollButton.onClick.AddListener(() => RerollClicked?.Invoke());
+                _rerollButton.onClick.AddListener(HandleRerollButton);
+            }
+
+            if (_closeButton != null)
+            {
+                _closeButton.onClick.AddListener(HandleCloseButton);
+            }
+
+            if (_tutorialButton != null)
+            {
+                _tutorialButton.onClick.AddListener(HandleTutorialButton);
+            }
+
+            HideToastNow();
+            if (_tutorialRoot != null)
+            {
+                _tutorialRoot.SetActive(false);
             }
 
             CapturePanelRest();
         }
 
-        public void Show(TowerCardData[] cards)
+        private void HandleCloseButton()
+        {
+            if (!_busy && !IsTutorialShowing)
+            {
+                CloseClicked?.Invoke();
+            }
+        }
+
+        private void HandleTutorialButton()
+        {
+            if (_tutorialRoot != null)
+            {
+                _tutorialRoot.SetActive(false);
+            }
+
+            Action closed = _tutorialClosed;
+            _tutorialClosed = null;
+            closed?.Invoke();
+        }
+
+        private bool IsTutorialShowing => _tutorialRoot != null && _tutorialRoot.activeSelf;
+
+        /// <summary>"Available ⚡ 13" and "Node 10 + Bag 3".</summary>
+        public void SetEnergySummary(string main, string detail)
+        {
+            if (_energyText != null)
+            {
+                _energyText.text = main;
+            }
+
+            if (_energyDetailText != null)
+            {
+                _energyDetailText.text = detail;
+            }
+        }
+
+        /// <summary>Short message above the cards for Toast Duration; a new one replaces the current one.</summary>
+        public void ShowToast(string message)
+        {
+            if (_toastGroup == null || _toastText == null)
+            {
+                return;
+            }
+
+            _toastTween?.Kill();
+            _toastText.text = message;
+            _toastGroup.gameObject.SetActive(true);
+            _toastGroup.alpha = 0f;
+            Transform t = _toastGroup.transform;
+            t.localScale = Vector3.one * 0.9f;
+            Sequence s = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            s.Append(DOTween.To(() => _toastGroup.alpha, a => _toastGroup.alpha = a, 1f, 0.12f));
+            s.Join(t.DOScale(1f, 0.15f).SetEase(Ease.OutBack));
+            s.AppendInterval(_toastDuration);
+            s.Append(DOTween.To(() => _toastGroup.alpha, a => _toastGroup.alpha = a, 0f, 0.25f));
+            s.OnComplete(HideToastNow);
+            _toastTween = s;
+        }
+
+        private void HideToastNow()
+        {
+            _toastTween?.Kill();
+            _toastTween = null;
+            if (_toastGroup != null)
+            {
+                _toastGroup.alpha = 0f;
+                _toastGroup.gameObject.SetActive(false);
+            }
+        }
+
+        /// <summary>One-time bubble over the cards; <paramref name="onClosed"/> runs when GOT IT is tapped.</summary>
+        public void ShowTutorial(string title, string body, Action onClosed)
+        {
+            if (_tutorialRoot == null)
+            {
+                onClosed?.Invoke();
+                return;
+            }
+
+            if (_tutorialTitle != null)
+            {
+                _tutorialTitle.text = title;
+            }
+
+            if (_tutorialBody != null)
+            {
+                _tutorialBody.text = body;
+            }
+
+            _tutorialClosed = onClosed;
+            _tutorialRoot.SetActive(true);
+            _tutorialRoot.transform.localScale = Vector3.one * 0.85f;
+            _tutorialRoot.transform.DOScale(1f, 0.2f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(_tutorialRoot);
+        }
+
+        /// <summary>Tap feedback on a card that cannot be built.</summary>
+        public void PlayCardDenied(int index)
+        {
+            if (index >= 0 && index < SlotCount && _cards[index] != null)
+            {
+                _cards[index].PlayDenied();
+            }
+        }
+
+        /// <summary>Re-binds the cards in place (Energy changed while the panel is open, no deal); a card that just
+        /// became affordable flashes.</summary>
+        public void UpdateCards(TowerChoiceCardData[] cards)
+        {
+            for (int i = 0; i < SlotCount && cards != null && i < cards.Length; i++)
+            {
+                TowerChoiceCardView card = _cards[i];
+                if (card == null || !card.gameObject.activeSelf || cards[i].IsEmpty)
+                {
+                    continue;
+                }
+
+                bool wasReady = card.State == TowerAffordability.Affordable;
+                card.Bind(cards[i]);
+                if (!wasReady && cards[i].Affordable)
+                {
+                    card.PlayBecameReady();
+                }
+            }
+        }
+
+        private void HandleCardButton(int index)
+        {
+            if (!_busy && !IsTutorialShowing)
+            {
+                CardClicked?.Invoke(index);
+            }
+        }
+
+        private void HandleRerollButton()
+        {
+            if (!_busy && !IsTutorialShowing)
+            {
+                RerollClicked?.Invoke();
+            }
+        }
+
+        /// <summary>Opens the sheet with these cards (slots past the array, or empty entries, are hidden).</summary>
+        public void Show(TowerChoiceCardData[] cards)
         {
             if (_root != null)
             {
                 _root.SetActive(true);
             }
 
-            for (int i = 0; i < _cardButtons.Length; i++)
+            KillFlow();
+            BindAll(cards);
+            PlayCardsIn();
+            PlayOpen();
+        }
+
+        /// <summary>Reroll: the current cards fade out, get the new towers, and pop back in.</summary>
+        public void ShowRerolled(TowerChoiceCardData[] cards)
+        {
+            KillFlow();
+            _busy = true;
+            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+            for (int i = 0; i < SlotCount; i++)
             {
-                bool hasCard = cards != null && i < cards.Length && IsUsable(cards[i]);
-
-                if (_cardButtons[i] != null)
+                if (_cards[i] != null && _cards[i].gameObject.activeSelf)
                 {
-                    _cardButtons[i].gameObject.SetActive(hasCard);
-                    _cardButtons[i].interactable = hasCard && cards[i].Affordable;
-                    _cardButtons[i].transform.localScale = Vector3.one; // a press that never got its pointer-up
+                    sequence.Join(_cards[i].PlayOut(_rerollOutDuration));
                 }
+            }
 
-                if (!hasCard)
+            sequence.OnComplete(() =>
+            {
+                BindAll(cards);
+                PlayCardsIn();
+                _busy = false;
+            });
+            _flowTween = sequence;
+        }
+
+        /// <summary>Plays the pick feedback on one card, then calls <paramref name="onComplete"/>. Taps are ignored
+        /// meanwhile.</summary>
+        public void PlayChosen(int index, Action onComplete)
+        {
+            KillFlow();
+            _busy = true;
+            TowerChoiceCardView card = index >= 0 && index < SlotCount ? _cards[index] : null;
+            if (card == null || !gameObject.activeInHierarchy)
+            {
+                _busy = false;
+                onComplete?.Invoke();
+                return;
+            }
+
+            card.PlaySelect(_selectDuration);
+            _flowTween = DOVirtual.DelayedCall(_selectDuration, () =>
+            {
+                _busy = false;
+                onComplete?.Invoke();
+            }).SetUpdate(true).SetLink(gameObject);
+        }
+
+        private void BindAll(TowerChoiceCardData[] cards)
+        {
+            for (int i = 0; i < SlotCount; i++)
+            {
+                TowerChoiceCardView card = _cards[i];
+                if (card == null)
                 {
                     continue;
                 }
 
-                TowerCardData card = cards[i];
-                SetSprite(Element(_cardImages, i), card.CardSprite);
-                SetSprite(Element(_iconImages, i), card.Icon);
-                SetText(Element(_nameTexts, i), card.Name);
-                SetText(Element(_descriptionTexts, i), card.Description);
-                SetText(Element(_costTexts, i), card.CostLabel);
-                TMP_Text level = Element(_levelTexts, i);
-                if (level != null)
+                if (cards != null && i < cards.Length && !cards[i].IsEmpty)
                 {
-                    level.text = card.LevelLabel;
-                    level.gameObject.SetActive(!string.IsNullOrEmpty(card.LevelLabel));
+                    card.Bind(cards[i]);
                 }
-
-                // An unaffordable tower reads as greyed out rather than simply dead.
-                Image art = Element(_cardImages, i);
-                if (art != null)
+                else
                 {
-                    art.color = card.Affordable ? Color.white : new Color(0.55f, 0.6f, 0.68f, 1f);
+                    card.Clear();
                 }
             }
+        }
 
-            PlayOpen();
+        private void PlayCardsIn()
+        {
+            int shown = 0;
+            for (int i = 0; i < SlotCount; i++)
+            {
+                if (_cards[i] != null && _cards[i].gameObject.activeSelf)
+                {
+                    _cards[i].PlayIn(_cardInDuration, _cardStagger * shown++);
+                }
+            }
         }
 
         /// <summary>The Gem total on the top bar, already formatted by the caller.</summary>
@@ -200,6 +406,13 @@ namespace AlienDefense.UI
 
         public void Hide()
         {
+            KillFlow();
+            _busy = false;
+            HideToastNow();
+            if (_tutorialRoot != null)
+            {
+                _tutorialRoot.SetActive(false);
+            }
             if (_root == null || !_root.activeSelf)
             {
                 return;
@@ -296,45 +509,28 @@ namespace AlienDefense.UI
             _panelTween = null;
         }
 
-        /// <summary>A slot is only shown when there is something to draw in it.</summary>
-        private static bool IsUsable(TowerCardData card)
+        private void KillFlow()
         {
-            return card.CardSprite != null || card.Icon != null || !string.IsNullOrEmpty(card.Name);
-        }
-
-        private static T Element<T>(T[] array, int index) where T : Component
-        {
-            return array != null && index < array.Length ? array[index] : null;
-        }
-
-        private static void SetSprite(Image image, Sprite sprite)
-        {
-            if (image == null)
-            {
-                return;
-            }
-
-            image.sprite = sprite;
-            image.enabled = sprite != null;
-        }
-
-        private static void SetText(TMP_Text text, string value)
-        {
-            if (text != null)
-            {
-                text.text = value;
-            }
+            _flowTween?.Kill();
+            _flowTween = null;
         }
 
         private void OnDestroy()
         {
             KillPanelTween();
-            for (int i = 0; i < _cardButtons.Length; i++)
+            KillFlow();
+            for (int i = 0; i < SlotCount; i++)
             {
-                _cardButtons[i]?.onClick.RemoveAllListeners();
+                if (_cards[i] != null && _cards[i].Button != null)
+                {
+                    _cards[i].Button.onClick.RemoveAllListeners();
+                }
             }
 
             _rerollButton?.onClick.RemoveAllListeners();
+            _closeButton?.onClick.RemoveAllListeners();
+            _tutorialButton?.onClick.RemoveAllListeners();
+            _toastTween?.Kill();
         }
     }
 }

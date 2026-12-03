@@ -100,6 +100,12 @@ namespace AlienDefense.UI.MainMenu
             "fully accounted for, so this never causes overlap in either direction.")]
         private float _selectedFlexibleWidthMultiplier = 1.5f;
 
+        [SerializeField, Min(0f)]
+        [Tooltip("Extra upward shift of the Icon+Label(+badge) group while selected, on top of the tile-centering " +
+            "shift, so the big icon pokes above the popped tile like the reference art. The label (only shown while " +
+            "selected) is authored that much lower so it still sits at the bottom of the tile.")]
+        private float _selectedContentLift;
+
         [SerializeField, Range(1f, 1.5f)]
         [Tooltip("UNIFORM (both axes always equal, so it can rotate without shearing) scale-up applied to the " +
             "icon when selected, on top of the taller tile behind it.")]
@@ -139,6 +145,7 @@ namespace AlienDefense.UI.MainMenu
         private float _tileBaseHeight;
         private Sequence _popSequence;
         private Tween _idleTween;
+        private Tween _arrivalTween;
         private bool _isSelected;
 
         private void Awake()
@@ -191,7 +198,7 @@ namespace AlienDefense.UI.MainMenu
             Vector3 targetIconScale = _iconBaseScale * (selected ? _iconSelectedScale : 1f);
             // Tile grows upward only (bottom-pivoted), so its center rises by half the height it gains — shift
             // ContentGroup by that same amount to keep icon+label centered in the tile at every size.
-            float targetContentGroupY = (targetTileHeight - _tileBaseHeight) / 2f;
+            float targetContentGroupY = (targetTileHeight - _tileBaseHeight) / 2f + (selected ? _selectedContentLift : 0f);
 
             AnimatePop(targetTileHeight, targetFlexibleWidth, targetIconScale, targetContentGroupY);
             SetIdleAnimationRunning(selected);
@@ -374,10 +381,25 @@ namespace AlienDefense.UI.MainMenu
             Clicked?.Invoke();
         }
 
+        /// <summary>Where a reward flying down from a level result lands: the tab's icon (or the tab itself).</summary>
+        public RectTransform FlyTarget => _icon != null ? _icon.rectTransform : (RectTransform)transform;
+
+        /// <summary>A reward just landed in this tab: a short punch on the content group. The icon itself is left
+        /// alone - its scale belongs to the selected-pop and idle tweens.</summary>
+        public void PlayArrivalPulse(float scale = 1.2f, float duration = 0.18f)
+        {
+            Transform target = _contentGroup != null ? _contentGroup : transform;
+            _arrivalTween?.Complete(); // a punch ends on its start scale, so back-to-back pulses never drift
+            _arrivalTween = target.DOPunchScale(Vector3.one * (scale - 1f), duration, 1, 0.4f)
+                .SetUpdate(true)
+                .SetLink(gameObject);
+        }
+
         private void OnDestroy()
         {
             _popSequence?.Kill();
             _idleTween?.Kill();
+            _arrivalTween?.Kill();
 
             if (_button != null)
             {

@@ -42,6 +42,19 @@ namespace AlienDefense.Tests.EditMode
             return result;
         }
 
+        /// <summary>Upgrade prices come from the shared DefenseMetaConfig curve (Defense-tab design), no longer from each
+        /// TowerLevelData. The test curve keeps the costs these tests were written for: level 0 -> 1 = 100, 1 -> 2 = 250.</summary>
+        private static TowerMetaUpgradeService NewService(PlayerProfileService profile)
+        {
+            var config = CreateSilently(() => ScriptableObject.CreateInstance<DefenseMetaConfig>());
+            SetPrivateField(config, "_towerLevelCosts", new[]
+            {
+                new DefenseMetaConfig.BaseLevelCost { Coins = 100, Cards = 0 },
+                new DefenseMetaConfig.BaseLevelCost { Coins = 250, Cards = 0 },
+            });
+            return new TowerMetaUpgradeService(profile, config);
+        }
+
         private static TowerLevelData CreateLevel(int upgradeCost)
         {
             var level = new TowerLevelData();
@@ -76,7 +89,7 @@ namespace AlienDefense.Tests.EditMode
         public void GetCurrentLevelIndex_NoSavedUpgrade_ReturnsZero()
         {
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
-            var service = new TowerMetaUpgradeService(CreateProfileService(0, "tower_blaster"));
+            var service = NewService(CreateProfileService(0, "tower_blaster"));
 
             Assert.AreEqual(0, service.GetCurrentLevelIndex(tower));
         }
@@ -85,7 +98,7 @@ namespace AlienDefense.Tests.EditMode
         public void TryGetNextLevelCost_FromLevelZero_ReturnsLevelOneCost()
         {
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
-            var service = new TowerMetaUpgradeService(CreateProfileService(0, "tower_blaster"));
+            var service = NewService(CreateProfileService(0, "tower_blaster"));
 
             bool found = service.TryGetNextLevelCost(tower, out int cost);
 
@@ -99,7 +112,7 @@ namespace AlienDefense.Tests.EditMode
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
             PlayerProfileService profile = CreateProfileService(500); // not unlocked
 
-            bool upgraded = new TowerMetaUpgradeService(profile).TryUpgrade(tower);
+            bool upgraded = NewService(profile).TryUpgrade(tower);
 
             Assert.IsFalse(upgraded);
             Assert.AreEqual(500, profile.MetaCurrency);
@@ -112,7 +125,7 @@ namespace AlienDefense.Tests.EditMode
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
             PlayerProfileService profile = CreateProfileService(50, "tower_blaster"); // needs 100
 
-            bool upgraded = new TowerMetaUpgradeService(profile).TryUpgrade(tower);
+            bool upgraded = NewService(profile).TryUpgrade(tower);
 
             Assert.IsFalse(upgraded);
             Assert.AreEqual(50, profile.MetaCurrency);
@@ -124,7 +137,7 @@ namespace AlienDefense.Tests.EditMode
         {
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
             PlayerProfileService profile = CreateProfileService(150, "tower_blaster");
-            var service = new TowerMetaUpgradeService(profile);
+            var service = NewService(profile);
 
             bool upgraded = service.TryUpgrade(tower);
 
@@ -139,7 +152,7 @@ namespace AlienDefense.Tests.EditMode
         {
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
             PlayerProfileService profile = CreateProfileService(10_000, "tower_blaster");
-            var service = new TowerMetaUpgradeService(profile);
+            var service = NewService(profile);
 
             Assert.IsTrue(service.TryUpgrade(tower)); // -> level index 1
             Assert.IsTrue(service.TryUpgrade(tower)); // -> level index 2 (max)
@@ -154,8 +167,8 @@ namespace AlienDefense.Tests.EditMode
         public void CanAffordNextLevel_ReflectsCurrentMetaCurrency()
         {
             TowerDefinition tower = CreateThreeLevelTower("tower_blaster");
-            var poor = new TowerMetaUpgradeService(CreateProfileService(10, "tower_blaster"));
-            var rich = new TowerMetaUpgradeService(CreateProfileService(1000, "tower_blaster"));
+            var poor = NewService(CreateProfileService(10, "tower_blaster"));
+            var rich = NewService(CreateProfileService(1000, "tower_blaster"));
 
             Assert.IsFalse(poor.CanAffordNextLevel(tower));
             Assert.IsTrue(rich.CanAffordNextLevel(tower));

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085ab1b8e20f88f43858df838f2fdce6, type: 3}
+  m_Name: Mail_dev_sample_invalid
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Mail.MailDefinition
+  _mailId: dev_sample_invalid
+  _templateId: dev_sample
+  _category: 0
+  _status: 2
+  _devSample: 1
+  _sender: Galactic Command (QA)
+  _subject: Invalid Attachment (QA)
+  _previewText: Contains an item id that does not exist.
+  _body: 'QA sample: the attachment below references an unknown item and must NOT
+    be claimable.'
+  _bannerId: 
+  _priority: 0
+  _pinned: 0
+  _deliverAtUtc: 2026-11-24T00:00:00Z
+  _expiresAtUtc: 
+  _sourceType: 
+  _sourceId: 
+  _attachments:
+  - Type: 3
+    ItemId: qa_unknown_item
+    Amount: 1

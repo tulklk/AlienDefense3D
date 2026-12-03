@@ -13,5 +13,11 @@ namespace AlienDefense.Save
         public bool CameraShakeEnabled = true;
         public int QualityLevel = 2;
         public int TargetFrameRate = 60;
+
+        /// <summary>Accessibility: reduced UI motion. Older saves have no field: JsonUtility keeps false.</summary>
+        public bool ReducedMotion;
+
+        /// <summary>UI language code ("en", "vi"). Older saves have no field: JsonUtility keeps the default.</summary>
+        public string LanguageCode = "en";
     }
 }

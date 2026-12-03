@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dadc9b700f184033be02272dcb7dd652, type: 3}
+  m_Name: MetaItem_key_equipment
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.MetaItemDefinition
+  _id: key_equipment
+  _displayName: Equipment Chest Key
+  _description: Opens Equipment Chests. Chests arrive in a future update - keys are
+    kept until then.
+  _icon: {fileID: 21300000, guid: aaef1a77c3c40984883bd2100d656d7c, type: 3}
+  _rarity: 2
+  _kind: 0
+  _headerColor: {r: 1, g: 0.72156864, b: 0.18039216, a: 1}
+  _containerRewards: []

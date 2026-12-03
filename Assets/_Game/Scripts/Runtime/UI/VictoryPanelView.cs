@@ -19,17 +19,6 @@ namespace AlienDefense.UI
     /// Next only raises an event for GameStateUIController to navigate with.</summary>
     public sealed class VictoryPanelView : MonoBehaviour
     {
-        /// <summary>One "damage leaders" line on the main panel.</summary>
-        [Serializable]
-        public struct LeaderRow
-        {
-            public GameObject Root;
-            public Image Icon;
-            public TMP_Text NameText;
-            public TMP_Text ValueText;
-            public Image Bar;
-        }
-
         /// <summary>One reward tile in the grid.</summary>
         [Serializable]
         public struct RewardItem
@@ -39,24 +28,6 @@ namespace AlienDefense.UI
             public Image Frame;
             public Image Icon;
             public TMP_Text AmountText;
-        }
-
-        /// <summary>One row of the damage statistics popup.</summary>
-        [Serializable]
-        public struct StatRow
-        {
-            public GameObject Root;
-            public Image Icon;
-            public TMP_Text NameText;
-            public TMP_Text PercentText;
-            public TMP_Text ValueText;
-            public Image Bar;
-
-            [Tooltip("Optional. The tower's upgrade tier; hidden for sources without one.")]
-            public Image[] Stars;
-
-            [Tooltip("Optional. Damage-type badge before the name (fire, lightning...); hidden when the source has none.")]
-            public Image TypeIcon;
         }
 
         private const float CountUpDuration = 0.7f;
@@ -69,8 +40,13 @@ namespace AlienDefense.UI
         private RectTransform _mainPanel;
 
         [SerializeField]
-        [Tooltip("Optional. Golden glow / sparkles behind the panel.")]
+        [Tooltip("Optional. Golden glow / sparkles behind the panel (a green toxic glow on the defeat panel).")]
         private CanvasGroup _victoryVfx;
+
+        [SerializeField]
+        [Tooltip("Optional (victory only). Animated rays, sparkles, fireworks and the Next glow - started with the " +
+                 "reveal, cleared on Next.")]
+        private VictoryCelebrationView _celebration;
 
         [Header("Header")]
         [SerializeField]
@@ -81,11 +57,8 @@ namespace AlienDefense.UI
 
         [Header("Damage leaders")]
         [SerializeField]
-        private LeaderRow[] _leaderRows = new LeaderRow[0];
-
-        [SerializeField]
-        [Tooltip("Optional. Shown when nothing dealt damage this level.")]
-        private GameObject _noDamageLabel;
+        [Tooltip("The gold / silver / bronze podium (it also owns the \"no damage\" label).")]
+        private DamageLeadersView _leaders;
 
         [SerializeField]
         private Button _statisticsButton;
@@ -145,31 +118,23 @@ namespace AlienDefense.UI
 
         [Header("Damage statistics popup")]
         [SerializeField]
-        private CanvasGroup _statsPopup;
+        [Tooltip("The level's shared statistics popup (also used by the pause and the other result panel).")]
+        private DamageStatisticsPopupView _statisticsPopup;
+
+        [Header("Galactic Missions strip (optional)")]
+        [SerializeField]
+        [Tooltip("Compact line listing the missions this win completed; rewards are claimed in the Missions screen.")]
+        private GameObject _missionStrip;
 
         [SerializeField]
-        private RectTransform _statsPopupPanel;
+        private TMP_Text _missionStripText;
 
         [SerializeField]
-        private TMP_Text _statsTotalText;
+        [Tooltip("V2 strip (animated, MISSIONS button). When set it replaces the plain text strip.")]
+        private VictoryMissionStripView _missionStripView;
 
-        [SerializeField]
-        private StatRow[] _statRows = new StatRow[0];
-
-        [SerializeField]
-        private Button _statsPopupClose;
-
-        [SerializeField]
-        [Tooltip("Filled star of a statistics row.")]
-        private Sprite _starSprite;
-
-        [SerializeField]
-        [Tooltip("Empty star of a statistics row.")]
-        private Sprite _noStarSprite;
-
-        [SerializeField]
-        [Tooltip("Damage-type badge for sources that are not a tower (the UFO and its rocket): plain hits.")]
-        private Sprite _untieredTypeIcon;
+        /// <summary>The strip's MISSIONS button: leave to MainMenu and open the Missions screen.</summary>
+        public event Action MissionsClicked;
 
         [Header("Data")]
         [SerializeField]
@@ -218,14 +183,14 @@ namespace AlienDefense.UI
                 _nextButton.onClick.AddListener(HandleNextClicked);
             }
 
+            if (_missionStripView != null)
+            {
+                _missionStripView.MissionsClicked += HandleMissionsClicked;
+            }
+
             if (_statisticsButton != null)
             {
                 _statisticsButton.onClick.AddListener(OpenStatistics);
-            }
-
-            if (_statsPopupClose != null)
-            {
-                _statsPopupClose.onClick.AddListener(CloseStatistics);
             }
 
             if (_rewardPopupClose != null)
@@ -251,7 +216,10 @@ namespace AlienDefense.UI
             _introSequence = null;
 
             HidePopupImmediate(_rewardPopup);
-            HidePopupImmediate(_statsPopup);
+            if (_statisticsPopup != null)
+            {
+                _statisticsPopup.HideImmediate();
+            }
 
             _nextRaised = false;
             if (_nextButton != null)
@@ -262,11 +230,88 @@ namespace AlienDefense.UI
             PopulateHeader();
             PopulateLeaders();
             PopulateRewards();
-            PopulateStatistics();
+            PopulateMissionStrip();
 
             // The result is on the panel from here on; Next may leave (the reveal only animates it in).
             _resultShown = result != null;
             PlayIntro();
+        }
+
+        /// <summary>"2 missions completed: Zombie Hunter, Alien Defender - claim in Missions". Hidden when none (and on
+        /// a defeat, which never completes missions).</summary>
+        private void PopulateMissionStrip()
+        {
+            if (_missionStripView != null)
+            {
+                PopulateMissionStripV2();
+                return;
+            }
+
+            if (_missionStrip == null)
+            {
+                return;
+            }
+
+            IReadOnlyList<string> titles = _result != null && !_result.IsDefeat ? _result.CompletedMissionTitles : null;
+            int count = titles != null ? titles.Count : 0;
+            _missionStrip.SetActive(count > 0);
+            if (count == 0 || _missionStripText == null)
+            {
+                return;
+            }
+
+            var sb = new System.Text.StringBuilder(96);
+            sb.Append(count == 1 ? "Mission complete: " : count + " missions complete: ");
+            int shown = Mathf.Min(count, 2);
+            for (int i = 0; i < shown; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                sb.Append(titles[i]);
+            }
+
+            if (count > shown) sb.Append(" +").Append(count - shown);
+            sb.Append("  <color=#FFD54A>Claim in Missions!</color>");
+            _missionStripText.text = sb.ToString();
+        }
+
+        /// <summary>"3 GALACTIC OBJECTIVES COMPLETED!" + honors / personal best line + MISSIONS button (V2 strip). Only
+        /// what this win really completed; hidden on a defeat or when nothing qualified.</summary>
+        private void PopulateMissionStripV2()
+        {
+            if (_missionStrip != null && _missionStrip != _missionStripView.gameObject) _missionStrip.SetActive(false);
+            bool win = _result != null && !_result.IsDefeat;
+            int missions = win ? _result.CompletedMissionTitles.Count : 0;
+            int honors = win ? _result.UnlockedHonorTitles.Count : 0;
+            bool best = win && _result.IsNewPersonalBest;
+            if (missions == 0 && !best)
+            {
+                _missionStripView.Hide();
+                return;
+            }
+
+            string headline = missions > 0
+                ? (missions == 1 ? "1 GALACTIC OBJECTIVE COMPLETED!" : missions + " GALACTIC OBJECTIVES COMPLETED!")
+                : "NEW PERSONAL BEST!";
+            var sb = new StringBuilder(96);
+            if (honors > 0) sb.Append("<color=#FFD45B>Honor unlocked: ").Append(_result.UnlockedHonorTitles[0]).Append(honors > 1 ? " +" + (honors - 1) : string.Empty).Append("</color>");
+            if (best && missions > 0)
+            {
+                if (sb.Length > 0) sb.Append("   ");
+                sb.Append("<color=#AB65FF>New personal best +").Append(_result.PersonalBestImprovement.ToString("N0")).Append("</color>");
+            }
+            else if (best)
+            {
+                sb.Append("Level score +").Append(_result.PersonalBestImprovement.ToString("N0"));
+            }
+
+            if (sb.Length == 0 && missions > 0)
+            {
+                sb.Append(_result.CompletedMissionTitles[0]);
+                if (missions > 1) sb.Append(", ").Append(_result.CompletedMissionTitles[1]);
+                if (missions > 2) sb.Append(" +").Append(missions - 2);
+            }
+
+            _missionStripView.Show(headline, sb.ToString(), "MISSIONS");
         }
 
         private void PopulateHeader()
@@ -282,13 +327,19 @@ namespace AlienDefense.UI
             }
         }
 
-        /// <summary>100% base HP -> "Perfect Clear"; 50-99% -> "Remaining HP: 62%" (same wording and colour
-        /// thresholds MainMenu prints under the level title); below 50% -> "Clear".</summary>
+        /// <summary>Win: 100% base HP -> "Perfect Clear"; 50-99% -> "Remaining HP: 62%" (same wording and colour
+        /// thresholds MainMenu prints under the level title); below 50% -> "Clear". Loss: always "Remaining HP: N%".</summary>
         private string BuildResultLine()
         {
             if (_result == null)
             {
                 return string.Empty;
+            }
+
+            if (_result.IsDefeat)
+            {
+                int left = _result.MaxBaseHealth > 0 ? _result.RemainingHpPercent : 0;
+                return $"Remaining HP: <color={LevelStatusFormatter.PercentColorHex(left)}>{left}%</color>";
             }
 
             if (_result.IsPerfectClear)
@@ -319,43 +370,9 @@ namespace AlienDefense.UI
         private void PopulateLeaders()
         {
             IReadOnlyList<DamageResultEntry> sources = Sources;
-            float best = sources.Count > 0 ? Mathf.Max(1f, sources[0].Damage) : 1f;
-            for (int i = 0; i < _leaderRows.Length; i++)
+            if (_leaders != null)
             {
-                LeaderRow row = _leaderRows[i];
-                bool used = i < sources.Count;
-                if (row.Root != null)
-                {
-                    row.Root.SetActive(used);
-                }
-
-                if (!used)
-                {
-                    continue;
-                }
-
-                DamageResultEntry source = sources[i];
-                if (row.NameText != null)
-                {
-                    row.NameText.text = source.Name;
-                }
-
-                if (row.ValueText != null)
-                {
-                    row.ValueText.text = FormatDamage(source.Damage);
-                }
-
-                SetIcon(row.Icon, source.Icon);
-
-                if (row.Bar != null)
-                {
-                    row.Bar.fillAmount = Mathf.Clamp01(source.Damage / best);
-                }
-            }
-
-            if (_noDamageLabel != null)
-            {
-                _noDamageLabel.SetActive(sources.Count == 0);
+                _leaders.Show(sources);
             }
 
             if (_statisticsButton != null)
@@ -541,118 +558,6 @@ namespace AlienDefense.UI
             }
         }
 
-        private void PopulateStatistics()
-        {
-            IReadOnlyList<DamageResultEntry> sources = Sources;
-            float total = _result != null ? _result.TotalDamage : 0f;
-
-            if (_statsTotalText != null)
-            {
-                _statsTotalText.text = "All Damage: " + FormatDamage(total);
-            }
-
-            for (int i = 0; i < _statRows.Length; i++)
-            {
-                StatRow row = _statRows[i];
-                bool used = i < sources.Count;
-                if (row.Root != null)
-                {
-                    row.Root.SetActive(used);
-                }
-
-                if (!used)
-                {
-                    continue;
-                }
-
-                DamageResultEntry source = sources[i];
-                float share = DamageResultEntry.ShareOf(source.Damage, total);
-
-                if (row.NameText != null)
-                {
-                    row.NameText.text = ShortName(source.Name);
-                }
-
-                if (row.PercentText != null)
-                {
-                    row.PercentText.text = Mathf.RoundToInt(share * 100f) + "%";
-                }
-
-                if (row.ValueText != null)
-                {
-                    row.ValueText.text = FormatDamage(source.Damage);
-                }
-
-                SetIcon(row.Icon, source.Icon);
-
-                SetBar(row.Bar, share);
-                SetIcon(row.TypeIcon, source.TypeIcon != null ? source.TypeIcon : (source.MaxStars == 0 ? _untieredTypeIcon : null));
-                PopulateStars(row.Stars, source);
-            }
-        }
-
-        /// <summary>A Filled image takes fillAmount; a Sliced one (rounded bar) is stretched by its right anchor so the
-        /// rounded ends stay intact, with a small minimum so a 1-2% source still shows a sliver of colour.</summary>
-        /// <summary>"Mortar Tower" -> "Mortar": the row has the tower's picture next to it, the word only crowds the name.</summary>
-        private static string ShortName(string name)
-        {
-            const string suffix = " Tower";
-            return name != null && name.EndsWith(suffix) ? name.Substring(0, name.Length - suffix.Length) : name;
-        }
-
-        private static void SetBar(Image bar, float share)
-        {
-            if (bar == null)
-            {
-                return;
-            }
-
-            share = Mathf.Clamp01(share);
-            if (bar.type == Image.Type.Filled)
-            {
-                bar.fillAmount = share;
-                return;
-            }
-
-            RectTransform rect = bar.rectTransform;
-            bar.enabled = share > 0f;
-            rect.anchorMin = new Vector2(0f, rect.anchorMin.y);
-            rect.anchorMax = new Vector2(share > 0f ? Mathf.Max(share, 0.04f) : 0f, rect.anchorMax.y);
-        }
-
-        /// <summary>Stars mean the tower's permanent upgrade tier - the only star-like rating the game has. A
-        /// source without a tier (the UFO), or a row with more tiers than star images, hides the stars instead of
-        /// showing a made-up rating.</summary>
-        private void PopulateStars(Image[] stars, DamageResultEntry source)
-        {
-            if (stars == null)
-            {
-                return;
-            }
-
-            bool show = source.MaxStars > 0 && source.MaxStars <= stars.Length && _starSprite != null;
-            for (int i = 0; i < stars.Length; i++)
-            {
-                Image star = stars[i];
-                if (star == null)
-                {
-                    continue;
-                }
-
-                bool visible = show; // every slot, like the reference: filled = tier, the rest empty
-                star.gameObject.SetActive(visible);
-                if (!visible)
-                {
-                    continue;
-                }
-
-                bool filled = i < source.Stars;
-                Sprite sprite = filled ? _starSprite : (_noStarSprite != null ? _noStarSprite : _starSprite);
-                star.sprite = sprite;
-                star.color = filled || _noStarSprite != null ? Color.white : new Color(0.25f, 0.25f, 0.25f, 0.8f);
-            }
-        }
-
         private static string FormatDamage(float damage)
         {
             return CurrencyFormatter.Format((long)Math.Round(Math.Max(0f, damage)));
@@ -686,7 +591,7 @@ namespace AlienDefense.UI
 
             if (_mainPanel != null)
             {
-                _mainPanel.localScale = Vector3.one * 0.85f;
+                _mainPanel.localScale = Vector3.one * (_celebration != null ? 0.92f : 0.85f);
             }
 
             if (_victoryVfx != null)
@@ -696,10 +601,12 @@ namespace AlienDefense.UI
 
             SetAlpha(_levelText, 0f);
             SetAlpha(_resultText, 0f);
-            foreach (LeaderRow row in _leaderRows)
+            int podiumSlots = _leaders != null ? _leaders.SlotCount : 0;
+            for (int i = 0; i < podiumSlots; i++)
             {
-                SetScale(row.Root, Vector3.one * 0.9f);
-                SetGroupAlpha(row.Root, 0f);
+                RectTransform slot = _leaders.GetSlotRoot(i);
+                SetScale(slot != null ? slot.gameObject : null, Vector3.one * 0.6f);
+                SetGroupAlpha(slot != null ? slot.gameObject : null, 0f);
             }
 
             foreach (RewardItem item in _rewardPool)
@@ -727,28 +634,36 @@ namespace AlienDefense.UI
 
             if (_victoryVfx != null)
             {
-                _introSequence.Insert(0.35f, Fade(_victoryVfx, 1f, 0.45f));
+                // With the celebration the light opens with the panel (its own intro animates the rays from 0.1 s).
+                _introSequence.Insert(_celebration != null ? 0.1f : 0.35f, Fade(_victoryVfx, 1f, _celebration != null ? 0.3f : 0.45f));
+            }
+
+            if (_celebration != null)
+            {
+                _celebration.Play();
             }
 
             _introSequence.Insert(0.55f, FadeIn(_levelText, 0.25f));
             _introSequence.Insert(0.70f, FadeIn(_resultText, 0.25f));
 
             float leaderTime = 0.85f;
-            foreach (LeaderRow row in _leaderRows)
+            for (int i = 0; i < podiumSlots; i++)
             {
-                if (row.Root == null || !row.Root.activeSelf)
+                RectTransform slot = _leaders.GetSlotRoot(i);
+                if (slot == null || !slot.gameObject.activeSelf)
                 {
                     continue;
                 }
 
-                _introSequence.Insert(leaderTime, row.Root.transform.DOScale(1f, 0.22f).SetEase(Ease.OutBack));
-                Tween fade = FadeInGroup(row.Root, 0.22f);
+                // Gold lands first, then silver and bronze.
+                _introSequence.Insert(leaderTime, slot.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
+                Tween fade = FadeInGroup(slot.gameObject, 0.2f);
                 if (fade != null)
                 {
                     _introSequence.Insert(leaderTime, fade);
                 }
 
-                leaderTime += 0.09f;
+                leaderTime += 0.12f;
             }
 
             float rewardTime = 1.15f;
@@ -786,6 +701,10 @@ namespace AlienDefense.UI
 
             _nextButton.transform.localScale = Vector3.one;
             _nextButton.interactable = true;
+            if (_celebration != null)
+            {
+                _celebration.SetNextReady();
+            }
         }
 
         /// <summary>Coins and XP count up instead of appearing at their final value.</summary>
@@ -857,15 +776,13 @@ namespace AlienDefense.UI
             ClosePopup(_rewardPopup, _rewardPopupPanel);
         }
 
-        /// <summary>Display only: the statistics were filled once in Show from the frozen result.</summary>
+        /// <summary>Display only: the shared popup prints the frozen result; closing it returns to this panel.</summary>
         private void OpenStatistics()
         {
-            OpenPopup(_statsPopup, _statsPopupPanel);
-        }
-
-        private void CloseStatistics()
-        {
-            ClosePopup(_statsPopup, _statsPopupPanel);
+            if (_statisticsPopup != null && _result != null)
+            {
+                _statisticsPopup.Open(_result.DamageSources, _result.TotalDamage);
+            }
         }
 
         /// <summary>Popups are never destroyed: they fade/scale in and out, and block the panel underneath while
@@ -931,6 +848,18 @@ namespace AlienDefense.UI
             group.gameObject.SetActive(false);
         }
 
+        /// <summary>MISSIONS on the strip: same one-shot exit as Next (rewards were granted already), plus the intent.</summary>
+        private void HandleMissionsClicked()
+        {
+            if (_nextRaised || !_resultShown)
+            {
+                return;
+            }
+
+            MissionsClicked?.Invoke();
+            HandleNextClicked();
+        }
+
         private void HandleNextClicked()
         {
             if (_nextRaised || !_resultShown)
@@ -945,7 +874,16 @@ namespace AlienDefense.UI
             }
 
             HidePopupImmediate(_rewardPopup);
-            HidePopupImmediate(_statsPopup);
+            if (_statisticsPopup != null)
+            {
+                _statisticsPopup.HideImmediate();
+            }
+
+            if (_celebration != null)
+            {
+                _celebration.Stop(); // fireworks still flying are cleared before the scene changes
+            }
+
             NextClicked?.Invoke();
         }
 
@@ -1050,6 +988,21 @@ namespace AlienDefense.UI
             };
 
             Show(new LevelVictoryResult("level_debug", "CAMPAIGN LEVEL 1", 2, false, 13, 20, rewards, damage, 12400f, true));
+        }
+
+        /// <summary>Editor-only defeat preview: no rewards, two damage sources, base at 0%.</summary>
+        [ContextMenu("Debug Show Defeat (layout preview)")]
+        private void DebugShowDefeat()
+        {
+            gameObject.SetActive(true);
+            var damage = new List<DamageResultEntry>
+            {
+                new DamageResultEntry("Mortar", null, 99800f, 1, 3),
+                new DamageResultEntry("UFO", null, 9200f),
+            };
+
+            Show(new LevelVictoryResult("level_debug", "CAMPAIGN LEVEL 7", 0, false, 0, 20,
+                new List<VictoryReward>(), damage, 109000f, true, isDefeat: true));
         }
 #endif
 

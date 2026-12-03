@@ -85,6 +85,8 @@ crashlytics-build.properties
 /[Aa]ssets/_Game/[Ss]haders/[Bb]ackup.meta
 /Backend/UGS/AccessControl/backups/
 /Docs/Mail/Reports/migration_dry_run_*.json
+/Docs/**/Review/
+/Assets/Plugins/Android/mainTemplate.gradle.backup*
 
 ## ================================
 ## Unity Android / local editor leftovers

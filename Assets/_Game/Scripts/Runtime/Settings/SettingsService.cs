@@ -41,39 +41,44 @@ namespace AlienDefense.Settings
 
         public void SetMasterVolume(float value)
         {
-            Apply(new GameSettings(Mathf.Clamp01(value), Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate));
+            Apply(new GameSettings(Mathf.Clamp01(value), Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetMusicVolume(float value)
         {
-            Apply(new GameSettings(Current.MasterVolume, Mathf.Clamp01(value), Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate));
+            Apply(new GameSettings(Current.MasterVolume, Mathf.Clamp01(value), Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetSfxVolume(float value)
         {
-            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Mathf.Clamp01(value), Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate));
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Mathf.Clamp01(value), Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetHapticsEnabled(bool value)
         {
-            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, value, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate));
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, value, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetCameraShakeEnabled(bool value)
         {
-            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, value, Current.QualityLevel, Current.TargetFrameRate));
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, value, Current.QualityLevel, Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetQualityLevel(int level)
         {
             int maxIndex = Mathf.Max(0, QualitySettings.names.Length - 1);
-            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Mathf.Clamp(level, 0, maxIndex), Current.TargetFrameRate));
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Mathf.Clamp(level, 0, maxIndex), Current.TargetFrameRate, Current.ReducedMotion));
         }
 
         public void SetTargetFrameRate(int fps)
         {
             int allowed = fps == 30 ? 30 : 60;
-            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, allowed));
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, allowed, Current.ReducedMotion));
+        }
+
+        public void SetReducedMotion(bool value)
+        {
+            Apply(new GameSettings(Current.MasterVolume, Current.MusicVolume, Current.SfxVolume, Current.HapticsEnabled, Current.CameraShakeEnabled, Current.QualityLevel, Current.TargetFrameRate, value));
         }
 
         private void Apply(GameSettings settings)

@@ -28,6 +28,11 @@ namespace AlienDefense.UI.Minimap
         private MinimapPathGraphic _activePathGraphic;
 
         [SerializeField]
+        [Tooltip("Draw the orange 'active route' overlay (path start -> furthest enemy). Off by default (user " +
+            "request 2026-11-15): the minimap shows only a dot per enemy actually on the map, not a whole orange road.")]
+        private bool _showActiveRoute;
+
+        [SerializeField]
         [Tooltip("Optional, for levels with more than one enemy route: one path graphic per extra route (same " +
             "order as MinimapPresenter's Additional Enemy Paths). Styled by hand like Path Graphic.")]
         private MinimapPathGraphic[] _extraPathGraphics = new MinimapPathGraphic[0];
@@ -96,6 +101,14 @@ namespace AlienDefense.UI.Minimap
 
         [SerializeField, Min(1f)]
         private float _bossEnemyMarkerSize = 16f;
+
+        [SerializeField]
+        [Tooltip("Optional icon for boss / mini boss markers (the skull of the boss health bar). When set, a boss " +
+            "shows this icon at Boss Enemy Marker Size tinted Boss Icon Tint instead of a coloured dot.")]
+        private Sprite _bossEnemyMarkerSprite;
+
+        [SerializeField]
+        private Color _bossIconTint = Color.white;
 
         [Header("Base/BuildNode markers (optional - static, built once, see InitializeBuildNodes)")]
         [SerializeField]
@@ -398,7 +411,7 @@ namespace AlienDefense.UI.Minimap
         public void SetActivePathProgress(float waypointProgress)
         {
             _drawnActiveProgress = DrawActiveRoute(_activePathGraphic, _smoothedPathPoints, _smoothedPointsPerWaypoint,
-                _drawnActiveProgress, waypointProgress);
+                _drawnActiveProgress, _showActiveRoute ? waypointProgress : 0f);
         }
 
         /// <summary>An extra enemy route (levels with several spawns), drawn with Extra Path Graphics[index]. Call
@@ -460,7 +473,7 @@ namespace AlienDefense.UI.Minimap
             }
 
             _extraDrawnProgress[index] = DrawActiveRoute(_extraActivePathGraphics[index], _extraSmoothedPoints[index],
-                _extraPointsPerWaypoint[index], _extraDrawnProgress[index], waypointProgress);
+                _extraPointsPerWaypoint[index], _extraDrawnProgress[index], _showActiveRoute ? waypointProgress : 0f);
         }
 
         /// <summary>Shared by every route; returns the progress now drawn (unchanged when nothing was redrawn).</summary>
@@ -545,6 +558,12 @@ namespace AlienDefense.UI.Minimap
 
         /// <summary>mm:ss countdown text, white -> yellow -> red as it runs low. Bind this to whatever the
         /// project's existing timer source is (see MinimapPresenter) - never call this from a timer created here.</summary>
+        /// <summary>Hides the countdown text (event / clan / arena battles show their own timer on the mode HUD).</summary>
+        public void SetTimerVisible(bool visible)
+        {
+            if (_timerText != null && _timerText.gameObject.activeSelf != visible) _timerText.gameObject.SetActive(visible);
+        }
+
         public void SetTime(float seconds)
         {
             if (_timerText == null)
@@ -653,7 +672,11 @@ namespace AlienDefense.UI.Minimap
                         _enemyMarkerShowsBoss[i] = boss;
                         float size = boss ? _bossEnemyMarkerSize : _enemyMarkerSize;
                         marker.sizeDelta = new Vector2(size, size);
-                        marker.GetComponent<Image>().color = boss ? _bossEnemyMarkerColor : _enemyMarkerColor;
+                        var image = marker.GetComponent<Image>();
+                        bool icon = boss && _bossEnemyMarkerSprite != null;
+                        image.sprite = icon ? _bossEnemyMarkerSprite : _dotSprite;
+                        image.preserveAspect = icon;
+                        image.color = icon ? _bossIconTint : boss ? _bossEnemyMarkerColor : _enemyMarkerColor;
                         if (boss)
                         {
                             marker.SetAsLastSibling(); // drawn over the ordinary dots

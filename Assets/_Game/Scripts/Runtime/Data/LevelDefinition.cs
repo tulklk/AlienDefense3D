@@ -101,6 +101,28 @@ namespace AlienDefense.Data
         public bool DebugWaveLogs => _debugWaveLogs;
         public int WaveCount => _waves?.Length ?? 0;
 
+        /// <summary>Game modes: an in-memory copy of this map's level with the mode's waves, boss, invasion, starting energy
+        /// and strength multipliers (multiplied with the map's own, then clamped to the inspector ranges). The source asset
+        /// is never modified; the copy is HideAndDontSave and destroyed with the level.</summary>
+        public LevelDefinition CreateModeVariant(WaveDefinition[] waves, BossEncounterDefinition boss, ContinuousInvasionDefinition invasion,
+            int startingResource, float healthMultiplier, float speedMultiplier, float damageMultiplier, float healthPerWaveStep, int maxAliveEnemies)
+        {
+            LevelDefinition copy = Instantiate(this);
+            copy.hideFlags = HideFlags.HideAndDontSave;
+            copy.name = name + "_Mode";
+            copy._waves = waves ?? Array.Empty<WaveDefinition>();
+            copy._bossEncounter = boss;
+            copy._continuousInvasion = invasion;
+            copy._victoryRewards = Array.Empty<LevelRewardEntry>(); // mode rewards come from the server, never the campaign table
+            if (startingResource >= 0) copy._startingResource = startingResource;
+            copy._enemyHealthMultiplier = Mathf.Clamp(_enemyHealthMultiplier * Mathf.Max(0.1f, healthMultiplier), 0.1f, 3f);
+            copy._enemySpeedMultiplier = Mathf.Clamp(_enemySpeedMultiplier * Mathf.Max(0.5f, speedMultiplier), 0.5f, 2f);
+            copy._enemyDamageMultiplier = Mathf.Clamp(_enemyDamageMultiplier * Mathf.Max(0.1f, damageMultiplier), 0.1f, 3f);
+            if (healthPerWaveStep >= 0f) copy._healthPerWaveStep = healthPerWaveStep;
+            if (maxAliveEnemies > 0) copy._maxAliveEnemies = maxAliveEnemies;
+            return copy;
+        }
+
         public WaveSpawnSettings CreateWaveSpawnSettings()
         {
             return new WaveSpawnSettings

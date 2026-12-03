@@ -50,6 +50,12 @@ namespace AlienDefense.Enemies
         [SerializeField, Min(0)]
         private int _rewardResource = 10;
 
+        [SerializeField, Min(1)]
+        [Tooltip("Energy in the ONE EnergyPickup this enemy drops when a tower kills it - the same 1 as a map-scattered " +
+            "ball by default (user request 2026-11-15: an enemy ball must not be worth 10). Separate from Reward " +
+            "Resource, which still goes to the level economy on the kill.")]
+        private int _energyDropValue = 1;
+
         [SerializeField, Range(1, 2)]
         [Tooltip("XP granted to PlayerLevelProgressionService when the EnergyPickup this enemy drops on death is " +
             "collected - deliberately capped low (max 2) and separate from Reward Resource (the Energy currency " +
@@ -104,6 +110,7 @@ namespace AlienDefense.Enemies
         public float MoveSpeed => _moveSpeed;
         public float RotationSpeed => _rotationSpeed;
         public int RewardResource => _rewardResource;
+        public int EnergyDropValue => _energyDropValue;
         public int ExperienceReward => _experienceReward;
         public int BaseDamage => _baseDamage;
         public float ArrivalThreshold => _arrivalThreshold;

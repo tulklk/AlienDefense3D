@@ -38,7 +38,8 @@ namespace AlienDefense.Towers
         /// <summary>Shot damage multiplier this tower type currently gets in every level (1 = none).</summary>
         public float GetDamageMultiplier(TowerDefinition definition)
         {
-            return _config != null ? _config.GetTowerDamageMultiplier(GetCurrentLevelIndex(definition)) : 1f;
+            return definition != null ? definition.GetPermanentDamageMultiplier(GetCurrentLevelIndex(definition), _config)
+                : _config != null ? _config.GetTowerDamageMultiplier(0) : 1f;
         }
 
         public int GetCurrentLevelIndex(TowerDefinition definition)
@@ -77,8 +78,10 @@ namespace AlienDefense.Towers
                 return false;
             }
 
-            coins = cost.Coins;
-            cards = string.IsNullOrEmpty(definition.UpgradeCardItemId) ? 0 : cost.Cards;
+            // Rarer collection towers cost more to master (their own multiplier on the shared curve).
+            float scale = definition.HasMechanics && definition.Mechanics.UpgradeCostMultiplier > 0f ? definition.Mechanics.UpgradeCostMultiplier : 1f;
+            coins = Mathf.RoundToInt(cost.Coins * scale);
+            cards = string.IsNullOrEmpty(definition.UpgradeCardItemId) ? 0 : Mathf.RoundToInt(cost.Cards * scale);
             return true;
         }
 
@@ -103,7 +106,7 @@ namespace AlienDefense.Towers
                 return MetaUpgradeResult.Invalid;
             }
 
-            if (!_profileService.IsTowerUnlocked(definition.Id))
+            if (!_profileService.IsTowerUnlocked(definition.Id) && (_config == null || !_config.IsTestUnlocked(definition)))
             {
                 return MetaUpgradeResult.Locked;
             }

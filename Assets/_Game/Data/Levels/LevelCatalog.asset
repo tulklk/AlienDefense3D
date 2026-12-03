@@ -81,3 +81,59 @@ MonoBehaviour:
         ItemId: rare_atom
         Amount: 1
         HideUntilUnlocked: 0
+  - _levelDefinition: {fileID: 11400000, guid: 1eabcd23b717daf458df74633a9138fa, type: 2}
+    _sceneName: Level_04
+    _menuPreviewSprite: {fileID: 21300000, guid: e8de9be64a520fc42bb5fd3bcf8b29ff,
+      type: 3}
+    _menuPreviewSpriteLocked: {fileID: 21300000, guid: 10bec4b47c856484f9f60e31ee78e204,
+      type: 3}
+    _clearRewards:
+      _rewards:
+      - Kind: 0
+        ItemId: microcircuit
+        Amount: 75
+        HideUntilUnlocked: 0
+      - Kind: 0
+        ItemId: volt_drip
+        Amount: 112
+        HideUntilUnlocked: 0
+    _hp50Rewards:
+      _rewards:
+      - Kind: 0
+        ItemId: research_resource
+        Amount: 300
+        HideUntilUnlocked: 1
+    _perfectRewards:
+      _rewards:
+      - Kind: 0
+        ItemId: rare_atom
+        Amount: 1
+        HideUntilUnlocked: 0
+  - _levelDefinition: {fileID: 11400000, guid: d01016fef3962b04eb5e67c85f21b828, type: 2}
+    _sceneName: Level_05
+    _menuPreviewSprite: {fileID: 21300000, guid: b3c46b12d0be98a43a5c268a6fead469,
+      type: 3}
+    _menuPreviewSpriteLocked: {fileID: 21300000, guid: 2c21106aa1a7d414a8a6838385d16abc,
+      type: 3}
+    _clearRewards:
+      _rewards:
+      - Kind: 0
+        ItemId: microcircuit
+        Amount: 75
+        HideUntilUnlocked: 0
+      - Kind: 0
+        ItemId: volt_drip
+        Amount: 112
+        HideUntilUnlocked: 0
+    _hp50Rewards:
+      _rewards:
+      - Kind: 0
+        ItemId: research_resource
+        Amount: 300
+        HideUntilUnlocked: 1
+    _perfectRewards:
+      _rewards:
+      - Kind: 0
+        ItemId: rare_atom
+        Amount: 1
+        HideUntilUnlocked: 0

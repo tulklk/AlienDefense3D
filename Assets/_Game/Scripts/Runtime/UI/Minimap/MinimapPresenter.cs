@@ -273,8 +273,19 @@ namespace AlienDefense.UI.Minimap
 
         // On a level whose boss arrives on a timer the minimap timer is that boss countdown; otherwise it shows
         // the wave-preparation countdown as before.
+        // Mode battles (events, Clan Boss, arena) have their own timer on the mode HUD; a campaign countdown parked at a red 0:00 next
+        // to it contradicted it (final QA).
+        private bool HideTimerForMode()
+        {
+            if (_compositionRoot == null) _compositionRoot = FindFirstObjectByType<LevelCompositionRoot>();
+            bool mode = _compositionRoot != null && _compositionRoot.ModeRuntime != null;
+            if (mode) _controller.SetTimerVisible(false);
+            return mode;
+        }
+
         private void HandleBossCountdownChanged(float secondsRemaining)
         {
+            if (HideTimerForMode()) return;
             if (_waveController.HasBossCountdown)
             {
                 _controller.SetTime(secondsRemaining);
@@ -283,6 +294,7 @@ namespace AlienDefense.UI.Minimap
 
         private void HandlePreparationTimeChanged(float secondsRemaining)
         {
+            if (HideTimerForMode()) return;
             if (_waveController.HasBossCountdown)
             {
                 return;
@@ -293,6 +305,7 @@ namespace AlienDefense.UI.Minimap
 
         private void HandleWaveStarted(int waveNumber, int totalWaves)
         {
+            if (HideTimerForMode()) return;
             if (_waveController.HasBossCountdown)
             {
                 return;

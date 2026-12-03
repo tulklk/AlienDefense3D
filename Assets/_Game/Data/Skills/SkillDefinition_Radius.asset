@@ -13,46 +13,61 @@ MonoBehaviour:
   m_Name: SkillDefinition_Radius
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Data.SkillDefinition
   _type: 0
-  _displayName: "T\u0103ng b\xE1n k\xEDnh"
+  _displayName: Beam Radius
   _icon: {fileID: 21300000, guid: 44e14941624d6b0408dae9d9d2d68bed, type: 3}
   _ranks:
-  - Description: "T\u0103ng b\xE1n k\xEDnh h\xFAt 100%"
+  - Description: Pull radius 100%
     RadiusMultiplier: 1
     SpeedBonusPercent: 0
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u0103ng b\xE1n k\xEDnh h\xFAt 125%"
+  - Description: Pull radius 125%
     RadiusMultiplier: 1.25
     SpeedBonusPercent: 0
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u0103ng b\xE1n k\xEDnh h\xFAt 150%"
+  - Description: Pull radius 150%
     RadiusMultiplier: 1.5
     SpeedBonusPercent: 0
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u0103ng b\xE1n k\xEDnh h\xFAt 175%"
+  - Description: Pull radius 175%
     RadiusMultiplier: 1.75
     SpeedBonusPercent: 0
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u0103ng b\xE1n k\xEDnh h\xFAt 200%"
+  - Description: Pull radius 200%
     RadiusMultiplier: 2
     SpeedBonusPercent: 0
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0

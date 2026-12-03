@@ -38,6 +38,22 @@ namespace AlienDefense.Shop
         [SerializeField]
         private ItemIcon[] _itemIcons = new ItemIcon[0];
 
+        [Header("Presentation policy (display only - prices, limits and rewards are unaffected)")]
+        [SerializeField, Tooltip("Corner value ribbons (\"940%\") and crossed-out reference prices. OFF until each value is " +
+            "backed by an approved, real reference price.")]
+        private bool _showValueClaims;
+
+        [SerializeField, Tooltip("The local offer-cycle countdown on limited cards. OFF: the per-cycle purchase limit still applies, " +
+            "only the urgency timer is hidden.")]
+        private bool _showOfferCountdown;
+
+        [Header("Special Offers (user decisions 2026-11-30)")]
+        [SerializeField, Tooltip("Gem-equivalents behind the calculated \"% Value\" badges. Empty = no badge anywhere.")]
+        private ShopValueTable _valueTable;
+
+        [SerializeField, Min(0), Tooltip("The Special Offers gift box: free Gems once per local day.")]
+        private int _specialGiftGems = 20;
+
         [System.Serializable]
         public struct ItemIcon
         {
@@ -52,6 +68,10 @@ namespace AlienDefense.Shop
         public int VipDailyGems => Mathf.Max(0, _vipDailyGems);
         public Sprite GemIcon => _gemIcon;
         public Sprite CoinIcon => _coinIcon;
+        public bool ShowValueClaims => _showValueClaims;
+        public bool ShowOfferCountdown => _showOfferCountdown;
+        public ShopValueTable ValueTable => _valueTable;
+        public int SpecialGiftGems => Mathf.Max(0, _specialGiftGems);
 
         public void GetItems(ShopCategory category, List<ShopItemData> into)
         {

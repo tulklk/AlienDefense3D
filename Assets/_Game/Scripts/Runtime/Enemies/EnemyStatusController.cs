@@ -23,6 +23,7 @@ namespace AlienDefense.Enemies
             new Dictionary<StatusEffectDefinition, StatusEffectInstance>();
 
         private readonly List<StatusEffectDefinition> _expiredBuffer = new List<StatusEffectDefinition>();
+        private readonly List<StatusEffectInstance> _burnBuffer = new List<StatusEffectInstance>();
 
         // One reusable instance per effect type, created the first time this (pooled) enemy gets that effect. Either
         // it animates itself (IStatusEffectVisual, e.g. the ice prison) or it is just particle systems played here.
@@ -98,6 +99,8 @@ namespace AlienDefense.Enemies
             _procCounters.Clear();
             _lastProcSource = null;
             _procBlockedUntil = 0f;
+            _stunImmuneUntil = 0f;
+            _health?.SetStatusDamageMultiplier(1f);
             _clock = 0f;
             _debugProcHits = 0;
             _debugProcRequiredHits = 0;
@@ -108,7 +111,18 @@ namespace AlienDefense.Enemies
 
         public void ApplyStatus(StatusEffectDefinition definition, GameObject source = null)
         {
+            ApplyStatus(definition, source, -1f, 0f);
+        }
+
+        public void ApplyStatus(StatusEffectDefinition definition, GameObject source, float magnitudeOverride, float extraDuration)
+        {
             if (definition == null)
+            {
+                return;
+            }
+
+            // A stun that ended with an immunity window (chance-based freezes) cannot be followed by another one yet.
+            if (definition.Type == StatusEffectType.Stun && _clock < _stunImmuneUntil)
             {
                 return;
             }
@@ -120,12 +134,12 @@ namespace AlienDefense.Enemies
 
             if (_activeEffects.TryGetValue(definition, out StatusEffectInstance existing))
             {
-                existing.Reapply();
+                existing.Reapply(magnitudeOverride, extraDuration, source);
             }
             else
             {
                 float durationScale = definition.Type == StatusEffectType.Stun ? StunDurationScale : 1f;
-                existing = new StatusEffectInstance(definition, durationScale);
+                existing = new StatusEffectInstance(definition, durationScale, magnitudeOverride, extraDuration, source);
                 _activeEffects.Add(definition, existing);
             }
 
@@ -174,8 +188,22 @@ namespace AlienDefense.Enemies
             return Random.Range(definition.ProcMinHits, definition.ProcMaxHits + 1);
         }
 
-        // Crowd-control resistance lives on the enemy's own definition (e.g. the Boss holds still for half as long).
+        // Crowd-control resistance lives on the enemy's own definition (e.g. the Boss holds still for half as long);
+        // a mini boss (a normal zombie spawned big) also shrugs stuns off 25% sooner.
         private float StunDurationScale
+        {
+            get
+            {
+                EnemyController owner = Owner;
+                float scale = owner != null && owner.Definition != null ? owner.Definition.StunDurationMultiplier : 1f;
+                return owner != null && owner.Rank == EnemyRank.MiniBoss ? scale * MiniBossCrowdControl : scale;
+            }
+        }
+
+        private const float MiniBossCrowdControl = 0.75f;
+        private const float FinalBossSlowEffect = 0.5f;
+
+        private EnemyController Owner
         {
             get
             {
@@ -184,9 +212,47 @@ namespace AlienDefense.Enemies
                     _owner = GetComponent<EnemyController>();
                 }
 
-                return _owner != null && _owner.Definition != null ? _owner.Definition.StunDurationMultiplier : 1f;
+                return _owner;
             }
         }
+
+        /// <summary>How much of a slow lands: full on normal enemies, 75% on mini bosses, 50% on the final boss
+        /// (a 40% slow becomes 30% / 20%). Damage is never reduced.</summary>
+        private float SlowEffectiveness
+        {
+            get
+            {
+                EnemyController owner = Owner;
+                if (owner == null)
+                {
+                    return 1f;
+                }
+
+                return owner.Rank == EnemyRank.FinalBoss ? FinalBossSlowEffect
+                    : owner.Rank == EnemyRank.MiniBoss ? MiniBossCrowdControl
+                    : 1f;
+            }
+        }
+
+        public bool HasStatusFrom(StatusEffectDefinition definition, GameObject source)
+        {
+            return definition != null && _activeEffects.TryGetValue(definition, out StatusEffectInstance instance)
+                && !instance.IsExpired && (source == null || instance.Source == source);
+        }
+
+        /// <summary>Adds seconds to a running effect last applied by <paramref name="source"/>. False if none.</summary>
+        public bool TryExtend(StatusEffectDefinition definition, GameObject source, float seconds)
+        {
+            if (!HasStatusFrom(definition, source))
+            {
+                return false;
+            }
+
+            _activeEffects[definition].Extend(seconds);
+            return true;
+        }
+
+        private float _stunImmuneUntil;
 
 #if UNITY_EDITOR
         [ContextMenu("Debug Trigger Proc (Ice Stun)")]
@@ -234,6 +300,7 @@ namespace AlienDefense.Enemies
             }
 
             _expiredBuffer.Clear();
+            _burnBuffer.Clear();
 
             foreach (KeyValuePair<StatusEffectDefinition, StatusEffectInstance> pair in _activeEffects)
             {
@@ -242,7 +309,7 @@ namespace AlienDefense.Enemies
 
                 if (tickElapsed && pair.Key.Type == StatusEffectType.Burn)
                 {
-                    ApplyBurnTick(pair.Key, instance);
+                    _burnBuffer.Add(instance);
                 }
 
                 if (instance.IsExpired)
@@ -251,6 +318,18 @@ namespace AlienDefense.Enemies
                 }
             }
 
+            // Burn damage lands after the walk over the effects: a killing tick can resolve the enemy, return it to
+            // its pool and Clear() this very dictionary (and whoever reacts to the kill may apply new effects).
+            for (int i = 0; i < _burnBuffer.Count; i++)
+            {
+                StatusEffectInstance burn = _burnBuffer[i];
+                if (_activeEffects.TryGetValue(burn.Definition, out StatusEffectInstance live) && live == burn)
+                {
+                    ApplyBurnTick(burn.Definition, burn);
+                }
+            }
+
+            _burnBuffer.Clear();
             if (_expiredBuffer.Count == 0)
             {
                 return;
@@ -258,8 +337,19 @@ namespace AlienDefense.Enemies
 
             for (int i = 0; i < _expiredBuffer.Count; i++)
             {
-                _activeEffects.Remove(_expiredBuffer[i]);
-                MeltVisual(_expiredBuffer[i]);
+                StatusEffectDefinition expired = _expiredBuffer[i];
+                if (!_activeEffects.TryGetValue(expired, out StatusEffectInstance instance) || !instance.IsExpired)
+                {
+                    continue; // cleared by a kill above, or re-applied fresh since
+                }
+
+                if (expired.Type == StatusEffectType.Stun && expired.ReapplyImmunity > 0f)
+                {
+                    _stunImmuneUntil = Mathf.Max(_stunImmuneUntil, _clock + expired.ReapplyImmunity);
+                }
+
+                _activeEffects.Remove(expired);
+                MeltVisual(expired);
             }
 
             RefreshSpeedMultiplier();
@@ -272,8 +362,9 @@ namespace AlienDefense.Enemies
                 return;
             }
 
-            float damage = definition.Magnitude * instance.StackCount;
-            var damageInfo = new DamageInfo(damage, _lastStatusSource, transform.position, DamageType.True);
+            float damage = instance.Magnitude * instance.StackCount;
+            GameObject source = instance.Source != null ? instance.Source : _lastStatusSource;
+            var damageInfo = new DamageInfo(damage, source, transform.position, DamageType.True);
             _health.TryApplyDamage(damageInfo);
         }
 
@@ -283,19 +374,25 @@ namespace AlienDefense.Enemies
         private void RefreshSpeedMultiplier()
         {
             float slowMultiplier = 1f;
+            float damageTaken = 1f;
             bool stunned = false;
             foreach (KeyValuePair<StatusEffectDefinition, StatusEffectInstance> pair in _activeEffects)
             {
                 if (pair.Key.Type == StatusEffectType.Slow)
                 {
-                    slowMultiplier = Mathf.Min(slowMultiplier, pair.Key.Magnitude);
+                    slowMultiplier = Mathf.Min(slowMultiplier, pair.Value.Magnitude);
                 }
                 else if (pair.Key.Type == StatusEffectType.Stun)
                 {
                     stunned = true;
                 }
+
+                damageTaken = Mathf.Max(damageTaken, pair.Key.DamageTakenMultiplier);
             }
 
+            // Strongest slow only (slows never add up), weakened on bosses.
+            slowMultiplier = 1f - (1f - slowMultiplier) * SlowEffectiveness;
+            _health?.SetStatusDamageMultiplier(damageTaken);
             SetStunned(stunned);
 
             if (_movement != null)

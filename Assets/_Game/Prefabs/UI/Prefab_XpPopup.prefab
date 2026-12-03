@@ -116,6 +116,8 @@ MonoBehaviour:
   _content: {fileID: 1647735014302838657}
   _duration: 0.9
   _riseDistance: 0.6
+  _badge: {fileID: 7496662590822997829}
+  _badgeLabel: {fileID: 6911563069638865028}
 --- !u!1 &4749058070278941739
 GameObject:
   m_ObjectHideFlags: 0

@@ -202,6 +202,13 @@ namespace AlienDefense.Building
                     continue;
                 }
 
+                // Idle motion / phase anchors only describe meshes; the clone strips them below. Inactive phase
+                // models under the same VisualRoot stay inactive in the clone, so only Phase 1 shows.
+                if (c is Towers.IVisualOnlyComponent)
+                {
+                    continue;
+                }
+
                 return false;
             }
 

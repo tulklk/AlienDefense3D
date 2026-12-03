@@ -43,6 +43,23 @@ namespace AlienDefense.Save
             return fresh;
         }
 
+        /// <summary>Loads main (else backup) WITHOUT creating a default profile; false when neither exists or both are
+        /// invalid. Used by AccountSaveStore to tell "no save for this account yet" from a real profile.</summary>
+        public bool TryLoadExisting(out PlayerProfileSaveData data)
+        {
+            data = null;
+            _repository.RecoverInterruptedWrite();
+            if (_repository.TryReadMain(out string mainJson) && TryDeserializeAndPrepare(mainJson, out data)) return true;
+            if (_repository.TryReadBackup(out string backupJson) && TryDeserializeAndPrepare(backupJson, out data))
+            {
+                RequestSave(data); // repair main from the backup
+                return true;
+            }
+
+            data = null;
+            return false;
+        }
+
         public bool RequestSave(PlayerProfileSaveData data)
         {
             if (data == null)

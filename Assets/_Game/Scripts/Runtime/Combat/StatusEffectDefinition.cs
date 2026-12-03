@@ -65,6 +65,20 @@ namespace AlienDefense.Combat
         [Tooltip("Seconds after a stun wears off during which hits are not counted, so stuns cannot chain back to back.")]
         private float _procCooldown = 0.3f;
 
+        [Header("Stun extras (optional)")]
+        [SerializeField, Min(0f)]
+        [Tooltip("Stun only: after this stun wears off the enemy cannot be stunned again (by anything) for this many " +
+            "seconds, so chance-based freezes never lock an enemy permanently. 0 = no immunity window.")]
+        private float _reapplyImmunity;
+
+        [SerializeField, Min(1f)]
+        [Tooltip("While this effect is active the enemy takes this much damage from everything (1 = normal, " +
+            "1.1 = +10%). Only the strongest active value counts.")]
+        private float _damageTakenMultiplier = 1f;
+
+        public float ReapplyImmunity => _reapplyImmunity;
+        public float DamageTakenMultiplier => _damageTakenMultiplier;
+
         public string Id => _id;
         public string DisplayName => _displayName;
         public Sprite Icon => _icon;

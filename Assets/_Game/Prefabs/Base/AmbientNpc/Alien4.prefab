@@ -305,6 +305,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2841930617562089948, guid: 4f018c049c440a945a51f2f312eaa3ac,
         type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 465f4efbaf8675641a37e61e83c9bbb1, type: 2}
+    - target: {fileID: 2841930617562089948, guid: 4f018c049c440a945a51f2f312eaa3ac,
+        type: 3}
       propertyPath: m_Quality
       value: 2
       objectReference: {fileID: 0}

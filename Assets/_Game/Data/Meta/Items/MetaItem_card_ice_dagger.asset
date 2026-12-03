@@ -15,6 +15,8 @@ MonoBehaviour:
   _id: card_ice_dagger
   _displayName: Frost Tower upgrade card
   _description: Upgrade part required for the Frost Tower
-  _icon: {fileID: 21300000, guid: 035bdf66cddd9404aa9e255dd3670908, type: 3}
+  _icon: {fileID: 21300000, guid: c2eb5b97267968440a3a2a53c5dbef6e, type: 3}
   _rarity: 0
+  _kind: 0
   _headerColor: {r: 0.1, g: 0.62, b: 0.78, a: 1}
+  _containerRewards: []

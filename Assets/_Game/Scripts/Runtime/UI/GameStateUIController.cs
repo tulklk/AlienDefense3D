@@ -37,8 +37,13 @@ namespace AlienDefense.UI
         private GameObject _defeatPanel;
 
         [SerializeField]
-        [Tooltip("Optional.")]
+        [Tooltip("Optional. Legacy plain defeat panel (Restart / Level Selection), kept for scenes not rebuilt yet.")]
         private GameResultView _defeatResultView;
+
+        [SerializeField]
+        [Tooltip("Optional. The full defeat screen: same layout as the victory screen with the red Defeat banner, " +
+            "remaining base HP, damage leaders and the (empty) reward section; Next leaves the level.")]
+        private VictoryPanelView _defeatPanelView;
 
         [SerializeField]
         [Tooltip("Optional. Hidden while the pause panel is open, so the pause screen is not competing with the HUD.")]
@@ -90,6 +95,12 @@ namespace AlienDefense.UI
             if (_victoryPanelView != null)
             {
                 _victoryPanelView.NextClicked += HandleVictoryNextClicked;
+                _victoryPanelView.MissionsClicked += HandleVictoryMissionsClicked;
+            }
+
+            if (_defeatPanelView != null)
+            {
+                _defeatPanelView.NextClicked += HandleDefeatNextClicked;
             }
 
             if (_victoryResultView != null)
@@ -110,10 +121,26 @@ namespace AlienDefense.UI
 
         /// <summary>Gives the pause panel the level services it shows: settings toggles, picked skills, and this
         /// match's damage totals. Separate from Initialize so a bare panel (and the existing tests) still work.</summary>
-        public void BindPauseServices(SettingsService settings, PlayerSkillService skills, CombatStatsService stats, BaseHealthService baseHealth)
+        public void BindPauseServices(SettingsService settings, PlayerSkillService skills, BattleDamageReport damage, BaseHealthService baseHealth)
         {
             _baseHealth = baseHealth;
-            _pausePanelView?.Bind(settings, skills, stats);
+            if (_pausePanelView != null)
+            {
+                _pausePanelView.Bind(settings, skills, damage);
+            }
+        }
+
+        /// <summary>Called by LevelCompositionRoot when the match is lost, with the frozen damage breakdown and the
+        /// base HP left. Nothing is granted on a loss, so the result carries no rewards.</summary>
+        public void ShowDefeatResult(LevelVictoryResult result)
+        {
+            if (_defeatPanelView == null || result == null)
+            {
+                return;
+            }
+
+            SetActiveIfAssigned(_defeatPanel, true);
+            _defeatPanelView.Show(result);
         }
 
         /// <summary>Called by LevelCompositionRoot right after the win is banked (rewards granted, progress saved),
@@ -127,6 +154,31 @@ namespace AlienDefense.UI
 
             SetActiveIfAssigned(_victoryPanel, true);
             _victoryPanelView.Show(result);
+        }
+
+        /// <summary>Game-mode battles (Phase 4) show their own result screen: the campaign Victory / Defeat panels stay hidden.</summary>
+        public bool SuppressResultPanels { get; set; }
+
+        /// <summary>Game-mode battles: Restart / Main Menu during a battle surrender it (the battle ends as a loss and is
+        /// settled) instead of reloading - a reload would replay without a server ticket.</summary>
+        public System.Action SurrenderHandler { get; set; }
+
+        /// <summary>Game-mode battles: Back on the result screen.</summary>
+        public System.Func<bool> BackOverride { get; set; }
+
+        private bool TrySurrender()
+        {
+            if (SurrenderHandler == null || _gameFlow == null) return false;
+            GameState s = _gameFlow.CurrentState;
+            if (s == GameState.Victory || s == GameState.Defeat) return false;
+            if (s == GameState.Paused)
+            {
+                _gameFlow.Resume();
+                _gameSpeed?.Resume();
+            }
+
+            SurrenderHandler();
+            return true;
         }
 
         private void HandleGameStateChanged(GameState previous, GameState current)
@@ -156,8 +208,8 @@ namespace AlienDefense.UI
                 group.alpha = paused ? 0f : 1f;
                 group.blocksRaycasts = !paused;
             }
-            SetActiveIfAssigned(_victoryPanel, state == GameState.Victory);
-            SetActiveIfAssigned(_defeatPanel, state == GameState.Defeat);
+            SetActiveIfAssigned(_victoryPanel, state == GameState.Victory && !SuppressResultPanels);
+            SetActiveIfAssigned(_defeatPanel, state == GameState.Defeat && !SuppressResultPanels);
 
             if (_gameplayInteractionGroup != null)
             {
@@ -178,16 +230,19 @@ namespace AlienDefense.UI
 
         private void HandleRestartClicked()
         {
+            if (TrySurrender()) return;
             _restartService?.Restart();
         }
 
         private void HandleMainMenuClicked()
         {
+            if (TrySurrender()) return;
             LeaveLevelFor(SceneNames.MainMenu);
         }
 
         private void HandleLevelSelectionClicked()
         {
+            if (TrySurrender()) return;
             LeaveLevelFor(SceneNames.LevelSelection);
         }
 
@@ -267,11 +322,24 @@ namespace AlienDefense.UI
         }
 #endif
 
+        /// <summary>Victory strip MISSIONS: MainMenu opens the Missions screen after loading (Next then leaves as usual).</summary>
+        private void HandleVictoryMissionsClicked()
+        {
+            _applicationServices?.MenuIntent?.Set(PendingMenuIntent.Target.Missions);
+        }
+
         /// <summary>The victory screen's Next returns to MainMenu, where the rewards this level granted fly into
         /// the HUD (ApplicationServices.PendingRewards). VictoryPanelView disables its own button on the first tap,
         /// so a double tap cannot start two transitions - and the transition service ignores a second request while
         /// one is already loading either way.</summary>
         private void HandleVictoryNextClicked()
+        {
+            HandleMainMenuClicked();
+        }
+
+        /// <summary>The defeat screen's Next leaves the level the same way the victory screen does (MainMenu, where
+        /// the level can be replayed); the panel disables its own button on the first tap.</summary>
+        private void HandleDefeatNextClicked()
         {
             HandleMainMenuClicked();
         }
@@ -293,6 +361,7 @@ namespace AlienDefense.UI
 
         private void HandleBackPressed()
         {
+            if (BackOverride != null && BackOverride()) return;
             if (_gameFlow == null)
             {
                 return;
@@ -340,6 +409,12 @@ namespace AlienDefense.UI
             if (_victoryPanelView != null)
             {
                 _victoryPanelView.NextClicked -= HandleVictoryNextClicked;
+                _victoryPanelView.MissionsClicked -= HandleVictoryMissionsClicked;
+            }
+
+            if (_defeatPanelView != null)
+            {
+                _defeatPanelView.NextClicked -= HandleDefeatNextClicked;
             }
 
             if (_victoryResultView != null)

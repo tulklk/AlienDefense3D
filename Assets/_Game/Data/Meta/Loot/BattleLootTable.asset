@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 245b0d7bd56b94542a8807d4e86f8ddf, type: 3}
+  m_Name: BattleLootTable
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Loot.BattleLootTable
+  _defaultEnemyDrops:
+  - Resource: 10
+    MinAmount: 2
+    MaxAmount: 4
+    Chance: 1
+    Trigger: 1
+  - Resource: 10
+    MinAmount: 1
+    MaxAmount: 1
+    Chance: 0.35
+    Trigger: 2
+  _enemyOverrides:
+  - EnemyId: enemy_runner
+    Drops:
+    - Resource: 10
+      MinAmount: 1
+      MaxAmount: 3
+      Chance: 1
+      Trigger: 1
+    - Resource: 10
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.25
+      Trigger: 2
+  - EnemyId: enemy_shield
+    Drops:
+    - Resource: 10
+      MinAmount: 4
+      MaxAmount: 6
+      Chance: 1
+      Trigger: 1
+    - Resource: 10
+      MinAmount: 1
+      MaxAmount: 2
+      Chance: 0.5
+      Trigger: 2
+  - EnemyId: enemy_armored
+    Drops:
+    - Resource: 10
+      MinAmount: 2
+      MaxAmount: 3
+      Chance: 0.6
+      Trigger: 2
+    - Resource: 15
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.25
+      Trigger: 2
+  - EnemyId: enemy_tank
+    Drops:
+    - Resource: 10
+      MinAmount: 2
+      MaxAmount: 4
+      Chance: 0.8
+      Trigger: 2
+    - Resource: 15
+      MinAmount: 1
+      MaxAmount: 2
+      Chance: 0.3
+      Trigger: 2
+  - EnemyId: enemy_zombie2
+    Drops:
+    - Resource: 10
+      MinAmount: 2
+      MaxAmount: 4
+      Chance: 1
+      Trigger: 1
+    - Resource: 10
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.35
+      Trigger: 2
+    - Resource: 14
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.03
+      Trigger: 1
+  - EnemyId: enemy_boss
+    Drops:
+    - Resource: 10
+      MinAmount: 10
+      MaxAmount: 15
+      Chance: 1
+      Trigger: 2
+  - EnemyId: enemy_boss_level2
+    Drops:
+    - Resource: 10
+      MinAmount: 12
+      MaxAmount: 18
+      Chance: 1
+      Trigger: 2
+  - EnemyId: enemy_boss_level3
+    Drops:
+    - Resource: 10
+      MinAmount: 15
+      MaxAmount: 20
+      Chance: 1
+      Trigger: 2
+  _miniBossDrops:
+  - Resource: 11
+    MinAmount: 2
+    MaxAmount: 3
+    Chance: 1
+    Trigger: 2
+  - Resource: 10
+    MinAmount: 3
+    MaxAmount: 5
+    Chance: 1
+    Trigger: 2
+  _finalBossDrops:
+  - Resource: 12
+    MinAmount: 1
+    MaxAmount: 1
+    Chance: 1
+    Trigger: 2
+  - Resource: 11
+    MinAmount: 4
+    MaxAmount: 6
+    Chance: 1
+    Trigger: 2
+  _propRules:
+  - Label: Animals
+    Keywords:
+    - cow
+    - sheep
+    - horse
+    - pig
+    - goat
+    - chicken
+    - duck
+    - rabbit
+    Drop:
+      Resource: 13
+      MinAmount: 1
+      MaxAmount: 2
+      Chance: 1
+      Trigger: 1
+  - Label: Mushrooms
+    Keywords:
+    - mushroom
+    Drop:
+      Resource: 13
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.15
+      Trigger: 1
+  - Label: Vehicles
+    Keywords:
+    - boat
+    - truck
+    - sedan
+    - vehicle
+    - van
+    - scooter
+    - container
+    - tractor
+    Drop:
+      Resource: 15
+      MinAmount: 2
+      MaxAmount: 4
+      Chance: 1
+      Trigger: 1
+  - Label: Small metal
+    Keywords:
+    - metal
+    - wheelbarrow
+    - harrow
+    - tool
+    - trashbin
+    - mailbox
+    - wateringcan
+    - watercan
+    Drop:
+      Resource: 15
+      MinAmount: 1
+      MaxAmount: 1
+      Chance: 0.25
+      Trigger: 1
+  _battleRewardMultiplier: 1
+  _rewardCatalog: {fileID: 11400000, guid: 029af2ee590f06d48970c9552cea595c, type: 2}
+  _popupOnNormalKills: 0

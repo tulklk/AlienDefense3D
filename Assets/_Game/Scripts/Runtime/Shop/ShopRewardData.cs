@@ -23,5 +23,8 @@ namespace AlienDefense.Shop
 
         [Tooltip("Shown in the reward popup. Leave empty for the type / item name.")]
         public string Label;
+
+        [Tooltip("Optional tile colour. Alpha 0 (the default) = the reward type's colour.")]
+        public Color Tint;
     }
 }

@@ -4,116 +4,56 @@ using UnityEngine.UI;
 
 namespace AlienDefense.UI.Profile
 {
-    /// <summary>3-slot chrome shown only while Profile is open: Back (MainMenu), Profile, Settings.</summary>
+    /// <summary>Back / Profile / Settings bar of the Profile screen. The selected tab wears the orange tile, the other
+    /// the blue one (sprites swap; no runtime tinting of art).</summary>
     public sealed class ProfileBottomBarView : MonoBehaviour
     {
-        [SerializeField]
-        private GameObject _root;
-
-        [SerializeField]
-        private Button _backButton;
-
-        [SerializeField]
-        private Button _profileButton;
-
-        [SerializeField]
-        private Button _settingsButton;
-
-        [SerializeField]
-        private Image _profileTile;
-
-        [SerializeField]
-        private Image _settingsTile;
-
-        [SerializeField]
-        private Color _selectedColor = new Color(0.95f, 0.85f, 0.2f, 1f);
-
-        [SerializeField]
-        private Color _idleColor = new Color(0.2f, 0.45f, 0.85f, 1f);
+        [SerializeField] private Button _backButton;
+        [SerializeField] private Button _profileButton;
+        [SerializeField] private Button _settingsButton;
+        [SerializeField] private Image _profileTile;
+        [SerializeField] private Image _settingsTile;
+        [SerializeField] private Sprite _selectedTile;
+        [SerializeField] private Sprite _normalTile;
 
         public event Action BackClicked;
         public event Action ProfileClicked;
         public event Action SettingsClicked;
 
-        public void Wire(GameObject root, Button back, Button profile, Button settings, Image profileTile, Image settingsTile)
+        public void Wire(Button back, Button profile, Button settings, Image profileTile, Image settingsTile,
+            Sprite selectedTile, Sprite normalTile)
         {
-            _root = root;
             _backButton = back;
             _profileButton = profile;
             _settingsButton = settings;
             _profileTile = profileTile;
             _settingsTile = settingsTile;
-            BindButtons();
-            Hide();
+            _selectedTile = selectedTile;
+            _normalTile = normalTile;
         }
 
         private void Awake()
         {
-            BindButtons();
+            _backButton?.onClick.AddListener(HandleBack);
+            _profileButton?.onClick.AddListener(HandleProfile);
+            _settingsButton?.onClick.AddListener(HandleSettings);
         }
 
-        private void BindButtons()
+        private void OnDestroy()
         {
-            if (_backButton != null)
-            {
-                _backButton.onClick.RemoveListener(InvokeBack);
-                _backButton.onClick.AddListener(InvokeBack);
-            }
-
-            if (_profileButton != null)
-            {
-                _profileButton.onClick.RemoveListener(InvokeProfile);
-                _profileButton.onClick.AddListener(InvokeProfile);
-            }
-
-            if (_settingsButton != null)
-            {
-                _settingsButton.onClick.RemoveListener(InvokeSettings);
-                _settingsButton.onClick.AddListener(InvokeSettings);
-            }
+            _backButton?.onClick.RemoveListener(HandleBack);
+            _profileButton?.onClick.RemoveListener(HandleProfile);
+            _settingsButton?.onClick.RemoveListener(HandleSettings);
         }
 
-        public void Show()
-        {
-            if (_root != null)
-            {
-                _root.SetActive(true);
-            }
-            else
-            {
-                gameObject.SetActive(true);
-            }
-
-            SetProfileSelected(true);
-        }
-
-        public void Hide()
-        {
-            if (_root != null)
-            {
-                _root.SetActive(false);
-            }
-            else
-            {
-                gameObject.SetActive(false);
-            }
-        }
+        private void HandleBack() => BackClicked?.Invoke();
+        private void HandleProfile() => ProfileClicked?.Invoke();
+        private void HandleSettings() => SettingsClicked?.Invoke();
 
         public void SetProfileSelected(bool profileSelected)
         {
-            if (_profileTile != null)
-            {
-                _profileTile.color = profileSelected ? _selectedColor : _idleColor;
-            }
-
-            if (_settingsTile != null)
-            {
-                _settingsTile.color = profileSelected ? _idleColor : _selectedColor;
-            }
+            if (_profileTile != null) _profileTile.sprite = profileSelected ? _selectedTile : _normalTile;
+            if (_settingsTile != null) _settingsTile.sprite = profileSelected ? _normalTile : _selectedTile;
         }
-
-        private void InvokeBack() => BackClicked?.Invoke();
-        private void InvokeProfile() => ProfileClicked?.Invoke();
-        private void InvokeSettings() => SettingsClicked?.Invoke();
     }
 }

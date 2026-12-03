@@ -45,9 +45,9 @@ namespace AlienDefense.Tests.EditMode
 
             Assert.AreEqual("CAMPAIGN LEVEL 1", parts.LevelText.text);
             Assert.AreEqual("Perfect Clear", parts.ResultText.text);
-            Assert.AreEqual("Mortar Tower", parts.Leaders[0].Name.text);
-            Assert.AreEqual("1.6K", parts.Leaders[0].Value.text, "Damage uses the shared compact format.");
-            Assert.AreEqual("Blaster Tower", parts.Leaders[1].Name.text);
+            Assert.AreEqual("1.6K", parts.Leaders[0].Value.text, "Gold pedestal: the top source, compact format.");
+            Assert.AreEqual("400", parts.Leaders[1].Value.text, "Silver pedestal: the runner-up.");
+            Assert.IsFalse(parts.Leaders[2].Root.gameObject.activeSelf, "No third source: no bronze pedestal.");
             Assert.IsTrue(parts.Rewards[0].Root.activeSelf);
             Assert.IsFalse(parts.Rewards[1].Root.activeSelf, "Only the granted rewards take a slot.");
             Assert.IsFalse(parts.NoRewardLabel.activeSelf);
@@ -62,7 +62,7 @@ namespace AlienDefense.Tests.EditMode
 
             Assert.IsTrue(parts.NoRewardLabel.activeSelf);
             Assert.IsTrue(parts.NoDamageLabel.activeSelf);
-            Assert.IsFalse(parts.Leaders[0].Root.activeSelf);
+            Assert.IsFalse(parts.Leaders[0].Root.gameObject.activeSelf);
             Assert.IsFalse(parts.StatisticsButton.gameObject.activeSelf, "Nothing to show statistics for.");
         }
 
@@ -79,6 +79,7 @@ namespace AlienDefense.Tests.EditMode
                     new DamageResultEntry("Rocket", null, 250f),
                 },
                 totalDamage: 1000f));
+            parts.StatisticsButton.onClick.Invoke();
 
             Assert.AreEqual("75%", parts.Stats[0].Percent.text);
             Assert.AreEqual(0.75f, parts.Stats[0].Bar.fillAmount, 0.001f);
@@ -90,6 +91,7 @@ namespace AlienDefense.Tests.EditMode
                 new List<VictoryReward>(),
                 new List<DamageResultEntry> { new DamageResultEntry("Rocket", null, 0f) },
                 totalDamage: 0f));
+            parts.StatisticsButton.onClick.Invoke();
 
             Assert.AreEqual("0%", parts.Stats[0].Percent.text);
             Assert.AreEqual(0f, parts.Stats[0].Bar.fillAmount, 0.001f);
@@ -188,6 +190,7 @@ namespace AlienDefense.Tests.EditMode
                 new DamageResultEntry("Mortar", null, 300f),
                 new DamageResultEntry("Frost", null, 200f),
             }, 1000f));
+            parts.StatisticsButton.onClick.Invoke();
 
             Assert.AreEqual("All Damage: 1K", parts.StatsTotal.text);
             Assert.AreEqual("50%", parts.Stats[0].Percent.text);
@@ -216,6 +219,21 @@ namespace AlienDefense.Tests.EditMode
             Assert.AreEqual("1.2K", parts.Rewards[0].Amount.text);
         }
 
+        [Test]
+        public void Defeat_ShowsTheBaseHpLeft_AndNoRewards()
+        {
+            (VictoryPanelView view, Parts parts) = CreateView();
+
+            view.Show(new LevelVictoryResult("level_07", "CAMPAIGN LEVEL 7", 0, isPerfectClear: false, 0, 20,
+                new List<VictoryReward>(), new List<DamageResultEntry> { new DamageResultEntry("Mortar", null, 900f) },
+                900f, hasNextLevel: true, isDefeat: true));
+
+            StringAssert.StartsWith("Remaining HP: ", parts.ResultText.text);
+            StringAssert.Contains("0%", parts.ResultText.text);
+            Assert.IsTrue(parts.NoRewardLabel.activeSelf, "A loss grants nothing, so the reward box says so.");
+            Assert.AreEqual("900", parts.Leaders[0].Value.text);
+        }
+
         private static LevelVictoryResult Result(List<VictoryReward> rewards,
             List<DamageResultEntry> sources, float totalDamage)
         {
@@ -225,10 +243,8 @@ namespace AlienDefense.Tests.EditMode
 
         private struct LeaderParts
         {
-            public GameObject Root;
-            public TMP_Text Name;
+            public RectTransform Root;
             public TMP_Text Value;
-            public Image Bar;
         }
 
         private struct StatParts
@@ -268,7 +284,7 @@ namespace AlienDefense.Tests.EditMode
 
             var parts = new Parts
             {
-                Leaders = new LeaderParts[2],
+                Leaders = new LeaderParts[3],
                 Stats = new StatParts[statRows],
                 Rewards = new RewardParts[2],
                 RewardButtons = new Button[2],
@@ -283,35 +299,47 @@ namespace AlienDefense.Tests.EditMode
 
             so.FindProperty("_levelText").objectReferenceValue = parts.LevelText;
             so.FindProperty("_resultText").objectReferenceValue = parts.ResultText;
-            so.FindProperty("_statsTotalText").objectReferenceValue = parts.StatsTotal;
             so.FindProperty("_noRewardLabel").objectReferenceValue = parts.NoRewardLabel;
-            so.FindProperty("_noDamageLabel").objectReferenceValue = parts.NoDamageLabel;
             so.FindProperty("_nextButton").objectReferenceValue = parts.NextButton;
             so.FindProperty("_statisticsButton").objectReferenceValue = parts.StatisticsButton;
 
-            SerializedProperty leaders = so.FindProperty("_leaderRows");
-            leaders.arraySize = parts.Leaders.Length;
+            // ---- podium (gold, silver, bronze) with its empty label
+            GameObject podium = NewChild(root, "Podium");
+            var leadersView = podium.AddComponent<DamageLeadersView>();
+            var leadersSo = new SerializedObject(leadersView);
+            parts.NoDamageLabel.transform.SetParent(podium.transform);
+            leadersSo.FindProperty("_emptyLabel").objectReferenceValue = parts.NoDamageLabel;
+            SerializedProperty slots = leadersSo.FindProperty("_slots");
+            slots.arraySize = parts.Leaders.Length;
             for (int i = 0; i < parts.Leaders.Length; i++)
             {
-                GameObject row = NewChild(root, "Leader" + i);
-                TMP_Text nameText = NewText(row, "Name");
-                TMP_Text valueText = NewText(row, "Value");
-                Image bar = NewImage(row, "Bar");
-                SerializedProperty element = leaders.GetArrayElementAtIndex(i);
-                element.FindPropertyRelative("Root").objectReferenceValue = row;
-                element.FindPropertyRelative("NameText").objectReferenceValue = nameText;
+                var slot = new GameObject("Slot" + i, typeof(RectTransform));
+                slot.transform.SetParent(podium.transform);
+                TMP_Text valueText = NewText(slot, "Value");
+                SerializedProperty element = slots.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("Root").objectReferenceValue = slot.GetComponent<RectTransform>();
                 element.FindPropertyRelative("ValueText").objectReferenceValue = valueText;
-                element.FindPropertyRelative("Bar").objectReferenceValue = bar;
-                parts.Leaders[i] = new LeaderParts { Root = row, Name = nameText, Value = valueText, Bar = bar };
+                parts.Leaders[i] = new LeaderParts { Root = slot.GetComponent<RectTransform>(), Value = valueText };
             }
 
-            SerializedProperty stats = so.FindProperty("_statRows");
+            leadersSo.ApplyModifiedPropertiesWithoutUndo();
+            so.FindProperty("_leaders").objectReferenceValue = leadersView;
+
+            // ---- shared statistics popup
+            var popupObject = new GameObject("StatisticsPopup");
+            _objects.Add(popupObject);
+            var popup = popupObject.AddComponent<DamageStatisticsPopupView>();
+            var popupSo = new SerializedObject(popup);
+            parts.StatsTotal.transform.SetParent(popupObject.transform);
+            popupSo.FindProperty("_totalText").objectReferenceValue = parts.StatsTotal;
+            SerializedProperty stats = popupSo.FindProperty("_rows");
             stats.arraySize = parts.Stats.Length;
             for (int i = 0; i < parts.Stats.Length; i++)
             {
-                GameObject row = NewChild(root, "StatRow" + i);
+                GameObject row = NewChild(popupObject, "StatRow" + i);
                 TMP_Text percent = NewText(row, "Percent");
                 Image bar = NewImage(row, "Bar");
+                bar.type = Image.Type.Filled;
                 SerializedProperty element = stats.GetArrayElementAtIndex(i);
                 element.FindPropertyRelative("Root").objectReferenceValue = row;
                 element.FindPropertyRelative("NameText").objectReferenceValue = NewText(row, "Name");
@@ -320,6 +348,10 @@ namespace AlienDefense.Tests.EditMode
                 element.FindPropertyRelative("Bar").objectReferenceValue = bar;
                 parts.Stats[i] = new StatParts { Root = row, Percent = percent, Bar = bar };
             }
+
+            popupSo.ApplyModifiedPropertiesWithoutUndo();
+            popupObject.SetActive(false);
+            so.FindProperty("_statisticsPopup").objectReferenceValue = popup;
 
             SerializedProperty rewards = so.FindProperty("_rewardItems");
             rewards.arraySize = parts.Rewards.Length;

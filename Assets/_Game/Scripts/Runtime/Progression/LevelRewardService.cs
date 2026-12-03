@@ -55,8 +55,12 @@ namespace AlienDefense.Progression
         /// <summary>Grants the run's rewards and appends them (merged per type, in configuration order) to
         /// <paramref name="granted"/>. Returns false, granting nothing, when there is no profile or this run was
         /// already paid.</summary>
+        /// <param name="battleLoot">Optional: what this run collected in the field (BattleLootTracker - DNA, Scrap...).
+        /// Paid inside the same transaction and the same save as the level rewards, so it can never be paid twice
+        /// and is never half-saved.</param>
+        /// <param name="coinBonus">Extra coin fraction from account bonuses (0.06 = +6%), on top of VIP.</param>
         public bool TryGrantVictoryRewards(in LevelRewardContext context, IReadOnlyList<LevelRewardEntry> configured,
-            List<VictoryReward> granted)
+            List<VictoryReward> granted, IReadOnlyList<VictoryReward> battleLoot = null, float coinBonus = 0f)
         {
             if (_profile == null || granted == null || string.IsNullOrEmpty(context.LevelId))
             {
@@ -69,7 +73,8 @@ namespace AlienDefense.Progression
                 return false;
             }
 
-            float vipCoinBonus = VipTierTable.GetMultiplierForTier(_profile.VipTier);
+            // VIP and account bonuses (Research "Coin Bonus") add up: +10% VIP and +6% research = +16% coins.
+            float vipCoinBonus = VipTierTable.GetMultiplierForTier(_profile.VipTier) + Mathf.Max(0f, coinBonus);
             bool configuresGems = false;
 
             _profile.BeginBatch();
@@ -117,6 +122,18 @@ namespace AlienDefense.Progression
                     }
                 }
 
+                if (battleLoot != null)
+                {
+                    for (int i = 0; i < battleLoot.Count; i++)
+                    {
+                        VictoryReward loot = battleLoot[i];
+                        if (loot.Amount > 0 && Grant(loot.Type, loot.Amount))
+                        {
+                            Merge(granted, loot.Type, loot.Amount);
+                        }
+                    }
+                }
+
                 // The rare first-time three-star gem bonus stays on top unless the level configures gems itself.
                 if (!configuresGems)
                 {
@@ -154,6 +171,18 @@ namespace AlienDefense.Progression
                     return MetaItemIds.ReactorBlueprint;
                 case VictoryRewardType.AntiGravityBlueprint:
                     return MetaItemIds.AntiGravityBlueprint;
+                case VictoryRewardType.ZombieDna:
+                    return MetaItemIds.ZombieDna;
+                case VictoryRewardType.MutantDna:
+                    return MetaItemIds.MutantDna;
+                case VictoryRewardType.BossCore:
+                    return MetaItemIds.BossCore;
+                case VictoryRewardType.BioSample:
+                    return MetaItemIds.BioSample;
+                case VictoryRewardType.AlienTech:
+                    return MetaItemIds.AlienTech;
+                case VictoryRewardType.Scrap:
+                    return MetaItemIds.Scrap;
                 default:
                     return null;
             }
@@ -172,6 +201,14 @@ namespace AlienDefense.Progression
                     _profile.AddMetaCurrency(amount);
                     return true;
                 case VictoryRewardType.Gems:
+                    if (_profile.GemsAreServerAuthoritative)
+                    {
+                        // campaign results are not server-validated yet: the Gems are refused (logged by the wallet) and
+                        // NOT shown as granted - see Docs/Mail/EconomyAuthorityAudit.md
+                        _profile.AddGems(amount);
+                        return false;
+                    }
+
                     _profile.AddGems(amount);
                     return true;
                 case VictoryRewardType.Experience:

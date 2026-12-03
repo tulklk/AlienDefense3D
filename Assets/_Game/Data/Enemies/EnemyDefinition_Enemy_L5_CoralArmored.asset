@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1407a406dbac8774ca7fe1e1991bdd80, type: 3}
+  m_Name: EnemyDefinition_Enemy_L5_CoralArmored
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Enemies.EnemyDefinition
+  _id: enemy_l5_coral_armored
+  _displayName: Coral Armored Zombie
+  _icon: {fileID: 0}
+  _prefab: {fileID: 6614612350759375202, guid: 3ec9664b52e3a7c48beeedfeb51c038d, type: 3}
+  _archetype: 3
+  _healthScaleFactor: 1.15
+  _speedScaleFactor: 0.5
+  _damageScaleFactor: 1.1
+  _maxHealth: 260
+  _moveSpeed: 1.3
+  _rotationSpeed: 240
+  _rewardResource: 20
+  _energyDropValue: 1
+  _experienceReward: 2
+  _baseDamage: 3
+  _arrivalThreshold: 0.1
+  _healthBarHeightOffset: 2.3999999
+  _canBeTractorCaptured: 0
+  _tractorResistance: 1.5
+  _stunDurationMultiplier: 1
+  _defeatedVfxDefinition: {fileID: 0}
+  _poolPrewarmCount: 4
+  _poolDefaultCapacity: 10
+  _poolMaximumSize: 40

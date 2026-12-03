@@ -54,6 +54,14 @@ namespace AlienDefense.Occlusion
             CacheRenderers();
         }
 
+        /// <summary>Re-reads the body renderers after parts were added or removed under the visual root (UFO evolution
+        /// accents). Puts the original materials back first, so nothing stays on a fade copy.</summary>
+        public void RefreshRenderers()
+        {
+            Restore();
+            CacheRenderers();
+        }
+
         public void Configure(OcclusionSettings settings)
         {
             if (settings != null)
@@ -128,6 +136,13 @@ namespace AlienDefense.Occlusion
             }
 
             if (r.GetComponentInParent<UFOTractorBeamController>(true) != null)
+            {
+                return true;
+            }
+
+            // already-transparent parts (cockpit glass, energy glows) keep their own blending: the fade copy is opaque-ish
+            Material shared = r.sharedMaterial;
+            if (shared != null && shared.renderQueue >= (int)UnityEngine.Rendering.RenderQueue.Transparent)
             {
                 return true;
             }

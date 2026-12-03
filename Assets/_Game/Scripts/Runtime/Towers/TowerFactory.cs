@@ -45,6 +45,17 @@ namespace AlienDefense.Towers
             _critDamage = damageMultiplier;
         }
 
+        private float _globalDamageMultiplier = 1f;
+
+        /// <summary>Optional. Account-wide damage multiplier (Research "Global Tower Damage", later crew / evolutions)
+        /// stacked on top of the per-tower permanent level. Set once per level by LevelCompositionRoot.</summary>
+        public float GlobalDamageMultiplier => _globalDamageMultiplier;
+
+        public void SetGlobalDamageMultiplier(float multiplier)
+        {
+            _globalDamageMultiplier = Mathf.Max(0.01f, multiplier);
+        }
+
         public TowerController Create(TowerDefinition definition, Vector3 position, Quaternion rotation)
         {
             if (definition == null || definition.Prefab == null)
@@ -57,7 +68,9 @@ namespace AlienDefense.Towers
             // multiplies the tower's shot damage, at whatever in-level level it has.
             TowerController tower = Object.Instantiate(definition.Prefab, position, rotation, _towerRuntimeParent);
             tower.Initialize(definition, _enemyRegistry, _projectileFactory, _areaDamageResolver, _gameFlow);
-            tower.SetPermanentDamageMultiplier(_metaUpgradeService != null ? _metaUpgradeService.GetDamageMultiplier(definition) : 1f);
+            tower.SetPermanentLevel(_metaUpgradeService != null ? _metaUpgradeService.GetCurrentLevelIndex(definition) : 0);
+            float permanent = _metaUpgradeService != null ? _metaUpgradeService.GetDamageMultiplier(definition) : 1f;
+            tower.SetPermanentDamageMultiplier(permanent * _globalDamageMultiplier);
             tower.SetMuzzleVfx(_vfxService, definition.MuzzleVfxDefinition);
             tower.SetCritical(_critChance, _critDamage);
 

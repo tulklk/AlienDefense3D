@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_001_GalacticScout
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_001
+  _displayName: Galactic Scout
+  _description: The original scout saucer, refitted with a glass cockpit, sequential
+    status lights and a soft green drive.
+  _rarity: 0
+  _sortOrder: 0
+  _icon: {fileID: 21300000, guid: 4a07c3f5cd2b48d4c880bf82c0d1341c, type: 3}
+  _hullPrefab: {fileID: 4873773792356597586, guid: 78afdb81dece840429aff1cd05396d3c,
+    type: 3}
+  _keepBaseHull: 1
+  _glassMaterial: {fileID: 0}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 0.4, g: 1, b: 0.55, a: 1}
+  _cardItem: {fileID: 11400000, guid: 19f840aa66a65ac4ea1f0929b77d487c, type: 2}
+  _cardArt: {fileID: 21300000, guid: 4435d18ac8b62754aa65e3a79597196c, type: 3}
+  _abilities:
+  - Id: ab_001_energy_collector
+    DisplayName: Energy Collector
+    Description: Energy orbs are pulled in from farther away.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: e9c0c1b67bf64854494e7f56b17f4cab, type: 3}
+    GameplaySystem: Magnet skill / energy pickups
+    Trigger: Passive
+    Effect: Magnet pickup radius up
+    ProposedValue: +10%
+    Cooldown: '-'
+    Stacking: Adds to the Magnet skill
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_001_rapid_response
+    DisplayName: Rapid Response
+    Description: Building a tower gives a short flight speed boost.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: fe88fd1acd2215c4d805a364522f41d8, type: 3}
+    GameplaySystem: Speed / BuildService.BuildCompleted
+    Trigger: Tower built
+    Effect: Flight speed up
+    ProposedValue: +15% for 4 s
+    Cooldown: 10 s
+    Stacking: Does not stack (refreshes)
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_001_galactic_mastery
+    DisplayName: Galactic Mastery
+    Description: Start every battle with one free UFO skill level.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 2123f992acf49d64380f22656aeb52fa, type: 3}
+    GameplaySystem: In-battle UFO skills
+    Trigger: Battle start
+    Effect: Grant 1 skill level (player picks)
+    ProposedValue: +1 level
+    Cooldown: Once per battle
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: Skill system needs a 'grant level' entry point
+  _beam:
+    Enabled: 0
+    Beam: {r: 0.22, g: 0.95, b: 0.32, a: 1}
+    Core: {r: 0.75, g: 1, b: 0.75, a: 1}
+    Flow: {r: 0.85, g: 1, b: 0.85, a: 1}
+    FlowSpeed: 1.5
+    FlowDensity: 18
+    PulseSpeed: 1
+    PulseAmount: 0.08
+    GroundGlow: {r: 0.47, g: 0.97, b: 1, a: 0.18}
+    TopGlow: {r: 0.75, g: 1, b: 0.78, a: 0.9}
+    Sparks: {r: 0.47, g: 0.97, b: 1, a: 1}
+    Streaks: {r: 1, g: 1, b: 1, a: 1}
+    Ring: {r: 0.45, g: 1, b: 0.55, a: 0.9}
+    Ripple: {r: 0.6, g: 1, b: 0.65, a: 0.85}
+    RippleSpeed: 1
+    Rim: {fileID: 0}
+    RimSpin: -18
+    Aura: {fileID: 0}
+    AuraPulse: 0.4
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 0}
+    ThemeFx: {fileID: 0}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 0
+    Base: {fileID: 0}
+    Handle: {fileID: 0}
+    Emblem: {fileID: 0}
+    Accent: {r: 1, g: 1, b: 1, a: 1}
+    Secondary: {r: 1, g: 1, b: 1, a: 1}
+    Ring: {fileID: 0}
+    RingSpin: -40
+    Halo: {fileID: 0}
+    HaloPulse: 0.4
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Balanced all-round flying
+  _acquisition: 0
+  _proposedAmount: 0
+  _acquisitionApproved: 0

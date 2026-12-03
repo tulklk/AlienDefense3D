@@ -20,7 +20,8 @@ namespace AlienDefense.UI.MainMenu
     {
         [Header("References")]
         [SerializeField]
-        [Tooltip("Full-screen RectTransform the flying icons live under - put it above the HUD in the hierarchy.")]
+        [Tooltip("RectTransform the flying icons live under. Re-homed at runtime as a full-screen last child of the " +
+            "root canvas, so the icons draw over the TopHUD and the bottom nav wherever the scene put it.")]
         private RectTransform _flyLayer;
 
         [SerializeField]
@@ -104,7 +105,47 @@ namespace AlienDefense.UI.MainMenu
                 return;
             }
 
+            LiftLayerToScreenOverlay();
+            if (!isActiveAndEnabled)
+            {
+                _pending.Clear(); // the HUD already shows the real totals; nothing to animate on a hidden layer
+                return;
+            }
+
             _routine = StartCoroutine(PlayRoutine());
+        }
+
+        /// <summary>The icons must draw over the TopHUD and the bottom nav, so the layer has to be a full-screen,
+        /// last child of the root canvas. A later menu rebuild nested it inside the objectives panel (a 809x270 box
+        /// drawn under both bars, so icons vanished behind the HUD and could never reach the bottom nav), so this
+        /// re-homes it at runtime whatever the scene says. Raycasts stay off: the shower never eats a tap.</summary>
+        private void LiftLayerToScreenOverlay()
+        {
+            Canvas canvas = _flyLayer.GetComponentInParent<Canvas>(true);
+            Transform root = canvas != null ? canvas.rootCanvas.transform : null;
+            if (root != null && _flyLayer.parent != root)
+            {
+                _flyLayer.SetParent(root, false);
+            }
+
+            _flyLayer.anchorMin = Vector2.zero;
+            _flyLayer.anchorMax = Vector2.one;
+            _flyLayer.pivot = new Vector2(0.5f, 0.5f);
+            _flyLayer.offsetMin = Vector2.zero;
+            _flyLayer.offsetMax = Vector2.zero;
+            _flyLayer.localScale = Vector3.one;
+            _flyLayer.SetAsLastSibling();
+
+            CanvasGroup group = _flyLayer.GetComponent<CanvasGroup>();
+            if (group == null)
+            {
+                group = _flyLayer.gameObject.AddComponent<CanvasGroup>();
+            }
+
+            group.alpha = 1f;
+            group.blocksRaycasts = false;
+            group.interactable = false;
+            group.ignoreParentGroups = true;
         }
 
         private IEnumerator PlayRoutine()
@@ -113,7 +154,9 @@ namespace AlienDefense.UI.MainMenu
             // profile already holds - the value itself is never changed here.
             PrimeCountersToPreRewardValues();
 
-            yield return new WaitForSeconds(_startDelay);
+            // Unscaled time throughout: the shower must finish even if a popup or a leftover slow-motion value
+            // changed Time.timeScale - a scaled wait at timeScale 0 froze the icons over the level preview.
+            yield return new WaitForSecondsRealtime(_startDelay);
 
             for (int i = 0; i < _pending.Count; i++)
             {
@@ -127,7 +170,7 @@ namespace AlienDefense.UI.MainMenu
                 {
                     bool isLast = icon == iconCount - 1;
                     StartCoroutine(FlyOne(reward, target, isLast));
-                    yield return new WaitForSeconds(_itemStagger);
+                    yield return new WaitForSecondsRealtime(_itemStagger);
                 }
             }
 
@@ -166,7 +209,7 @@ namespace AlienDefense.UI.MainMenu
             float elapsed = 0f;
             while (elapsed < _burstDuration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / _burstDuration);
                 rect.anchoredPosition = Vector2.Lerp(origin, scatter, EaseOutCubic(t));
                 rect.localScale = Vector3.one * Mathf.Lerp(0f, 1f, EaseOutBack(t));
@@ -174,21 +217,28 @@ namespace AlienDefense.UI.MainMenu
             }
 
             // Stage 2: a beat where the reward is just readable.
-            yield return new WaitForSeconds(_holdAfterBurst);
+            yield return new WaitForSecondsRealtime(_holdAfterBurst);
 
-            // Stage 3: curve into the HUD. The target is read every frame, so a HUD that is still laying out (or a
-            // safe-area shift on a notched phone) never leaves an icon stranded.
+            // Stage 3: curve into the target - up into the TopHUD for coins / gems / XP, down into the Inventory
+            // tab for cards. The target is read every frame, so a HUD that is still laying out (or a safe-area
+            // shift on a notched phone) never leaves an icon stranded.
             Vector2 start = rect.anchoredPosition;
-            Vector2 control1 = start + (Vector2)(Random.insideUnitCircle * _curveOffset * 0.5f);
-            Vector2 controlBias = new Vector2(Random.Range(-_curveOffset, _curveOffset), _curveOffset * 0.6f);
+            Vector2 firstEnd = target != null ? LocalPointOf(target) : start;
+            Vector2 travel = firstEnd - start;
+            Vector2 direction = travel.sqrMagnitude > 1f ? travel.normalized : Vector2.up;
+            Vector2 side = new Vector2(-direction.y, direction.x) * Random.Range(-1f, 1f);
+            // Leave sideways, then come in along the travel direction so the icon lands cleanly on the target
+            // whichever way it goes (the old bias always pointed up, which only suited the TopHUD).
+            Vector2 control1 = start + side * _curveOffset + (Vector2)(Random.insideUnitCircle * _curveOffset * 0.25f);
+            Vector2 approach = -direction * _curveOffset * 0.6f + side * _curveOffset * 0.5f;
 
             elapsed = 0f;
             while (elapsed < _flyDuration)
             {
-                elapsed += Time.deltaTime;
+                elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / _flyDuration);
                 Vector2 end = target != null ? LocalPointOf(target) : start;
-                Vector2 control2 = end + controlBias;
+                Vector2 control2 = end + approach;
                 rect.anchoredPosition = CubicBezier(start, control1, control2, end, EaseInOutCubic(t));
                 rect.localScale = Vector3.one * Mathf.Lerp(1f, 0.55f, t);
                 icon.SetAlpha(Mathf.Lerp(1f, 0.85f, t));

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using AlienDefense.Audio;
 using AlienDefense.Base;
+using AlienDefense.Base.Headquarters;
 using AlienDefense.Building;
 using AlienDefense.Combat;
 using AlienDefense.Common;
@@ -157,6 +158,16 @@ namespace AlienDefense.Core
         private BaseThreatWarningPresenter _baseThreatWarningPresenter;
 
         [SerializeField]
+        [Tooltip("Optional. Level-specific mechanics (components implementing ILevelMechanic, e.g. Level 05's current " +
+            "surges / pressure stations / multi-lane alert). Each gets the shared services once the waves are set up.")]
+        private MonoBehaviour[] _levelMechanics = System.Array.Empty<MonoBehaviour>();
+
+        [SerializeField]
+        [Tooltip("Optional. The UFO Base headquarters model (visual only): its warning lights blink when the base takes " +
+            "damage. Assigned by AlienDefense/Setup/47. Apply UFO Base HQ To Levels.")]
+        private BaseHeadquartersView _baseHeadquarters;
+
+        [SerializeField]
         [Tooltip("Optional. Plays the boss introduction cinematic for a LevelDefinition with a Boss Encounter. " +
             "Without it the boss group is released the moment it spawns.")]
         private BossIntroController _bossIntroController;
@@ -262,10 +273,19 @@ namespace AlienDefense.Core
         private LevelDefinition _resolvedLevelDefinition;
         private string _resolvedLevelId;
 
+        // Phase 4: set when the level runs a game mode (Event Center ticket). Null = the campaign, unchanged.
+        private AlienDefense.LiveOps.GameModeRuntime _modeRuntime;
+        private AlienDefense.UI.LiveOps.ModeResultPanelView _modeResult;
+        private bool _modeLaunchFailed;
+
+        /// <summary>The running game mode, or null for a campaign battle.</summary>
+        public AlienDefense.LiveOps.GameModeRuntime ModeRuntime => _modeRuntime;
+
         /// <summary>New for every play-through (a restart reloads the scene and builds a new root), so the victory
         /// payout can be recorded as a one-off transaction.</summary>
         private string _runId;
         private bool _victoryRewardsGranted;
+        private bool _defeatResultShown;
 
         private EnergyPickupPool _energyPickupPool;
         private EnergyPickupRegistry _energyPickupRegistry;
@@ -290,6 +310,9 @@ namespace AlienDefense.Core
 
         /// <summary>Per-match damage totals behind the pause panel's damage leaders.</summary>
         public CombatStatsService CombatStats { get; private set; }
+
+        /// <summary>The same totals as display rows (icons, stars), shared by the pause and result panels.</summary>
+        public BattleDamageReport DamageReport { get; private set; }
 
         /// <summary>Read-only load counters for the development performance monitor (RuntimePerformanceMonitor).
         /// Nothing in gameplay reads them, and they allocate nothing.</summary>
@@ -325,11 +348,23 @@ namespace AlienDefense.Core
             }
         }
         private CareerStatisticsTracker _careerStatistics;
+
+        /// <summary>Counts this run's mission-relevant actions; committed to MissionService / LeaderboardService
+        /// only on a confirmed victory.</summary>
+        private AlienDefense.Missions.BattleMissionTracker _battleMissions;
+
+        /// <summary>This run's battle loot (DNA, Boss Cores, Scrap...). Paid on victory with the level rewards.</summary>
+        public AlienDefense.Meta.Loot.BattleLootTracker BattleLoot { get; private set; }
+
         public ProjectileFactory ProjectileSpawner { get; private set; }
         public TowerFactory TowerSpawner { get; private set; }
         public AreaDamageResolver AreaDamage { get; private set; }
         public BuildSelectionService BuildSelection { get; private set; }
         public BuildService BuildService { get; private set; }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Development only (device stress test): every buildable tower of this level.</summary>
+        public System.Collections.Generic.IReadOnlyList<TowerDefinition> DebugBuildableTowers => _towerCatalog;
+#endif
         public EnergyTowerTransactionService EnergyTransactions { get; private set; }
         public TowerSelectionService TowerSelection { get; private set; }
         public TowerUpgradeService TowerUpgrade { get; private set; }
@@ -346,11 +381,19 @@ namespace AlienDefense.Core
 
         private void Start()
         {
+            // A tower-defense battle is often watched without touching: keep the screen on while a level is loaded (final QA BUG-019:
+            // the phone dimmed and locked mid-battle). OnDestroy hands the timeout back to the system setting.
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
             LevelDefinition levelDefinition = ResolveLevelDefinition();
             if (levelDefinition == null)
             {
                 Debug.LogError("[LevelCompositionRoot] No LevelDefinition could be resolved. Level will not start.", this);
                 enabled = false;
+                if (_modeLaunchFailed)
+                {
+                    _applicationServices?.SceneTransition?.TryLoadSceneViaBootstrap(SceneNames.MainMenu); // never play something else
+                }
+
                 return;
             }
 
@@ -484,7 +527,7 @@ namespace AlienDefense.Core
                 if (_applicationServices.LevelCatalog != null && _applicationServices.LevelCatalog.TryResolve(levelId, out LevelCatalogEntry entry))
                 {
                     _resolvedLevelId = entry.LevelId;
-                    return entry.LevelDefinition;
+                    return ResolveModeVariant(entry.LevelDefinition);
                 }
 
                 Debug.LogError($"[LevelCompositionRoot] LevelLaunchContext selected '{levelId}' but the LevelCatalog could not resolve it. Not falling back silently.", this);
@@ -501,6 +544,168 @@ namespace AlienDefense.Core
 #endif
 
             return null;
+        }
+
+        /// <summary>Phase 4: with a pending battle ticket the map's level becomes the mode's in-memory variant. A ticket of another
+        /// account, an unknown mode or invalid content refuses to start (the server session is abandoned, back to the menu).</summary>
+        private LevelDefinition ResolveModeVariant(LevelDefinition map)
+        {
+            AlienDefense.LiveOps.LiveOpsHub hub = _applicationServices?.LiveOps;
+            if (hub == null || !hub.Launch.HasPending || map == null)
+            {
+                return map;
+            }
+
+            AlienDefense.LiveOps.BattleTicket ticket = hub.Launch.Consume();
+            string owner = _applicationServices.PlayerAuthentication != null ? _applicationServices.PlayerAuthentication.PlayerId : null;
+            string error = string.Empty;
+            if (!ticket.IsPractice && ticket.OwnerPlayerId != owner)
+            {
+                error = "ticket belongs to another account";
+            }
+            else
+            {
+                _modeRuntime = AlienDefense.LiveOps.GameModeRuntime.TryCreate(ticket, hub.Modes, _applicationServices.LevelCatalog, out error);
+            }
+
+            if (_modeRuntime == null)
+            {
+                Debug.LogError("[LevelCompositionRoot] Mode battle refused: " + error, this);
+                _ = hub.Events?.AbandonAsync(ticket);
+                _modeLaunchFailed = true;
+                return null;
+            }
+
+            return _modeRuntime.BuildLevel(map);
+        }
+
+        /// <summary>Phase 4 onboarding: first campaign level only, while battle steps are still due (never in mode battles).</summary>
+        private void InitializeBattleOnboarding()
+        {
+            AlienDefense.LiveOps.OnboardingService onboarding = _applicationServices?.Onboarding;
+            AlienDefense.LiveOps.GameModeCatalog catalog = _applicationServices?.LiveOps?.Modes;
+            LevelCatalog levels = _applicationServices?.LevelCatalog;
+            if (_modeRuntime != null || onboarding == null || catalog == null || catalog.BattleHintPrefab == null || levels == null || levels.IndexOf(_resolvedLevelId) != 0)
+            {
+                return;
+            }
+
+            var facts = new AlienDefense.LiveOps.OnboardingFacts { InFirstLevel = true };
+            if (onboarding.Next(AlienDefense.LiveOps.OnboardingContext.Battle, facts) == null)
+            {
+                return;
+            }
+
+            GameObject hint = Instantiate(catalog.BattleHintPrefab);
+            hint.name = catalog.BattleHintPrefab.name;
+            var view = hint.GetComponent<AlienDefense.UI.LiveOps.OnboardingOverlayView>();
+            var driver = hint.AddComponent<AlienDefense.UI.LiveOps.BattleOnboardingDriver>();
+            AlienDefense.UI.Localization.TextLocalizer text = _applicationServices.Localization;
+            driver.Bind(onboarding, view, GameFlow, () => _battleMissions != null ? _battleMissions.TowersBuilt : 0,
+                () => _countdownLock || (_bossIntroController != null && _bossIntroController.IsPlaying) || VictoryCinematicIsPlaying,
+                (key, fallback) => string.IsNullOrEmpty(key) || text == null ? fallback : text.Get(key, fallback));
+        }
+
+        private void InitializeGameMode()
+        {
+            if (_modeRuntime == null)
+            {
+                return;
+            }
+
+            _modeRuntime.Begin(_waveController, BaseHealth, GameFlow, _battleMissions);
+            gameObject.AddComponent<AlienDefense.LiveOps.GameModeTicker>().Bind(_modeRuntime);
+            AlienDefense.LiveOps.LiveOpsHub hub = _applicationServices?.LiveOps;
+            AlienDefense.LiveOps.GameModeCatalog catalog = hub != null ? hub.Modes : null;
+            if (catalog != null && catalog.BattleHudPrefab != null)
+            {
+                GameObject hud = Instantiate(catalog.BattleHudPrefab);
+                hud.name = catalog.BattleHudPrefab.name;
+                hud.GetComponent<AlienDefense.UI.LiveOps.ModeBattleHudView>()?.Bind(_modeRuntime);
+            }
+
+            if (_gameStateUIController != null)
+            {
+                _gameStateUIController.SuppressResultPanels = true;
+                _gameStateUIController.SurrenderHandler = () => GameFlow.ReportDefeat();
+                _gameStateUIController.BackOverride = () => _modeResult != null && _modeResult.TryHandleBack();
+            }
+
+            hub?.Analytics.Track(AlienDefense.LiveOps.AnalyticsSchema.EventEntered, ("event", _modeRuntime.Ticket.EventId),
+                ("mode", _modeRuntime.Mode.ModeId), ("difficulty", AlienDefense.LiveOps.BattleTicket.DifficultyId(_modeRuntime.Ticket.Difficulty)));
+        }
+
+        /// <summary>Phase 4: a mode battle ended. Nothing of the campaign path runs (no campaign rewards, no level unlock, no
+        /// campaign board). Missions count the battle once per session; the server computes score and rewards.</summary>
+        private void HandleModeBattleEnded(bool victory)
+        {
+            AlienDefense.LiveOps.ModeBattleReport report = _modeRuntime.Finish(victory);
+            AlienDefense.LiveOps.BattleTicket ticket = _modeRuntime.Ticket;
+            AlienDefense.LiveOps.LiveOpsHub hub = _applicationServices?.LiveOps;
+            if (!ticket.IsPractice && _applicationServices?.Missions != null)
+            {
+                _applicationServices.Missions.ApplyModeBattle(ticket.SessionId, _modeRuntime.Mode.Kind, report, victory);
+            }
+
+            hub?.Analytics.Track(victory ? AlienDefense.LiveOps.AnalyticsSchema.EventCompleted : AlienDefense.LiveOps.AnalyticsSchema.EventFailed,
+                ("event", ticket.EventId), ("mode", _modeRuntime.Mode.ModeId), ("score", report.EstimatedScore), ("waves", report.WavesCleared), ("seconds", report.Seconds));
+            if (_modeRuntime.Mode.Kind == AlienDefense.LiveOps.GameModeKind.BossHunt)
+            {
+                hub?.Analytics.Track(AlienDefense.LiveOps.AnalyticsSchema.BossHuntCompleted, ("boss", _modeRuntime.Mode.BossHunt.BossId),
+                    ("difficulty", AlienDefense.LiveOps.BattleTicket.DifficultyId(ticket.Difficulty)), ("victory", victory), ("seconds", report.Seconds));
+            }
+
+            AlienDefense.LiveOps.GameModeCatalog catalog = hub != null ? hub.Modes : null;
+            if (catalog != null && catalog.ResultPanelPrefab != null)
+            {
+                GameObject panel = Instantiate(catalog.ResultPanelPrefab);
+                panel.name = catalog.ResultPanelPrefab.name;
+                _modeResult = panel.GetComponent<AlienDefense.UI.LiveOps.ModeResultPanelView>();
+            }
+
+            string title = !string.IsNullOrEmpty(ticket.EventTitle) ? ticket.EventTitle : _modeRuntime.Mode.Title;
+            if (_modeResult != null)
+            {
+                _modeResult.ContinueClicked += LeaveModeBattle;
+                _modeResult.Show(title, report, victory, ticket.IsPractice);
+            }
+
+            _ = SettleModeBattleAsync(ticket, report);
+        }
+
+        private async System.Threading.Tasks.Task SettleModeBattleAsync(AlienDefense.LiveOps.BattleTicket ticket, AlienDefense.LiveOps.ModeBattleReport report)
+        {
+            AlienDefense.LiveOps.LiveOpsHub hub = _applicationServices?.LiveOps;
+            if (ticket.IsPractice || hub == null)
+            {
+                return;
+            }
+
+            AlienDefense.LiveOps.BattleResultDto result = await hub.SettleAsync(ticket, report);
+            if (this == null)
+            {
+                return; // the level was left while the answer was on its way: the Event Center shows it
+            }
+
+            if (result != null)
+            {
+                _applicationServices?.LiveOps?.Launch.SetLastResult(result);
+                _modeResult?.ShowServerResult(result);
+            }
+            else
+            {
+                _modeResult?.ShowOffline(hub.LastSettleReason(ticket));
+            }
+        }
+
+        private void LeaveModeBattle()
+        {
+            if (_applicationServices?.MenuIntent != null)
+            {
+                _applicationServices.MenuIntent.Set(PendingMenuIntent.Target.Events);
+            }
+
+            _applicationServices?.SceneTransition?.TryLoadScene(SceneNames.MainMenu);
         }
 
         private void BuildLevel(LevelDefinition levelDefinition)
@@ -520,6 +725,10 @@ namespace AlienDefense.Core
             }
 
             BaseHealth = new BaseHealthService(baseMaxHealth);
+            if (_baseHeadquarters != null)
+            {
+                _baseHeadquarters.Initialize(BaseHealth);
+            }
 
             // Separate currency/progression from Economy — see EnergyWalletService's doc comment. Constructed
             // here (not inside InitializeEnergyEconomySystem) so they exist even if the EnergyPickup prefab/
@@ -530,9 +739,18 @@ namespace AlienDefense.Core
             PlayerSkills = new PlayerSkillService(_skillCatalog);
             CombatStats = new CombatStatsService();
             CombatStats.BeginRun();
+            DamageReport = CreateDamageReport();
             _runId = System.Guid.NewGuid().ToString("N");
+            // Server-timed run ticket for the Galactic board (start_campaign_run). Fire and forget: offline or failing,
+            // the level plays exactly the same; only the online submission of this run is affected.
+            if (_modeRuntime == null)
+            {
+                _applicationServices?.Leaderboard?.BeginRun(_resolvedLevelId, _runId); // campaign board only
+            }
             _victoryRewardsGranted = false;
+            _defeatResultShown = false;
             _careerStatistics = new CareerStatisticsTracker(_applicationServices?.PlayerProfileService);
+            CreateBattleLootTracker();
 
             int preferredFrameRate = _applicationServices?.SettingsService?.Current.TargetFrameRate ?? levelDefinition.TargetFrameRate;
             Application.targetFrameRate = DisplayFrameRate.Resolve(preferredFrameRate);
@@ -553,10 +771,20 @@ namespace AlienDefense.Core
             InitializeAudioSystem();
             InitializeVictoryCinematic();
             InitializeGameFlowUI();
+            _battleMissions = new AlienDefense.Missions.BattleMissionTracker(EnergyCollection, EnergyTransactions, BuildService, TowerUpgrade);
+            InitializeGameMode();
+            InitializeBattleOnboarding();
         }
 
         private void OnDestroy()
         {
+            Screen.sleepTimeout = SleepTimeout.SystemSetting;
+            if (_modeResult != null)
+            {
+                _modeResult.ContinueClicked -= LeaveModeBattle;
+            }
+
+            _modeRuntime?.Dispose();
             if (BaseHealth != null)
             {
                 BaseHealth.Destroyed -= HandleBaseDestroyed;
@@ -607,6 +835,14 @@ namespace AlienDefense.Core
             CombatStats?.Dispose();
             _careerStatistics?.Dispose();
             _careerStatistics = null;
+            _battleMissions?.Dispose();
+            _battleMissions = null;
+            if (BattleLoot != null)
+            {
+                BattleLoot.LootDropped -= HandleLootDropped;
+                BattleLoot.Dispose();
+                BattleLoot = null;
+            }
 
             Enemies?.Clear();
             _enemyPoolRegistry?.Clear();
@@ -663,11 +899,27 @@ namespace AlienDefense.Core
                 return;
             }
 
+            // Every enemy path's waypoints; the spawner only uses them all when the level's scatter definition opts
+            // in (Level 4's three lanes) - otherwise it keeps to _energyScatterPath as before.
+            var allRoads = new List<IReadOnlyList<Transform>>();
+            if (_waveController != null)
+            {
+                for (int i = 0; i < _waveController.PathCount; i++)
+                {
+                    EnemyPath3D path = _waveController.GetPath(i);
+                    if (path != null)
+                    {
+                        allRoads.Add(path.Waypoints);
+                    }
+                }
+            }
+
             _energyScatterSpawner.Initialize(
                 _energyDropService,
                 _energyPickupRegistry,
                 _energyScatterPath != null ? _energyScatterPath.Waypoints : null,
-                _energyScatterBounds);
+                _energyScatterBounds,
+                allRoads);
         }
 
         /// <summary>One-time collection of every TractorAbsorbableProp already placed in the scene — see
@@ -700,6 +952,16 @@ namespace AlienDefense.Core
             Enemies = new EnemyRegistry();
             _enemyPoolRegistry = new EnemyPoolRegistry(_enemyRuntimeParent);
             EnemySpawner = new EnemyFactory(_enemyPoolRegistry, Enemies, Economy, BaseHealth, _cameraTransform, Vfx, _energyDropService);
+
+            // Crowd spacing for every level: enemies keep a little personal space instead of walking inside each
+            // other. Added once here (every level scene has this composition root), not placed in each scene.
+            EnemyCrowdSeparation separation = _enemyRuntimeParent.GetComponent<EnemyCrowdSeparation>();
+            if (separation == null)
+            {
+                separation = _enemyRuntimeParent.gameObject.AddComponent<EnemyCrowdSeparation>();
+            }
+
+            separation.Initialize(Enemies);
 
             if (_debugSpawner != null)
             {
@@ -793,14 +1055,41 @@ namespace AlienDefense.Core
                 TowerSpawner.SetCritical(critConfig.CritChance, critConfig.GetCritDamage(metaUpgradeService.GetTotalUpgradeLevels(_applicationServices.TowerCatalog)));
             }
 
+            ApplyMetaModifiers();
+
             if (_towerDebugSpawner != null)
             {
                 _towerDebugSpawner.Initialize(TowerSpawner);
             }
         }
 
+        /// <summary>TEMPORARY (DefenseMetaConfig "Test Unlock Announced Towers"): the collection's announced towers join
+        /// this level's own build list, after it, so the choice popup can deal them. Off = the scene's list as is.</summary>
+        private void AddTestUnlockedTowers()
+        {
+            DefenseMetaConfig config = _applicationServices?.TowerCatalog != null ? _applicationServices.TowerCatalog.DefenseConfig : null;
+            if (config == null || !config.TestUnlockAnnouncedTowers)
+            {
+                return;
+            }
+
+            var towers = new System.Collections.Generic.List<TowerDefinition>(_towerCatalog ?? System.Array.Empty<TowerDefinition>());
+            int before = towers.Count;
+            config.CollectTestUnlockedTowers(towers);
+            if (towers.Count != before)
+            {
+                _towerCatalog = towers.ToArray();
+                Debug.Log($"[LevelCompositionRoot] Test unlock: {towers.Count - before} collection towers added to the build choices ({towers.Count} total).", this);
+            }
+        }
+
         private void InitializeBuildSystem()
         {
+            if (_modeRuntime != null)
+            {
+                _towerCatalog = _modeRuntime.FilterTowers(_towerCatalog); // Tower Challenge / restricted modes
+            }
+
             BuildSelection = new BuildSelectionService();
 
             if (TowerSpawner == null)
@@ -811,6 +1100,7 @@ namespace AlienDefense.Core
 
             BuildService = new BuildService(BuildSelection, Economy, TowerSpawner, GameFlow);
             EnergyTransactions = new EnergyTowerTransactionService(EnergyWallet, TowerSpawner, GameFlow);
+            _modeRuntime?.AttachTowerGuards(EnergyTransactions, () => ActiveTowerCount);
             EnergyWallet.EnergyChanged += HandleEnergyChangedForBuildBadges;
             EnergyWallet.MaxEnergyChanged += HandleMaxEnergyChangedForBuildBadges;
             EnergyTransactions.BuildCompleted += HandleBuildCompletedForBuildBadges;
@@ -838,6 +1128,8 @@ namespace AlienDefense.Core
                 _buildNodeVisualCoordinator.Initialize(BuildSelection);
             }
 
+            AddTestUnlockedTowers();
+
             if (_towerChoicePresenter != null)
             {
                 _towerChoicePresenter.Initialize(EnergyTransactions, _towerCatalog, GameSpeed,
@@ -861,11 +1153,13 @@ namespace AlienDefense.Core
         private void HandleEnergyChangedForBuildBadges(int currentEnergy)
         {
             _playerBuildNodeProximity?.RefreshAllCostBadges();
+            _towerChoicePresenter?.RefreshAffordability(); // an open Choose Tower panel re-checks its prices
         }
 
         private void HandleMaxEnergyChangedForBuildBadges(int maxEnergy)
         {
             _playerBuildNodeProximity?.RefreshAllCostBadges();
+            _towerChoicePresenter?.RefreshAffordability();
         }
 
         /// <summary>A just-built node flips Available -> Occupied, switching its badge from the catalog's cheapest
@@ -949,6 +1243,40 @@ namespace AlienDefense.Core
             if (_waveDebugControls != null)
             {
                 _waveDebugControls.Initialize(_waveController, Enemies);
+            }
+
+            InitializeLevelMechanics(continuousInvasion ? _resolvedLevelDefinition.ContinuousInvasion.BossCountdown : 0f);
+        }
+
+        private void InitializeLevelMechanics(float invasionSeconds)
+        {
+            if (_levelMechanics == null || _levelMechanics.Length == 0)
+            {
+                return;
+            }
+
+            EnemyPath3D route = _waveController.GetPath(0);
+            var context = new LevelMechanicContext
+            {
+                Enemies = Enemies,
+                Waves = _waveController,
+                Player = _player != null ? _player.transform : null,
+                BaseHealth = BaseHealth,
+                GameFlow = GameFlow,
+                BasePoint = route != null && route.Count > 0 ? route.GetPoint(route.Count - 1) : Vector3.zero,
+                InvasionSeconds = invasionSeconds,
+            };
+
+            foreach (MonoBehaviour behaviour in _levelMechanics)
+            {
+                if (behaviour is ILevelMechanic mechanic)
+                {
+                    mechanic.Initialize(context);
+                }
+                else if (behaviour != null)
+                {
+                    Debug.LogWarning("[LevelCompositionRoot] " + behaviour.name + " is not an ILevelMechanic.", behaviour);
+                }
             }
         }
 
@@ -1092,6 +1420,11 @@ namespace AlienDefense.Core
             _gameplayAudio.Initialize(BuildService, TowerUpgrade, TowerSell, _waveController, GameFlow);
 
             _applicationServices?.SettingsService?.AttachAudioService(_audioService);
+            if (_baseHeadquarters != null)
+            {
+                _baseHeadquarters.AttachAudio(_audioService); // base damage fire loop follows the SFX volume
+                _baseHeadquarters.SetReducedMotion(_applicationServices?.SettingsService != null && _applicationServices.SettingsService.Current.ReducedMotion);
+            }
         }
 
         private void InitializeGameFlowUI()
@@ -1109,7 +1442,7 @@ namespace AlienDefense.Core
             if (_gameStateUIController != null)
             {
                 _gameStateUIController.Initialize(GameFlow, GameSpeed, RestartService, _applicationServices, _resolvedLevelId);
-                _gameStateUIController.BindPauseServices(_applicationServices?.SettingsService, PlayerSkills, CombatStats, BaseHealth);
+                _gameStateUIController.BindPauseServices(_applicationServices?.SettingsService, PlayerSkills, DamageReport, BaseHealth);
             }
         }
 
@@ -1127,7 +1460,13 @@ namespace AlienDefense.Core
                     GameSpeed.Resume();
                 }
 
+                GameSpeed.SetSpeed(1); // the result screen and anything after it run at normal speed
                 GameSpeed.Lock();
+
+                if (_baseHeadquarters != null)
+                {
+                    _baseHeadquarters.HandleBattleEnded(); // base damage warning + fire loop stop (visual only)
+                }
 
                 if (_waveController != null)
                 {
@@ -1136,9 +1475,17 @@ namespace AlienDefense.Core
 
                 DespawnAllEnemies();
 
-                if (current == GameState.Victory)
+                if (_modeRuntime != null)
+                {
+                    HandleModeBattleEnded(current == GameState.Victory); // Phase 4: server-settled, never the campaign path
+                }
+                else if (current == GameState.Victory)
                 {
                     GrantVictoryRewardsAndProgress();
+                }
+                else
+                {
+                    ShowDefeatResult();
                 }
             }
 
@@ -1190,6 +1537,10 @@ namespace AlienDefense.Core
             LevelCompletedResult completionResult = BuildLevelCompletedResult();
             PlayerProfileService profile = _applicationServices?.PlayerProfileService;
             var grantedRewards = new List<VictoryReward>(10);
+            var completedMissionTitles = new List<string>(4);
+            var unlockedHonorTitles = new List<string>(2);
+            bool newPersonalBest = false;
+            int personalBestImprovement = 0;
 
             if (profile != null)
             {
@@ -1201,11 +1552,42 @@ namespace AlienDefense.Core
                 profile.BeginBatch();
                 try
                 {
+                    List<VictoryReward> battleLoot = null;
+                    if (BattleLoot != null)
+                    {
+                        battleLoot = new List<VictoryReward>(6);
+                        BattleLoot.CopyTotals(battleLoot);
+                    }
+
                     new LevelRewardService(profile).TryGrantVictoryRewards(context,
-                        _resolvedLevelDefinition != null ? _resolvedLevelDefinition.VictoryRewards : null, grantedRewards);
+                        _resolvedLevelDefinition != null ? _resolvedLevelDefinition.VictoryRewards : null, grantedRewards,
+                        battleLoot,
+                        _applicationServices.MetaModifiers != null
+                            ? _applicationServices.MetaModifiers.GetBonus(AlienDefense.Meta.Modifiers.MetaStat.CoinBonus)
+                            : 0f);
                     profile.SetLevelCompleted(completionResult);
                     profile.MarkDailyQuestCompleted(System.DateTime.UtcNow);
                     UnlockNextLevel(profile);
+
+                    // Galactic Missions + personal leaderboard record: committed here, on the confirmed victory only,
+                    // once per run id (a defeat or an abandoned run never reaches this point).
+                    AlienDefense.Missions.BattleMissionReport missionReport = _battleMissions != null
+                        ? _battleMissions.BuildReport(completionResult.LevelId, _runId, true, completionResult.RemainingHpPercent)
+                        : new AlienDefense.Missions.BattleMissionReport(completionResult.LevelId, _runId, true,
+                            completionResult.RemainingHpPercent, 0, 0, 0, 0, 0, 0, 0);
+                    if (_applicationServices.Leaderboard != null && _applicationServices.Leaderboard.RecordVictory(missionReport) == AlienDefense.Leaderboards.RunValidation.Valid)
+                    {
+                        newPersonalBest = _applicationServices.Leaderboard.LastVictoryWasNewBest(out personalBestImprovement);
+                    }
+                    if (_applicationServices.Missions != null)
+                    {
+                        IReadOnlyList<AlienDefense.Missions.MissionDefinition> done = _applicationServices.Missions.ApplyVictory(missionReport);
+                        for (int i = 0; i < done.Count; i++)
+                        {
+                            completedMissionTitles.Add(done[i].Title);
+                            if (done[i].Category == AlienDefense.Missions.MissionCategory.Achievement) unlockedHonorTitles.Add(done[i].Title);
+                        }
+                    }
                 }
                 finally
                 {
@@ -1227,12 +1609,190 @@ namespace AlienDefense.Core
 
             // The panel only shows what was granted right here - it can never hand a reward out a second time.
             LevelVictoryResult victoryResult = BuildVictoryResult(completionResult, grantedRewards, profile);
+            victoryResult.AttachGalacticResult(completedMissionTitles, unlockedHonorTitles, newPersonalBest, personalBestImprovement);
 
             // Hand the same already-granted list to MainMenu purely so it can fly the icons into the HUD. Consuming
             // it there empties it, so reloading MainMenu never replays the shower and never re-adds anything.
             _applicationServices?.PendingRewards?.Set(victoryResult.Rewards);
+            _applicationServices?.LiveOps?.Arena?.ReportSeasonXp("campaign_win", completionResult.LevelId + "@" + _runId);
 
             _gameStateUIController?.ShowVictoryResult(victoryResult);
+        }
+
+        /// <summary>One loot tracker per run (DNA from abductions, Boss Cores from bosses...). Off when the app has no
+        /// MetaContentCatalog / BattleLootTable (a level started without Bootstrap).</summary>
+        private void CreateBattleLootTracker()
+        {
+            if (BattleLoot != null)
+            {
+                BattleLoot.LootDropped -= HandleLootDropped;
+                BattleLoot.Dispose();
+                BattleLoot = null;
+            }
+
+            AlienDefense.Meta.Loot.BattleLootTable table = _applicationServices?.MetaContent != null
+                ? _applicationServices.MetaContent.BattleLoot
+                : null;
+            if (table == null)
+            {
+                return;
+            }
+
+            BattleLoot = new AlienDefense.Meta.Loot.BattleLootTracker(table, _tractorBeamController, GetLootYieldBonus);
+            BattleLoot.LootDropped += HandleLootDropped;
+        }
+
+        /// <summary>Permanent account bonuses (Research...) for this run: tower damage on every tower built, beam
+        /// radius and capture speed on the UFO. Resolved once at level start.</summary>
+        private void ApplyMetaModifiers()
+        {
+            AlienDefense.Meta.Modifiers.MetaModifierService modifiers = _applicationServices?.MetaModifiers;
+            if (modifiers == null)
+            {
+                return;
+            }
+
+            TowerSpawner?.SetGlobalDamageMultiplier(modifiers.GetMultiplier(AlienDefense.Meta.Modifiers.MetaStat.TowerDamage));
+            _tractorBeamController?.SetMetaMultipliers(
+                modifiers.GetMultiplier(AlienDefense.Meta.Modifiers.MetaStat.BeamRadius),
+                modifiers.GetMultiplier(AlienDefense.Meta.Modifiers.MetaStat.CaptureSpeed));
+
+            if (_waveController != null)
+            {
+                _waveController.SetBossDamageMultiplier(modifiers.GetMultiplier(AlienDefense.Meta.Modifiers.MetaStat.BossDamage));
+            }
+
+            if (_player != null)
+            {
+                // Once at level start - not per frame.
+                PlayerMovement movement = _player.GetComponent<PlayerMovement>();
+                if (movement != null)
+                {
+                    movement.SetMetaSpeedMultiplier(modifiers.GetMultiplier(AlienDefense.Meta.Modifiers.MetaStat.MoveSpeed));
+                }
+
+                ApplyUfoEvolutionVisual();
+                ApplySaucerVisual();
+                ApplyUfoEquipmentVisual();
+            }
+        }
+
+        /// <summary>The UFO model shows the evolution stage reached in the menu (scale + accent parts).</summary>
+        private void ApplyUfoEvolutionVisual()
+        {
+            AlienDefense.Meta.Evolution.UfoEvolutionService evolution = _applicationServices?.UfoEvolution;
+            UfoEvolutionVisual visual = _player.GetComponent<UfoEvolutionVisual>();
+            if (evolution == null || visual == null)
+            {
+                return;
+            }
+
+            visual.Apply(evolution.Current);
+            AlienDefense.Occlusion.UFOOcclusionFade fade = _player.GetComponent<AlienDefense.Occlusion.UFOOcclusionFade>();
+            if (fade != null)
+            {
+                fade.RefreshRenderers(); // the accent parts fade with the body
+            }
+        }
+
+        /// <summary>The UFO shows the saucer equipped in the Galactic Saucer Hangar (visual only: the hull look, glass
+        /// tint and themed effects; movement, collider, beam and stats are the UFO_Player's own). Once at level start -
+        /// equipping is a menu-only action, so the look is the confirmed equipment snapshot of this battle.</summary>
+        private void ApplySaucerVisual()
+        {
+            AlienDefense.Meta.Saucers.SaucerService saucers = _applicationServices?.Saucers;
+            AlienDefense.Player.Saucers.SaucerVisual visual = _player.GetComponentInChildren<AlienDefense.Player.Saucers.SaucerVisual>(true);
+            if (saucers == null || visual == null)
+            {
+                return;
+            }
+
+            AlienDefense.Meta.Saucers.SaucerDefinition equipped = saucers.Equipped;
+            visual.Apply(equipped != null && equipped.HullPrefab != null ? equipped : null, false);
+            // the saucer's own tractor beam look (visual only; Galactic Scout keeps the identity green)
+            UFOTractorBeamVisual beam = _player.GetComponentInChildren<UFOTractorBeamVisual>(true);
+            if (beam != null)
+            {
+                beam.ApplyProfile(equipped != null ? equipped.Beam : null);
+            }
+
+            // the level-start takeoff in the saucer's colours + its rarity's pad effects (runs before the intro starts:
+            // UFOFlightIntro is DefaultExecutionOrder 50)
+            UFOTakeoffVFX takeoff = _ufoFlightIntro != null ? _ufoFlightIntro.TakeoffVfx : null;
+            if (takeoff == null)
+            {
+                takeoff = FindFirstObjectByType<UFOTakeoffVFX>(FindObjectsInactive.Include);
+            }
+
+            if (takeoff != null)
+            {
+                takeoff.ApplyProfile(equipped != null ? equipped.Beam : null);
+            }
+
+            // the saucer's own movement joystick (visual only; the stick's input and feel are untouched)
+            AlienDefense.UI.FloatingJoystickZone joystickZone = FindFirstObjectByType<AlienDefense.UI.FloatingJoystickZone>(FindObjectsInactive.Include);
+            if (joystickZone != null && joystickZone.Joystick != null)
+            {
+                AlienDefense.UI.SaucerJoystickSkinView skin = AlienDefense.UI.SaucerJoystickSkinView.Attach(joystickZone.Joystick);
+                skin.Apply(equipped != null ? equipped.Joystick : null);
+            }
+            AlienDefense.Occlusion.UFOOcclusionFade fade = _player.GetComponent<AlienDefense.Occlusion.UFOOcclusionFade>();
+            if (fade != null)
+            {
+                fade.RefreshRenderers(); // the saucer hull fades with the body
+            }
+        }
+
+        /// <summary>The UFO wears the pieces equipped in the Inventory (same UfoEquipmentVisual as the menu preview),
+        /// once at level start - equipping is a menu-only action.</summary>
+        private void ApplyUfoEquipmentVisual()
+        {
+            AlienDefense.Meta.InventoryService inventory = _applicationServices?.Inventory;
+            UfoEquipmentVisual equipment = _player.GetComponent<UfoEquipmentVisual>();
+            if (inventory == null || equipment == null)
+            {
+                return;
+            }
+
+            if (equipment.ApplyFrom(inventory))
+            {
+                AlienDefense.Occlusion.UFOOcclusionFade fade = _player.GetComponent<AlienDefense.Occlusion.UFOOcclusionFade>();
+                if (fade != null)
+                {
+                    fade.RefreshRenderers(); // the parts fade with the body when a building hides the UFO
+                }
+            }
+        }
+
+        /// <summary>Extra loot fraction per resource from account bonuses (DNA Yield, Rare Sample, Scrap Salvage).</summary>
+        private float GetLootYieldBonus(VictoryRewardType type)
+        {
+            AlienDefense.Meta.Modifiers.MetaModifierService modifiers = _applicationServices?.MetaModifiers;
+            if (modifiers == null)
+            {
+                return 0f;
+            }
+
+            switch (type)
+            {
+                case VictoryRewardType.ZombieDna:
+                case VictoryRewardType.MutantDna:
+                    return modifiers.GetBonus(AlienDefense.Meta.Modifiers.MetaStat.DnaYield);
+                case VictoryRewardType.BioSample:
+                    return modifiers.GetBonus(AlienDefense.Meta.Modifiers.MetaStat.BioSampleYield);
+                case VictoryRewardType.Scrap:
+                    return modifiers.GetBonus(AlienDefense.Meta.Modifiers.MetaStat.ScrapYield);
+                default:
+                    return 0f;
+            }
+        }
+
+        private void HandleLootDropped(VictoryRewardType type, int amount, Vector3 position, bool popup)
+        {
+            if (popup && _tractorBeamVisual != null && BattleLoot != null)
+            {
+                _tractorBeamVisual.ShowLootPopup(_applicationServices.MetaContent.BattleLoot.GetIcon(type), amount, position);
+            }
         }
 
         /// <summary>Beating a level opens the next one in the catalog (the campaign's only unlock rule today).</summary>
@@ -1241,7 +1801,12 @@ namespace AlienDefense.Core
             LevelCatalog catalog = _applicationServices?.LevelCatalog;
             if (catalog != null && catalog.TryGetNext(_resolvedLevelId, out LevelCatalogEntry next) && next.LevelId != null)
             {
-                profile.SetHighestUnlockedLevel(next.LevelId);
+                // Forward only: replaying an earlier level must not move the furthest unlocked level back.
+                int current = string.IsNullOrEmpty(profile.HighestUnlockedLevelId) ? -1 : catalog.IndexOf(profile.HighestUnlockedLevelId);
+                if (catalog.IndexOf(next.LevelId) > current)
+                {
+                    profile.SetHighestUnlockedLevel(next.LevelId);
+                }
             }
         }
 
@@ -1251,28 +1816,7 @@ namespace AlienDefense.Core
         private LevelVictoryResult BuildVictoryResult(LevelCompletedResult completionResult, List<VictoryReward> rewards,
             PlayerProfileService profile)
         {
-            IReadOnlyList<CombatStatsService.Contributor> sources = CombatStats != null
-                ? CombatStats.GetLeaders(0)
-                : System.Array.Empty<CombatStatsService.Contributor>();
-
-            TowerMetaUpgradeService metaUpgrades = profile != null
-                ? new TowerMetaUpgradeService(profile, _applicationServices?.TowerCatalog != null ? _applicationServices.TowerCatalog.DefenseConfig : null)
-                : null;
-            var damage = new List<DamageResultEntry>(sources.Count);
-            for (int i = 0; i < sources.Count; i++)
-            {
-                CombatStatsService.Contributor source = sources[i];
-                if (source.Damage <= 0f)
-                {
-                    continue;
-                }
-
-                TowerDefinition tower = source.Tower;
-                int maxStars = tower != null && metaUpgrades != null ? tower.LevelCount : 0;
-                int stars = maxStars > 0 ? Mathf.Min(maxStars, metaUpgrades.GetCurrentLevelIndex(tower) + 1) : 0;
-                Sprite icon = tower != null ? tower.StatsIcon : source.Icon;
-                damage.Add(new DamageResultEntry(source.Name, icon, source.Damage, stars, maxStars, tower != null ? tower.StatsTypeIcon : null));
-            }
+            List<DamageResultEntry> damage = DamageReport != null ? DamageReport.Snapshot() : new List<DamageResultEntry>();
 
             bool hasNext = _applicationServices?.LevelCatalog != null
                 && _applicationServices.LevelCatalog.TryGetNext(_resolvedLevelId, out LevelCatalogEntry _);
@@ -1288,6 +1832,48 @@ namespace AlienDefense.Core
                 damage,
                 CombatStats != null ? CombatStats.TotalDamage : 0f,
                 hasNext);
+        }
+
+        /// <summary>The match's damage rows with each tower's permanent upgrade tier as stars (when a profile is
+        /// loaded; a level started without Bootstrap shows no stars).</summary>
+        private BattleDamageReport CreateDamageReport()
+        {
+            PlayerProfileService profile = _applicationServices?.PlayerProfileService;
+            if (profile == null)
+            {
+                return new BattleDamageReport(CombatStats);
+            }
+
+            var metaUpgrades = new TowerMetaUpgradeService(profile,
+                _applicationServices.TowerCatalog != null ? _applicationServices.TowerCatalog.DefenseConfig : null);
+            return new BattleDamageReport(CombatStats, tower => metaUpgrades.GetCurrentLevelIndex(tower) + 1);
+        }
+
+        /// <summary>A loss grants nothing (unchanged game rule), so the defeat screen shows the base HP left, the
+        /// damage breakdown and an empty reward section. Shown once per run.</summary>
+        private void ShowDefeatResult()
+        {
+            if (_defeatResultShown)
+            {
+                return;
+            }
+
+            _defeatResultShown = true;
+            bool hasNext = _applicationServices?.LevelCatalog != null
+                && _applicationServices.LevelCatalog.TryGetNext(_resolvedLevelId, out LevelCatalogEntry _);
+            var result = new LevelVictoryResult(
+                _resolvedLevelId,
+                BuildLevelDisplayName(),
+                0,
+                false,
+                BaseHealth != null ? BaseHealth.CurrentHealth : 0,
+                BaseHealth != null ? BaseHealth.MaxHealth : 0,
+                System.Array.Empty<VictoryReward>(),
+                DamageReport != null ? DamageReport.Snapshot() : new List<DamageResultEntry>(),
+                DamageReport != null ? DamageReport.TotalDamage : 0f,
+                hasNext,
+                isDefeat: true);
+            _gameStateUIController?.ShowDefeatResult(result);
         }
 
         /// <summary>"CAMPAIGN LEVEL 2" from the catalog position; falls back to the level id when a level is run

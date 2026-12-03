@@ -23,6 +23,10 @@ namespace AlienDefense.UI.MainMenu
         private ObjectiveRewardOverlayView _rewardOverlay;
 
         [SerializeField]
+        [Tooltip("Chest opening reward reveal (menu \"Build Chest Reward Popup\"). When empty the old overlay is used.")]
+        private AlienDefense.UI.Rewards.ChestRewardPopupView _chestRewardPopup;
+
+        [SerializeField]
         private MetaItemCatalog _metaItemCatalog;
 
         private ApplicationServices _services;
@@ -54,6 +58,11 @@ namespace AlienDefense.UI.MainMenu
             if (services.PlayerProfileService != null && services.LevelCatalog != null)
             {
                 _rewardService = new ObjectiveRewardService(services.PlayerProfileService, services.LevelCatalog);
+            }
+
+            if (_chestRewardPopup != null)
+            {
+                _chestRewardPopup.Configure(_metaItemCatalog, null, null, services.SettingsService);
             }
 
             if (_view != null)
@@ -161,6 +170,18 @@ namespace AlienDefense.UI.MainMenu
                 return;
             }
 
+            if (_services.Wallet != null && _services.Wallet.IsAuthoritative && _services.Wallet.Status == AlienDefense.Economy.WalletSyncStatus.Loading)
+            {
+                _playButtonView?.PlayDenied(); // a server-wallet account still syncing: never fall back to the device energy
+                return;
+            }
+
+            if (_services.PlayEnergy != null && _services.PlayEnergy.IsServerAuthoritative && _services.Wallet != null)
+            {
+                StartOnServer(entry); // Mail 7.0: server Play Energy - the server debits the entry, the level loads after its answer
+                return;
+            }
+
             // Starting a level costs lobby energy; without enough, the button shakes and nothing loads.
             if (_services.PlayEnergy != null && !_services.PlayEnergy.TrySpendForLevel(System.DateTime.UtcNow))
             {
@@ -168,38 +189,94 @@ namespace AlienDefense.UI.MainMenu
                 return;
             }
 
+            _services.LiveOps?.Launch.Clear(); // a campaign battle never picks up a mode ticket
             _services.LevelLaunchContext.SetSelectedLevel(entry.LevelId);
             _services.SceneTransition.TryLoadSceneViaBootstrap(entry.SceneName);
         }
 
+        private bool _serverStartBusy;
+
+        /// <summary>Server entry debit (same id retried after a lost answer: charged once), then the usual load.</summary>
+        private async void StartOnServer(LevelCatalogEntry entry)
+        {
+            if (_serverStartBusy) return; // double tap: one request in flight
+            _serverStartBusy = true;
+            try
+            {
+                AlienDefense.Economy.WalletSpendResult r = await _services.Wallet.SpendEnergyAsync("campaign_entry");
+                if (this == null || _services == null || _services.SceneTransition == null || _services.SceneTransition.IsTransitioning) return;
+                if (r != AlienDefense.Economy.WalletSpendResult.Applied && r != AlienDefense.Economy.WalletSpendResult.AlreadyApplied)
+                {
+                    _playButtonView?.PlayDenied(); // not enough energy / offline (the same id is retried on the next tap)
+                    return;
+                }
+
+                _services.LiveOps?.Launch.Clear();
+                _services.LevelLaunchContext.SetSelectedLevel(entry.LevelId);
+                _services.SceneTransition.TryLoadSceneViaBootstrap(entry.SceneName);
+            }
+            finally
+            {
+                _serverStartBusy = false;
+            }
+        }
+
         private void HandleObjectiveClaimClicked(LevelObjectiveKind kind)
         {
-            if (_rewardService == null || _services?.LevelCatalog == null)
+            TryClaimObjective(_selectedIndex, kind);
+        }
+
+        /// <summary>Shared objective-chest data for other menu screens (Completion Rewards list).</summary>
+        public ObjectiveRewardService RewardService => _rewardService;
+
+        public ILevelAccessProvider AccessProvider => _accessProvider;
+
+        public int SelectedIndex => _selectedIndex;
+
+        /// <summary>Android back while the chest reward reveal is open: skip / collect it.</summary>
+        public bool TryHandleBack() => _chestRewardPopup != null && _chestRewardPopup.TryHandleBack();
+
+        public event System.Action ObjectiveClaimed;
+
+        /// <summary>Claims one objective chest of any catalog level through the same path as the main-menu chests
+        /// (ObjectiveRewardService.TryClaim: eligibility + double-claim guard + save), then shows the reward overlay.</summary>
+        public bool TryClaimObjective(int catalogIndex, LevelObjectiveKind kind)
+        {
+            if (_rewardService == null || _services?.LevelCatalog == null || catalogIndex <= 0 || catalogIndex >= _services.LevelCatalog.Count)
             {
-                return;
+                return false;
             }
 
-            if (_selectedIndex <= 0)
+            LevelCatalogEntry entry = _services.LevelCatalog.GetEntry(catalogIndex);
+            if (entry == null || !_rewardService.TryClaim(entry.LevelId, kind, out List<GrantedObjectiveReward> granted))
             {
-                return;
+                return false;
             }
 
-            LevelCatalogEntry entry = _services.LevelCatalog.GetEntry(_selectedIndex);
-            if (entry == null)
+            // The rewards are granted and saved at this point; the popup only shows what was granted.
+            if (granted != null && granted.Count > 0)
             {
-                return;
+                if (_chestRewardPopup != null)
+                {
+                    _chestRewardPopup.ShowObjectiveRewards(granted, kind);
+                }
+                else if (_rewardOverlay != null)
+                {
+                    _rewardOverlay.Show(granted);
+                }
             }
 
-            if (!_rewardService.TryClaim(entry.LevelId, kind, out List<GrantedObjectiveReward> granted))
-            {
-                return;
-            }
+            RefreshCurrentLevel();
+            ObjectiveClaimed?.Invoke();
+            return true;
+        }
 
-            if (_rewardOverlay != null && granted != null && granted.Count > 0)
-            {
-                _rewardOverlay.Show(granted);
-            }
-
+        /// <summary>Shows a catalog level in the main-menu carousel (Completion Rewards "go" arrow).</summary>
+        public void SelectLevel(int catalogIndex)
+        {
+            if (_services?.LevelCatalog == null || catalogIndex < 0 || catalogIndex >= _services.LevelCatalog.Count) return;
+            _navigationDirection = catalogIndex > _selectedIndex ? 1 : -1;
+            _selectedIndex = catalogIndex;
             RefreshCurrentLevel();
         }
 

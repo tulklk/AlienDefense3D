@@ -74,9 +74,35 @@ namespace AlienDefense.EditorTools
             new RewardArt(VictoryRewardType.TeslaCard, "Tesla upgrade card", "Upgrade part required for the Tesla", Card("teslaupdatecard"), CardTheme, true),
             new RewardArt(VictoryRewardType.ReactorBlueprint, "Reactor blueprint", "Upgrade part required for the Reactor", Card("reactorblueprintcard"), BlueprintTheme, true),
             new RewardArt(VictoryRewardType.AntiGravityBlueprint, "Anti-gravity blueprint", "Upgrade part required for the Anti-Gravity", Card("antigravitybluesrpintcard"), BlueprintTheme, true),
+
+            // Battle loot (abductions / kills): name, text and icon come from the item's own MetaItemDefinition, so
+            // the victory tile matches the inventory. Without these entries the tiles showed up empty.
+            Loot(VictoryRewardType.ZombieDna, "zombie_dna", new Color(0.36f, 0.74f, 0.3f, 1f)),
+            Loot(VictoryRewardType.MutantDna, "mutant_dna", new Color(0.6f, 0.36f, 0.86f, 1f)),
+            Loot(VictoryRewardType.BossCore, "boss_core", new Color(0.86f, 0.32f, 0.26f, 1f)),
+            Loot(VictoryRewardType.BioSample, "bio_sample", new Color(0.2f, 0.7f, 0.68f, 1f)),
+            Loot(VictoryRewardType.AlienTech, "alien_tech", new Color(0.24f, 0.5f, 0.9f, 1f)),
+            Loot(VictoryRewardType.Scrap, "scrap", new Color(0.55f, 0.5f, 0.45f, 1f)),
         };
 
         private static string Card(string fileName) => RewardSpriteDir + "/" + fileName + ".png";
+
+        /// <summary>A loot reward described by its MetaItemDefinition (Data/Meta/Items/MetaItem_{id}.asset).</summary>
+        private static RewardArt Loot(VictoryRewardType type, string itemId, Color color)
+        {
+            Object item = AssetDatabase.LoadMainAssetAtPath("Assets/_Game/Data/Meta/Items/MetaItem_" + itemId + ".asset");
+            string name = itemId, description = string.Empty, iconPath = string.Empty;
+            if (item != null)
+            {
+                var so = new SerializedObject(item);
+                name = so.FindProperty("_displayName")?.stringValue ?? itemId;
+                description = so.FindProperty("_description")?.stringValue ?? string.Empty;
+                Object icon = so.FindProperty("_icon")?.objectReferenceValue;
+                iconPath = icon != null ? AssetDatabase.GetAssetPath(icon) : string.Empty;
+            }
+
+            return new RewardArt(type, name, description, iconPath, color, false);
+        }
 
         [MenuItem("AlienDefense/Setup/Victory/Configure Rewards + Damage Stats")]
         private static void ConfigureAll()
@@ -288,14 +314,16 @@ namespace AlienDefense.EditorTools
                 }
             }
 
+            // Damage leaders and statistics rows moved to DamageLeadersView / DamageStatisticsPopupView (built with
+            // preserved aspect by BattleUiBuilder); these loops only touch panels that predate that.
             SerializedProperty leaders = so.FindProperty("_leaderRows");
-            for (int i = 0; i < leaders.arraySize; i++)
+            for (int i = 0; leaders != null && i < leaders.arraySize; i++)
             {
                 PreserveAspect(leaders.GetArrayElementAtIndex(i).FindPropertyRelative("Icon"));
             }
 
             SerializedProperty statRows = so.FindProperty("_statRows");
-            for (int i = 0; i < statRows.arraySize; i++)
+            for (int i = 0; statRows != null && i < statRows.arraySize; i++)
             {
                 SerializedProperty row = statRows.GetArrayElementAtIndex(i);
                 PreserveAspect(row.FindPropertyRelative("Icon"));
@@ -316,8 +344,20 @@ namespace AlienDefense.EditorTools
         internal static void ApplyPanelReferences(SerializedObject viewSo)
         {
             viewSo.FindProperty("_rewardCatalog").objectReferenceValue = LoadOrCreateCatalog();
-            viewSo.FindProperty("_starSprite").objectReferenceValue = LoadSprite(StatsSpriteDir + "/star.png");
-            viewSo.FindProperty("_noStarSprite").objectReferenceValue = LoadSprite(StatsSpriteDir + "/nostar.png");
+
+            // Star sprites live on the shared DamageStatisticsPopupView since the 2026-11-11 battle UI rebuild; older
+            // views still carry them.
+            SerializedProperty star = viewSo.FindProperty("_starSprite");
+            if (star != null)
+            {
+                star.objectReferenceValue = LoadSprite(StatsSpriteDir + "/star.png");
+            }
+
+            SerializedProperty noStar = viewSo.FindProperty("_noStarSprite");
+            if (noStar != null)
+            {
+                noStar.objectReferenceValue = LoadSprite(StatsSpriteDir + "/nostar.png");
+            }
         }
 
         /// <summary>Three small stars on the row's top edge, left of the damage value (rows are 720 x 84).</summary>

@@ -19,12 +19,12 @@ MonoBehaviour:
   _subtitle: One-time only
   _description: 
   _benefits: 
-  _art: {fileID: 21300000, guid: 35d6d62b9697fed4d931ad33d74c7d04, type: 3}
-  _secondaryArt: {fileID: 21300000, guid: 9daa6d187aa19194db224329731bd537, type: 3}
-  _theme: {r: 0.5411765, g: 0.24705882, b: 0.8784314, a: 1}
-  _themeDark: {r: 0.29803923, g: 0.11764706, b: 0.59607846, a: 1}
-  _priceVnd: 149000
-  _originalPriceVnd: 894000
+  _art: {fileID: 21300000, guid: ac13bedea9983de46bf3be5cdbe8bf1c, type: 3}
+  _secondaryArt: {fileID: 0}
+  _theme: {r: 0.5411765, g: 0.33333334, b: 0.9098039, a: 1}
+  _themeDark: {r: 0.29411766, g: 0.16470589, b: 0.6117647, a: 1}
+  _priceVnd: 55000
+  _originalPriceVnd: 0
   _discountPercent: 600
   _purchaseLimit: 1
   _oneTime: 1
@@ -35,19 +35,24 @@ MonoBehaviour:
   _rewards:
   - Type: 0
     ItemId: 
-    Amount: 800
-    Icon: {fileID: 0}
+    Amount: 1200
+    Icon: {fileID: 21300000, guid: de6627cb0e0e6b84baf3af08c0e6364d, type: 3}
     Tag: 
     Label: 
+    Tint: {r: 0.16, g: 0.55, b: 0.93, a: 1}
   - Type: 1
     ItemId: 
-    Amount: 120000
-    Icon: {fileID: 0}
+    Amount: 150000
+    Icon: {fileID: 21300000, guid: 824f1d6a002e3e248989dca62c209c7d, type: 3}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
-    ItemId: rare_atom
-    Amount: 12
-    Icon: {fileID: 0}
+    ItemId: tower_wrench
+    Amount: 10
+    Icon: {fileID: 21300000, guid: d1bb2749ef78f6744a554dda0314bd6f, type: 3}
     Tag: 
     Label: 
+    Tint: {r: 0.62, g: 0.32, b: 0.92, a: 1}
+  _towerChoice: 0
+  _dailyRewards: []

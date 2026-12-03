@@ -19,11 +19,11 @@ MonoBehaviour:
   _subtitle: 
   _description: 
   _benefits: 
-  _art: {fileID: 21300000, guid: 74815771b6abfc14fbcaa9e822bff306, type: 3}
+  _art: {fileID: 21300000, guid: a62771492b5674a4894d566727b5ffee, type: 3}
   _secondaryArt: {fileID: 0}
   _theme: {r: 0.5803922, g: 0.2509804, b: 0.84705883, a: 1}
   _themeDark: {r: 0.3372549, g: 0.1254902, b: 0.6039216, a: 1}
-  _priceVnd: 119000
+  _priceVnd: 27000
   _originalPriceVnd: 0
   _discountPercent: 915
   _purchaseLimit: 1
@@ -39,21 +39,27 @@ MonoBehaviour:
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: card_ufo
     Amount: 300
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 1
     ItemId: 
     Amount: 20000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: wood
     Amount: 1000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  _towerChoice: 0
+  _dailyRewards: []

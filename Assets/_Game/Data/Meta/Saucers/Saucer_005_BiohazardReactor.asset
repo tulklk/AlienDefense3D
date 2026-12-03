@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_005_BiohazardReactor
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_005
+  _displayName: Biohazard Reactor
+  _description: 'Octagonal toxic-energy saucer: four glass reactor capsules bubbling
+    lime energy into the core.'
+  _rarity: 2
+  _sortOrder: 4
+  _icon: {fileID: 21300000, guid: ffefbbdf491d9c548b03a00688ed1df1, type: 3}
+  _hullPrefab: {fileID: 1281360906358750429, guid: 20cfa514d7a3cb840a01a8d73b67216a,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: d8b5c2df7254b2240ad24c0a2f5c3905, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 0.6, g: 1, b: 0.2, a: 1}
+  _cardItem: {fileID: 11400000, guid: 00bc4b0ec00219f45995a9d578b08843, type: 2}
+  _cardArt: {fileID: 21300000, guid: 40e667ca9e1e55a43b0455ed24171971, type: 3}
+  _abilities:
+  - Id: ab_005_mutagen_field
+    DisplayName: Mutagen Field
+    Description: Zombies inside the tractor beam move slower.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 75bed7b8fdbb66a4ba12972e7f917ebd, type: 3}
+    GameplaySystem: Tractor beam / Slow
+    Trigger: Zombie in beam
+    Effect: Move speed down
+    ProposedValue: -10%
+    Cooldown: '-'
+    Stacking: Strongest slow only
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_005_containment_surge
+    DisplayName: Containment Surge
+    Description: Every fifth abduction completes almost instantly.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: 61c47df4ce5cac842986126ae5dcf483, type: 3}
+    GameplaySystem: Abduction
+    Trigger: Every 5th abduction
+    Effect: Capture time down
+    ProposedValue: -60%
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_005_bio_reactor_overload
+    DisplayName: Bio-Reactor Overload
+    Description: Twenty abductions release a toxic pulse around the saucer.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 85e1f2076fedd9e4a93dab8a31172643, type: 3}
+    GameplaySystem: Abduction / Poison element
+    Trigger: 20 abductions
+    Effect: Poison damage in 4 m
+    ProposedValue: 60 damage
+    Cooldown: Charge-based
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: UFO-side area damage
+  _beam:
+    Enabled: 1
+    Beam: {r: 0.55, g: 1.15, b: 0.1, a: 1}
+    Core: {r: 0.9, g: 1.1, b: 0.5, a: 1}
+    Flow: {r: 0.95, g: 0.45, b: 1.15, a: 1}
+    FlowSpeed: 1.3
+    FlowDensity: 14
+    PulseSpeed: 1
+    PulseAmount: 0.14
+    GroundGlow: {r: 0.4782609, g: 1, b: 0.08695652, a: 0.2}
+    TopGlow: {r: 0.91999996, g: 1.08, b: 0.6, a: 0.9}
+    Sparks: {r: 0.7, g: 1, b: 0.25, a: 1}
+    Streaks: {r: 0.805, g: 1, b: 0.5125, a: 1}
+    Ring: {r: 0.72, g: 1, b: 0.12, a: 0.9}
+    Ripple: {r: 0.88, g: 0.45, b: 1, a: 0.85}
+    RippleSpeed: 1.3
+    Rim: {fileID: 2100000, guid: 54a7386a5062f4a46a7355b886603ce4, type: 2}
+    RimSpin: -20
+    Aura: {fileID: 2100000, guid: 6714583ac41cfb94184c0dcfc851d79e, type: 2}
+    AuraPulse: 0.35
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 3303080945277572114, guid: b25a3e9da3e90714ca8ca2caff45a08c,
+      type: 3}
+    ThemeFx: {fileID: 5835864340881127116, guid: 9b7ffce751c1d174c959739ae3419f70,
+      type: 3}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: e9001e1baeac6a542ab2353fa441afaf, type: 3}
+    Handle: {fileID: 21300000, guid: b65c6f892afd87545921ee8e43e8c9e0, type: 3}
+    Emblem: {fileID: 21300000, guid: ffefbbdf491d9c548b03a00688ed1df1, type: 3}
+    Accent: {r: 0.72, g: 1, b: 0.12, a: 1}
+    Secondary: {r: 0.88, g: 0.45, b: 1, a: 1}
+    Ring: {fileID: 21300000, guid: f281def36af8bf24e83f7b0f0617648b, type: 3}
+    RingSpin: -46
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.35
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Toxic abilities
+  _acquisition: 3
+  _proposedAmount: 60
+  _acquisitionApproved: 0

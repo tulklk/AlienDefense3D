@@ -10,6 +10,9 @@ namespace AlienDefense.Economy
         private readonly EnergyWalletService _wallet;
         private readonly PlayerLevelProgressionService _progression;
 
+        /// <summary>Energy actually absorbed into the UFO (after Collect validated it). Missions count this.</summary>
+        public event System.Action<int> Collected;
+
         public EnergyCollectionService(EnergyWalletService wallet, PlayerLevelProgressionService progression)
         {
             _wallet = wallet;
@@ -28,7 +31,13 @@ namespace AlienDefense.Economy
                 return;
             }
 
+            int before = _wallet != null ? _wallet.CurrentEnergy : 0;
             _wallet?.Add(value);
+            int gained = _wallet != null ? _wallet.CurrentEnergy - before : value; // a full cargo hold keeps less
+            if (gained > 0)
+            {
+                Collected?.Invoke(gained);
+            }
 
             if (experienceValue > 0)
             {

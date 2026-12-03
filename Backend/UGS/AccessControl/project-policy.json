@@ -1,0 +1,11 @@
+{
+  "statements": [
+    {
+      "Sid": "DenyPlayerLeaderboardWrites",
+      "Resource": "urn:ugs:leaderboards:/*",
+      "Principal": "Player",
+      "Action": ["Write"],
+      "Effect": "Deny"
+    }
+  ]
+}

@@ -15,6 +15,8 @@ MonoBehaviour:
   _id: card_ufo
   _displayName: UFO Base upgrade card
   _description: Upgrade part required for the UFO Base
-  _icon: {fileID: 21300000, guid: 74815771b6abfc14fbcaa9e822bff306, type: 3}
+  _icon: {fileID: 21300000, guid: e71e77f5563c99f43854bdc327ba0f45, type: 3}
   _rarity: 2
+  _kind: 0
   _headerColor: {r: 0.1, g: 0.62, b: 0.78, a: 1}
+  _containerRewards: []

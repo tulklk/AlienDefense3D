@@ -120,6 +120,12 @@ namespace AlienDefense.Meta
             }
 
             IReadOnlyList<ObjectiveRewardEntry> entries = GetRewardEntries(levelId, kind);
+            if (RewardBundleGranter.NeedsServerWallet(_profile, entries))
+            {
+                Debug.LogWarning($"[ObjectiveRewardService] '{levelId}'/{kind} kept claimable: its Gems need the server wallet.");
+                return false; // nothing marked, nothing lost
+            }
+
             for (int i = 0; i < entries.Count; i++)
             {
                 ObjectiveRewardEntry entry = entries[i];

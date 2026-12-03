@@ -8,7 +8,7 @@ namespace AlienDefense.Save
     /// whether the result is usable. Unknown Stable IDs are kept, never deleted, and only logged — content the
     /// catalog no longer recognizes today might exist again later, and destroying earned progress is worse than
     /// carrying an orphan entry.</summary>
-    public static class SaveValidator
+    public static partial class SaveValidator
     {
         public static bool ValidateAndRepair(PlayerProfileSaveData data)
         {
@@ -21,6 +21,8 @@ namespace AlienDefense.Save
             {
                 data.ProfileId = Guid.NewGuid().ToString("N");
             }
+
+            data.Account ??= new AccountSaveData(); // v12 ownership block (owner assigned only by AccountSaveStore)
 
             if (data.CreatedUtcTicks <= 0)
             {
@@ -66,10 +68,29 @@ namespace AlienDefense.Save
             data.Shop.Purchases.RemoveAll(p => p == null || string.IsNullOrWhiteSpace(p.ProductId));
             data.Shop.Transactions ??= new List<string>();
             data.Shop.Subscriptions ??= new List<ShopSubscriptionSaveData>();
+            data.Shop.PrivilegeClaims ??= new List<ShopSubscriptionSaveData>();
             data.Shop.Subscriptions.RemoveAll(s => s == null || string.IsNullOrWhiteSpace(s.Id));
             data.Shop.SeenProductIds ??= new List<string>();
             data.Shop.ExtraConstructionQueues = Mathf.Clamp(data.Shop.ExtraConstructionQueues, 0, 8);
             data.InventoryNew ??= new List<string>();
+            data.Research ??= new ResearchSaveData();
+            data.Research.Levels ??= new List<ResearchLevelSaveData>();
+            data.Research.Levels.RemoveAll(r => r == null || string.IsNullOrWhiteSpace(r.NodeId) || r.Level <= 0);
+            data.UfoEvolution ??= new UfoEvolutionSaveData();
+            data.UfoEvolution.Unlocked ??= new List<string>();
+            data.UfoEvolution.Unlocked.RemoveAll(string.IsNullOrWhiteSpace);
+            data.Saucers ??= new SaucerSaveData();
+            data.Mail ??= new MailSaveData();
+            data.Mail.Records ??= new List<MailRecipientSaveData>();
+            data.Mail.Records.RemoveAll(r => r == null || string.IsNullOrWhiteSpace(r.MailId));
+            data.Saucers.Owned ??= new List<string>();
+            data.Saucers.Owned.RemoveAll(string.IsNullOrWhiteSpace);
+            data.Saucers.EquippedId ??= string.Empty;
+            data.Saucers.Stars ??= new List<SaucerStarSaveData>();
+            data.Saucers.Stars.RemoveAll(s => s == null || string.IsNullOrWhiteSpace(s.Id));
+            foreach (SaucerStarSaveData s in data.Saucers.Stars) s.Stars = Mathf.Clamp(s.Stars, 1, 5);
+            data.NewTowerIds ??= new List<string>();
+            data.NewTowerIds.RemoveAll(id => string.IsNullOrWhiteSpace(id) || data.UnlockedTowerIds == null || !data.UnlockedTowerIds.Contains(id));
 
             ProfileIdentityUtility.EnsureDisplayIdentity(data);
 
@@ -81,6 +102,8 @@ namespace AlienDefense.Save
             RepairArtifacts(data);
             RepairBaseBuildings(data);
             RepairSettings(data.Settings);
+            RepairMissions(data);
+            RepairLeaderboard(data);
 
             if (data.Statistics.TotalTowerDamage < 0)
             {
@@ -112,6 +135,11 @@ namespace AlienDefense.Save
                 data.PlayEnergy = 0;
             }
 
+            if (data.GemEnergyRefillCount < 0)
+            {
+                data.GemEnergyRefillCount = 0;
+            }
+
             if (data.PlayerExperience < 0)
             {
                 data.PlayerExperience = 0;
@@ -120,6 +148,15 @@ namespace AlienDefense.Save
             if (data.RewardTransactions == null)
             {
                 data.RewardTransactions = new List<string>();
+            }
+
+            if (data.OwnedCosmetics == null)
+            {
+                data.OwnedCosmetics = new List<string>();
+            }
+            else
+            {
+                data.OwnedCosmetics.RemoveAll(string.IsNullOrEmpty); // duplicates are harmless but blanks are not
             }
 
             if (data.VipTier < 0)

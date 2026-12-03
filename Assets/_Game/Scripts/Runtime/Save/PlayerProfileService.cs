@@ -11,19 +11,110 @@ namespace AlienDefense.Save
         private const float SettingsSaveDebounceSeconds = 0.75f;
         private const int MaxRememberedRewardTransactions = 32;
 
-        private readonly SaveService _saveService;
-        private readonly PlayerProfileSaveData _data;
+        // Not readonly: an account switch (AccountSessionCoordinator) replaces BOTH together - the profile of the newly
+        // active Unity Player ID and the SaveService of its own folder (account-bound save, v12).
+        private SaveService _saveService;
+        private PlayerProfileSaveData _data;
 
         private bool _hasPendingDebouncedSave;
         private float _debounceSecondsRemaining;
         private int _batchDepth;
         private bool _batchDirty;
+        private bool _savesSuspended;
 
         public PlayerProfileService(SaveService saveService, PlayerProfileSaveData initialData)
         {
             _saveService = saveService;
             _data = initialData;
+            _data.Account ??= new AccountSaveData();
         }
+
+        /// <summary>Raised (main thread) after ReplaceAccountProfile: every screen must re-read the profile.</summary>
+        public event Action ProfileReplaced;
+
+        /// <summary>Unity Player ID that owns the loaded save (empty = legacy / pre-sign-in save not assigned yet).</summary>
+        public string OwnerPlayerId => _data.Account?.OwnerPlayerId;
+        public string OwnerEnvironment => _data.Account?.OwnerEnvironment;
+
+        /// <summary>Read-only access for the account layer (store / coordinator) - never mutated through this.</summary>
+        public PlayerProfileSaveData DataForAccountStore => _data;
+
+        /// <summary>While true (account switch in progress) nothing is written to disk: the old account's save was
+        /// flushed before the switch and must not receive data of the next one.</summary>
+        public bool SavesSuspended => _savesSuspended;
+
+        public void SuspendSaves(bool suspended) => _savesSuspended = suspended;
+
+        /// <summary>Account switch: the current save must already be flushed. Device preferences (audio, quality,
+        /// language, reduced motion...) stay with the device, everything else comes from the new account's save.</summary>
+        public void ReplaceAccountProfile(SaveService saveService, PlayerProfileSaveData data)
+        {
+            if (saveService == null || data == null) throw new ArgumentNullException(saveService == null ? nameof(saveService) : nameof(data));
+            if (_data != null && _data.Settings != null && !ReferenceEquals(_data, data))
+            {
+                data.Settings = JsonUtility.FromJson<SettingsSaveData>(JsonUtility.ToJson(_data.Settings));
+            }
+
+            data.Account ??= new AccountSaveData();
+            _hasPendingDebouncedSave = false;
+            _batchDirty = false;
+            _saveService = saveService;
+            _data = data;
+            if (!_savesSuspended) _saveService.RequestSave(_data);
+            ProfileReplaced?.Invoke();
+        }
+
+        /// <summary>Same profile, new save location (legacy / pending save assigned to its owner).</summary>
+        public void RebindSaveLocation(SaveService saveService)
+        {
+            if (saveService == null) return;
+            _saveService = saveService;
+        }
+
+        // ------------------------------------------------------------------ commander name sources (account-bound, v12)
+
+        public CommanderNameSource NameSource => (CommanderNameSource)(_data.Account?.NameSource ?? 0);
+        public string GoogleDisplayName => _data.Account?.GoogleDisplayName;
+        public string GuestName => _data.Account?.GuestName;
+        public PublicNameConsent PublicNameConsent => (PublicNameConsent)(_data.Account?.PublicNameConsent ?? 0);
+
+        /// <summary>Sets the private display name and its source in one save. The name must already be normalized
+        /// (CommanderNameText.NormalizePrivate).</summary>
+        public void SetCommanderName(string normalizedName, CommanderNameSource source)
+        {
+            if (string.IsNullOrEmpty(normalizedName)) return;
+            _data.Account ??= new AccountSaveData();
+            _data.DisplayName = normalizedName;
+            _data.Account.NameSource = (int)source;
+            if (source == CommanderNameSource.GuestRandom) _data.Account.GuestName = normalizedName;
+            RequestImmediateSave();
+        }
+
+        public void SetGoogleDisplayName(string normalizedName, DateTime utcNow)
+        {
+            _data.Account ??= new AccountSaveData();
+            _data.Account.GoogleDisplayName = normalizedName;
+            _data.Account.GoogleNameUpdatedUtcTicks = utcNow.Ticks;
+            RequestImmediateSave();
+        }
+
+        public void SetPublicNameConsent(PublicNameConsent consent)
+        {
+            _data.Account ??= new AccountSaveData();
+            if (_data.Account.PublicNameConsent == (int)consent) return;
+            _data.Account.PublicNameConsent = (int)consent;
+            RequestImmediateSave();
+        }
+
+        public void SetCloudBookkeeping(int revision, DateTime utcNow)
+        {
+            _data.Account ??= new AccountSaveData();
+            _data.Account.CloudRevision = revision;
+            _data.Account.CloudSyncedUtcTicks = utcNow.Ticks;
+            RequestImmediateSave();
+        }
+
+        public int CloudRevision => _data.Account?.CloudRevision ?? 0;
 
         public string ProfileId => _data.ProfileId;
         public string DisplayName
@@ -36,6 +127,7 @@ namespace AlienDefense.Save
         }
 
         public int AvatarId => Mathf.Max(0, _data.AvatarId);
+        public string FrameId => _data.FrameId ?? string.Empty;
         public long TotalTowerDamage => _data.Statistics != null ? _data.Statistics.TotalTowerDamage : 0L;
         public int ZombiesKilled => _data.Statistics != null ? _data.Statistics.ZombiesKilled : 0;
         public int BossesKilled => _data.Statistics != null ? _data.Statistics.BossesKilled : 0;
@@ -45,7 +137,18 @@ namespace AlienDefense.Save
 
         public string HighestUnlockedLevelId => _data.HighestUnlockedLevelId;
         public int MetaCurrency => _data.MetaCurrency;
-        public int Gems => _data.Gems;
+        /// <summary>Gems shown and spendable: the server wallet when the account is authoritative (Mail 4.0), else the save.</summary>
+        public int Gems => _gemAuthority != null && _gemAuthority.IsAuthoritative ? _gemAuthority.Gems : _data.Gems;
+
+        /// <summary>The device-save Gems of a migrated account (kept, never authoritative, never synced to the server).</summary>
+        public int LocalSaveGems => _data.Gems;
+
+        private IGemAuthority _gemAuthority;
+
+        /// <summary>Installed by the composition root (no singleton): routes Gems to the server wallet for migrated accounts.</summary>
+        public void SetGemAuthority(IGemAuthority authority) => _gemAuthority = authority;
+
+        public bool GemsAreServerAuthoritative => _gemAuthority != null && _gemAuthority.IsAuthoritative;
         public int VipTier => _data.VipTier;
         public bool IsTutorialCompleted => _data.Tutorial.IsCompleted;
 
@@ -134,6 +237,12 @@ namespace AlienDefense.Save
             }
 
             _data.UnlockedTowerIds.Add(towerId);
+            _data.NewTowerIds ??= new System.Collections.Generic.List<string>();
+            if (!_data.NewTowerIds.Contains(towerId))
+            {
+                _data.NewTowerIds.Add(towerId); // NEW badge on the Defense tab until the card is opened
+            }
+
             RequestImmediateSave();
         }
 
@@ -166,6 +275,14 @@ namespace AlienDefense.Save
 
         public bool TrySpendGems(int amount)
         {
+            if (GemsAreServerAuthoritative)
+            {
+                // the server wallet owns the balance: a local spend could be undone by restoring a save - refused.
+                // Approved server spends go through ServerWalletService.SpendAsync (e.g. the Gem energy refill).
+                _gemAuthority.ReportRefusedLocalChange("spend", amount);
+                return false;
+            }
+
             if (amount <= 0 || _data.Gems < amount)
             {
                 return false;
@@ -181,6 +298,13 @@ namespace AlienDefense.Save
             if (amount <= 0)
             {
                 Debug.LogError($"[PlayerProfileService] Ignored AddGems({amount}); amount must be positive.");
+                return;
+            }
+
+            if (GemsAreServerAuthoritative)
+            {
+                // only server systems may add Gems to a server wallet (mail claim today); a local grant is refused
+                _gemAuthority.ReportRefusedLocalChange("grant", amount);
                 return;
             }
 
@@ -248,6 +372,18 @@ namespace AlienDefense.Save
             RequestImmediateSave();
         }
 
+        /// <summary>Gem energy refills already bought on local day <paramref name="dayKey"/> (yyyyMMdd).</summary>
+        public int GetGemEnergyRefillsUsed(int dayKey) =>
+            _data.GemEnergyRefillDay == dayKey ? Mathf.Max(0, _data.GemEnergyRefillCount) : 0;
+
+        /// <summary>Only ResourceRefillService writes this, right after a successful Gem energy refill.</summary>
+        public void RecordGemEnergyRefill(int dayKey)
+        {
+            _data.GemEnergyRefillCount = GetGemEnergyRefillsUsed(dayKey) + 1;
+            _data.GemEnergyRefillDay = dayKey;
+            RequestImmediateSave();
+        }
+
         public int PlayerExperience => Mathf.Max(0, _data.PlayerExperience);
 
         public void AddPlayerExperience(int amount)
@@ -294,6 +430,11 @@ namespace AlienDefense.Save
                 && _data.RewardTransactions.Contains(transactionId);
         }
 
+        /// <summary>Season reward transactions (season_rewards.js canonical ids) and mail claims are kept for good.</summary>
+        public static bool IsPermanentRewardTransaction(string transactionId) =>
+            transactionId != null && (transactionId.StartsWith("gsr:", System.StringComparison.Ordinal)
+                                      || transactionId.StartsWith("mail:", System.StringComparison.Ordinal)); // one per mail, bounded by the mailbox
+
         /// <summary>Records a reward payout id (level + run). Returns false - pay nothing - when that id was
         /// already recorded, which is what makes a duplicated victory callback harmless.</summary>
         public bool TryRegisterRewardTransaction(string transactionId)
@@ -314,9 +455,19 @@ namespace AlienDefense.Save
             }
 
             _data.RewardTransactions.Add(transactionId);
-            if (_data.RewardTransactions.Count > MaxRememberedRewardTransactions)
+            // Trim the oldest VICTORY ids only. Server-issued season reward ids ("gsr:...", at most 2 per 28-day season)
+            // are never forgotten: forgetting one would let a re-delivered grant (lost ack) be paid twice on this device.
+            int over = _data.RewardTransactions.Count - MaxRememberedRewardTransactions;
+            for (int i = 0; i < _data.RewardTransactions.Count && over > 0;)
             {
-                _data.RewardTransactions.RemoveRange(0, _data.RewardTransactions.Count - MaxRememberedRewardTransactions);
+                if (IsPermanentRewardTransaction(_data.RewardTransactions[i]))
+                {
+                    i++;
+                    continue;
+                }
+
+                _data.RewardTransactions.RemoveAt(i);
+                over--;
             }
 
             RequestImmediateSave();
@@ -420,6 +571,15 @@ namespace AlienDefense.Save
             int nextStreakDay = DailyRewardCalculator.ComputeNextStreakDay(LastDailyRewardClaimUtc, _data.DailyReward.StreakDay, nowUtc);
             coinReward = DailyRewardCalculator.CoinReward(nextStreakDay);
             gemReward = DailyRewardCalculator.GemReward(nextStreakDay);
+            if (gemReward > 0 && GemsAreServerAuthoritative)
+            {
+                // Mail 5.0: a server-wallet account cannot receive local Gems; the old direct write put them into the
+                // ignored device balance (= lost). Kept claimable until the server Daily Login path exists.
+                _gemAuthority.ReportRefusedLocalChange("daily_login", gemReward);
+                coinReward = 0;
+                gemReward = 0;
+                return false;
+            }
 
             _data.DailyReward.LastClaimUtcTicks = nowUtc.Ticks;
             _data.DailyReward.StreakDay = nextStreakDay;
@@ -427,6 +587,32 @@ namespace AlienDefense.Save
             _data.Gems += gemReward;
             RequestImmediateSave();
             return true;
+        }
+
+        /// <summary>Mail 5.0 server Daily Login: applies the device part (coins) of a server grant ONCE per transaction and mirrors
+        /// the server streak so the panel shows the server truth. The Gems were paid into the server wallet by the server.
+        /// Returns true when the coins were added now (false = this grant was already applied: repeat / other device).</summary>
+        public bool ApplyServerDailyLogin(string transactionId, int coins, int streakDay, DateTime claimDayUtc)
+        {
+            if (string.IsNullOrEmpty(transactionId)) return false;
+            BeginBatch();
+            try
+            {
+                bool fresh = TryRegisterRewardTransaction(transactionId);
+                if (fresh && coins > 0) AddMetaCurrency(coins);
+                if (claimDayUtc.Ticks >= _data.DailyReward.LastClaimUtcTicks)
+                {
+                    _data.DailyReward.LastClaimUtcTicks = claimDayUtc.Ticks;
+                    _data.DailyReward.StreakDay = Mathf.Clamp(streakDay, 1, 7);
+                    RequestImmediateSave();
+                }
+
+                return fresh;
+            }
+            finally
+            {
+                EndBatch();
+            }
         }
 
         public bool IsDailyQuestCompleted(DateTime nowUtc) => IsSameDailyQuestDay(nowUtc) && _data.DailyQuest.CompletedToday;
@@ -506,19 +692,25 @@ namespace AlienDefense.Save
 
         public int GetUnlockedTowerCount() => _data.UnlockedTowerIds.Count;
 
-        public bool TrySetDisplayName(string rawName, out string error)
+        /// <summary>Name typed by the player (Profile / Rankings rename): it becomes the account's Custom name, which
+        /// always wins over the Google name.</summary>
+        public bool TrySetDisplayName(string rawName, out string error) => TrySetDisplayName(rawName, out error, CommanderNameSource.Custom);
+
+        public bool TrySetDisplayName(string rawName, out string error, CommanderNameSource source)
         {
             if (!ProfileIdentityUtility.TryNormalizeDisplayName(rawName, out string normalized, out error))
             {
                 return false;
             }
 
-            if (string.Equals(_data.DisplayName, normalized, StringComparison.Ordinal))
+            _data.Account ??= new AccountSaveData();
+            if (string.Equals(_data.DisplayName, normalized, StringComparison.Ordinal) && _data.Account.NameSource == (int)source)
             {
                 return true;
             }
 
             _data.DisplayName = normalized;
+            _data.Account.NameSource = (int)source;
             RequestImmediateSave();
             return true;
         }
@@ -532,6 +724,57 @@ namespace AlienDefense.Save
             }
 
             _data.AvatarId = clamped;
+            RequestImmediateSave();
+        }
+
+        /// <summary>Outcome of a device-wallet cosmetic purchase.</summary>
+        public enum CosmeticPurchaseOutcome
+        {
+            Purchased,
+            AlreadyOwned,
+            InsufficientFunds,
+            Invalid
+        }
+
+        public bool OwnsCosmetic(string cosmeticId) => !string.IsNullOrEmpty(cosmeticId) && _data.OwnedCosmetics != null && _data.OwnedCosmetics.Contains(cosmeticId);
+
+        /// <summary>Buys a collection cosmetic with the device wallet: affordability check, debit and ownership grant happen on the same
+        /// in-memory profile and are persisted by ONE save request, so a crash can never keep the debit without the item (or the reverse).
+        /// Idempotent: an owned item is never charged again. The price / currency come from the catalog, never from UI input.</summary>
+        public CosmeticPurchaseOutcome TryPurchaseCosmetic(string cosmeticId, bool diamonds, int price)
+        {
+            if (string.IsNullOrEmpty(cosmeticId) || price <= 0)
+            {
+                return CosmeticPurchaseOutcome.Invalid;
+            }
+
+            _data.OwnedCosmetics ??= new System.Collections.Generic.List<string>();
+            if (_data.OwnedCosmetics.Contains(cosmeticId))
+            {
+                return CosmeticPurchaseOutcome.AlreadyOwned;
+            }
+
+            if ((diamonds ? _data.Gems : _data.MetaCurrency) < price)
+            {
+                return CosmeticPurchaseOutcome.InsufficientFunds;
+            }
+
+            if (diamonds) _data.Gems -= price;
+            else _data.MetaCurrency -= price;
+            _data.OwnedCosmetics.Add(cosmeticId);
+            RequestImmediateSave();
+            return CosmeticPurchaseOutcome.Purchased;
+        }
+
+        public void SetFrameId(string frameId)
+        {
+            string value = frameId ?? string.Empty;
+            if ((_data.FrameId ?? string.Empty) == value)
+            {
+                return;
+            }
+
+            _data.FrameId = value;
             RequestImmediateSave();
         }
 
@@ -596,6 +839,35 @@ namespace AlienDefense.Save
             RequestImmediateSave();
         }
 
+        /// <summary>Whether the one-time hint <paramref name="tipId"/> has already been shown to this player.</summary>
+        public bool HasSeenTip(string tipId)
+        {
+            return !string.IsNullOrEmpty(tipId) && _data.Tutorial?.SeenTips != null && _data.Tutorial.SeenTips.Contains(tipId);
+        }
+
+        /// <summary>Records a one-time hint as shown (saved at once, so it never shows again).</summary>
+        public void MarkTipSeen(string tipId)
+        {
+            if (string.IsNullOrEmpty(tipId) || HasSeenTip(tipId))
+            {
+                return;
+            }
+
+            _data.Tutorial ??= new TutorialProgressSaveData();
+            _data.Tutorial.SeenTips ??= new System.Collections.Generic.List<string>();
+            _data.Tutorial.SeenTips.Add(tipId);
+            RequestImmediateSave();
+        }
+
+        /// <summary>Forgets the one-time tips matching <paramref name="match"/> (onboarding replay). Saved at once.</summary>
+        public int RemoveSeenTips(System.Predicate<string> match)
+        {
+            if (match == null || _data.Tutorial?.SeenTips == null) return 0;
+            int removed = _data.Tutorial.SeenTips.RemoveAll(match);
+            if (removed > 0) RequestImmediateSave();
+            return removed;
+        }
+
         public void SetTutorialCompleted(bool completed)
         {
             if (_data.Tutorial.IsCompleted == completed)
@@ -618,8 +890,25 @@ namespace AlienDefense.Save
             _data.Settings.CameraShakeEnabled = settings.CameraShakeEnabled;
             _data.Settings.QualityLevel = settings.QualityLevel;
             _data.Settings.TargetFrameRate = settings.TargetFrameRate;
+            _data.Settings.ReducedMotion = settings.ReducedMotion;
 
             RequestDebouncedSave();
+        }
+
+        /// <summary>Chosen UI language ("en" when never set). Infrastructure only: the game's text is English today.</summary>
+        public string LanguageCode => _data.Settings != null && !string.IsNullOrEmpty(_data.Settings.LanguageCode)
+            ? _data.Settings.LanguageCode
+            : "en";
+
+        public void SetLanguageCode(string code)
+        {
+            if (string.IsNullOrEmpty(code) || _data.Settings == null || _data.Settings.LanguageCode == code)
+            {
+                return;
+            }
+
+            _data.Settings.LanguageCode = code;
+            RequestImmediateSave();
         }
 
         /// <summary>Call once per frame from an Application-scope MonoBehaviour to drive the settings debounce timer.</summary>
@@ -634,7 +923,7 @@ namespace AlienDefense.Save
             if (_debounceSecondsRemaining <= 0f)
             {
                 _hasPendingDebouncedSave = false;
-                _saveService.RequestSave(_data);
+                if (!_savesSuspended) _saveService.RequestSave(_data); // account switch: never write into the wrong account
             }
         }
 
@@ -647,7 +936,7 @@ namespace AlienDefense.Save
             }
 
             _hasPendingDebouncedSave = false;
-            _saveService.RequestSave(_data);
+            if (!_savesSuspended) _saveService.RequestSave(_data); // account switch: never write into the wrong account
         }
 
         // ------------------------------------------------------------------ Meta inventory (materials)
@@ -1012,7 +1301,7 @@ namespace AlienDefense.Save
             }
 
             _hasPendingDebouncedSave = false;
-            _saveService.RequestSave(_data);
+            if (!_savesSuspended) _saveService.RequestSave(_data); // account switch: never write into the wrong account
         }
 
         private void RequestDebouncedSave()

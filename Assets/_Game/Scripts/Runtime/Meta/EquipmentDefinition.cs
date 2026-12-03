@@ -108,6 +108,58 @@ namespace AlienDefense.Meta
         [SerializeField, Min(0)]
         private int _recipeCoins;
 
+        /// <summary>Optional different 3D part for one rarity (e.g. a bigger engine once Legendary).</summary>
+        [Serializable]
+        public struct RarityVisual
+        {
+            public MetaItemRarity Rarity;
+            public GameObject Prefab;
+        }
+
+        [Header("3D visual on the UFO (cosmetic only)")]
+        [SerializeField]
+        [Tooltip("Visual-only part shown on the UFO while this piece is equipped (Inventory preview and in level). " +
+            "It is placed on the UFO's socket for this Slot (UfoEquipmentVisual) - author it with its origin at the " +
+            "mount point, +Z = the UFO's front, +Y = up. Never a UI card.")]
+        private GameObject _visualPrefab;
+
+        [SerializeField]
+        [Tooltip("Optional: a different part for some rarities. Rarities not listed use Visual Prefab.")]
+        private RarityVisual[] _rarityVisuals = Array.Empty<RarityVisual>();
+
+        [SerializeField]
+        [Tooltip("Fine tuning on top of the socket (socket space). The socket gives the real position.")]
+        private Vector3 _visualOffset;
+
+        [SerializeField]
+        [Tooltip("Rotation fix for a part whose axes differ (degrees, socket space).")]
+        private Vector3 _visualEulerOffset;
+
+        [SerializeField]
+        private Vector3 _visualScale = Vector3.one;
+
+        /// <summary>The part for <paramref name="rarity"/> (a rarity override, else Visual Prefab; null = none).</summary>
+        public GameObject GetVisualPrefab(MetaItemRarity rarity)
+        {
+            if (_rarityVisuals != null)
+            {
+                for (int i = 0; i < _rarityVisuals.Length; i++)
+                {
+                    if (_rarityVisuals[i].Rarity == rarity && _rarityVisuals[i].Prefab != null)
+                    {
+                        return _rarityVisuals[i].Prefab;
+                    }
+                }
+            }
+
+            return _visualPrefab;
+        }
+
+        public GameObject VisualPrefab => _visualPrefab;
+        public Vector3 VisualOffset => _visualOffset;
+        public Vector3 VisualEulerOffset => _visualEulerOffset;
+        public Vector3 VisualScale => _visualScale == Vector3.zero ? Vector3.one : _visualScale;
+
         public float StatGrowthPerLevel => _statGrowthPerLevel;
         public string LevelMaterialId => _levelMaterialId;
         public IReadOnlyList<MetaItemAmount> Recipe => _recipe;

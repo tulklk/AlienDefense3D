@@ -28,8 +28,17 @@ namespace AlienDefense.Economy
 
         public TimeSpan RegenInterval => TimeSpan.FromTicks(_regenTicks);
 
+        private IEnergyAuthority _authority;
+
+        /// <summary>Mail 7.0: server-authoritative energy (null = device save). Installed per services bundle.</summary>
+        public void SetAuthority(IEnergyAuthority authority) => _authority = authority;
+
+        /// <summary>True when this account's energy lives on the server: local spends / grants are refused here.</summary>
+        public bool IsServerAuthoritative => _authority != null && _authority.IsEnergyAuthoritative;
+
         public int GetCurrent(DateTime nowUtc)
         {
+            if (IsServerAuthoritative) return Math.Min(Max, Math.Max(0, _authority.GetEnergy(nowUtc)));
             Settle(nowUtc, out int amount, out _);
             return amount;
         }
@@ -37,6 +46,7 @@ namespace AlienDefense.Economy
         /// <summary>Time until the next point comes back; zero while the bar is full.</summary>
         public TimeSpan GetTimeToNext(DateTime nowUtc)
         {
+            if (IsServerAuthoritative) return _authority.GetEnergyTimeToNext(nowUtc);
             Settle(nowUtc, out int amount, out long since);
             if (amount >= Max)
             {
@@ -58,6 +68,12 @@ namespace AlienDefense.Economy
                 return true; // no profile (level started outside Bootstrap): nothing to charge
             }
 
+            if (IsServerAuthoritative)
+            {
+                _authority.ReportRefusedLocalEnergyChange("spend", CostPerLevel); // the server debits the entry (ServerWalletService.SpendEnergyAsync)
+                return false;
+            }
+
             Settle(nowUtc, out int amount, out long since);
             if (amount < CostPerLevel)
             {
@@ -67,6 +83,59 @@ namespace AlienDefense.Economy
             long anchor = amount >= Max ? nowUtc.Ticks : since;
             _profile.SetPlayEnergyState(amount - CostPerLevel, anchor);
             return true;
+        }
+
+        public bool CanAfford(int amount, DateTime nowUtc) => GetCurrent(nowUtc) >= Math.Max(0, amount);
+
+        /// <summary>Phase 4: spends a server-decided event entry cost (0..30), all or nothing, and saves. Same refill rules as
+        /// <see cref="TrySpendForLevel"/>.</summary>
+        public bool TrySpend(int amount, DateTime nowUtc)
+        {
+            if (_profile == null) return true;
+            if (IsServerAuthoritative)
+            {
+                _authority.ReportRefusedLocalEnergyChange("spend", amount);
+                return false;
+            }
+
+            amount = Math.Max(0, Math.Min(30, amount));
+            Settle(nowUtc, out int current, out long since);
+            if (current < amount) return false;
+            if (amount == 0) return true;
+            _profile.SetPlayEnergyState(current - amount, current >= Max ? nowUtc.Ticks : since);
+            return true;
+        }
+
+        /// <summary>Room for gift energy right now. A point that regenerates within the next minute is counted as taken, so a
+        /// claim made with this number still fits when it is added a moment later.</summary>
+        public int GetGiftCapacity(DateTime nowUtc)
+        {
+            if (IsServerAuthoritative) return 0; // device-side energy grants cannot reach a server bar: kept pending at their source
+            Settle(nowUtc, out int amount, out long since);
+            int room = Max - amount;
+            if (room > 0 && _regenTicks - (nowUtc.Ticks - since) < TimeSpan.TicksPerMinute) room--;
+            return Math.Max(0, room);
+        }
+
+        /// <summary>Adds energy received from a friend (Friend Energy Gifts) and saves. Never above Max; a bar that becomes full
+        /// stops its countdown, a bar still below Max keeps its progress toward the next point. Returns what was added.</summary>
+        public int AddGiftEnergy(int amount, DateTime nowUtc)
+        {
+            if (_profile == null || amount <= 0)
+            {
+                return 0;
+            }
+
+            if (IsServerAuthoritative)
+            {
+                _authority.ReportRefusedLocalEnergyChange("grant", amount);
+                return 0;
+            }
+
+            Settle(nowUtc, out int current, out long since);
+            int next = Math.Min(Max, current + amount);
+            _profile.SetPlayEnergyState(next, next >= Max ? nowUtc.Ticks : since);
+            return next - current;
         }
 
         /// <summary>The amount right now and the moment the current partial point started accruing. Regained points

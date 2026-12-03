@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_009_PhantomEclipse
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_009
+  _displayName: Phantom Eclipse
+  _description: Low hexagonal stealth craft in obsidian armour with emerald seams
+    and folding stealth blades.
+  _rarity: 3
+  _sortOrder: 8
+  _icon: {fileID: 21300000, guid: 4ec5a8d73ae536a408904c1ef282a570, type: 3}
+  _hullPrefab: {fileID: 4704208944204211335, guid: 7f47d44fb3908f94c89c1a0ffe2df51e,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 18283f678cf87444497e1a61c18c418f, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 0.3, g: 1, b: 0.6, a: 1}
+  _cardItem: {fileID: 11400000, guid: 8e3c49b55a99a184694914f7016e3981, type: 2}
+  _cardArt: {fileID: 21300000, guid: 0ff5362dd3ac0a74dbe005ce28340cb4, type: 3}
+  _abilities:
+  - Id: ab_009_void_hunter
+    DisplayName: Void Hunter
+    Description: Towers deal more damage to mini bosses.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: a64023ae55769924998fac5b8fdcf1c0, type: 3}
+    GameplaySystem: Enemy rank MiniBoss
+    Trigger: Passive
+    Effect: Damage vs mini bosses up
+    ProposedValue: +8%
+    Cooldown: '-'
+    Stacking: Multiplies with boss research
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_009_phantom_strike
+    DisplayName: Phantom Strike
+    Description: Missiles lock onto the toughest zombie in range.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: 0ca6944e9f79ac7498d5b3a9d7296eab, type: 3}
+    GameplaySystem: Missile skill targeting
+    Trigger: Missile fired
+    Effect: Target highest health
+    ProposedValue: '-'
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_009_eclipse_protocol
+    DisplayName: Eclipse Protocol
+    Description: Critical hits on the final boss hit even harder.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 7bc0afb2c408b0a419c36195d0896cea, type: 3}
+    GameplaySystem: Tower crit / FinalBoss rank
+    Trigger: Crit on final boss
+    Effect: Crit damage up
+    ProposedValue: +20%
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  _beam:
+    Enabled: 1
+    Beam: {r: 0.12, g: 0.85, b: 0.5, a: 1}
+    Core: {r: 0.82, g: 0.5, b: 1.3, a: 1}
+    Flow: {r: 0.6, g: 0.3, b: 1.2, a: 1}
+    FlowSpeed: 1.5
+    FlowDensity: 18
+    PulseSpeed: 1
+    PulseAmount: 0.1
+    GroundGlow: {r: 0.12, g: 0.85, b: 0.5, a: 0.2}
+    TopGlow: {r: 0.856, g: 0.6, b: 1.24, a: 0.9}
+    Sparks: {r: 0.3, g: 1, b: 0.6, a: 1}
+    Streaks: {r: 0.545, g: 1, b: 0.74, a: 1}
+    Ring: {r: 0.72, g: 0.35, b: 1, a: 0.9}
+    Ripple: {r: 0.3, g: 1, b: 0.62, a: 0.85}
+    RippleSpeed: 1.45
+    Rim: {fileID: 2100000, guid: f4fea71ad9115cc44aebe2761b9ab895, type: 2}
+    RimSpin: -26
+    Aura: {fileID: 2100000, guid: 00508cb0f52a9214c93afd971d25554b, type: 2}
+    AuraPulse: 0.45
+    RingFx: {fileID: 2796166180933204396, guid: 1c7eee27c8b35c0489135a5c081a56ca,
+      type: 3}
+    TakeoffFx: {fileID: 4768304755906989971, guid: 782df421b936ff84fa00024b59d79263,
+      type: 3}
+    ThemeFx: {fileID: 2401407016968844015, guid: 2960919e78646e2418234968c63172d4,
+      type: 3}
+    Seal: {fileID: 2100000, guid: b8c5ab519589eea4d820a2bd0bd13cc4, type: 2}
+    SealSpin: 16
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 14edd70e8162a3e4db98562bd294ad0b, type: 3}
+    Handle: {fileID: 21300000, guid: 1f94de967d7485746a4f68955d434976, type: 3}
+    Emblem: {fileID: 21300000, guid: 4ec5a8d73ae536a408904c1ef282a570, type: 3}
+    Accent: {r: 0.72, g: 0.35, b: 1, a: 1}
+    Secondary: {r: 0.3, g: 1, b: 0.62, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -54
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.35
+    Runes: {fileID: 21300000, guid: 188b7591c33b3fc4ba5ec7689acc28a1, type: 3}
+    RuneSpin: 20
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 2
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Precision and advanced targeting
+  _acquisition: 3
+  _proposedAmount: 100
+  _acquisitionApproved: 0

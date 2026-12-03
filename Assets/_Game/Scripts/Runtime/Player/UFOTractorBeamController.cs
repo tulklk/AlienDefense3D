@@ -78,6 +78,18 @@ namespace AlienDefense.Player
             UpdateBeamGeometry(); // re-broadcasts the new AttractionRadius so the beam and its ring resize with it
         }
 
+        private float _metaRadiusMultiplier = 1f;
+        private float _metaCaptureSpeedMultiplier = 1f;
+
+        /// <summary>Permanent account bonuses (Research, later UFO evolution / crew) - a separate layer from the
+        /// in-level skills above, so neither overwrites the other. Set once per level by LevelCompositionRoot.</summary>
+        public void SetMetaMultipliers(float radiusMultiplier, float captureSpeedMultiplier)
+        {
+            _metaRadiusMultiplier = Mathf.Max(0.01f, radiusMultiplier);
+            _metaCaptureSpeedMultiplier = Mathf.Max(0.01f, captureSpeedMultiplier);
+            UpdateBeamGeometry();
+        }
+
         public bool IsEnabled => _isEnabled;
 
         public int ActiveCaptureCount => _activeCaptures.Count;
@@ -92,7 +104,7 @@ namespace AlienDefense.Player
         public int MaxConcurrentEnergyAbsorptions => _definition != null ? _definition.MaxConcurrentEnergyAbsorptions : 0;
         public int MaxConcurrentPropAbsorptions => _definition != null ? _definition.MaxConcurrentPropAbsorptions : 0;
 
-        public float AttractionRadius => _definition != null ? _definition.AttractionRadius * _radiusMultiplier : 0f;
+        public float AttractionRadius => _definition != null ? _definition.AttractionRadius * _radiusMultiplier * _metaRadiusMultiplier : 0f;
 
         /// <summary>Biggest Environment Prop (TractorAbsorbableProp.AbsorbSize) the beam can take right now. Grows
         /// with AttractionRadius, so the Radius/Magnet skills are what unlock trees, animals and vehicles.</summary>
@@ -315,7 +327,7 @@ namespace AlienDefense.Player
         private void TryBeginCapture(EnemyController enemy)
         {
             float resistance = enemy.Definition != null ? Mathf.Max(0.01f, enemy.Definition.TractorResistance) : 1f;
-            float effectivePullSpeed = _definition.PullSpeed * _pullSpeedMultiplier / resistance;
+            float effectivePullSpeed = _definition.PullSpeed * _pullSpeedMultiplier * _metaCaptureSpeedMultiplier / resistance;
 
             var request = new TractorCaptureRequest(
                 _beamGroundAnchor,
@@ -439,7 +451,7 @@ namespace AlienDefense.Player
             var request = new TractorEnergyAbsorptionRequest(
                 _beamGroundAnchor,
                 _captureSocket,
-                _definition.PullSpeed * _pullSpeedMultiplier,
+                _definition.PullSpeed * _pullSpeedMultiplier * _metaCaptureSpeedMultiplier,
                 _definition.LiftSpeed,
                 _definition.BeamCenterThreshold,
                 _definition.CaptureSocketThreshold,
@@ -525,7 +537,7 @@ namespace AlienDefense.Player
         private void TryBeginPropAbsorption(TractorAbsorbableProp prop)
         {
             float resistance = prop.TractorResistance;
-            float effectivePullSpeed = _definition.PullSpeed * prop.PullSpeedMultiplier * _pullSpeedMultiplier / resistance;
+            float effectivePullSpeed = _definition.PullSpeed * prop.PullSpeedMultiplier * _pullSpeedMultiplier * _metaCaptureSpeedMultiplier / resistance;
             float effectiveLiftSpeed = _definition.LiftSpeed * prop.LiftSpeedMultiplier / resistance;
 
             var request = new TractorPropAbsorptionRequest(

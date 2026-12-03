@@ -32,8 +32,22 @@ namespace AlienDefense.Towers
         private Sprite _choiceCardSprite;
 
         [SerializeField, TextArea]
-        [Tooltip("Short flavor text shown on the 'Choose Tower' card - see TowerChoiceView.")]
+        [Tooltip("Flavor text (Defense tab About). The Choose Tower card prints Card Tagline instead when it is set.")]
         private string _description = "";
+
+        [SerializeField]
+        [Tooltip("One short line for the in-level Choose Tower card, e.g. \"Chain lightning specialist\". Empty = Description.")]
+        private string _cardTagline = "";
+
+        [SerializeField]
+        [Tooltip("Transparent picture of the tower drawn on the Choose Tower card. Empty = Icon. Rendered from the model " +
+            "by AlienDefense/Setup/HUD/Build Tower Choice Cards when missing - nothing is rendered at runtime.")]
+        private Sprite _cardPreviewSprite;
+
+        [SerializeField]
+        [Tooltip("Angle, size and offset of the tower in its Choose Tower card picture. Edit, then run " +
+            "AlienDefense/Setup/HUD/Render Tower Card Previews (or the TowerDefinition context menu).")]
+        private TowerCardPreviewSettings _cardPreview = new TowerCardPreviewSettings();
 
         [Header("Defense tab")]
         [SerializeField]
@@ -78,9 +92,46 @@ namespace AlienDefense.Towers
         [Tooltip("Required when Attack Behavior is Splash.")]
         private float _splashRadius;
 
+        [Header("Tower Collection card (look only)")]
+        [SerializeField]
+        [Tooltip("Card frame / glow on the Defense tab. No gameplay effect.")]
+        private TowerRarity _rarity = TowerRarity.Common;
+
+        [SerializeField]
+        [Tooltip("Element badge colour and the glow behind the tower on its card. The badge picture is Stats Type Icon.")]
+        private TowerElement _element = TowerElement.Physical;
+
+        [Header("Tower Collection 3D review (look only)")]
+        [SerializeField]
+        [Tooltip("Optional visual-only prefab for the review. Empty = the gameplay prefab's \"Model...\" child is used.")]
+        private GameObject _previewPrefab;
+
+        [SerializeField]
+        private TowerPreviewSettings _preview;
+
+        [Header("Visual Phases (in-level look: Phase 1 = built, 2 = first upgrade, 3 = second upgrade)")]
+        [SerializeField]
+        [Tooltip("Exactly 3 entries. Visual only - stats stay on Levels. Missing models fall back to the nearest phase.")]
+        private TowerPhaseVisual[] _phaseVisuals =
+        {
+            new TowerPhaseVisual(), new TowerPhaseVisual(), new TowerPhaseVisual(),
+        };
+
+        [Header("Mechanics (collection towers; Kind None = classic behaviour)")]
+        [SerializeField]
+        private TowerMechanics _mechanics = new TowerMechanics();
+
         [Header("VFX (optional)")]
         [SerializeField]
         private VfxDefinition _muzzleVfxDefinition;
+
+        [SerializeField]
+        [Tooltip("Optional. Muzzle flash once the tower reaches Phase 2 (its in-level level 2 model). Empty = the base flash, a little bigger.")]
+        private VfxDefinition _muzzleVfxPhase2;
+
+        [SerializeField]
+        [Tooltip("Optional. Muzzle flash at Phase 3. Empty = the Phase 2 / base flash, a little bigger.")]
+        private VfxDefinition _muzzleVfxPhase3;
 
         [Header("Levels")]
         [Tooltip("Index 0 is Level 1. UpgradeCost at index N is the cost to reach it from N-1.")]
@@ -88,12 +139,37 @@ namespace AlienDefense.Towers
         private TowerLevelData[] _levels;
 
         public string Id => _id;
+        public TowerRarity Rarity => _rarity;
+        public TowerElement Element => _element;
+        public GameObject PreviewPrefab => _previewPrefab;
+        public TowerMechanics Mechanics => _mechanics;
+        public bool HasMechanics => _mechanics != null && _mechanics.IsActive;
+
+        /// <summary>Permanent (Defense tab) damage multiplier at 0-based <paramref name="levelIndex"/>: the tower's
+        /// own mastery growth if it has one, else the shared DefenseMetaConfig curve.</summary>
+        public float GetPermanentDamageMultiplier(int levelIndex, DefenseMetaConfig config)
+        {
+            float own = _mechanics != null && _mechanics.IsActive ? _mechanics.GetGrowthMultiplier(levelIndex) : -1f;
+            if (own > 0f)
+            {
+                return own;
+            }
+
+            return config != null ? config.GetTowerDamageMultiplier(levelIndex) : 1f;
+        }
+        public TowerPreviewSettings Preview => _preview;
         public string DisplayName => _displayName;
         public Sprite Icon => _icon;
         public Sprite StatsIcon => _statsIcon != null ? _statsIcon : _icon;
         public Sprite StatsTypeIcon => _statsTypeIcon;
         public Sprite ChoiceCardSprite => _choiceCardSprite != null ? _choiceCardSprite : _icon;
         public string Description => _description;
+        public string CardTagline => string.IsNullOrEmpty(_cardTagline) ? _description : _cardTagline;
+
+        /// <summary>The Choose Tower card's tower picture: Card Preview Sprite, else Icon, else null (the card shows its
+        /// placeholder).</summary>
+        public Sprite CardPreviewSprite => _cardPreviewSprite != null ? _cardPreviewSprite : _icon;
+        public TowerCardPreviewSettings CardPreview => _cardPreview ??= new TowerCardPreviewSettings();
         public string UpgradeCardItemId => _upgradeCardItemId;
         public string DamageTypeLabel => _damageTypeLabel;
         public TowerController Prefab => _prefab;
@@ -106,6 +182,9 @@ namespace AlienDefense.Towers
         public StatusEffectDefinition StatusEffectOnHit => _statusEffectOnHit;
         public float SplashRadius => _splashRadius;
         public VfxDefinition MuzzleVfxDefinition => _muzzleVfxDefinition;
+
+        /// <summary>Per-phase muzzle flashes (index 0 = Phase 1 = the base flash); entries may be null.</summary>
+        public VfxDefinition[] MuzzleVfxByPhase => new[] { _muzzleVfxDefinition, _muzzleVfxPhase2, _muzzleVfxPhase3 != null ? _muzzleVfxPhase3 : _muzzleVfxPhase2 };
         public int LevelCount => _levels?.Length ?? 0;
 
         public TowerLevelData GetLevel(int index)
@@ -113,8 +192,93 @@ namespace AlienDefense.Towers
             return _levels[index];
         }
 
+        public const int PhaseCount = 3;
+
+        /// <summary>Visual phase (1-3) of an in-level level index: level 1 = Phase 1, the first upgrade = Phase 2, the
+        /// second = Phase 3. Towers with more or fewer levels spread them evenly over the 3 phases.</summary>
+        public int GetPhaseForLevel(int levelIndex)
+        {
+            int levels = Mathf.Max(1, LevelCount);
+            if (levels == PhaseCount)
+            {
+                return Mathf.Clamp(levelIndex + 1, 1, PhaseCount);
+            }
+
+            float t = levels <= 1 ? 0f : Mathf.Clamp01(levelIndex / (float)(levels - 1));
+            return 1 + Mathf.RoundToInt(t * (PhaseCount - 1));
+        }
+
+        /// <summary>The data of <paramref name="phase"/> (1-3) as authored - may have no model.</summary>
+        public TowerPhaseVisual GetPhaseVisual(int phase)
+        {
+            int index = Mathf.Clamp(phase, 1, PhaseCount) - 1;
+            return _phaseVisuals != null && index < _phaseVisuals.Length ? _phaseVisuals[index] : null;
+        }
+
+        /// <summary>The phase whose model is shown for <paramref name="phase"/>: itself if it has a model, else the nearest
+        /// lower phase with one, else the nearest higher; 0 when no phase has a model.</summary>
+        public int ResolvePhaseWithModel(int phase)
+        {
+            phase = Mathf.Clamp(phase, 1, PhaseCount);
+            for (int p = phase; p >= 1; p--)
+            {
+                if (GetPhaseVisual(p)?.Model != null)
+                {
+                    return p;
+                }
+            }
+
+            for (int p = phase + 1; p <= PhaseCount; p++)
+            {
+                if (GetPhaseVisual(p)?.Model != null)
+                {
+                    return p;
+                }
+            }
+
+            return 0;
+        }
+
+        /// <summary>The model shown for <paramref name="phase"/> after fallback (null when the tower has no phase models).</summary>
+        public GameObject GetPhaseModel(int phase)
+        {
+            int resolved = ResolvePhaseWithModel(phase);
+            return resolved > 0 ? GetPhaseVisual(resolved).Model : null;
+        }
+
         private void OnValidate()
         {
+            if (_phaseVisuals == null || _phaseVisuals.Length != PhaseCount)
+            {
+                var resized = new TowerPhaseVisual[PhaseCount];
+                for (int i = 0; i < PhaseCount; i++)
+                {
+                    resized[i] = _phaseVisuals != null && i < _phaseVisuals.Length && _phaseVisuals[i] != null
+                        ? _phaseVisuals[i]
+                        : new TowerPhaseVisual();
+                }
+
+                _phaseVisuals = resized;
+            }
+
+            // Only a partly set up tower is worth a warning; none at all = the tower simply keeps its prefab model.
+            int assigned = 0;
+            for (int i = 0; i < PhaseCount; i++)
+            {
+                assigned += _phaseVisuals[i] != null && _phaseVisuals[i].Model != null ? 1 : 0;
+            }
+
+            if (assigned > 0 && assigned < PhaseCount)
+            {
+                for (int i = 0; i < PhaseCount; i++)
+                {
+                    if (_phaseVisuals[i] == null || _phaseVisuals[i].Model == null)
+                    {
+                        Debug.LogWarning($"[TowerVisual] {name} Phase{i + 1} visual is missing (Phase{ResolvePhaseWithModel(i + 1)} is shown instead).", this);
+                    }
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(_id))
             {
                 Debug.LogError($"[TowerDefinition] '{name}' has an empty Id.", this);
@@ -130,7 +294,8 @@ namespace AlienDefense.Towers
                 _buildCost = 0;
             }
 
-            if (_projectileDefinition == null)
+            bool needsProjectile = _mechanics == null || !_mechanics.IsActive || _mechanics.Kind == TowerMechanicKind.Projectile;
+            if (_projectileDefinition == null && needsProjectile)
             {
                 Debug.LogError($"[TowerDefinition] '{name}' has no Projectile Definition assigned.", this);
             }

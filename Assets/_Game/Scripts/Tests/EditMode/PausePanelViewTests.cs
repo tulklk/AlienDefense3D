@@ -1,5 +1,6 @@
 using System.IO;
 using AlienDefense.Combat;
+using AlienDefense.Progression;
 using AlienDefense.Save;
 using AlienDefense.Settings;
 using AlienDefense.UI;
@@ -77,7 +78,7 @@ namespace AlienDefense.Tests.EditMode
         }
 
         [Test]
-        public void DamageLeaders_ShowHighestFirst_AndHideTheEmptyLabel()
+        public void DamageLeaders_PutTheBiggestOnGold_AndHideTheEmptyLabel()
         {
             var stats = new CombatStatsService();
             (PausePanelView view, PanelParts parts) = CreateView();
@@ -92,13 +93,16 @@ namespace AlienDefense.Tests.EditMode
                 Report(weak, 10f);
                 Report(strong, 90f);
 
-                view.Bind(null, null, stats);
+                view.Bind(null, null, new BattleDamageReport(stats));
                 view.Refresh();
 
-                Assert.AreEqual("StrongSource", parts.Rows[0].Name.text);
-                Assert.AreEqual("90", parts.Rows[0].Value.text);
-                Assert.AreEqual(1f, parts.Rows[0].Bar.fillAmount, 0.001f, "The top row fills the bar.");
-                Assert.AreEqual("WeakSource", parts.Rows[1].Name.text);
+                Assert.AreEqual("90", parts.Slots[0].Value.text, "First place stands on the gold pedestal.");
+                Assert.AreEqual("10", parts.Slots[1].Value.text);
+                Assert.IsTrue(parts.Slots[0].Root.gameObject.activeSelf);
+                Assert.IsTrue(parts.Slots[1].Root.gameObject.activeSelf);
+                Assert.IsFalse(parts.Slots[2].Root.gameObject.activeSelf, "Only two sources: no bronze.");
+                Assert.Greater(parts.Slots[0].Root.anchoredPosition.x, parts.Slots[1].Root.anchoredPosition.x,
+                    "With two sources the pair is centred: second left, first right.");
                 Assert.IsFalse(parts.EmptyLabel.activeSelf, "The empty label hides once something dealt damage.");
             }
             finally
@@ -115,11 +119,40 @@ namespace AlienDefense.Tests.EditMode
 
             try
             {
-                view.Bind(null, null, stats);
+                view.Bind(null, null, new BattleDamageReport(stats));
                 view.Refresh();
 
                 Assert.IsTrue(parts.EmptyLabel.activeSelf);
-                Assert.IsFalse(parts.Rows[0].Root.activeSelf);
+                Assert.IsFalse(parts.Slots[0].Root.gameObject.activeSelf);
+            }
+            finally
+            {
+                stats.Dispose();
+            }
+        }
+
+        [Test]
+        public void StatisticsButton_OpensThePopup_WithEveryLiveSource()
+        {
+            var stats = new CombatStatsService();
+            (PausePanelView view, PanelParts parts) = CreateView();
+
+            try
+            {
+                var source = new GameObject("Blaster");
+                _objects.Add(source);
+                Report(source, 40f);
+
+                view.Bind(null, null, new BattleDamageReport(stats));
+                parts.StatisticsButton.onClick.Invoke();
+
+                Assert.IsTrue(parts.Popup.IsOpen, "The chart button opens the shared popup over the pause panel.");
+                Assert.AreEqual("All Damage: 40", parts.PopupTotal.text);
+                Assert.AreEqual("100%", parts.PopupRowPercent.text);
+
+                parts.Popup.HideImmediate();
+                Assert.IsFalse(parts.Popup.IsOpen);
+                Assert.IsTrue(view.gameObject.activeSelf, "Closing the popup leaves the pause panel open.");
             }
             finally
             {
@@ -146,12 +179,10 @@ namespace AlienDefense.Tests.EditMode
             return new SettingsService(new PlayerProfileService(saveService, data));
         }
 
-        private struct RowParts
+        private struct SlotParts
         {
-            public GameObject Root;
-            public TMP_Text Name;
+            public RectTransform Root;
             public TMP_Text Value;
-            public Image Bar;
         }
 
         private struct PanelParts
@@ -160,7 +191,11 @@ namespace AlienDefense.Tests.EditMode
             public Button MusicButton;
             public Button VibrationButton;
             public GameObject EmptyLabel;
-            public RowParts[] Rows;
+            public SlotParts[] Slots;
+            public Button StatisticsButton;
+            public DamageStatisticsPopupView Popup;
+            public TMP_Text PopupTotal;
+            public TMP_Text PopupRowPercent;
         }
 
         private (PausePanelView, PanelParts) CreateView()
@@ -170,36 +205,65 @@ namespace AlienDefense.Tests.EditMode
             var view = root.AddComponent<PausePanelView>();
             var so = new UnityEditor.SerializedObject(view);
 
-            var parts = new PanelParts { Rows = new RowParts[2] };
+            var parts = new PanelParts { Slots = new SlotParts[3] };
             parts.SfxButton = CreateToggle(root, so, "_sfxToggle", "Sfx");
             parts.MusicButton = CreateToggle(root, so, "_musicToggle", "Music");
             parts.VibrationButton = CreateToggle(root, so, "_vibrationToggle", "Vibration");
 
+            // ---- podium
+            var podium = new GameObject("Podium");
+            podium.transform.SetParent(root.transform);
+            var leaders = podium.AddComponent<DamageLeadersView>();
+            var leadersSo = new UnityEditor.SerializedObject(leaders);
             var empty = new GameObject("Empty");
-            empty.transform.SetParent(root.transform);
+            empty.transform.SetParent(podium.transform);
             parts.EmptyLabel = empty;
-            so.FindProperty("_noStatisticsLabel").objectReferenceValue = empty;
-
-            UnityEditor.SerializedProperty rows = so.FindProperty("_damageRows");
-            rows.arraySize = parts.Rows.Length;
-            for (int i = 0; i < parts.Rows.Length; i++)
+            leadersSo.FindProperty("_emptyLabel").objectReferenceValue = empty;
+            UnityEditor.SerializedProperty slots = leadersSo.FindProperty("_slots");
+            slots.arraySize = parts.Slots.Length;
+            for (int i = 0; i < parts.Slots.Length; i++)
             {
-                var rowObject = new GameObject("Row" + i);
-                rowObject.transform.SetParent(root.transform);
-                var nameText = new GameObject("Name").AddComponent<TextMeshProUGUI>();
-                nameText.transform.SetParent(rowObject.transform);
+                var slotObject = new GameObject("Slot" + i, typeof(RectTransform));
+                slotObject.transform.SetParent(podium.transform);
                 var valueText = new GameObject("Value").AddComponent<TextMeshProUGUI>();
-                valueText.transform.SetParent(rowObject.transform);
-                var bar = new GameObject("Bar").AddComponent<Image>();
-                bar.transform.SetParent(rowObject.transform);
+                valueText.transform.SetParent(slotObject.transform);
 
-                UnityEditor.SerializedProperty row = rows.GetArrayElementAtIndex(i);
-                row.FindPropertyRelative("Root").objectReferenceValue = rowObject;
-                row.FindPropertyRelative("NameText").objectReferenceValue = nameText;
-                row.FindPropertyRelative("ValueText").objectReferenceValue = valueText;
-                row.FindPropertyRelative("Bar").objectReferenceValue = bar;
-                parts.Rows[i] = new RowParts { Root = rowObject, Name = nameText, Value = valueText, Bar = bar };
+                UnityEditor.SerializedProperty slot = slots.GetArrayElementAtIndex(i);
+                slot.FindPropertyRelative("Root").objectReferenceValue = slotObject.GetComponent<RectTransform>();
+                slot.FindPropertyRelative("ValueText").objectReferenceValue = valueText;
+                parts.Slots[i] = new SlotParts { Root = slotObject.GetComponent<RectTransform>(), Value = valueText };
             }
+
+            leadersSo.ApplyModifiedPropertiesWithoutUndo();
+            so.FindProperty("_leaders").objectReferenceValue = leaders;
+
+            // ---- statistics button + popup (one row)
+            var statsButton = new GameObject("StatsButton").AddComponent<Button>();
+            statsButton.transform.SetParent(root.transform);
+            parts.StatisticsButton = statsButton;
+            so.FindProperty("_statisticsButton").objectReferenceValue = statsButton;
+
+            var popupObject = new GameObject("Popup");
+            _objects.Add(popupObject);
+            var popup = popupObject.AddComponent<DamageStatisticsPopupView>();
+            var popupSo = new UnityEditor.SerializedObject(popup);
+            var total = new GameObject("Total").AddComponent<TextMeshProUGUI>();
+            total.transform.SetParent(popupObject.transform);
+            var row = new GameObject("Row");
+            row.transform.SetParent(popupObject.transform);
+            var percent = new GameObject("Percent").AddComponent<TextMeshProUGUI>();
+            percent.transform.SetParent(row.transform);
+            popupSo.FindProperty("_totalText").objectReferenceValue = total;
+            UnityEditor.SerializedProperty rows = popupSo.FindProperty("_rows");
+            rows.arraySize = 1;
+            rows.GetArrayElementAtIndex(0).FindPropertyRelative("Root").objectReferenceValue = row;
+            rows.GetArrayElementAtIndex(0).FindPropertyRelative("PercentText").objectReferenceValue = percent;
+            popupSo.ApplyModifiedPropertiesWithoutUndo();
+            popupObject.SetActive(false);
+            parts.Popup = popup;
+            parts.PopupTotal = total;
+            parts.PopupRowPercent = percent;
+            so.FindProperty("_statisticsPopup").objectReferenceValue = popup;
 
             so.ApplyModifiedPropertiesWithoutUndo();
             return (view, parts);

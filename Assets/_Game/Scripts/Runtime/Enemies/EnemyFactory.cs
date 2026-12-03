@@ -104,7 +104,7 @@ namespace AlienDefense.Enemies
 
             if (_energyDrop != null && EnemyResolutionPolicy.ShouldDropEnergy(reason))
             {
-                _energyDrop.Spawn(enemy.transform.position, enemy.Definition.RewardResource, enemy.Definition.ExperienceReward);
+                _energyDrop.Spawn(enemy.transform.position, enemy.Definition.EnergyDropValue, enemy.Definition.ExperienceReward);
             }
         }
     }

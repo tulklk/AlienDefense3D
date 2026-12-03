@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_QuantumMissile
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_quantum_missile
+  _displayName: Quantum Missile
+  _icon: {fileID: 21300000, guid: 75275d7edd9307f4c89cbb4db6174c6b, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 6a775771b7aaf3749ae648522465998a, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Launches long-range quantum warheads designed to annihilate bosses
+    and heavily armored targets.
+  _cardTagline: Long-range boss destroyer
+  _cardPreviewSprite: {fileID: 21300000, guid: 387d01280eeefbf44b93fc116b20a1ee, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_quantum_missile
+  _damageTypeLabel: Explosive
+  _prefab: {fileID: 6171785530919239617, guid: 84efed9fb7a128f4190a34da0dffc9ac, type: 3}
+  _buildCost: 220
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 4
+  _projectileDefinition: {fileID: 11400000, guid: 3db92a5f0e48424458dc04f43549a80c,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 3
+  _element: 1
+  _previewPrefab: {fileID: 7860561310302238562, guid: c53991da5575fe64184df342833abd4a,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 8898993005502134828, guid: 031d844d1ba54fa4db4c499735e80260, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6196582
+  - Model: {fileID: 1347641993882863951, guid: 0dd7c128c0fccc44a81d959784e7f4fe, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.65683764
+  - Model: {fileID: 9066494241115991452, guid: fd223a2f03a289f43a3b12b107ab39f7, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6940172
+  _mechanics:
+    Kind: 1
+    DamageType: 2
+    CritChance: 0.15
+    Cycle: []
+    SplashRadius: 1.6
+    SplashFraction: 0.35
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0.2
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 16
+      Value: 0.1
+      Label: Boss damage +10%.
+    - Level: 10
+      Kind: 17
+      Value: 0.5
+      Label: Each warhead triggers a second, wider explosion.
+    UpgradeCostMultiplier: 1.65
+    EffectColor: {r: 0.7490196, g: 0.8784314, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: e3f9f6cd0138f9546b2e82144baeb044, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: +20% damage to bosses; 35% splash around the target.
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: db3a9737710e6b940a61f4b6f3413497,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 17
+    _damage: 120
+    _range: 11
+    _attacksPerSecond: 0.2222
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 198
+    _energyCost: 25
+    _damage: 192
+    _range: 11.4
+    _attacksPerSecond: 0.235532
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 363
+    _energyCost: 74
+    _damage: 300
+    _range: 11.8
+    _attacksPerSecond: 0.25553
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1

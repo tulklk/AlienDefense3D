@@ -17,7 +17,7 @@ namespace AlienDefense.UI.Shop
     // Services instead cascade in explicitly via MenuShellPresenter.Initialize.
     public sealed class ShopScreenPresenter : MonoBehaviour
     {
-        private const int CategoryCount = 6;
+        private static readonly int CategoryCount = System.Enum.GetValues(typeof(ShopCategory)).Length;
 
         [SerializeField]
         private ShopScreenView _view;
@@ -123,8 +123,111 @@ namespace AlienDefense.UI.Shop
                     }
 
                     ShopPackCardView card = Instantiate(prefab, root);
+                    card.SetClaimHandler(HandleClaimPrivilege);
                     card.Bind(item, _shop, HandleBuy);
                     _packCards[c].Add(card);
+                }
+            }
+
+            RectTransform offers = (int)ShopCategory.SpecialOffers < _view.CategoryRoots.Length
+                ? _view.CategoryRoots[(int)ShopCategory.SpecialOffers]
+                : null;
+            _specialHeader = offers != null ? offers.GetComponentInChildren<ShopSpecialOfferHeaderView>(true) : null;
+            _specialHeader?.Bind(_shop, CollectTowerChoices, HandleOpenSpecialGift, HandleSpecialTowerChanged);
+        }
+
+        // ------------------------------------------------------------------ special offers
+
+        private ShopSpecialOfferHeaderView _specialHeader;
+
+        /// <summary>"Tap to change the Tower": the Base first, then every tower the player owns that has a card.</summary>
+        private int CollectTowerChoices(List<ShopSpecialOfferHeaderView.TowerChoice> into)
+        {
+            var catalog = _services?.TowerCatalog;
+            var config = catalog != null ? catalog.DefenseConfig : null;
+            into.Add(new ShopSpecialOfferHeaderView.TowerChoice
+            {
+                CardId = AlienDefense.Meta.MetaItemIds.CardUfo,
+                Name = config != null && !string.IsNullOrEmpty(config.BaseDisplayName) ? config.BaseDisplayName : "UFO Base",
+                Icon = config != null ? config.BaseIcon : null,
+                IsBase = true,
+            });
+
+            if (catalog == null)
+            {
+                return into.Count;
+            }
+
+            var profile = _services.PlayerProfileService;
+            for (int i = 0; i < catalog.Count; i++)
+            {
+                AddTowerChoice(into, catalog.GetTower(i), profile != null && profile.IsTowerUnlocked(catalog.GetTower(i)?.Id));
+            }
+
+            if (config != null)
+            {
+                _testTowers.Clear();
+                config.CollectTestUnlockedTowers(_testTowers); // temporary test unlock (Defense tab) counts as owned
+                foreach (var tower in _testTowers)
+                {
+                    AddTowerChoice(into, tower, true);
+                }
+            }
+
+            return into.Count;
+        }
+
+        private readonly List<AlienDefense.Towers.TowerDefinition> _testTowers = new List<AlienDefense.Towers.TowerDefinition>();
+
+        private void AddTowerChoice(List<ShopSpecialOfferHeaderView.TowerChoice> into, AlienDefense.Towers.TowerDefinition tower, bool owned)
+        {
+            if (!owned || tower == null || string.IsNullOrEmpty(tower.UpgradeCardItemId))
+            {
+                return;
+            }
+
+            foreach (var existing in into)
+            {
+                if (existing.CardId == tower.UpgradeCardItemId)
+                {
+                    return;
+                }
+            }
+
+            Sprite icon = _catalog.GetIcon(new ShopRewardData { Type = ShopRewardType.Item, ItemId = tower.UpgradeCardItemId });
+            into.Add(new ShopSpecialOfferHeaderView.TowerChoice
+            {
+                CardId = tower.UpgradeCardItemId,
+                Name = tower.DisplayName,
+                Icon = tower.StatsIcon != null ? tower.StatsIcon : icon,
+            });
+        }
+
+        private void HandleOpenSpecialGift()
+        {
+            _claimed.Clear();
+            if (_shop.TryClaimSpecialGift(DateTime.Now, _claimed))
+            {
+                _view.Popup?.ShowSuccess("Daily Gift", _claimed, _catalog);
+                RefreshAll();
+                _menuShell?.RefreshHud();
+            }
+        }
+
+        /// <summary>The offers now pay another card: rebuild their reward tiles.</summary>
+        private void HandleSpecialTowerChanged()
+        {
+            List<ShopPackCardView> cards = _packCards[(int)ShopCategory.SpecialOffers];
+            if (cards == null)
+            {
+                return;
+            }
+
+            foreach (ShopPackCardView card in cards)
+            {
+                if (card.Item != null && card.Item.TowerChoice)
+                {
+                    card.Bind(card.Item, _shop, HandleBuy);
                 }
             }
         }
@@ -137,6 +240,8 @@ namespace AlienDefense.UI.Shop
                 case ShopCardLayout.Campaign: return _view.CampaignCardPrefab;
                 case ShopCardLayout.Resource: return _view.ResourceCardPrefab;
                 case ShopCardLayout.Privilege: return _view.PrivilegeCardPrefab;
+                case ShopCardLayout.SpecialTier: return _view.SpecialTierCardPrefab;
+                case ShopCardLayout.SpecialBundle: return _view.SpecialBundleCardPrefab;
             }
 
             return null;
@@ -309,6 +414,11 @@ namespace AlienDefense.UI.Shop
                 }
             }
 
+            if (category == ShopCategory.SpecialOffers)
+            {
+                _specialHeader?.Refresh(now);
+            }
+
             List<ShopPackCardView> cards = _packCards[(int)category];
             if (cards == null)
             {
@@ -356,6 +466,11 @@ namespace AlienDefense.UI.Shop
             }
             else
             {
+                if (_selected == ShopCategory.SpecialOffers)
+                {
+                    _specialHeader?.Tick(now);
+                }
+
                 List<ShopPackCardView> cards = _packCards[(int)_selected];
                 if (cards != null)
                 {
@@ -422,6 +537,16 @@ namespace AlienDefense.UI.Shop
                         break;
                 }
             });
+        }
+
+        private void HandleClaimPrivilege(ShopItemData item)
+        {
+            _claimed.Clear();
+            if (_shop.TryClaimPrivilegeDaily(item, DateTime.UtcNow, _claimed))
+            {
+                _view.Popup?.ShowSuccess(item.DisplayName, _claimed, _catalog);
+                RefreshAll();
+            }
         }
 
         private void HandleClaimVip()

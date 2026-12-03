@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 170ccca0c735acd4797ccbe6ec854d74, type: 3}
+  m_Name: MissionArtworkCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.UI.Missions.MissionArtworkCatalog
+  _missionIcons:
+  - MissionId: c_l1_clear
+    Icon: {fileID: 21300000, guid: b19bce036cca0b347ab43236abae4f64, type: 3}
+  - MissionId: c_l1_perfect
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - MissionId: c_l2_perfect
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - MissionId: c_l3_perfect
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - MissionId: c_l4_perfect
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - MissionId: c_l5_perfect
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - MissionId: d_alien_defender
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - MissionId: d_boss_slayer
+    Icon: {fileID: 21300000, guid: 2c8c299175f336e40b2f4c9bb377b114, type: 3}
+  - MissionId: d_daily_challenger
+    Icon: {fileID: 21300000, guid: a262b6b9d612a8b4cb825ae4bc5dbc2b, type: 3}
+  - MissionId: d_energy_collector
+    Icon: {fileID: 21300000, guid: c36848d365d4ea24cb2c460a076370c3, type: 3}
+  - MissionId: d_event_runner
+    Icon: {fileID: 21300000, guid: 80bea9235da7f1a439b09b61353701c0, type: 3}
+  - MissionId: d_gift_collector
+    Icon: {fileID: 21300000, guid: 101888f5e57a43f4fbb79b33617af46a, type: 3}
+  - MissionId: d_mission_specialist
+    Icon: {fileID: 21300000, guid: 6909c98b2d3a72849937e67101888798, type: 3}
+  - MissionId: d_perfect_guardian
+    Icon: {fileID: 21300000, guid: bda48a7083bd7364681c6fd7338bb214, type: 3}
+  - MissionId: d_tower_engineer
+    Icon: {fileID: 21300000, guid: 377b29b2e3bc3d141bd5ca0a5accdb0a, type: 3}
+  - MissionId: d_tower_upgrader
+    Icon: {fileID: 21300000, guid: 480930d478e9c7042a27f5e8b2aae6be, type: 3}
+  - MissionId: d_zombie_hunter
+    Icon: {fileID: 21300000, guid: f5b7fd4fd71cd474bbff9d75acfc3f60, type: 3}
+  - MissionId: e_battles
+    Icon: {fileID: 21300000, guid: 80bea9235da7f1a439b09b61353701c0, type: 3}
+  - MissionId: e_boss
+    Icon: {fileID: 21300000, guid: 2cf0a3bc597481a41b3d46023d7eaad8, type: 3}
+  - MissionId: e_daily
+    Icon: {fileID: 21300000, guid: a262b6b9d612a8b4cb825ae4bc5dbc2b, type: 3}
+  - MissionId: e_survival_10
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - MissionId: e_survival_25
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - MissionId: e_zombies
+    Icon: {fileID: 21300000, guid: a2a34256d9083bf4abe157e061fa720c, type: 3}
+  - MissionId: w_base_development
+    Icon: {fileID: 21300000, guid: 0c085e4dd3ccbfc4c92e993ade1dfd0c, type: 3}
+  - MissionId: w_boss_hunt
+    Icon: {fileID: 21300000, guid: 2cf0a3bc597481a41b3d46023d7eaad8, type: 3}
+  - MissionId: w_boss_hunter
+    Icon: {fileID: 21300000, guid: 2c8c299175f336e40b2f4c9bb377b114, type: 3}
+  - MissionId: w_campaign_defender
+    Icon: {fileID: 21300000, guid: 5aa3fc0e4e8a6d1438c04cc8a0bf0f87, type: 3}
+  - MissionId: w_energy_specialist
+    Icon: {fileID: 21300000, guid: 748fdfc54289ab34caf02d526d1158b7, type: 3}
+  - MissionId: w_event_veteran
+    Icon: {fileID: 21300000, guid: 80bea9235da7f1a439b09b61353701c0, type: 3}
+  - MissionId: w_perfect_defense
+    Icon: {fileID: 21300000, guid: bda48a7083bd7364681c6fd7338bb214, type: 3}
+  - MissionId: w_survivor
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - MissionId: w_tower_mastery
+    Icon: {fileID: 21300000, guid: af441801a5b0dea4caaeeb4957ee7a08, type: 3}
+  - MissionId: w_tower_tuning
+    Icon: {fileID: 21300000, guid: 7bc6339475276804f922041244028f29, type: 3}
+  - MissionId: w_zombie_extermination
+    Icon: {fileID: 21300000, guid: a2a34256d9083bf4abe157e061fa720c, type: 3}
+  _objectiveIcons:
+  - Objective: 0
+    Icon: {fileID: 21300000, guid: f5b7fd4fd71cd474bbff9d75acfc3f60, type: 3}
+  - Objective: 1
+    Icon: {fileID: 21300000, guid: 2c8c299175f336e40b2f4c9bb377b114, type: 3}
+  - Objective: 2
+    Icon: {fileID: 21300000, guid: c36848d365d4ea24cb2c460a076370c3, type: 3}
+  - Objective: 3
+    Icon: {fileID: 21300000, guid: 377b29b2e3bc3d141bd5ca0a5accdb0a, type: 3}
+  - Objective: 4
+    Icon: {fileID: 21300000, guid: 480930d478e9c7042a27f5e8b2aae6be, type: 3}
+  - Objective: 5
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - Objective: 6
+    Icon: {fileID: 21300000, guid: bda48a7083bd7364681c6fd7338bb214, type: 3}
+  - Objective: 7
+    Icon: {fileID: 21300000, guid: d6feb9964fadc6d468f2cf4527c7eb89, type: 3}
+  - Objective: 8
+    Icon: {fileID: 21300000, guid: 2cf0a3bc597481a41b3d46023d7eaad8, type: 3}
+  - Objective: 9
+    Icon: {fileID: 21300000, guid: 683812fbd26a0c44885eb3939338afc3, type: 3}
+  - Objective: 10
+    Icon: {fileID: 21300000, guid: 80bea9235da7f1a439b09b61353701c0, type: 3}
+  - Objective: 11
+    Icon: {fileID: 21300000, guid: 2cf0a3bc597481a41b3d46023d7eaad8, type: 3}
+  - Objective: 12
+    Icon: {fileID: 21300000, guid: a262b6b9d612a8b4cb825ae4bc5dbc2b, type: 3}
+  - Objective: 13
+    Icon: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - Objective: 20
+    Icon: {fileID: 21300000, guid: b19bce036cca0b347ab43236abae4f64, type: 3}
+  - Objective: 21
+    Icon: {fileID: 21300000, guid: 5aa3fc0e4e8a6d1438c04cc8a0bf0f87, type: 3}
+  - Objective: 22
+    Icon: {fileID: 21300000, guid: ed3f1f04ac539484b849de091479f959, type: 3}
+  - Objective: 23
+    Icon: {fileID: 21300000, guid: a262b6b9d612a8b4cb825ae4bc5dbc2b, type: 3}
+  - Objective: 30
+    Icon: {fileID: 21300000, guid: b960e8616ea3e6a4eace1b0c036216be, type: 3}
+  - Objective: 31
+    Icon: {fileID: 21300000, guid: 78d2eec6a6dc2374e9a171c2fd33edb3, type: 3}
+  - Objective: 32
+    Icon: {fileID: 21300000, guid: 7aecfc58f886ad645ab8a4bbc4d2b6a0, type: 3}
+  - Objective: 40
+    Icon: {fileID: 21300000, guid: 6909c98b2d3a72849937e67101888798, type: 3}
+  - Objective: 50
+    Icon: {fileID: 21300000, guid: b74fdaa873491f345881db21c70a103c, type: 3}
+  - Objective: 51
+    Icon: {fileID: 21300000, guid: 101888f5e57a43f4fbb79b33617af46a, type: 3}
+  - Objective: 52
+    Icon: {fileID: 21300000, guid: 101888f5e57a43f4fbb79b33617af46a, type: 3}
+  _legacyIcons:
+  - Icon: 0
+    Sprite: {fileID: 21300000, guid: f5b7fd4fd71cd474bbff9d75acfc3f60, type: 3}
+  - Icon: 1
+    Sprite: {fileID: 21300000, guid: c36848d365d4ea24cb2c460a076370c3, type: 3}
+  - Icon: 2
+    Sprite: {fileID: 21300000, guid: 377b29b2e3bc3d141bd5ca0a5accdb0a, type: 3}
+  - Icon: 3
+    Sprite: {fileID: 21300000, guid: 480930d478e9c7042a27f5e8b2aae6be, type: 3}
+  - Icon: 4
+    Sprite: {fileID: 21300000, guid: feb8617f454f3e34781886d4fb1ccf4f, type: 3}
+  - Icon: 5
+    Sprite: {fileID: 21300000, guid: 2c8c299175f336e40b2f4c9bb377b114, type: 3}
+  - Icon: 6
+    Sprite: {fileID: 21300000, guid: bda48a7083bd7364681c6fd7338bb214, type: 3}
+  - Icon: 7
+    Sprite: {fileID: 21300000, guid: 6909c98b2d3a72849937e67101888798, type: 3}
+  - Icon: 8
+    Sprite: {fileID: 21300000, guid: b960e8616ea3e6a4eace1b0c036216be, type: 3}
+  - Icon: 9
+    Sprite: {fileID: 21300000, guid: 78d2eec6a6dc2374e9a171c2fd33edb3, type: 3}
+  - Icon: 10
+    Sprite: {fileID: 21300000, guid: 7aecfc58f886ad645ab8a4bbc4d2b6a0, type: 3}
+  - Icon: 11
+    Sprite: {fileID: 21300000, guid: 5aa3fc0e4e8a6d1438c04cc8a0bf0f87, type: 3}
+  - Icon: 12
+    Sprite: {fileID: 21300000, guid: ed3f1f04ac539484b849de091479f959, type: 3}
+  - Icon: 13
+    Sprite: {fileID: 21300000, guid: 80bea9235da7f1a439b09b61353701c0, type: 3}
+  _fallbackIcon: {fileID: 21300000, guid: 6909c98b2d3a72849937e67101888798, type: 3}
+  _honors:
+  - Group: a_first_victory
+    Locked: {fileID: 21300000, guid: a5151924d9d8f6446bb34b473f954414, type: 3}
+    Bronze: {fileID: 21300000, guid: 24ca9d3771388a341a2ffa6d62b93c1d, type: 3}
+    Silver: {fileID: 21300000, guid: e01f213c3627cf6419eedbbb45d0f3de, type: 3}
+    Gold: {fileID: 21300000, guid: 4dd0f45b6e39a34479bfe9b939c11869, type: 3}
+    Legendary: {fileID: 21300000, guid: 4f42a0adbc3fa154181aaea3880dd6ed, type: 3}
+    Emblem: {fileID: 21300000, guid: eee12f30e43417e42bf085a42ece95e0, type: 3}
+  - Group: zombie_exterminator
+    Locked: {fileID: 21300000, guid: 901dffbd3222ba549a36d0eb064772cf, type: 3}
+    Bronze: {fileID: 21300000, guid: 6395c8e7df6454d4f8d1c71dd48ab30b, type: 3}
+    Silver: {fileID: 21300000, guid: e5771410c0d0853469d5ade2d6e0a0a8, type: 3}
+    Gold: {fileID: 21300000, guid: e84bd32d95df9be4782b3ac5dd46d635, type: 3}
+    Legendary: {fileID: 21300000, guid: ac2622dd17e3806438a4f568fdb1117e, type: 3}
+    Emblem: {fileID: 21300000, guid: ef68059321ecf1743a16bb3e634e0446, type: 3}
+  - Group: master_builder
+    Locked: {fileID: 21300000, guid: c37a3bc185627e74298c0c2e2a5a6dd1, type: 3}
+    Bronze: {fileID: 21300000, guid: 69753ec2139dc9340968e81cd62749d2, type: 3}
+    Silver: {fileID: 21300000, guid: 4ad570ea6fbd3694bb1f0e8c5a2af664, type: 3}
+    Gold: {fileID: 21300000, guid: 89a318e9958b951419ed0dbf30237ed7, type: 3}
+    Legendary: {fileID: 21300000, guid: c5a6ee61a66753e44b307353a79d26ab, type: 3}
+    Emblem: {fileID: 21300000, guid: d772637dee039ad4c9303bb83b47885b, type: 3}
+  - Group: perfect_commander
+    Locked: {fileID: 21300000, guid: 4144b7da88db4954095c1917cc47671c, type: 3}
+    Bronze: {fileID: 21300000, guid: ef230c91a4c0a7a48b214caaa8c3bbcc, type: 3}
+    Silver: {fileID: 21300000, guid: 52e76fff307128c41a21fff77772dee9, type: 3}
+    Gold: {fileID: 21300000, guid: ead512d3ff1bb584c989f4d25f1f99dc, type: 3}
+    Legendary: {fileID: 21300000, guid: 4d55d765001924f4c88ef4927c4fc712, type: 3}
+    Emblem: {fileID: 21300000, guid: cd74b93afd944b44ea3845d080cde64e, type: 3}
+  - Group: boss_destroyer
+    Locked: {fileID: 21300000, guid: 9b3ed4b72ab23f5409171a827165df80, type: 3}
+    Bronze: {fileID: 21300000, guid: c00fbe6af9c84af4cbef371254e971ec, type: 3}
+    Silver: {fileID: 21300000, guid: e09922fb2c3acf5428eb5bd07feb932c, type: 3}
+    Gold: {fileID: 21300000, guid: d5ca06a2df5312e45aa5fd0e67ad406a, type: 3}
+    Legendary: {fileID: 21300000, guid: 1cab63fad3727294a8986c50a0745c81, type: 3}
+    Emblem: {fileID: 21300000, guid: fc2900e66d55b854585f7ae81f2eb440, type: 3}
+  - Group: galactic_collector
+    Locked: {fileID: 21300000, guid: 983c79dc76c4bcd48a203da571b67b56, type: 3}
+    Bronze: {fileID: 21300000, guid: fb62b5a53829cd14788b45e1a94f0a54, type: 3}
+    Silver: {fileID: 21300000, guid: 5130f90bd72891d4a8f3ff77e70f489d, type: 3}
+    Gold: {fileID: 21300000, guid: 7eb154be8f43fdc4cbfee79feea7b37c, type: 3}
+    Legendary: {fileID: 21300000, guid: b88ffdcc2688f4c4ebd5eaf322a313ac, type: 3}
+    Emblem: {fileID: 21300000, guid: 0db9bcb2b00f097478d9ad9e169cc073, type: 3}
+  - Group: ufo_engineer
+    Locked: {fileID: 21300000, guid: cd465085607ee8248953c170307ea733, type: 3}
+    Bronze: {fileID: 21300000, guid: 2946bb2a00c10694cbd8137c419a3e45, type: 3}
+    Silver: {fileID: 21300000, guid: 297d5c715af426e40ade328084ae7d84, type: 3}
+    Gold: {fileID: 21300000, guid: e5de68878cbdd414f8eb3f3edf0c0872, type: 3}
+    Legendary: {fileID: 21300000, guid: 8b99b0850c9ae8240800e9de7cb9d4b0, type: 3}
+    Emblem: {fileID: 21300000, guid: e0227620e8631874ba45f449d263c234, type: 3}
+  - Group: alien_scientist
+    Locked: {fileID: 21300000, guid: a0bc3a9ff57f55d408f5de35a3f7ea7d, type: 3}
+    Bronze: {fileID: 21300000, guid: f6e727cee0fbccb4a89e499aed172e43, type: 3}
+    Silver: {fileID: 21300000, guid: 5f42c4810d056254c8f82d748766a15a, type: 3}
+    Gold: {fileID: 21300000, guid: e69fa3a7b146c79489bb55041e37275f, type: 3}
+    Legendary: {fileID: 21300000, guid: 1e3ea48447567c9419c9a3bce52d993a, type: 3}
+    Emblem: {fileID: 21300000, guid: fc3443c00b367c940820cecf750005e4, type: 3}
+  - Group: base_commander
+    Locked: {fileID: 21300000, guid: 0a5d47b4da15c2b4da3b3a9a7476d4a7, type: 3}
+    Bronze: {fileID: 21300000, guid: 23d3b5ac4adf6c24c8e2a7ca8462a8d7, type: 3}
+    Silver: {fileID: 21300000, guid: bf11aea35b519ea4c88f08f5602e4967, type: 3}
+    Gold: {fileID: 21300000, guid: 31db8e8eb5b0b7f4fb2e6579580f9570, type: 3}
+    Legendary: {fileID: 21300000, guid: 239fe5ca4bc37bb448718a2e938b785f, type: 3}
+    Emblem: {fileID: 21300000, guid: 7d25e3e2bde1c5e49963983f17e44a01, type: 3}
+  - Group: earth_defender
+    Locked: {fileID: 21300000, guid: b43174f28a7fa7f4080429d1a2106743, type: 3}
+    Bronze: {fileID: 21300000, guid: fe1260961734c684eb90897878ddb211, type: 3}
+    Silver: {fileID: 21300000, guid: 1fe0c87e36ea05347877c756325875fa, type: 3}
+    Gold: {fileID: 21300000, guid: 1c87b3a33f0482f4da53267d7dce1235, type: 3}
+    Legendary: {fileID: 21300000, guid: 6afdebba1513c6f48a3848bac08e3827, type: 3}
+    Emblem: {fileID: 21300000, guid: fcc22ac7ee854bc46884738bb3da6d95, type: 3}
+  - Group: elite_commander
+    Locked: {fileID: 21300000, guid: e57e5ae9cbb77c944a1b4a8c42a2634d, type: 3}
+    Bronze: {fileID: 21300000, guid: 2d47fd54e2bb49f48adef53496fcf3b6, type: 3}
+    Silver: {fileID: 21300000, guid: 28c4c3eb7fd0bce42bfe0fdbd42c40db, type: 3}
+    Gold: {fileID: 21300000, guid: 52956eba89b46b74b91b9a5ef73c21db, type: 3}
+    Legendary: {fileID: 21300000, guid: facbd5f735feb29448a122b2e5ba4673, type: 3}
+    Emblem: {fileID: 21300000, guid: 3074e5a24b580c848a136fd33a4f5468, type: 3}
+  - Group: galactic_warrior
+    Locked: {fileID: 21300000, guid: 819a25008d32d034996a25d1d27adfbc, type: 3}
+    Bronze: {fileID: 21300000, guid: 7e2de19f52a1b2145836fd976ef547af, type: 3}
+    Silver: {fileID: 21300000, guid: ac0a499a558b1f949b777244f3bea100, type: 3}
+    Gold: {fileID: 21300000, guid: 0c9b79d06ba08664da0c5f43081d46fd, type: 3}
+    Legendary: {fileID: 21300000, guid: 403c278c5643cac44b38cc996c2a170f, type: 3}
+    Emblem: {fileID: 21300000, guid: 3611a414129dfa74ebef68f6e5aee248, type: 3}
+  - Group: social_commander
+    Locked: {fileID: 21300000, guid: 92556fb9566a7d549adba5b1e3349cf8, type: 3}
+    Bronze: {fileID: 21300000, guid: 0c0e2b460f3be734a9aa394ead4cde16, type: 3}
+    Silver: {fileID: 21300000, guid: 632863209b9755a49b61ad2145249582, type: 3}
+    Gold: {fileID: 21300000, guid: f74dce51e318cad40a4e3e1c813aa948, type: 3}
+    Legendary: {fileID: 21300000, guid: 2100b3bfe425c744cbfe055220350f85, type: 3}
+    Emblem: {fileID: 21300000, guid: ee95bb58752d378458564081ec8dc6e0, type: 3}
+  - Group: generous_commander
+    Locked: {fileID: 21300000, guid: a9ff657a63ca76a4c97621e098cc0d51, type: 3}
+    Bronze: {fileID: 21300000, guid: 49d358e3e2c69c241b89ae727ebc1b52, type: 3}
+    Silver: {fileID: 21300000, guid: 69be781a443d1cc409b2bca88d54516f, type: 3}
+    Gold: {fileID: 21300000, guid: ed1d6b51c6cf15d40b4cd3568c0160d1, type: 3}
+    Legendary: {fileID: 21300000, guid: a3395d3e4f1d1b44c9b9d2e393ec086a, type: 3}
+    Emblem: {fileID: 21300000, guid: 5bd57021e87be2a449bbf61ddb4169cd, type: 3}
+  _secretBadge: {fileID: 21300000, guid: 50ebebebe0045d54eb8bc1d90ab09676, type: 3}
+  _frames:
+  - {fileID: 21300000, guid: e6705012f5f9dc044b6e4ac9fc6b557f, type: 3}
+  - {fileID: 21300000, guid: 9c11f57bfc8a9b74880133116d00baf3, type: 3}
+  - {fileID: 21300000, guid: b00f250a918315b4ea8d508cd6b4ebc2, type: 3}
+  - {fileID: 21300000, guid: a5942d44ae317dd4a840be9ecdbc2502, type: 3}
+  - {fileID: 21300000, guid: 9d77b666f3d80614aa4d26cffd9d46d9, type: 3}
+  _chestLocked: {fileID: 21300000, guid: 49f132bfd2442ff4bb2937f86c2e5340, type: 3}
+  _chestClaimable: {fileID: 21300000, guid: 123d716c569ef6742b8b8a87927325e2, type: 3}
+  _chestClaimed: {fileID: 21300000, guid: 2d6e93a45c708404f986687d17cc67de, type: 3}
+  _statusCompleted: {fileID: 21300000, guid: 43d2e0b4c0aee3e4fafe30226cf7d610, type: 3}
+  _statusLocked: {fileID: 21300000, guid: 69ee7caa3e2aa444c90263390a8be472, type: 3}
+  _statusNotification: {fileID: 21300000, guid: a58b825b1a8f78a4c8b4144308156537,
+    type: 3}
+  _statusNext: {fileID: 21300000, guid: 4bf97d2ef2abe414581d20950a7a03ca, type: 3}

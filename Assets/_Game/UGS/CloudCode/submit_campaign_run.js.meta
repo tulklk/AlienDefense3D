@@ -1,0 +1,36 @@
+fileFormatVersion: 2
+guid: 8330c157a4be4454d801a2ede0b0bacb
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: fbc33bd6a5704c0881dc7a9ead54089b, type: 3}
+  Parameters:
+  - Name: runId
+    ParameterType: 0
+    Required: 1
+  - Name: levelId
+    ParameterType: 0
+    Required: 1
+  - Name: victory
+    ParameterType: 2
+    Required: 1
+  - Name: hpPercent
+    ParameterType: 1
+    Required: 1
+  - Name: combatSeconds
+    ParameterType: 1
+    Required: 1
+  - Name: formulaVersion
+    ParameterType: 1
+    Required: 1
+  - Name: clientVersion
+    ParameterType: 0
+    Required: 0
+  - Name: qaSeries
+    ParameterType: 2
+    Required: 0
+  Source: 0

@@ -44,13 +44,40 @@ namespace AlienDefense.Enemies
         private const float GroundProbeUpOffset = 4f;
         private const float GroundProbeMaxDistance = 12f;
 
+        // The body capsule on the enemy root, looked up once; its radius (times the spawn scale) is this enemy's
+        // personal space for EnemyCrowdSeparation.
+        private CapsuleCollider _body;
+        private Vector3 _segmentForward = Vector3.forward;
+        private const float FallbackBodyRadius = 0.4f;
+
         public Vector2 CurrentMoveDirection { get; private set; }
         public float PathProgress { get; private set; }
 
         /// <summary>The route this enemy walks (levels may have several).</summary>
         public EnemyPath3D Path => _path;
 
+        /// <summary>World-space radius of this enemy's body on the ground (capsule radius x spawn scale).</summary>
+        public float BodyRadius { get; private set; } = FallbackBodyRadius;
+
+        /// <summary>True while this enemy is on its path (walking, or held by a boss intro). False once it has
+        /// stopped for good (captured, resolved, back in the pool).</summary>
+        public bool IsOnPath => _isInitialized && _isMoving;
+
+        /// <summary>True while this enemy is on its path and not held in place.</summary>
+        public bool IsWalking => _isInitialized && _isMoving && !_isPaused;
+
+        /// <summary>Flat unit direction of the path segment this enemy is walking.</summary>
+        public Vector3 PathForward => _segmentForward;
+
+        /// <summary>This enemy's current sideways lane across the road (positive = right of travel).</summary>
+        public float LaneOffset => _laneOffset;
+
         public event Action DestinationReached;
+
+        private void Awake()
+        {
+            _body = GetComponentInParent<CapsuleCollider>();
+        }
 
         public void Initialize(EnemyPath3D path, float moveSpeed, float rotationSpeed, float arrivalThreshold)
         {
@@ -70,6 +97,11 @@ namespace AlienDefense.Enemies
             // on the centre line. Fully qualified: this file has `using System`, which makes a bare Random
             // ambiguous.
             _laneOffset = UnityEngine.Random.Range(-_path.LaneHalfWidth, _path.LaneHalfWidth);
+
+            // The spawn scale (EnemyController sets localScale before calling this) is already in lossyScale.
+            Vector3 scale = transform.lossyScale;
+            float flatScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+            BodyRadius = (_body != null ? _body.radius : FallbackBodyRadius) * flatScale;
 
             Vector3 spawnPoint = LanePoint(0);
             spawnPoint.y = SampleGroundHeight(spawnPoint, spawnPoint.y);
@@ -264,6 +296,44 @@ namespace AlienDefense.Enemies
             Vector3 from = LanePoint(_targetWaypointIndex - 1);
             Vector3 to = LanePoint(_targetWaypointIndex);
             _segmentLength = Vector3.Distance(from, to);
+
+            Vector3 flat = new Vector3(to.x - from.x, 0f, to.z - from.z);
+            if (flat.sqrMagnitude > 0.0001f)
+            {
+                _segmentForward = flat.normalized;
+            }
+        }
+
+        /// <summary>Crowd spacing (EnemyCrowdSeparation, once per frame after every enemy has moved). Shifts this
+        /// enemy's lane sideways by <paramref name="laneDelta"/> metres (kept on the road: never past the path's lane
+        /// half width, or past where it already stands if it was placed wider) and moves it
+        /// <paramref name="backDistance"/> metres back along its path, i.e. it waits for the enemy in front instead
+        /// of walking into it. Never moves an enemy forward, so spacing can never bring anyone to the base sooner.
+        /// The lane change is kept: the enemy carries on along its new parallel line instead of steering back.</summary>
+        public void ApplyCrowdCorrection(float laneDelta, float backDistance)
+        {
+            if (!IsWalking)
+            {
+                return;
+            }
+
+            float limit = Mathf.Max(_path.LaneHalfWidth, Mathf.Abs(_laneOffset));
+            float newOffset = Mathf.Clamp(_laneOffset + laneDelta, -limit, limit);
+            float appliedLane = newOffset - _laneOffset;
+            float back = Mathf.Max(0f, backDistance);
+            if (Mathf.Abs(appliedLane) < 0.0001f && back < 0.0001f)
+            {
+                return;
+            }
+
+            _laneOffset = newOffset;
+            Vector3 right = Vector3.Cross(Vector3.up, _segmentForward);
+            // Centimetre steps: the height is re-snapped to the ground on the next Update, no extra raycast here.
+            Vector3 position = transform.position + right * appliedLane - _segmentForward * back;
+            transform.position = position;
+
+            CacheSegmentLength();
+            UpdatePathProgress(position);
         }
 
         /// <summary>Waypoint <paramref name="index"/> on this enemy's own lane. Every position this component

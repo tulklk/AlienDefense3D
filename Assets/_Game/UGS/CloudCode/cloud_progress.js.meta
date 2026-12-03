@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: dabdba8a83dd48c79a0df19862933997
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: fbc33bd6a5704c0881dc7a9ead54089b, type: 3}
+  Parameters:
+  - Name: action
+    ParameterType: 0
+    Required: 1
+  - Name: expectedRevision
+    ParameterType: 1
+    Required: 0
+  - Name: schemaVersion
+    ParameterType: 1
+    Required: 0
+  - Name: payloadJson
+    ParameterType: 0
+    Required: 0
+  Source: 0

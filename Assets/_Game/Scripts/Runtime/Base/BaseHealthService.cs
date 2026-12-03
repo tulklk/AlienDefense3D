@@ -30,8 +30,22 @@ namespace AlienDefense.Base
             CurrentHealth = maxHealth;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Development only (device stress test): the base ignores damage so a run reaches the final boss.</summary>
+        public static bool DebugInvulnerable;
+#else
+        /// <summary>Release: the cheat does not exist. Kept as a constant so the leaderboard's "cheated run" guard compiles.</summary>
+        public const bool DebugInvulnerable = false;
+#endif
+
         public void TakeDamage(int amount)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (DebugInvulnerable)
+            {
+                return;
+            }
+#endif
             if (amount <= 0)
             {
                 Debug.LogWarning($"[BaseHealthService] Ignored TakeDamage({amount}); amount must be positive.");

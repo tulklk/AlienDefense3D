@@ -93,6 +93,9 @@ namespace AlienDefense.Player
 
         public bool SkipIntro => _skipIntro;
 
+        /// <summary>The takeoff effects this intro cues (recoloured per equipped saucer by LevelCompositionRoot).</summary>
+        public UFOTakeoffVFX TakeoffVfx => _takeoffVfx;
+
         public event Action IntroCompleted;
 
         private void Awake()

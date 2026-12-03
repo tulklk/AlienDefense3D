@@ -42,6 +42,10 @@ namespace AlienDefense.Player
         private Vector2 _tiltVelocity;
         private Tweener _bobTween;
 
+        /// <summary>Current idle spin (degrees about the model's up axis). The cockpit (UfoCockpitVisual) cancels it so
+        /// the pilot stays put while the hull turns.</summary>
+        public float SpinAngle => _spinAngle;
+
         private void Awake()
         {
             _basePosition = transform.localPosition;

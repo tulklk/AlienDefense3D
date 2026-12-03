@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076abbba932040d469c9a02f8cb38d22, type: 3}
+  m_Name: TowerCardVisualConfig
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.UI.Defense.TowerCardVisualConfig
+  Common:
+    Frame: {r: 0.36862746, g: 0.49411765, b: 0.6117647, a: 1}
+    Glow: {r: 0.43529412, g: 0.8392157, b: 1, a: 1}
+    Panel: {r: 0.03137255, g: 0.1764706, b: 0.3254902, a: 1}
+    Strip: {r: 0.043137256, g: 0.12941177, b: 0.2509804, a: 1}
+  Rare:
+    Frame: {r: 0.24705882, g: 0.6627451, b: 0.8784314, a: 1}
+    Glow: {r: 0, g: 0.76862746, b: 1, a: 1}
+    Panel: {r: 0.02745098, g: 0.2, b: 0.36862746, a: 1}
+    Strip: {r: 0.039215688, g: 0.16470589, b: 0.30588236, a: 1}
+  Epic:
+    Frame: {r: 0.54901963, g: 0.35686275, b: 0.8784314, a: 1}
+    Glow: {r: 0.6392157, g: 0.29803923, b: 1, a: 1}
+    Panel: {r: 0.11764706, g: 0.08627451, b: 0.3137255, a: 1}
+    Strip: {r: 0.09411765, g: 0.05882353, b: 0.23529412, a: 1}
+  Legendary:
+    Frame: {r: 0.8784314, g: 0.6431373, b: 0.22745098, a: 1}
+    Glow: {r: 1, g: 0.6901961, b: 0.18039216, a: 1}
+    Panel: {r: 0.16470589, g: 0.12156863, b: 0.24313726, a: 1}
+    Strip: {r: 0.13725491, g: 0.09411765, b: 0.17254902, a: 1}
+  Event:
+    Frame: {r: 0.7607843, g: 0.2784314, b: 0.61960787, a: 1}
+    Glow: {r: 1, g: 0.24705882, b: 0.6431373, a: 1}
+    Panel: {r: 0.16470589, g: 0.05490196, b: 0.24313726, a: 1}
+    Strip: {r: 0.13333334, g: 0.039215688, b: 0.1882353, a: 1}
+  Locked:
+    Frame: {r: 0.21176471, g: 0.3254902, b: 0.41960785, a: 1}
+    Glow: {r: 0.30588236, g: 0.47058824, b: 0.5882353, a: 1}
+    Panel: {r: 0.039215688, g: 0.101960786, b: 0.17254902, a: 1}
+    Strip: {r: 0.03137255, g: 0.08235294, b: 0.14509805, a: 1}
+  SelectedFrame: {r: 0.49019608, g: 1, b: 0.8784314, a: 1}
+  SelectedScale: 1.04
+  Elements:
+  - Element: 0
+    Color: {r: 0.8392157, g: 0.87058824, b: 0.9098039, a: 1}
+    Icon: {fileID: 21300000, guid: 3d7111fea8457e64aa4d4fe24286fb4c, type: 3}
+  - Element: 1
+    Color: {r: 1, g: 0.47843137, b: 0.18039216, a: 1}
+    Icon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
+  - Element: 2
+    Color: {r: 0.37254903, g: 0.8901961, b: 1, a: 1}
+    Icon: {fileID: 21300000, guid: cc723ab04a8b2154f98a5d1cd39914be, type: 3}
+  - Element: 3
+    Color: {r: 1, g: 0.8784314, b: 0.27450982, a: 1}
+    Icon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+  - Element: 4
+    Color: {r: 0.6392157, g: 0.35686275, b: 1, a: 1}
+    Icon: {fileID: 21300000, guid: f0c7ba2c64e855840bde2928f9f3eaec, type: 3}
+  - Element: 5
+    Color: {r: 0.56078434, g: 0.48235294, b: 1, a: 1}
+    Icon: {fileID: 21300000, guid: 51ff7ce8f4e7275409a75b3b48bcef67, type: 3}
+  - Element: 6
+    Color: {r: 0.4862745, g: 1, b: 0.30588236, a: 1}
+    Icon: {fileID: 21300000, guid: abfd0050186fc824e8e980322e0879d3, type: 3}
+  UnlockSources:
+  - Source: 0
+    Icon: {fileID: 21300000, guid: 50b6f41324ed46c46b0a574873fcbdbf, type: 3}
+    HowTo: Unlock for {1} Coins
+  - Source: 1
+    Icon: {fileID: 21300000, guid: 78825ab25f928304892cc1f4b04b6627, type: 3}
+    HowTo: '{0} {1}'
+  - Source: 2
+    Icon: {fileID: 21300000, guid: 00ebd25614390fc4fb4c9525441a4c8e, type: 3}
+    HowTo: '{0} {1}'
+  - Source: 3
+    Icon: {fileID: 21300000, guid: c2eedf0c2f9c7254ca17f3f3e539e33c, type: 3}
+    HowTo: Available during {0}
+  - Source: 4
+    Icon: {fileID: 21300000, guid: 32e2fc26df989fd4bbcfc8c706c741cc, type: 3}
+    HowTo: '{0} {1}'
+  - Source: 5
+    Icon: {fileID: 21300000, guid: 62cd9a93eb1804b4f8ac4076d5b67ce8, type: 3}
+    HowTo: '{0}: {1}'
+  LockedBrightness: 0.5
+  EventBrightness: 0.78
+  LockedOverlayAlpha: 0.2
+  GlowIntensity: 0.55
+  BlueprintAlpha: 0.12
+  ScanLineAlpha: 0.13
+  PressDuration: 0.15
+  SelectDuration: 0.18
+  UpgradePulsePeriod: 1.2
+  ScanDuration: 3.2
+  RingDegreesPerSecond: 18
+  LegendaryPulsePeriod: 1.8
+  OpenDelay: 0.12

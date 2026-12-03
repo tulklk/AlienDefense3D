@@ -33,6 +33,14 @@ namespace AlienDefense.UI.MainMenu
         private AlienDefense.UI.Inventory.InventoryScreenPresenter _inventoryPresenter;
 
         [SerializeField]
+        [Tooltip("UFO Evolution panel (opened from the EVOLVE button next to the Inventory UFO).")]
+        private AlienDefense.UI.UfoEvolution.UfoEvolutionPanelPresenter _ufoEvolutionPanel;
+
+        [SerializeField]
+        [Tooltip("Galactic Saucer Hangar (opened from the Inventory's Saucers card).")]
+        private AlienDefense.UI.Saucers.SaucerHangarPresenter _saucerHangar;
+
+        [SerializeField]
         [Tooltip("The 3D base inside BasePanel. Switching to the Base tab activates the panel, which is what shows " +
             "the world - this reference is only needed to hand it the services.")]
         private AlienDefense.UI.BaseBuilding.BaseWorldPresenter _baseWorldPresenter;
@@ -80,7 +88,28 @@ namespace AlienDefense.UI.MainMenu
                 return true;
             }
 
+            if (_activeTab == MenuTab.Upgrade && _ufoEvolutionPanel != null && _ufoEvolutionPanel.TryHandleBack())
+            {
+                return true;
+            }
+
+            if (_activeTab == MenuTab.Upgrade && _saucerHangar != null && _saucerHangar.TryHandleBack())
+            {
+                return true;
+            }
+
             if (_activeTab == MenuTab.Upgrade && _inventoryPresenter != null && _inventoryPresenter.TryHandleBack())
+            {
+                return true;
+            }
+
+            if (_activeTab == MenuTab.Defense && _defensePresenter != null && _defensePresenter.TryHandleBack())
+            {
+                return true;
+            }
+
+            // Base tab: closes the Research Lab or the building popup instead of quitting the game.
+            if (_activeTab == MenuTab.Base && _baseWorldPresenter != null && _baseWorldPresenter.TryHandleBack())
             {
                 return true;
             }
@@ -95,6 +124,8 @@ namespace AlienDefense.UI.MainMenu
             _defensePresenter?.ReceiveApplicationServices(services);
             _basePresenter?.ReceiveApplicationServices(services);
             _inventoryPresenter?.Initialize(services);
+            _ufoEvolutionPanel?.Initialize(services);
+            _saucerHangar?.Initialize(services);
             _baseWorldPresenter?.Initialize(services);
 
             // Equip / craft / merge change Power (HUD) and the Inventory tab's red badge.
@@ -111,6 +142,15 @@ namespace AlienDefense.UI.MainMenu
         {
             SwitchTab(tab, force: false);
         }
+
+        /// <summary>Opens the Shop on one category (TopHUD Gems "+", refill popups). Same back behaviour as the Shop tab.</summary>
+        public void OpenShopAt(AlienDefense.Shop.ShopCategory category)
+        {
+            SwitchTab(MenuTab.Shop);
+            _shopPresenter?.SelectCategory(category, animate: false);
+        }
+
+        public ShopScreenPresenter ShopPresenter => _shopPresenter;
 
         public void RefreshHud()
         {

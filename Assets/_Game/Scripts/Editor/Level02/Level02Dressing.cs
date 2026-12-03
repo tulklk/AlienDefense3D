@@ -493,8 +493,18 @@ namespace AlienDefense.EditorTools
             }
         }
 
+        private static readonly bool DressEmergencyCornerEnabled = false; // V2 switch (readonly: no unreachable-code warning)
+        private static readonly bool PlaceLegacyScooter = false;
+
         private static void DressEmergencyCorner()
         {
+            // Farm Expansion V2 (2026-11-16): the Livestock District (feed storage, delivery loop) owns this corner
+            // now; the fire trucks and the burning hay pile are no longer placed.
+            if (DressEmergencyCornerEnabled == false)
+            {
+                return;
+            }
+
             Vector2 corner = EmergencyCornerXZ;
             Place("PF_FireTruck", _gVehicles, corner + new Vector2(-2.6f, -1.4f), 95f, 1f, Cat.Vehicle, true);
             Place("PF_FireTruck", _gVehicles, corner + new Vector2(2.4f, 1.6f), 62f, 1f, Cat.Vehicle, true);
@@ -565,13 +575,14 @@ namespace AlienDefense.EditorTools
 
         private static void PlaceVehicles()
         {
-            Place("PF_Vehicle_PickupBlue", _gVehicles, new Vector2(17.8f, 18.2f), 160f, 1f, Cat.Vehicle, true);
-            Place("PF_Vehicle_Van", _gVehicles, new Vector2(15.8f, -10.8f), 225f, 1f, Cat.Vehicle, true);
+            // Farm Expansion V2: the blue pickup and the tow truck stood on the Livestock District; the van moved off
+            // the new run E to the store front.
+            Place("PF_Vehicle_Van", _gVehicles, new Vector2(37f, -13.5f), 225f, 1f, Cat.Vehicle, true);
             Place("PF_Vehicle_PickupOld", _gVehicles, new Vector2(-38.8f, -6.8f), 35f, 1f, Cat.Vehicle, true);
-            Place("PF_Vehicle_TowTruck", _gVehicles, new Vector2(25.4f, 15.6f), 170f, 1f, Cat.Vehicle, true);
 
-            // A scooter driving the farm-village loop road now and then (not absorbable: it moves).
-            if (Kit.TryGetValue("PF_Vehicle_Scooter", out GameObject scooter))
+            // V2: the scooter is replaced by the Farm Fresh delivery truck, built and routed by the Farm Expansion
+            // builder (FarmExpansionContent.BuildDeliveryTruck) on SideRoads[0]. Kept behind a switch, off.
+            if (PlaceLegacyScooter && Kit.TryGetValue("PF_Vehicle_Scooter", out GameObject scooter))
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(scooter, _gVehicles);
                 go.name = "Scooter_Ambient";

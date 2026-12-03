@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_011_HellstormReaper
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_011
+  _displayName: Hellstorm Reaper
+  _description: Serrated forged war-saucer over a magma core, armoured claws and
+    counter-rotating reactor rings.
+  _rarity: 3
+  _sortOrder: 10
+  _icon: {fileID: 21300000, guid: 481fa2aad4bb9a0458bb7dc855238700, type: 3}
+  _hullPrefab: {fileID: 7964398128256323171, guid: 0c5ea24c4d02ae24384df19c8f22ba0f,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: f3055d167179f984798bee6343053f19, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 1, g: 0.3, b: 0.1, a: 1}
+  _cardItem: {fileID: 11400000, guid: e2101fbb44096cc4e93abdd81cc7ef7f, type: 2}
+  _cardArt: {fileID: 21300000, guid: 1bf6419a818b24e4eaaf93ea1c6429ed, type: 3}
+  _abilities:
+  - Id: ab_011_hellfire_missile
+    DisplayName: Hellfire Missile
+    Description: Missile skill shots explode on impact.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 2cc948b3fa45b6341a940ed93c8f8af9, type: 3}
+    GameplaySystem: Missile skill
+    Trigger: Missile hit
+    Effect: Splash damage in 1.5 m
+    ProposedValue: 40% of hit
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_011_infernal_reactor
+    DisplayName: Infernal Reactor
+    Description: Each Missile skill level also shortens its reload.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: b1f87ed5adcd5e243a3f41914e43a77e, type: 3}
+    GameplaySystem: Missile skill
+    Trigger: Passive
+    Effect: Missile cooldown down per level
+    ProposedValue: -5% per level
+    Cooldown: '-'
+    Stacking: '-'
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_011_apocalypse_engine
+    DisplayName: Apocalypse Engine
+    Description: A heavy strike hits the largest zombie group every minute.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 7eb871145e547a64cb8c7b3531eea42e, type: 3}
+    GameplaySystem: Fire element / area damage
+    Trigger: Every 60 s
+    Effect: Strike the densest group (4 m)
+    ProposedValue: 200 damage
+    Cooldown: 60 s
+    Stacking: Boss damage rules apply
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: UFO-side strike
+  _beam:
+    Enabled: 1
+    Beam: {r: 1.05, g: 0.12, b: 0.08, a: 1}
+    Core: {r: 1.45, g: 0.62, b: 0.15, a: 1}
+    Flow: {r: 1.35, g: 0.5, b: 0.1, a: 1}
+    FlowSpeed: 1.7
+    FlowDensity: 18
+    PulseSpeed: 1
+    PulseAmount: 0.14
+    GroundGlow: {r: 1, g: 0.114285715, b: 0.07619048, a: 0.2}
+    TopGlow: {r: 1.36, g: 0.696, b: 0.32, a: 0.9}
+    Sparks: {r: 1, g: 0.4, b: 0.12, a: 1}
+    Streaks: {r: 1, g: 0.61, b: 0.428, a: 1}
+    Ring: {r: 1, g: 0.3, b: 0.06, a: 0.9}
+    Ripple: {r: 1, g: 0.7, b: 0.15, a: 0.85}
+    RippleSpeed: 1.45
+    Rim: {fileID: 2100000, guid: 2637f83d74aa63f409f3470cde703909, type: 2}
+    RimSpin: -26
+    Aura: {fileID: 2100000, guid: 3fa98dc88bd5aac4d92692e07829872c, type: 2}
+    AuraPulse: 0.45
+    RingFx: {fileID: 3098115392965785913, guid: c2062270f3ca8b04abde636c11e7fd87,
+      type: 3}
+    TakeoffFx: {fileID: 7616755818822783875, guid: bf63f9fb750191e4399c5c5b145d1f4e,
+      type: 3}
+    ThemeFx: {fileID: 7300236318682883102, guid: e981d366102bf7b41b180ab2d0e56cc9,
+      type: 3}
+    Seal: {fileID: 2100000, guid: 8b6cce30c119c8f40847ff29e1324e03, type: 2}
+    SealSpin: -22
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 2a7dbb3b769acb14e939f3853b7de3b0, type: 3}
+    Handle: {fileID: 21300000, guid: 2a1ec3b03269fdd4d80b21cd8597f57e, type: 3}
+    Emblem: {fileID: 21300000, guid: 481fa2aad4bb9a0458bb7dc855238700, type: 3}
+    Accent: {r: 1, g: 0.3, b: 0.06, a: 1}
+    Secondary: {r: 1, g: 0.7, b: 0.15, a: 1}
+    Ring: {fileID: 21300000, guid: 3e04846aab239ef438d68d458e4e5cdd, type: 3}
+    RingSpin: -54
+    Halo: {fileID: 21300000, guid: 795a35e9413afc24589ee14291dbdc34, type: 3}
+    HaloPulse: 0.35
+    Runes: {fileID: 21300000, guid: 188b7591c33b3fc4ba5ec7689acc28a1, type: 3}
+    RuneSpin: 20
+    Spark: {fileID: 21300000, guid: ca43ebf8a8a103a4d831b51f502c2e81, type: 3}
+    Orbiters: 2
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Fire and area effects
+  _acquisition: 3
+  _proposedAmount: 100
+  _acquisitionApproved: 0

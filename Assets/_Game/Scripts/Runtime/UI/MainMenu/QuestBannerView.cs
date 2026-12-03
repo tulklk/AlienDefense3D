@@ -29,6 +29,10 @@ namespace AlienDefense.UI.MainMenu
         [SerializeField]
         private NotificationBadgeView _notificationBadge;
 
+        [SerializeField]
+        [Tooltip("Optional small header (\"DAILY ALIEN DIRECTIVE\").")]
+        private TMP_Text _headerText;
+
         public event Action Clicked;
 
         private void Awake()
@@ -62,6 +66,24 @@ namespace AlienDefense.UI.MainMenu
             {
                 _button.interactable = true;
             }
+        }
+
+        public void SetHeader(string text)
+        {
+            if (_headerText != null) _headerText.text = text;
+        }
+
+        public void SetIcon(Sprite icon)
+        {
+            if (_questIcon != null && icon != null) _questIcon.sprite = icon;
+        }
+
+        /// <summary>Red dot when a mission reward is waiting.</summary>
+        public void SetNotification(bool on)
+        {
+            if (_notificationBadge == null) return;
+            if (on) _notificationBadge.ShowDot();
+            else _notificationBadge.Hide();
         }
 
         /// <summary>No Quest/Task system exists yet — hides the banner instead of showing fabricated content.</summary>

@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_GraveyardGatling
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_gatling
+  _displayName: Graveyard Gatling
+  _icon: {fileID: 21300000, guid: 988765878ee52734eb6a63316a3bb817, type: 3}
+  _statsIcon: {fileID: 21300000, guid: fa99d57fd7200b548bd796959c54f34c, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 3d7111fea8457e64aa4d4fe24286fb4c, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Unleashes a relentless stream of rounds against a single target,
+    excelling at sustained damage against bosses and elites.
+  _cardTagline: Extreme rapid-fire damage
+  _cardPreviewSprite: {fileID: 21300000, guid: db5adeb3369dfa249b4c07f1910d5142, type: 3}
+  _cardPreview:
+    Yaw: 35
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_gatling
+  _damageTypeLabel: Physical
+  _prefab: {fileID: 6171785530919239617, guid: 02bcfcf797503014f9d8853f5f525437, type: 3}
+  _buildCost: 140
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 0
+  _projectileDefinition: {fileID: 11400000, guid: bd96f223b733e3243a5aae4b2ad4e657,
+    type: 2}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 1
+  _element: 0
+  _previewPrefab: {fileID: 1311004883388605318, guid: e9272e129aa3aa64c8c4558fe4b39127,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 3471069127500866212, guid: b6a827defb6343e4f8987372c16f8484, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6775701
+  - Model: {fileID: 4111661743578136833, guid: 7759512464417e545893e6ef0ba7783f, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7182243
+  - Model: {fileID: 860218206704349975, guid: ee1d06cd8a999cb44a23f96bda3aff24, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7588785
+  _mechanics:
+    Kind: 1
+    DamageType: 0
+    CritChance: 0.05
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 20
+    BurstCooldown: 1
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.05
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 3
+      Value: 0.2
+      Label: Heat capacity +20% (24 shots per burst).
+    - Level: 10
+      Kind: 4
+      Value: 0.25
+      Label: Overheat cool-down -25%.
+    UpgradeCostMultiplier: 1.15
+    EffectColor: {r: 1, g: 0.84705883, b: 0.2901961, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 0}
+    ImpactVfx: {fileID: 0}
+    Signature: 'Heat: 20 shots, then the barrels cool down for 1 s.'
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: 489f97f58f437144d99f5fcfb2972640,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 12
+    _damage: 5.2
+    _range: 7.2
+    _attacksPerSecond: 6.667
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 138
+    _energyCost: 17
+    _damage: 8.3
+    _range: 7.6
+    _attacksPerSecond: 7.0670195
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1
+  - _upgradeCost: 253
+    _energyCost: 52
+    _damage: 13
+    _range: 8
+    _attacksPerSecond: 7.6670494
+    _turretRotationSpeed: 540
+    _activeMuzzles: 1

@@ -20,6 +20,7 @@ namespace AlienDefense.Level
     public sealed class BossIntroController : MonoBehaviour
     {
         private static readonly int WalkStateHash = Animator.StringToHash("Walk");
+        private static readonly int IdleStateHash = Animator.StringToHash("Idle");
 
         [Header("Scene References")]
         [SerializeField]
@@ -95,7 +96,7 @@ namespace AlienDefense.Level
 
         [SerializeField, Range(-45f, 45f)]
         [Tooltip("Yaw away from dead-front, for a three-quarter view.")]
-        private float _cameraYawOffset = 25f;
+        private float _cameraYawOffset = 0f;
 
         [SerializeField, Range(0f, 0.4f)]
         [Tooltip("How far above screen centre the focus point sits (viewport fraction), leaving the lower part of " +
@@ -109,7 +110,13 @@ namespace AlienDefense.Level
         [SerializeField, Range(0, 90)]
         [Tooltip("Other yaw angles (either side of the preferred three-quarter view) tried when scenery blocks the shot; " +
                  "the angle with the least in the way wins.")]
-        private int _alternativeYawStep = 30;
+        private int _alternativeYawStep = 8;
+
+        [SerializeField, Range(0f, 45f)]
+        [Tooltip("Hard limit on how far from dead-front the shot may swing, whatever the yaw offset / alternatives ask " +
+                 "for: the intro always looks the boss in the face (user, 2026-11-14). Scenery still in the way is " +
+                 "hidden instead.")]
+        private float _maxYawFromFront = 16f;
 
         [SerializeField, Min(1f)]
         [Tooltip("Renderers bigger than this (metres, any side) are never hidden - ground, terrain, water.")]
@@ -279,7 +286,8 @@ namespace AlienDefense.Level
                 // Preferred angle first, then +step, -step, +2 step, -2 step. Something in front of the boss weighs far
                 // more than something right behind it (a barn wall filling the background), but both count.
                 int ring = (i + 1) / 2;
-                float yaw = _cameraYawOffset + (i % 2 == 1 ? 1 : -1) * ring * _alternativeYawStep;
+                float yaw = Mathf.Clamp(_cameraYawOffset + (i % 2 == 1 ? 1 : -1) * ring * _alternativeYawStep,
+                    -_maxYawFromFront, _maxYawFromFront);
                 Vector3 toCamera = Quaternion.AngleAxis(yaw, Vector3.up) * forward;
                 Vector3 candidate = LiftAboveColliders(basePoint + toCamera * distance + Vector3.up * (height * _cameraHeightFactor), focus);
                 int score = CountOccluders(candidate, null) * 100 + CountBackdropClutter(candidate, focus);
@@ -640,7 +648,22 @@ namespace AlienDefense.Level
         private void HoldBossStill()
         {
             // Only while WaveController holds the boss: releasing it is what restores the animator speed.
-            if (_bossAnimator == null || _boss.IsCombatActive || !_bossAnimator.HasState(0, WalkStateHash))
+            if (_bossAnimator == null || _boss.IsCombatActive)
+            {
+                return;
+            }
+
+            // A boss with its own Idle (the Level 01 Overlord's breathing loop) stands alive in front of the camera
+            // instead of a frozen walk frame; FinishIntro still blends it back into Walk.
+            if (_bossAnimator.HasState(0, IdleStateHash))
+            {
+                _bossAnimator.speed = 1f;
+                _bossAnimator.Play(IdleStateHash, 0, 0f);
+                _bossAnimator.Update(0f);
+                return;
+            }
+
+            if (!_bossAnimator.HasState(0, WalkStateHash))
             {
                 return;
             }

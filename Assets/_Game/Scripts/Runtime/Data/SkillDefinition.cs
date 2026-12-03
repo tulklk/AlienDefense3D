@@ -11,7 +11,7 @@ namespace AlienDefense.Data
     public struct SkillRankData
     {
         [TextArea]
-        [Tooltip("Vietnamese description shown on the level-up card, e.g. 'Tăng bán kính hút 150%'.")]
+        [Tooltip("English description shown on the level-up card, e.g. 'Pull radius 150%'.")]
         public string Description;
 
         [Tooltip("Radius skill only: full multiplier applied to UFOTractorBeamController's AttractionRadius (1.0 = unchanged, 2.0 = double).")]

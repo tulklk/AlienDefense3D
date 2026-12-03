@@ -1,4 +1,5 @@
 using System;
+using AlienDefense.UI.Kit;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -27,6 +28,10 @@ namespace AlienDefense.UI.MainMenu
         [SerializeField]
         private Button _closeButton;
 
+        [SerializeField]
+        [Tooltip("Optional: routes Show() through the menu modal queue (one popup at a time).")]
+        private MenuModal _modal;
+
         /// <summary>Tier number (1-based) of whichever row's Buy button was clicked.</summary>
         public event Action<int> TierBuyClicked;
 
@@ -51,12 +56,14 @@ namespace AlienDefense.UI.MainMenu
 
         public void Show()
         {
-            gameObject.SetActive(true);
+            if (_modal != null) _modal.RequestOpen();
+            else gameObject.SetActive(true);
         }
 
         public void Hide()
         {
-            gameObject.SetActive(false);
+            if (_modal != null) _modal.Close();
+            else gameObject.SetActive(false);
         }
 
         public void SetCurrentTier(int currentTier)
@@ -84,7 +91,7 @@ namespace AlienDefense.UI.MainMenu
 
             if (row.BonusText != null)
             {
-                row.BonusText.text = $"+{bonusPercent}% Coin";
+                row.BonusText.text = $"+{bonusPercent}% coins from every victory";
             }
 
             if (row.OwnedLabel != null)

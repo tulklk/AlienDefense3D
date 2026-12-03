@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9457c1cda58dc94d961cddbc04bf345, type: 3}
+  m_Name: Level_04_Definition
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Data.LevelDefinition
+  _levelId: level_04
+  _startingResource: 250
+  _baseMaxHealth: 100
+  _preparationDuration: 5
+  _targetFrameRate: 60
+  _maxAliveEnemies: 65
+  _healthPerWaveStep: 0.1
+  _speedPerWaveStep: 0.015
+  _damagePerWaveStep: 0.07
+  _maxSpeedMultiplier: 1.22
+  _enemyHealthMultiplier: 1.15
+  _enemySpeedMultiplier: 1
+  _enemyDamageMultiplier: 1
+  _debugWaveLogs: 0
+  _waves: []
+  _bossEncounter: {fileID: 11400000, guid: 0d5d1e36d764e3f4487b1269ae3410fb, type: 2}
+  _continuousInvasion: {fileID: 11400000, guid: a625cdd620f211b42955b8a432aa7aa7,
+    type: 2}
+  _victoryRewards: []

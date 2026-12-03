@@ -36,6 +36,7 @@ namespace AlienDefense.Waves
         private EnemyFactory _enemyFactory;
         private WaveDefinition[] _waves;
         private float _defaultPreparationDuration;
+        private float _bossDamageMultiplier = 1f;
         private WaveSpawnSettings _spawnSettings;
         private Coroutine _schedulingCoroutine;
         private int _waveRunId;
@@ -65,6 +66,7 @@ namespace AlienDefense.Waves
         private bool[] _laneOpen;
         private int[] _miniBossSpawned;
         private int[] _routeRegularAlive = new int[4];
+        private int _invasionMiniBossesAlive;
 
         // Set while a lane / convoy spawns on a specific route (null = the usual route choice).
         private EnemyPath3D _forcedSpawnPath;
@@ -115,6 +117,15 @@ namespace AlienDefense.Waves
         public event Action AllWavesCompleted;
         public event Action WaveStopped;
         public event Action<EnemyController, BossController> BossSpawned;
+
+        /// <summary>Account bonus "Boss Damage": damage taken by mini bosses and the final boss. Set once at level start.</summary>
+        /// <summary>The account "Boss Damage" bonus set at level start (Boss Hunt restores it after a shield window).</summary>
+        public float BossDamageMultiplier => _bossDamageMultiplier;
+
+        public void SetBossDamageMultiplier(float multiplier)
+        {
+            _bossDamageMultiplier = Mathf.Max(0f, multiplier);
+        }
 
         public void Initialize(EnemyFactory enemyFactory, WaveDefinition[] waves, float defaultPreparationDuration)
         {
@@ -561,11 +572,19 @@ namespace AlienDefense.Waves
                 _laneOpen[l] = false;
             }
 
+            // One counter per route: levels with more than four routes (Level 05 has five) were left uncapped on
+            // the extra routes because LaneHasRoom treats an unknown route as "room".
+            if (_routeRegularAlive.Length < PathCount)
+            {
+                _routeRegularAlive = new int[PathCount];
+            }
+
             for (int r = 0; r < _routeRegularAlive.Length; r++)
             {
                 _routeRegularAlive[r] = 0;
             }
 
+            _invasionMiniBossesAlive = 0;
             SetBossCountdown(duration);
             WaveStarted?.Invoke(CurrentWaveNumber, TotalWaveCount);
             RaiseProgressChanged();
@@ -636,7 +655,7 @@ namespace AlienDefense.Waves
                     }
                 }
 
-                if (!open || elapsed < _laneNextSpawnAt[l] || !LaneHasRoom(lane.PathIndex, maxAlive))
+                if (!open || elapsed < _laneNextSpawnAt[l] || !LaneHasRoom(lane, maxAlive))
                 {
                     continue;
                 }
@@ -645,9 +664,9 @@ namespace AlienDefense.Waves
                 // stream reads as a crowd rather than single file.
                 EnemyPath3D path = GetPath(lane.PathIndex);
                 int pack = UnityEngine.Random.Range(_invasion.PackSizeMin, _invasion.PackSizeMax + 1);
-                for (int k = 0; k < pack && LaneHasRoom(lane.PathIndex, maxAlive); k++)
+                for (int k = 0; k < pack && LaneHasRoom(lane, maxAlive); k++)
                 {
-                    EnemyController spawned = SpawnInvasionRegular(elapsed, runId, path);
+                    EnemyController spawned = SpawnInvasionRegular(elapsed, runId, path, lane);
                     if (spawned != null && k > 0 && path != null)
                     {
                         spawned.Movement.PlaceAlongPath(k * _invasion.PackStagger, UnityEngine.Random.Range(-path.LaneHalfWidth, path.LaneHalfWidth));
@@ -655,13 +674,16 @@ namespace AlienDefense.Waves
 
                     CountOnRoute(spawned, lane.PathIndex);
                 }
-                _laneNextSpawnAt[l] = elapsed + _invasion.GetSpawnInterval(elapsed);
+                _laneNextSpawnAt[l] = elapsed + _invasion.GetSpawnInterval(elapsed) * lane.IntervalWhile(_invasionMiniBossesAlive > 0);
             }
         }
 
-        private bool LaneHasRoom(int route, int maxAlive)
+        /// <summary>A lane's own cap (LaneWindow.MaxAlive) wins over the shared Max Alive Per Lane; with neither, the
+        /// level's Max Alive Enemies is shared by every lane.</summary>
+        private bool LaneHasRoom(ContinuousInvasionDefinition.LaneWindow lane, int maxAlive)
         {
-            int perLane = _invasion.MaxAlivePerLane;
+            int route = lane.PathIndex;
+            int perLane = lane.MaxAlive > 0 ? lane.MaxAlive : _invasion.MaxAlivePerLane;
             if (perLane <= 0)
             {
                 return maxAlive <= 0 || _tracker.ActiveEnemyCount < maxAlive;
@@ -708,9 +730,10 @@ namespace AlienDefense.Waves
             }
         }
 
-        private EnemyController SpawnInvasionRegular(float elapsed, int runId, EnemyPath3D path)
+        private EnemyController SpawnInvasionRegular(float elapsed, int runId, EnemyPath3D path,
+            ContinuousInvasionDefinition.LaneWindow lane = null)
         {
-            int index = SelectInvasionEnemy(elapsed);
+            int index = SelectInvasionEnemy(elapsed, lane);
             if (index < 0)
             {
                 return null;
@@ -765,12 +788,32 @@ namespace AlienDefense.Waves
             if (enemy != null)
             {
                 enemy.SetRank(EnemyRank.MiniBoss);
+                enemy.Health.SetIncomingDamageMultiplier(_bossDamageMultiplier);
                 enemy.SetHealthBarLayers(entry.HealthLayers);
+                TrackInvasionMiniBoss(enemy);
             }
 
             int count = Mathf.Max(1, entry.Count);
             InvasionLog("t=" + elapsed.ToString("0") + " MiniBoss " + (index + 1) + (count > 1 ? " (" + (member + 1) + "/" + count + ")" : string.Empty)
                 + " " + entry.Enemy.DisplayName + (path != null ? " on " + path.name : string.Empty));
+        }
+
+        /// <summary>Counts the invasion mini bosses still alive (LaneWindow.MiniBossIntervalMultiplier eases the lanes
+        /// off meanwhile). Same lifetime pattern as CountOnRoute.</summary>
+        private void TrackInvasionMiniBoss(EnemyController enemy)
+        {
+            _invasionMiniBossesAlive++;
+            int runId = _waveRunId;
+            void HandleMiniBossResolved(EnemyController resolved, EnemyResolveReason reason)
+            {
+                resolved.Resolved -= HandleMiniBossResolved;
+                if (runId == _waveRunId)
+                {
+                    _invasionMiniBossesAlive = Mathf.Max(0, _invasionMiniBossesAlive - 1);
+                }
+            }
+
+            enemy.Resolved += HandleMiniBossResolved;
         }
 
         /// <summary>The damage multiplier that makes EnemyController's rounded BaseDamage come out at exactly
@@ -783,12 +826,12 @@ namespace AlienDefense.Waves
         /// <summary>Weighted pick among the unlocked types at this combat time (weights interpolated start -> end and
         /// normalised by their sum), excluding a type that has just come MaxConsecutive times in a row. If that
         /// rule leaves nothing, the plain weights are used. Allocation-free (weights buffer made in Configure).</summary>
-        private int SelectInvasionEnemy(float elapsed)
+        private int SelectInvasionEnemy(float elapsed, ContinuousInvasionDefinition.LaneWindow lane = null)
         {
             float total = 0f;
             for (int i = 0; i < _invasionWeights.Length; i++)
             {
-                float weight = _invasion.GetWeight(i, elapsed);
+                float weight = LaneWeight(i, elapsed, lane);
                 if (i == _invasionStreakIndex && _invasionStreakCount >= _invasion.GetEnemy(i).MaxConsecutive)
                 {
                     weight = 0f;
@@ -802,7 +845,7 @@ namespace AlienDefense.Waves
             {
                 for (int i = 0; i < _invasionWeights.Length; i++)
                 {
-                    _invasionWeights[i] = _invasion.GetWeight(i, elapsed);
+                    _invasionWeights[i] = LaneWeight(i, elapsed, lane);
                     total += _invasionWeights[i];
                 }
             }
@@ -832,6 +875,17 @@ namespace AlienDefense.Waves
             _invasionStreakCount = picked == _invasionStreakIndex ? _invasionStreakCount + 1 : 1;
             _invasionStreakIndex = picked;
             return picked;
+        }
+
+        /// <summary>The stream's weight for this type, or 0 when the lane does not field it (lane-less: unchanged).</summary>
+        private float LaneWeight(int index, float elapsed, ContinuousInvasionDefinition.LaneWindow lane)
+        {
+            if (lane != null && !lane.Allows(_invasion.GetEnemy(index)?.Enemy))
+            {
+                return 0f;
+            }
+
+            return _invasion.GetWeight(index, elapsed);
         }
 
         private void LogInvasionUnlocks(float elapsed)
@@ -1292,6 +1346,7 @@ namespace AlienDefense.Waves
             if (boss != null)
             {
                 boss.SetRank(EnemyRank.FinalBoss);
+                boss.Health.SetIncomingDamageMultiplier(_bossDamageMultiplier);
                 BossEncounterDefinition.FormationSlot bossSlot = _bossEncounter.BossSlot;
                 boss.Movement.PlaceAlongPath(bossSlot.DistanceAlongPath, bossSlot.LateralOffset);
                 if (hold)

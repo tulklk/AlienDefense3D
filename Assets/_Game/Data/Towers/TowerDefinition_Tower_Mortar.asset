@@ -15,10 +15,22 @@ MonoBehaviour:
   _id: tower_mortar
   _displayName: Mortar Tower
   _icon: {fileID: 0}
-  _statsIcon: {fileID: 21300000, guid: c4f2ce2d00e9bfc4a99338fda520e6bf, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 088f82ff9088d7c4e856524cd197a579, type: 3}
   _statsTypeIcon: {fileID: 21300000, guid: 9d37aa1ed4007104cb137708e5829e61, type: 3}
   _choiceCardSprite: {fileID: 21300000, guid: 39ac12edb99b94b488c3f89fb061eace, type: 3}
   _description: Rapid dual-barrel fire with light splash
+  _cardTagline: Powerful splash damage
+  _cardPreviewSprite: {fileID: 21300000, guid: 0d064d343fd28ad488325ba3b8f17445, type: 3}
+  _cardPreview:
+    Yaw: 215
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
   _upgradeCardItemId: card_mortar
   _damageTypeLabel: Fire
   _prefab: {fileID: 8868492464935254508, guid: 8e6d315edb151ce4ebffa9909b83d773, type: 3}
@@ -31,30 +43,100 @@ MonoBehaviour:
   _attackBehavior: 2
   _statusEffectOnHit: {fileID: 0}
   _splashRadius: 2.5
+  _rarity: 2
+  _element: 1
+  _previewPrefab: {fileID: 0}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 8947107445226716267, guid: e7af22eb94feeb148820b2a0f97f1027, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.2
+  - Model: {fileID: 1787580319128009872, guid: 7f6a3d5b3873c794cba4c5df7b17ac29, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.212
+  - Model: {fileID: 7844099838818614297, guid: cb19e0abc3563a34b80177d22f62a6d3, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.224
+  _mechanics:
+    Kind: 0
+    DamageType: 0
+    CritChance: -1
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 0
+    IntervalReduction: 0
+    RangeBonus: {x: 0, y: 0, z: 0}
+    Perks: []
+    UpgradeCostMultiplier: 0
+    EffectColor: {r: 0, g: 1, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 0}
+    ImpactVfx: {fileID: 0}
+    Signature: 
+    SpecialName: 
   _muzzleVfxDefinition: {fileID: 11400000, guid: 4dadf09c8aa3b4642b20065627381dfe,
     type: 2}
+  _muzzleVfxPhase2: {fileID: 11400000, guid: 961c1131852bd034a8048f064bf7d337, type: 2}
+  _muzzleVfxPhase3: {fileID: 11400000, guid: 1644a5c6944b0ac49a94c5d47bcaf7bd, type: 2}
   _levels:
   - _upgradeCost: 0
     _energyCost: 10
-    _metaCardCost: 0
     _damage: 4
     _range: 9.2
     _attacksPerSecond: 5
     _turretRotationSpeed: 300
-    _activeMuzzles: 1
+    _activeMuzzles: 2
   - _upgradeCost: 260
     _energyCost: 15
-    _metaCardCost: 10
     _damage: 6
     _range: 9.8
     _attacksPerSecond: 5.5
     _turretRotationSpeed: 300
-    _activeMuzzles: 1
+    _activeMuzzles: 4
   - _upgradeCost: 420
     _energyCost: 45
-    _metaCardCost: 25
     _damage: 9
     _range: 10.4
     _attacksPerSecond: 6
     _turretRotationSpeed: 300
-    _activeMuzzles: 2
+    _activeMuzzles: 8

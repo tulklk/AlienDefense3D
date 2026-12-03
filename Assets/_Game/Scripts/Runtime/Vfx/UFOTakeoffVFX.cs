@@ -182,6 +182,8 @@ namespace AlienDefense.Vfx
             Clear(_groundSparks);
             Clear(_upwardEnergy);
             Clear(_thrusterGlow);
+            foreach (ParticleSystem ps in _startupFx) Clear(ps);
+            foreach (ParticleSystem ps in _liftFx) Clear(ps);
 
             SetRate(_thrusterGlow, _thrusterBaseRate * _intensity);
             SetRate(_upwardEnergy, _upwardEnergyBaseRate * _intensity);
@@ -217,6 +219,10 @@ namespace AlienDefense.Vfx
             _startupSequence.InsertCallback(_groundGlowDelay, FadeInGroundGlow);
             _startupSequence.InsertCallback(_groundRingDelay, () => Play(_groundRing));
             _startupSequence.InsertCallback(_groundSparksDelay, () => Play(_groundSparks));
+            if (_startupFx.Length > 0)
+            {
+                _startupSequence.InsertCallback(_groundRingDelay, () => PlayAll(_startupFx));
+            }
         }
 
         /// <summary>The UFO leaves the pad: shockwave, rising energy, the short beam; the pad glow then fades.</summary>
@@ -236,6 +242,10 @@ namespace AlienDefense.Vfx
             }
 
             _liftOffSequence.InsertCallback(_upwardEnergyDelay, StartUpwardEnergy);
+            if (_liftFx.Length > 0)
+            {
+                _liftOffSequence.InsertCallback(_shockwaveDelay, () => PlayAll(_liftFx));
+            }
 
             if (_takeoffBeamEnabled)
             {
@@ -279,6 +289,8 @@ namespace AlienDefense.Vfx
             StopEmitting(_groundSparks);
             StopEmitting(_upwardEnergy);
             StopEmitting(_thrusterGlow);
+            StopAll(_startupFx);
+            StopAll(_liftFx);
 
             FadeOutGroundGlow(_stopFadeDuration);
             FadeOutTakeoffBeam(_stopFadeDuration);
@@ -550,6 +562,179 @@ namespace AlienDefense.Vfx
         private void OnDestroy()
         {
             KillTweens();
+        }
+
+        // ================================================================== equipped saucer look (visual only)
+
+        private GameObject _themeFx;
+        private ParticleSystem[] _startupFx = System.Array.Empty<ParticleSystem>();
+        private ParticleSystem[] _liftFx = System.Array.Empty<ParticleSystem>();
+        private MaterialPropertyBlock _tintBlock;
+        private readonly System.Collections.Generic.List<Renderer> _tinted = new System.Collections.Generic.List<Renderer>(2);
+        private readonly System.Collections.Generic.Dictionary<ParticleSystem, ParticleSystem.MinMaxGradient> _authoredStart =
+            new System.Collections.Generic.Dictionary<ParticleSystem, ParticleSystem.MinMaxGradient>();
+        private readonly System.Collections.Generic.Dictionary<ParticleSystem, ParticleSystem.MinMaxGradient> _authoredOverLife =
+            new System.Collections.Generic.Dictionary<ParticleSystem, ParticleSystem.MinMaxGradient>();
+        private bool _profileApplied;
+
+        public bool HasProfile => _profileApplied;
+        public GameObject ThemeFxInstance => _themeFx;
+        public int StartupFxCount => _startupFx.Length;
+        public int LiftOffFxCount => _liftFx.Length;
+
+        /// <summary>The equipped saucer's takeoff look: the authored takeoff recoloured from its beam profile (ring /
+        /// shockwave = Ring, pad glow = Ripple, sparks = Sparks, rising energy + thruster = Ring, short beam = Beam)
+        /// plus its rarity's extra pad particles (TakeoffFx). Null / disabled = the authored identity-green takeoff
+        /// (Galactic Scout). Colours go through MaterialPropertyBlocks and this instance's particle modules, never
+        /// the shared materials. Call before the intro starts (LevelCompositionRoot does, at level build).</summary>
+        public void ApplyProfile(AlienDefense.Meta.Saucers.SaucerBeamProfile profile)
+        {
+            CacheAuthoredValues();
+            ResetProfile();
+            if (profile == null || !profile.Enabled)
+            {
+                return;
+            }
+
+            _profileApplied = true;
+            Color ring = Opaque(profile.Ring);
+            Color ripple = Opaque(profile.Ripple);
+            Color sparks = Opaque(profile.Sparks);
+            Tint(_groundRing, Hdr(ring, 1.5f));
+            Tint(_shockwave, Hdr(Color.Lerp(ring, Color.white, 0.2f), 1.6f));
+            Recolor(_groundRing, Color.white, Color.white);
+            Recolor(_shockwave, Color.white, Color.white);
+            Recolor(_groundSparks, sparks, Color.Lerp(sparks, Color.white, 0.5f));
+            Recolor(_upwardEnergy, Color.Lerp(ripple, Color.white, 0.4f), ring);
+            Recolor(_thrusterGlow, ring, Color.Lerp(ring, Color.white, 0.4f));
+
+            _groundGlowBaseColor = Hdr(Color.Lerp(ring, ripple, 0.25f), 1.4f); // the saucer's main colour
+            Color beam = Opaque(profile.Beam);
+            float max = Mathf.Max(1f, Mathf.Max(beam.r, Mathf.Max(beam.g, beam.b)));
+            _takeoffBeamBaseColor = Color.Lerp(new Color(beam.r / max, beam.g / max, beam.b / max, 1f), Color.white, 0.25f);
+            SetGroundGlowAlpha(_groundGlowAlpha);
+            SetTakeoffBeamAlpha(_takeoffBeamAlpha);
+
+            if (profile.TakeoffFx != null)
+            {
+                _themeFx = Instantiate(profile.TakeoffFx, transform, false);
+                _themeFx.name = "TakeoffThemeFx";
+                var startup = new System.Collections.Generic.List<ParticleSystem>();
+                var lift = new System.Collections.Generic.List<ParticleSystem>();
+                foreach (Transform child in _themeFx.transform)
+                {
+                    ParticleSystem ps = child.GetComponent<ParticleSystem>();
+                    if (ps == null) continue;
+                    (child.name.StartsWith("Startup", System.StringComparison.Ordinal) ? startup : lift).Add(ps);
+                    Clear(ps);
+                }
+
+                _startupFx = startup.ToArray();
+                _liftFx = lift.ToArray();
+            }
+        }
+
+        private void ResetProfile()
+        {
+            foreach (Renderer r in _tinted)
+            {
+                if (r != null) r.SetPropertyBlock(null);
+            }
+
+            _tinted.Clear();
+            foreach (System.Collections.Generic.KeyValuePair<ParticleSystem, ParticleSystem.MinMaxGradient> kv in _authoredStart)
+            {
+                if (kv.Key == null) continue;
+                ParticleSystem.MainModule main = kv.Key.main;
+                main.startColor = kv.Value;
+            }
+
+            foreach (System.Collections.Generic.KeyValuePair<ParticleSystem, ParticleSystem.MinMaxGradient> kv in _authoredOverLife)
+            {
+                if (kv.Key == null) continue;
+                ParticleSystem.ColorOverLifetimeModule col = kv.Key.colorOverLifetime;
+                col.color = kv.Value;
+            }
+
+            _authoredStart.Clear();
+            _authoredOverLife.Clear();
+
+            if (_profileApplied)
+            {
+                _groundGlowBaseColor = GetBaseColor(_groundGlow);
+                _takeoffBeamBaseColor = GetBaseColor(_takeoffBeam);
+                SetGroundGlowAlpha(_groundGlowAlpha);
+                SetTakeoffBeamAlpha(_takeoffBeamAlpha);
+            }
+
+            if (_themeFx != null)
+            {
+                if (Application.isPlaying) Destroy(_themeFx);
+                else DestroyImmediate(_themeFx); // Editor tests
+            }
+
+            _themeFx = null;
+            _startupFx = System.Array.Empty<ParticleSystem>();
+            _liftFx = System.Array.Empty<ParticleSystem>();
+            _profileApplied = false;
+        }
+
+        private void Tint(ParticleSystem particles, Color color)
+        {
+            Renderer r = particles != null ? particles.GetComponent<Renderer>() : null;
+            if (r == null)
+            {
+                return;
+            }
+
+            _tintBlock ??= new MaterialPropertyBlock();
+            r.GetPropertyBlock(_tintBlock);
+            _tintBlock.SetColor(BaseColorId, color);
+            r.SetPropertyBlock(_tintBlock);
+            _tinted.Add(r);
+        }
+
+        /// <summary>New start colours; a colour-over-lifetime gradient keeps its alpha fade but loses its old hue
+        /// (white keys), so the new colour is not multiplied back towards green.</summary>
+        private void Recolor(ParticleSystem particles, Color a, Color b)
+        {
+            if (particles == null)
+            {
+                return;
+            }
+
+            ParticleSystem.MainModule main = particles.main;
+            if (!_authoredStart.ContainsKey(particles)) _authoredStart[particles] = main.startColor;
+            main.startColor = new ParticleSystem.MinMaxGradient(a, b);
+
+            ParticleSystem.ColorOverLifetimeModule col = particles.colorOverLifetime;
+            if (col.enabled && col.color.mode == ParticleSystemGradientMode.Gradient && col.color.gradient != null)
+            {
+                if (!_authoredOverLife.ContainsKey(particles)) _authoredOverLife[particles] = col.color;
+                Gradient g = col.color.gradient;
+                GradientColorKey[] keys = g.colorKeys;
+                for (int i = 0; i < keys.Length; i++) keys[i].color = Color.white;
+                var white = new Gradient();
+                white.SetKeys(keys, g.alphaKeys);
+                col.color = new ParticleSystem.MinMaxGradient(white);
+            }
+        }
+
+        private static Color Opaque(Color c) => new Color(c.r, c.g, c.b, 1f);
+        private static Color Hdr(Color c, float m) => new Color(c.r * m, c.g * m, c.b * m, 1f);
+
+        private void PlayAll(ParticleSystem[] systems)
+        {
+            if (_intensity <= 0f) return;
+            foreach (ParticleSystem ps in systems)
+            {
+                if (ps != null) ps.Play(true);
+            }
+        }
+
+        private static void StopAll(ParticleSystem[] systems)
+        {
+            foreach (ParticleSystem ps in systems) StopEmitting(ps);
         }
     }
 }

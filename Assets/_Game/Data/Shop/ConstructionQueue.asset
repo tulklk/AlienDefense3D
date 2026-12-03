@@ -20,11 +20,11 @@ MonoBehaviour:
   _description: Permanently unlock an extra Construction Queue to develop your Base
     with efficiency!
   _benefits: 
-  _art: {fileID: 21300000, guid: 0a2ccee2d66b11e4fb809987cd3f3da1, type: 3}
+  _art: {fileID: 21300000, guid: e22abd44dcfe660478f9aa76792b971a, type: 3}
   _secondaryArt: {fileID: 0}
   _theme: {r: 0.54901963, g: 0.7764706, b: 0.9411765, a: 1}
   _themeDark: {r: 0.9647059, g: 0.7254902, b: 0.24313726, a: 1}
-  _priceVnd: 99000
+  _priceVnd: 16000
   _originalPriceVnd: 0
   _discountPercent: 3500
   _purchaseLimit: 1
@@ -40,27 +40,76 @@ MonoBehaviour:
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 3
     ItemId: 
     Amount: 1
-    Icon: {fileID: 0}
-    Tag: 
+    Icon: {fileID: 21300000, guid: ce880b018a2bb3945a13b3fe9f99b37e, type: 3}
+    Tag: Forever
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: speedup_5m
+    Amount: 25
+    Icon: {fileID: 21300000, guid: 690202a7780eb844c8517e769e88e38f, type: 3}
+    Tag: 5m
+    Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: speedup_1m
+    Amount: 55
+    Icon: {fileID: 21300000, guid: 690202a7780eb844c8517e769e88e38f, type: 3}
+    Tag: 1m
+    Label: 
+    Tint: {r: 0.55, g: 0.6, b: 0.68, a: 1}
   - Type: 2
     ItemId: wood
     Amount: 5000
-    Icon: {fileID: 0}
+    Icon: {fileID: 21300000, guid: c2bf66c991a1ea74fb40d585a0db4ac4, type: 3}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: blue_mushroom
+    Amount: 500
+    Icon: {fileID: 21300000, guid: d23001cb4bb3cbd4cad2619667381b25, type: 3}
+    Tag: 
+    Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 1
     ItemId: 
     Amount: 25000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: volt_drip
     Amount: 500
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: microcircuit
+    Amount: 20
+    Icon: {fileID: 0}
+    Tag: 
+    Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: rare_atom
+    Amount: 5
+    Icon: {fileID: 0}
+    Tag: 
+    Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  - Type: 2
+    ItemId: key_equipment
+    Amount: 3
+    Icon: {fileID: 0}
+    Tag: 
+    Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  _towerChoice: 0
+  _dailyRewards: []

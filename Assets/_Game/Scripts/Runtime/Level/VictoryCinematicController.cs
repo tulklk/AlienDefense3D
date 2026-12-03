@@ -45,6 +45,11 @@ namespace AlienDefense.Level
 
             /// <summary>First beat: the UFO boosts off the gameplay screen before the camera leaves to circle the boss.</summary>
             UfoLeave = 7,
+
+            /// <summary>First beat when enabled (replaces UfoLeave): the camera cuts to the boss's face the frame the
+            /// last hit lands, holds there in slow motion so that hit's VFX plays out on the body, then starts the orbit
+            /// from that very spot.</summary>
+            KillShot = 8,
         }
 
         [Header("Scene References")]
@@ -98,7 +103,7 @@ namespace AlienDefense.Level
         [SerializeField, Range(15f, 80f)]
         [Tooltip("How steeply the camera looks down at the boss while circling it (0 = level with it, 90 = straight " +
                  "down). High values keep the gameplay's top-down feel instead of a sideways shot.")]
-        private float _orbitPitch = 55f;
+        private float _orbitPitch = 34f;
 
         [SerializeField, Range(-180f, 180f)]
         [FormerlySerializedAs("_orbitStartAngle")]
@@ -111,12 +116,67 @@ namespace AlienDefense.Level
 
         [SerializeField, Range(0.3f, 1.2f)]
         [Tooltip("Portion of the screen height the boss should fill; the orbit radius grows to respect it.")]
-        private float _bossScreenFill = 0.42f;
+        private float _bossScreenFill = 0.36f;
 
         [SerializeField, Range(0f, 0.35f)]
         [Tooltip("Pushes the boss below screen centre (viewport fraction), leaving the upper half of the frame for " +
                  "the celebrating UFO instead of the two overlapping.")]
-        private float _bossScreenDrop = 0.14f;
+        private float _bossScreenDrop = 0.1f;
+
+        [Header("Kill Shot (the last hit)")]
+        [SerializeField]
+        [Tooltip("Cut to the boss the moment it dies, hold on the final hit's VFX, then orbit from there. When off, the " +
+                 "older beat plays instead (the UFO leaves the gameplay screen, then the camera flies to the boss).")]
+        private bool _killShotEnabled = true;
+
+        [SerializeField, Range(0.3f, 3f)]
+        [Tooltip("Real seconds the camera holds on the killing hit before the orbit starts.")]
+        private float _killShotHold = 1.0f;
+
+        [SerializeField, Range(0.02f, 1f)]
+        [Tooltip("Game speed on the killing frame (1 = none). Slows the last hit's VFX so it reads; the boss itself is frozen.")]
+        private float _killShotSlowMotion = 0.35f;
+
+        [SerializeField, Range(0f, 1f)]
+        [Tooltip("Real seconds. Bullet time: how long the slow motion takes to ease into the freeze. Otherwise: how " +
+                 "long the game speed takes to come back at the end of the hold.")]
+        private float _killShotRecover = 0.45f;
+
+        [SerializeField]
+        [Tooltip("Optional. Impact burst set off on the boss's upper body on the killing frame, so the frozen moment " +
+                 "always has a hit to show even when the last hit's own VFX is small or behind the body. Falls back " +
+                 "to the small explosion.")]
+        private VfxDefinition _killImpactVfx;
+
+        [SerializeField, Range(0, 5)]
+        private int _killImpactCount = 3;
+
+        [SerializeField, Range(0.1f, 2f)]
+        [Tooltip("Impact burst size, multiplied by the boss's height / 3.5 m.")]
+        private float _killImpactScale = 0.45f;
+
+        [SerializeField, Range(0f, 80f)]
+        [Tooltip("Camera field of view during the cinematic (0 = keep the gameplay one). Wider lets the camera sit " +
+                 "closer above the boss with the ground falling away in perspective, like a third-person shot.")]
+        private float _cinematicFieldOfView = 55f;
+
+        [SerializeField]
+        [Tooltip("Bullet time: the moment of the kill stays frozen (explosions, smoke and bullets hanging in the air) " +
+                 "while the camera circles the boss on real time; the game speed returns after the full turn.")]
+        private bool _bulletTimeOrbit = true;
+
+        [SerializeField, Range(0.001f, 0.2f)]
+        [Tooltip("Game speed while frozen. A little above 0 keeps smoke and sparks drifting very slowly.")]
+        private float _bulletTimeScale = 0.015f;
+
+        [SerializeField, Range(0.05f, 1.5f)]
+        [Tooltip("Real seconds over which the game speed comes back after the frozen orbit.")]
+        private float _bulletTimeRelease = 0.4f;
+
+        [SerializeField, Min(1f)]
+        [Tooltip("Scenery between the orbit and the boss is hidden while the cinematic runs; renderers bigger than " +
+                 "this (metres, any side) never are - ground, terrain, the skyline.")]
+        private float _maxHiddenOccluderSize = 22f;
 
         [Header("UFO Leave (before the orbit)")]
         [SerializeField, Range(0f, 2f)]
@@ -313,6 +373,18 @@ namespace AlienDefense.Level
         private bool _burstActive;
         private readonly List<Renderer> _hiddenUfoRenderers = new List<Renderer>();
 
+        private float _killShotClock;
+        private float _releaseClock = -1f;
+        private float _bossFrameHeight = 3f;
+        private Vector3 _bossFrameCenter;
+        private float _fieldOfViewBefore = -1f;
+        private bool _orbitRealTime;
+        private float _timeScaleBefore = 1f;
+        private bool _slowMotionActive;
+        private readonly List<Renderer> _hiddenOrbitOccluders = new List<Renderer>(64);
+        private readonly List<Animator> _frozenBossAnimators = new List<Animator>(2);
+        private readonly List<float> _frozenBossAnimatorSpeeds = new List<float>(2);
+
         public bool IsPlaying => _started && !_completedRaised;
 
         private bool SkipEffective => _skipCinematic && (Application.isEditor || Debug.isDebugBuild);
@@ -355,13 +427,27 @@ namespace AlienDefense.Level
             // The boss is already resolved by now; holding it only postpones its trip back to the pool.
             _bossHeld = _boss != null && _boss.TryHoldForCinematic();
             MeasureBoss();
+            FreezeBossPose();
 
-            _orbitCenter = _bossCenter;
+            _orbitCenter = _bossFrameCenter;
+            if (_camera != null && _cinematicFieldOfView > 0f)
+            {
+                _fieldOfViewBefore = _camera.fieldOfView;
+                _camera.fieldOfView = _cinematicFieldOfView; // before the radius fit, which depends on it
+            }
+
             _effectiveOrbitRadius = ComputeOrbitRadius();
             LockGameplay();
+            HideOrbitOccluders();
 
-            // The UFO leaves first, on the gameplay camera; only then does the camera go and circle the boss.
-            if (!TryStartUfoLeave())
+            // Default: cut straight to the boss on the killing hit. Older beat: the UFO leaves first, on the
+            // gameplay camera, and only then does the camera go and circle the boss.
+            if (_killShotEnabled && _camera != null)
+            {
+                HideUfo();
+                StartKillShot();
+            }
+            else if (!TryStartUfoLeave())
             {
                 HideUfo();
                 BuildTimeline();
@@ -408,7 +494,127 @@ namespace AlienDefense.Level
             if (reason == EnemyResolveReason.Defeated && !_started)
             {
                 _bossHeld = boss.TryHoldForCinematic();
+                FreezeBossPose();
             }
+        }
+
+        /// <summary>The dead boss stands still: no boss has a death clip, so its Walk cycle would otherwise keep
+        /// marching in place for the whole cinematic. Its animators stop on the pose of the killing frame and get
+        /// their own speed back in RestoreBoss, before the body returns to the pool.</summary>
+        private void FreezeBossPose()
+        {
+            if (!_bossHeld || _boss == null || _frozenBossAnimators.Count > 0)
+            {
+                return;
+            }
+
+            foreach (Animator animator in _boss.GetComponentsInChildren<Animator>())
+            {
+                _frozenBossAnimators.Add(animator);
+                _frozenBossAnimatorSpeeds.Add(animator.speed);
+                animator.speed = 0f;
+            }
+        }
+
+        /// <summary>The orbit runs low around the body, so a lamp post, railing or building between the circle and
+        /// the boss would fill the frame. Once, when the cinematic starts: every prop-sized renderer that blocks the
+        /// line from any of 24 orbit poses to the boss (head, centre, feet), or that the camera would pass through,
+        /// is switched off until the cinematic ends - the same approach as the boss intro. Ground, terrain and the
+        /// boss / UFO themselves are never touched.</summary>
+        private void HideOrbitOccluders()
+        {
+            RestoreOrbitOccluders();
+            if (_camera == null)
+            {
+                return;
+            }
+
+            const int Poses = 24;
+            var poses = new Vector3[Poses];
+            for (int i = 0; i < Poses; i++)
+            {
+                ComputeOrbitPose(_orbitDegrees * i / Poses, out poses[i], out _);
+            }
+
+            Vector3 up = Vector3.up * (_bossFrameHeight * 0.4f);
+            // feet sample kept a little above the ground, so kerbs and tiles right at the boss are never hidden
+            Vector3[] targets = { _orbitCenter, _orbitCenter + up, _orbitCenter - up * 0.6f };
+            int mask = _camera.cullingMask;
+            foreach (Renderer renderer in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!renderer.enabled || !renderer.gameObject.activeInHierarchy || (mask & (1 << renderer.gameObject.layer)) == 0
+                    || renderer is ParticleSystemRenderer || renderer is TrailRenderer || renderer is LineRenderer)
+                {
+                    continue;
+                }
+
+                Bounds bounds = renderer.bounds;
+                Vector3 size = bounds.size;
+                if (Mathf.Max(size.x, Mathf.Max(size.y, size.z)) > _maxHiddenOccluderSize || size.y < 0.6f
+                    || (_boss != null && renderer.transform.IsChildOf(_boss.transform))
+                    || (_player != null && renderer.transform.IsChildOf(_player.transform))
+                    || renderer.GetComponentInParent<Canvas>() != null)
+                {
+                    continue;
+                }
+
+                if (BlocksOrbit(bounds, poses, targets))
+                {
+                    renderer.enabled = false;
+                    _hiddenOrbitOccluders.Add(renderer);
+                }
+            }
+        }
+
+        private static bool BlocksOrbit(Bounds bounds, Vector3[] poses, Vector3[] targets)
+        {
+            for (int p = 0; p < poses.Length; p++)
+            {
+                if (bounds.Contains(poses[p]))
+                {
+                    return true;
+                }
+
+                for (int t = 0; t < targets.Length; t++)
+                {
+                    Vector3 toTarget = targets[t] - poses[p];
+                    float length = toTarget.magnitude;
+                    if (length > 0.01f && bounds.IntersectRay(new Ray(poses[p], toTarget / length), out float hit)
+                        && hit < length - 0.5f)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private void RestoreOrbitOccluders()
+        {
+            for (int i = 0; i < _hiddenOrbitOccluders.Count; i++)
+            {
+                if (_hiddenOrbitOccluders[i] != null)
+                {
+                    _hiddenOrbitOccluders[i].enabled = true;
+                }
+            }
+
+            _hiddenOrbitOccluders.Clear();
+        }
+
+        private void UnfreezeBossPose()
+        {
+            for (int i = 0; i < _frozenBossAnimators.Count; i++)
+            {
+                if (_frozenBossAnimators[i] != null)
+                {
+                    _frozenBossAnimators[i].speed = _frozenBossAnimatorSpeeds[i];
+                }
+            }
+
+            _frozenBossAnimators.Clear();
+            _frozenBossAnimatorSpeeds.Clear();
         }
 
         private void MeasureBoss()
@@ -452,6 +658,22 @@ namespace AlienDefense.Level
                 _bossSize = 3f;
             }
 
+            // The camera framing uses the body itself: the renderer bounds also hold props and effects attached to
+            // the boss and came out nearly twice its height, which parked the orbit 20+ m away. Same measure as the
+            // boss intro (root to HealthBarAnchor). Explosion sizes keep using the full bounds.
+            Transform healthBarAnchor = _boss.transform.Find("HealthBarAnchor");
+            if (healthBarAnchor != null)
+            {
+                float height = Mathf.Max(1f, healthBarAnchor.position.y - _boss.transform.position.y - 0.5f);
+                _bossFrameHeight = height;
+                _bossFrameCenter = _boss.transform.position + Vector3.up * (height * 0.5f);
+            }
+            else
+            {
+                _bossFrameHeight = _bossSize;
+                _bossFrameCenter = _bossCenter;
+            }
+
             _hasBossCenter = true;
         }
 
@@ -479,14 +701,167 @@ namespace AlienDefense.Level
                 return _orbitRadius;
             }
 
-            float visibleHeight = _bossSize / Mathf.Max(0.1f, _bossScreenFill);
+            float visibleHeight = _bossFrameHeight / Mathf.Max(0.1f, _bossScreenFill);
             float fitDistance = visibleHeight * 0.5f / Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad);
             return Mathf.Max(_orbitRadius, fitDistance);
         }
 
         // ------------------------------------------------------------------ timeline
 
-        private void BuildTimeline()
+        /// <summary>Instant cut, on the killing frame, to the orbit's first pose - right in front of the boss's face -
+        /// so the last hit's VFX is on screen. The game runs in slow motion while the camera holds there.</summary>
+        private void StartKillShot()
+        {
+            if (_cameraController != null)
+            {
+                _cameraController.enabled = false;
+            }
+
+            ComputeOrbitPose(0f, out Vector3 position, out Quaternion rotation);
+            _cameraTransform.SetPositionAndRotation(position, rotation);
+            PlayKillImpact(position);
+            SetPhase(Phase.KillShot);
+            _killShotClock = 0f;
+            _timeScaleBefore = Time.timeScale > 0f ? Time.timeScale : 1f;
+            Time.timeScale = _timeScaleBefore * _killShotSlowMotion;
+            _slowMotionActive = true;
+            _releaseClock = -1f;
+            // Real seconds while slow motion / bullet time runs (the watchdog counts real time then).
+            _watchdog = _killShotHold + (_bulletTimeOrbit ? _orbitDuration + _bulletTimeRelease : 0f) + 3f;
+        }
+
+        /// <summary>A small cluster of hits on the head and shoulders, on the camera's side of the body, started on
+        /// the killing frame - bullet time then holds them mid-burst for the whole turn (user reference, 2026-11-14).</summary>
+        private void PlayKillImpact(Vector3 cameraPosition)
+        {
+            VfxDefinition definition = _killImpactVfx != null ? _killImpactVfx
+                : _smallExplosionVfx != null ? _smallExplosionVfx : _explosionVfx;
+            if (_vfx == null || definition == null || _killImpactCount <= 0)
+            {
+                return;
+            }
+
+            Vector3 toCamera = cameraPosition - _bossFrameCenter;
+            toCamera.y = 0f;
+            toCamera = toCamera.sqrMagnitude > 0.0001f ? toCamera.normalized : Vector3.forward;
+            Vector3 side = Vector3.Cross(Vector3.up, toCamera);
+            float h = _bossFrameHeight;
+            float scale = _killImpactScale * Mathf.Max(0.5f, h / 3.5f);
+            for (int i = 0; i < _killImpactCount; i++)
+            {
+                // head first, then alternating shoulders a little lower
+                float lateral = i == 0 ? 0f : (i % 2 == 1 ? -1f : 1f) * h * 0.22f;
+                float height = i == 0 ? h * 0.42f : h * (0.28f - 0.04f * (i / 2));
+                Vector3 point = _bossFrameCenter + Vector3.up * height + side * lateral + toCamera * (h * 0.15f);
+                _vfx.Play(definition, point, Quaternion.identity, i == 0 ? scale : scale * 0.75f);
+            }
+        }
+
+        private static float Smooth01(float t)
+        {
+            t = Mathf.Clamp01(t);
+            return t * t * (3f - 2f * t);
+        }
+
+        /// <summary>Drives the game speed on real time (it must not stretch with its own slow motion). Skipped while
+        /// the game is paused, so a pause is never overridden.
+        ///
+        /// Bullet time (default, user reference 2026-11-14): the killing frame drops to slow motion and eases into a
+        /// near-freeze, so the last hits' explosions, smoke and bullets hang in the air around the boss; the camera
+        /// then circles that frozen moment on real time, and only after the full turn does the game speed come back
+        /// for the explosions. Without bullet time: slow motion for the hold only, then the normal orbit.</summary>
+        private void UpdateKillShot()
+        {
+            if (Time.timeScale <= 0f)
+            {
+                return;
+            }
+
+            if (_releaseClock >= 0f)
+            {
+                // After the frozen orbit: ease the game back to its own speed.
+                _releaseClock += Time.unscaledDeltaTime;
+                float r = Smooth01(_releaseClock / Mathf.Max(0.01f, _bulletTimeRelease));
+                Time.timeScale = _timeScaleBefore * Mathf.Lerp(_bulletTimeScale, 1f, r);
+                if (r >= 1f)
+                {
+                    _releaseClock = -1f;
+                    EndSlowMotion();
+                }
+
+                return;
+            }
+
+            if (_phase != Phase.KillShot)
+            {
+                return;
+            }
+
+            _killShotClock += Time.unscaledDeltaTime;
+            if (_bulletTimeOrbit)
+            {
+                float f = Smooth01(_killShotClock / Mathf.Max(0.01f, _killShotRecover));
+                Time.timeScale = _timeScaleBefore * Mathf.Lerp(_killShotSlowMotion, _bulletTimeScale, f);
+                if (_killShotClock >= _killShotHold)
+                {
+                    _orbitRealTime = true; // the turn runs on real time while the world stays frozen
+                    SetPhase(Phase.Orbit);
+                }
+
+                return;
+            }
+
+            float recoverStart = Mathf.Max(0f, _killShotHold - _killShotRecover);
+            if (_killShotClock > recoverStart)
+            {
+                float t = Smooth01((_killShotClock - recoverStart) / Mathf.Max(0.01f, _killShotRecover));
+                Time.timeScale = _timeScaleBefore * Mathf.Lerp(_killShotSlowMotion, 1f, t);
+            }
+
+            if (_killShotClock >= _killShotHold)
+            {
+                EndSlowMotion();
+                BuildTimeline(alreadyInPlace: true);
+            }
+        }
+
+        /// <summary>End of the real-time orbit around the frozen moment: the camera is back in front of the face,
+        /// the game speed starts coming back and the rest of the timeline (explosions, UFO) is scheduled from here.</summary>
+        private void FinishFrozenOrbit()
+        {
+            _orbitRealTime = false;
+            _releaseClock = 0f;
+            BuildTimeline(alreadyInPlace: true, orbitDone: true);
+        }
+
+        private void RestoreFieldOfView()
+        {
+            if (_camera != null && _fieldOfViewBefore > 0f)
+            {
+                _camera.fieldOfView = _fieldOfViewBefore;
+            }
+
+            _fieldOfViewBefore = -1f;
+        }
+
+        private void EndSlowMotion()
+        {
+            if (!_slowMotionActive)
+            {
+                return;
+            }
+
+            _slowMotionActive = false;
+            if (Time.timeScale > 0f)
+            {
+                Time.timeScale = _timeScaleBefore;
+            }
+        }
+
+        /// <param name="alreadyInPlace">The camera already sits on the orbit's first pose (after the kill shot): the
+        /// orbit starts at once instead of flying in from the gameplay view.</param>
+        /// <param name="orbitDone">The turn has already been flown (bullet time): start at the front shot.</param>
+        private void BuildTimeline(bool alreadyInPlace = false, bool orbitDone = false)
         {
             _approachFromPosition = _cameraTransform.position;
             _approachFromRotation = _cameraTransform.rotation;
@@ -495,17 +870,25 @@ namespace AlienDefense.Level
                 _cameraController.enabled = false;
             }
 
-            SetPhase(Phase.Approach);
+            float approachDuration = alreadyInPlace ? 0f : _approachDuration;
             _cameraDriver?.Kill();
             _cameraBlend = 0f;
-            _cameraDriver = DOTween.To(() => _cameraBlend, value => _cameraBlend = value, 1f, _approachDuration)
-                .SetEase(Ease.OutCubic)
-                .SetLink(gameObject);
+            if (approachDuration > 0f)
+            {
+                SetPhase(Phase.Approach);
+                _cameraDriver = DOTween.To(() => _cameraBlend, value => _cameraBlend = value, 1f, approachDuration)
+                    .SetEase(Ease.OutCubic)
+                    .SetLink(gameObject);
+            }
+            else
+            {
+                SetPhase(orbitDone ? Phase.FrontShot : Phase.Orbit);
+            }
 
             // One beat at a time, never two at once: circle the boss, settle on its face, blow it up, and only then
             // bring the UFO in. Overlapping them put the saucer on top of the explosion it was meant to be watching.
-            float orbitStart = _approachDuration;
-            float frontShotStart = orbitStart + _orbitDuration;
+            float orbitStart = approachDuration;
+            float frontShotStart = orbitStart + (orbitDone ? 0f : _orbitDuration);
             float explosionStart = frontShotStart + _explosionStartDelay;
             float finalExplosionTime = explosionStart + _smallExplosionCount * _smallExplosionInterval + _finalExplosionDelay;
             float bossHideTime = finalExplosionTime + _bossHideDelay;
@@ -516,7 +899,11 @@ namespace AlienDefense.Level
 
             _sequence?.Kill();
             _sequence = DOTween.Sequence().SetLink(gameObject);
-            _sequence.InsertCallback(orbitStart, () => SetPhase(Phase.Orbit));
+            if (approachDuration > 0f)
+            {
+                _sequence.InsertCallback(orbitStart, () => SetPhase(Phase.Orbit));
+            }
+
             _sequence.InsertCallback(frontShotStart, () => SetPhase(Phase.FrontShot));
 
             for (int i = 0; i < _smallExplosionCount; i++)
@@ -534,7 +921,7 @@ namespace AlienDefense.Level
 
             // Never shorter than its own callbacks, or DOTween would complete before the last one fires.
             _sequence.AppendInterval(finishTime + 0.05f);
-            _watchdog = finishTime + 3f;
+            _watchdog = finishTime + (_slowMotionActive ? _bulletTimeRelease : 0f) + 3f;
         }
 
         private void SetPhase(Phase phase)
@@ -551,10 +938,18 @@ namespace AlienDefense.Level
             }
 
             float deltaTime = Time.deltaTime;
-            _phaseElapsed += deltaTime;
-            _watchdog -= deltaTime;
+            // The frozen orbit runs on real time (the world is at ~1 % speed); never while the game is paused.
+            bool realTime = _orbitRealTime && _phase == Phase.Orbit;
+            _phaseElapsed += realTime ? (Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f) : deltaTime;
+            _watchdog -= _slowMotionActive ? (Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f) : deltaTime;
 
             UpdateUfoLeave();
+            UpdateKillShot();
+            if (realTime && _phaseElapsed >= _orbitDuration)
+            {
+                FinishFrozenOrbit();
+            }
+
             UpdateCamera(deltaTime);
             UpdateUfo(deltaTime);
             UpdateEnergyBurst(deltaTime);
@@ -576,7 +971,11 @@ namespace AlienDefense.Level
             Vector3 position;
             Quaternion rotation;
 
-            if (_phase == Phase.Approach)
+            if (_phase == Phase.KillShot)
+            {
+                ComputeOrbitPose(0f, out position, out rotation);
+            }
+            else if (_phase == Phase.Approach)
             {
                 ComputeOrbitPose(0f, out Vector3 orbitPosition, out Quaternion orbitRotation);
                 position = Vector3.LerpUnclamped(_approachFromPosition, orbitPosition, _cameraBlend);
@@ -1035,6 +1434,7 @@ namespace AlienDefense.Level
             }
 
             _hiddenBossRendererCount = 0;
+            UnfreezeBossPose(); // before the pool release: a reused boss must not spawn frozen
 
             if (_bossHeld && _boss != null)
             {
@@ -1099,7 +1499,9 @@ namespace AlienDefense.Level
 
             _hudTween?.Kill();
             _hudCanvasGroup.blocksRaycasts = blocksRaycasts;
+            // Real time: the fade-out starts on the kill frame, when bullet time has the world at ~1 % speed.
             _hudTween = DOTween.To(() => _hudCanvasGroup.alpha, a => _hudCanvasGroup.alpha = a, alpha, _hudFadeDuration)
+                .SetUpdate(true)
                 .SetLink(gameObject);
         }
 
@@ -1120,6 +1522,9 @@ namespace AlienDefense.Level
             _cameraDriver?.Kill();
             _cameraDriver = null;
 
+            EndSlowMotion(); // a watchdog finish during the kill shot must not leave the game in slow motion
+            RestoreFieldOfView();
+            RestoreOrbitOccluders();
             RestoreBoss();
             ShowUfo(); // also covers a watchdog finish before the UFO's entry
             UnlockCinematicState();
@@ -1145,6 +1550,9 @@ namespace AlienDefense.Level
 
         private void OnDestroy()
         {
+            EndSlowMotion();
+            RestoreFieldOfView();
+            RestoreOrbitOccluders();
             _sequence?.Kill();
             _cameraDriver?.Kill();
             _hudTween?.Kill();

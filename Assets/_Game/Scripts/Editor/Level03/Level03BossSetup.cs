@@ -7,14 +7,14 @@ using UnityEngine;
 
 namespace AlienDefense.EditorTools
 {
-    /// <summary>Builds Level 3's boss from the imported model in Models/Zombie/Prefabs/BossLevel3 the same way the
+    /// <summary>Builds Level 3's boss from the imported model in Models/Zombie/Prefabs/Level3/BossLevel3 the same way the
     /// Level 2 boss is put together: its own material, its Walking/Attacking clips in a copy of the Level 2 boss
     /// Animator Controller (Walk state + "Attack" trigger), a copy of the Enemy_Boss_Level2 prefab with the model
     /// swapped (same height, same components, same behaviour asset), an EnemyDefinition, a BossEncounterDefinition,
     /// and the reference on Level_03_Definition. Safe to run again: every asset is updated in place.</summary>
     public static class Level03BossSetup
     {
-        private const string ModelFolder = "Assets/_Game/Models/Zombie/Prefabs/BossLevel3";
+        private const string ModelFolder = "Assets/_Game/Models/Zombie/Prefabs/Level3/BossLevel3";
         private const string WalkFbx = ModelFolder + "/Walking.fbx";
         private const string AttackFbx = ModelFolder + "/Attacking.fbx";
         private const string MaterialPath = ModelFolder + "/Materials/ZombieBossLevel3_Mat.mat";

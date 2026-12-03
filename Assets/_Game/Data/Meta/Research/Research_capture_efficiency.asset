@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9b4e1620e0cc744945bc77ff3440ac, type: 3}
+  m_Name: Research_capture_efficiency
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Research.ResearchNodeData
+  _id: capture_efficiency
+  _displayName: Capture Efficiency
+  _description: Stronger tractor fields pull enemies and loot in faster.
+  _icon: {fileID: 21300000, guid: a58e16884534c3840ba8c92c82171aa9, type: 3}
+  _category: 0
+  _maxLevel: 20
+  _costs:
+  - ItemId: zombie_dna
+    BaseAmount: 30
+    Exponent: 1.2
+    FromLevel: 1
+  - ItemId: mutant_dna
+    BaseAmount: 1
+    Exponent: 0.6
+    FromLevel: 5
+  - ItemId: boss_core
+    BaseAmount: 1
+    Exponent: 0
+    FromLevel: 15
+  _coinCostPerLevel: 150
+  _requirements: []
+  _requiredCenterLevel: 1
+  _effects:
+  - Stat: 0
+    Op: 1
+    ValuePerLevel: 0.02

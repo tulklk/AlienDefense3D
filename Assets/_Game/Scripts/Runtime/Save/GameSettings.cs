@@ -12,7 +12,10 @@ namespace AlienDefense.Save
         public int QualityLevel { get; }
         public int TargetFrameRate { get; }
 
-        public GameSettings(float masterVolume, float musicVolume, float sfxVolume, bool hapticsEnabled, bool cameraShakeEnabled, int qualityLevel, int targetFrameRate)
+        /// <summary>Accessibility: short / still UI motion (no looping pulses, no popup bursts). Older saves: false.</summary>
+        public bool ReducedMotion { get; }
+
+        public GameSettings(float masterVolume, float musicVolume, float sfxVolume, bool hapticsEnabled, bool cameraShakeEnabled, int qualityLevel, int targetFrameRate, bool reducedMotion = false)
         {
             MasterVolume = masterVolume;
             MusicVolume = musicVolume;
@@ -21,11 +24,12 @@ namespace AlienDefense.Save
             CameraShakeEnabled = cameraShakeEnabled;
             QualityLevel = qualityLevel;
             TargetFrameRate = targetFrameRate;
+            ReducedMotion = reducedMotion;
         }
 
         public static GameSettings From(SettingsSaveData data)
         {
-            return new GameSettings(data.MasterVolume, data.MusicVolume, data.SfxVolume, data.HapticsEnabled, data.CameraShakeEnabled, data.QualityLevel, data.TargetFrameRate);
+            return new GameSettings(data.MasterVolume, data.MusicVolume, data.SfxVolume, data.HapticsEnabled, data.CameraShakeEnabled, data.QualityLevel, data.TargetFrameRate, data.ReducedMotion);
         }
     }
 }

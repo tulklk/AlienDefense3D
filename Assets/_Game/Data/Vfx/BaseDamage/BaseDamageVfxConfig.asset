@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 542f9c65ebc1b794782479a414f82b48, type: 3}
+  m_Name: BaseDamageVfxConfig
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Base.Damage.BaseDamageVfxConfig
+  TuningVersion: 3
+  CriticalHealthThreshold: 0.3
+  SevereHealthThreshold: 0.15
+  NearDestructionThreshold: 0.05
+  Normal:
+    FireSites: 0
+    FireRate: 0
+    FireSize: 0
+    SmokeRate: 0
+    SmokeSize: 0
+    SmokeAlpha: 0
+    EmberRate: 0
+    SparkInterval: {x: 0, y: 0}
+    ShieldInstability: 0
+    EmergencyLights: 0
+    Vignette: 0
+    FireAudio: 0
+  Critical:
+    FireSites: 6
+    FireRate: 0.85
+    FireSize: 0.9
+    SmokeRate: 0.85
+    SmokeSize: 0.92
+    SmokeAlpha: 0.78
+    EmberRate: 0.7
+    SparkInterval: {x: 4, y: 8}
+    ShieldInstability: 0.35
+    EmergencyLights: 0.25
+    Vignette: 0.25
+    FireAudio: 0.5
+  Severe:
+    FireSites: 10
+    FireRate: 1
+    FireSize: 1.05
+    SmokeRate: 1.1
+    SmokeSize: 1.05
+    SmokeAlpha: 0.86
+    EmberRate: 1
+    SparkInterval: {x: 2.2, y: 4.5}
+    ShieldInstability: 0.6
+    EmergencyLights: 0.5
+    Vignette: 0.5
+    FireAudio: 0.75
+  NearDestruction:
+    FireSites: 16
+    FireRate: 1.25
+    FireSize: 1.22
+    SmokeRate: 1.4
+    SmokeSize: 1.2
+    SmokeAlpha: 0.93
+    EmberRate: 1.6
+    SparkInterval: {x: 1, y: 2.4}
+    ShieldInstability: 0.9
+    EmergencyLights: 0.85
+    Vignette: 0.8
+    FireAudio: 1
+  TransitionSeconds: 1.2
+  LowQualityRate: 0.55
+  MediumQualityRate: 0.8
+  HighQualityRate: 1
+  LowQualityMaxIndex: 1
+  MediumQualityMaxIndex: 2
+  LowQualitySitesRemoved: 5
+  CriticalMessage: BASE CRITICALLY DAMAGED!
+  NearDestructionMessage: BASE NEAR DESTRUCTION!
+  WarningCooldown: 8
+  WarningSeconds: 2.2
+  FireLoop: {fileID: 8300000, guid: af0e33a1b1f847f4f80e106592282d96, type: 3}
+  FireLoopVolume: 0.35
+  AudioFadeSeconds: 0.8

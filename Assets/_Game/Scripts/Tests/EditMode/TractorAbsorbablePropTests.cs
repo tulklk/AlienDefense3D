@@ -24,7 +24,10 @@ namespace AlienDefense.Tests.EditMode
         private TractorAbsorbableProp CreateProp()
         {
             _propObject = new GameObject("TestProp");
-            return _propObject.AddComponent<TractorAbsorbableProp>();
+            var prop = _propObject.AddComponent<TractorAbsorbableProp>();
+            // EditMode never runs Awake on AddComponent; in a scene Awake puts an Idle prop to sleep (enabled = false).
+            typeof(TractorAbsorbableProp).GetMethod("Awake", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(prop, null);
+            return prop;
         }
 
         private TractorPropAbsorptionRequest CreateRequest()

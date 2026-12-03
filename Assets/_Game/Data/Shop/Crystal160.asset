@@ -19,11 +19,11 @@ MonoBehaviour:
   _subtitle: 
   _description: 
   _benefits: 
-  _art: {fileID: 21300000, guid: 977cd2f5c5e6a924dabab13ba90f2001, type: 3}
+  _art: {fileID: 21300000, guid: 6e3e70ecc1b42b84e98b14be6e073c23, type: 3}
   _secondaryArt: {fileID: 0}
   _theme: {r: 0.20784314, g: 0.7647059, b: 0.91764706, a: 1}
   _themeDark: {r: 0.101960786, g: 0.43529412, b: 0.65882355, a: 1}
-  _priceVnd: 59000
+  _priceVnd: 11000
   _originalPriceVnd: 0
   _discountPercent: 0
   _purchaseLimit: 0
@@ -39,3 +39,6 @@ MonoBehaviour:
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  _towerChoice: 0
+  _dailyRewards: []

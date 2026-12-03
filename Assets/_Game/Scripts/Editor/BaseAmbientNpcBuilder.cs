@@ -458,6 +458,9 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_animator").objectReferenceValue = animator;
             so.ApplyModifiedPropertiesWithoutUndo();
 
+            // Mobile: ~50k-triangle Tripo meshes -> 10k baked copies (see MobileSkinnedMeshBaker).
+            MobileSkinnedMeshBaker.ApplyTo(model, name);
+
             SetLayer(root.transform, BaseWorldLayer);
             string prefabPath = $"{PrefabDir}/{name}.prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, prefabPath);

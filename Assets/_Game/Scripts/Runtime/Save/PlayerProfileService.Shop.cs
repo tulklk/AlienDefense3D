@@ -124,6 +124,39 @@ namespace AlienDefense.Save
             RequestImmediateSave();
         }
 
+        /// <summary>Privilege card daily reward already claimed this UTC day?</summary>
+        public bool HasClaimedPrivilegeToday(string productId, DateTime nowUtc)
+        {
+            Shop.PrivilegeClaims ??= new System.Collections.Generic.List<ShopSubscriptionSaveData>();
+            foreach (ShopSubscriptionSaveData record in Shop.PrivilegeClaims)
+            {
+                if (record != null && record.Id == productId)
+                {
+                    return record.ExpireUtcTicks > 0 && new DateTime(record.ExpireUtcTicks, DateTimeKind.Utc).Date == nowUtc.Date;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>Records today's claim (the caller grants the rewards inside the same batch).</summary>
+        public void MarkPrivilegeClaimed(string productId, DateTime nowUtc)
+        {
+            Shop.PrivilegeClaims ??= new System.Collections.Generic.List<ShopSubscriptionSaveData>();
+            foreach (ShopSubscriptionSaveData record in Shop.PrivilegeClaims)
+            {
+                if (record != null && record.Id == productId)
+                {
+                    record.ExpireUtcTicks = nowUtc.Ticks; // reused field: here it is the last claim time
+                    RequestImmediateSave();
+                    return;
+                }
+            }
+
+            Shop.PrivilegeClaims.Add(new ShopSubscriptionSaveData { Id = productId, ExpireUtcTicks = nowUtc.Ticks });
+            RequestImmediateSave();
+        }
+
         public bool HasClaimedVipDailyToday(DateTime nowUtc)
         {
             return Shop.VipLastClaimUtcTicks > 0 && new DateTime(Shop.VipLastClaimUtcTicks, DateTimeKind.Utc).Date == nowUtc.Date;
@@ -138,6 +171,39 @@ namespace AlienDefense.Save
             }
 
             Shop.VipLastClaimUtcTicks = nowUtc.Ticks;
+            _data.Gems += gems;
+            RequestImmediateSave();
+            return true;
+        }
+
+        // ------------------------------------------------------------------ special offers
+
+        /// <summary>The tower card the Special Offers pay ("" = the Base card).</summary>
+        public string SpecialOfferCardId => Shop.SpecialOfferCardId ?? string.Empty;
+
+        public void SetSpecialOfferCardId(string cardId)
+        {
+            cardId ??= string.Empty;
+            if (Shop.SpecialOfferCardId == cardId)
+            {
+                return;
+            }
+
+            Shop.SpecialOfferCardId = cardId;
+            RequestImmediateSave();
+        }
+
+        public int SpecialGiftDay => Shop.SpecialGiftDay;
+
+        /// <summary>Records today's free gift (local day key yyyyMMdd) and adds its Gems in one save.</summary>
+        public bool TryClaimSpecialGift(int localDayKey, int gems)
+        {
+            if (localDayKey <= 0 || gems <= 0 || Shop.SpecialGiftDay == localDayKey)
+            {
+                return false;
+            }
+
+            Shop.SpecialGiftDay = localDayKey;
             _data.Gems += gems;
             RequestImmediateSave();
             return true;

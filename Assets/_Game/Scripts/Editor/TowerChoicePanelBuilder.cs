@@ -1,4 +1,4 @@
-using AlienDefense.Towers;
+﻿using AlienDefense.Towers;
 using AlienDefense.UI;
 using TMPro;
 using UnityEditor;
@@ -10,10 +10,8 @@ namespace AlienDefense.EditorTools
 {
     /// <summary>Rebuilds the "Choose Tower" panel into the bottom sheet the reference shows: a translucent navy panel
     /// over the bottom ~38% of the screen with a cyan divider, a header row ("Choose Tower:" + the Free button), and
-    /// three portrait tower cards side by side, each drawn from one card sprite.
-    ///
-    /// It also assigns those card sprites to the TowerDefinitions (TowerDefinition.ChoiceCardSprite), which is what
-    /// the panel reads at runtime - the old layout showed white boxes because every TowerDefinition.Icon was empty.
+    /// three portrait tower cards side by side - instances of the shared card template built by
+    /// TowerChoiceCardBuilder (AlienDefense/Setup/HUD/Build Tower Choice Cards), bound from TowerDefinitions at runtime.
     ///
     /// Only the children of TowerChoiceRoot are rebuilt; the root itself, TowerChoiceView and TowerChoicePresenter
     /// (and every reference to them) are kept, and the card objects keep the names Card0/Card1/Card2 and the order
@@ -76,26 +74,10 @@ namespace AlienDefense.EditorTools
             TMP_Text gemText = BuildTopGemBar(root);
             BuildDivider(panel);
             BuildHeader(panel, out TMP_Text title, out Button reroll);
-            RectTransform cardsRow = BuildCardsRow(panel);
-
-            var images = new Image[3];
-            var buttons = new Button[3];
-            var levels = new TMP_Text[3];
-            for (int i = 0; i < 3; i++)
-            {
-                BuildCard(cardsRow, i, out buttons[i], out images[i]);
-                levels[i] = BuildLevelLabel(images[i].rectTransform);
-            }
+            BuildCardsRow(panel);
 
             var so = new SerializedObject(view);
             so.FindProperty("_root").objectReferenceValue = view.gameObject;
-            AssignArray(so, "_cardImages", images);
-            AssignArray(so, "_cardButtons", buttons);
-            AssignArray(so, "_levelTexts", levels);
-            ClearArray(so, "_nameTexts");       // the card sprite carries the name...
-            ClearArray(so, "_descriptionTexts"); // ...and the description
-            ClearArray(so, "_costTexts");
-            ClearArray(so, "_iconImages");
             so.FindProperty("_rerollButton").objectReferenceValue = reroll;
             so.FindProperty("_panelRect").objectReferenceValue = panel;
             so.FindProperty("_panelGroup").objectReferenceValue = panelGroup;
@@ -103,6 +85,12 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_showRerollButton").boolValue = true;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(view);
+
+            // The three card slots are instances of the shared card template (see TowerChoiceCardBuilder).
+            var cardPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(TowerChoiceCardBuilder.PrefabPath);
+            Debug.Log(cardPrefab != null
+                ? "[TowerChoicePanelBuilder] Cards: " + TowerChoiceCardBuilder.InstallCards(cardPrefab)
+                : "[TowerChoicePanelBuilder] Run AlienDefense/Setup/HUD/Build Tower Choice Cards to create the card template.");
 
             root.SetAsLastSibling();
             view.gameObject.SetActive(false); // the presenter shows it when a build channel completes
@@ -280,90 +268,6 @@ namespace AlienDefense.EditorTools
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = true;
             return rowRect;
-        }
-
-        /// <summary>One card: the button is the whole slot, and the artwork inside keeps the sprite's own portrait
-        /// aspect (AspectRatioFitter) so it is never stretched, whatever width the row hands it.</summary>
-        private static void BuildCard(RectTransform row, int index, out Button button, out Image art)
-        {
-            GameObject card = NewUi("Card" + index, row);
-            var hit = card.AddComponent<Image>();
-            hit.color = new Color(1f, 1f, 1f, 0f); // invisible, but it is what receives the tap
-            hit.raycastTarget = true;
-
-            button = card.AddComponent<Button>();
-            button.targetGraphic = hit;
-            button.transition = Selectable.Transition.None; // UiPressScale gives the feedback instead
-            card.AddComponent<UiPressScale>();
-
-            GameObject image = NewUi("CardImage", card.transform);
-            var imageRect = (RectTransform)image.transform;
-            Stretch(imageRect);
-
-            art = image.AddComponent<Image>();
-            art.preserveAspect = true;
-            art.raycastTarget = false;
-
-            var fitter = image.AddComponent<AspectRatioFitter>();
-            fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
-            fitter.aspectRatio = 1024f / 1536f; // the card sprites' own ratio; kept in sync below
-        }
-
-        /// <summary>The permanent (Defense tab) level, printed on the empty bar at the foot of the card artwork. Anchored
-        /// in the artwork's own proportions (the bar of the 1024x1536 card sprites spans x 205-875, y 1330-1450 from the
-        /// top), so it stays on the bar at any card size.</summary>
-        private static TMP_Text BuildLevelLabel(RectTransform cardImage)
-        {
-            TMP_Text label = NewText(cardImage, "LevelText", "Lvl. 1", 34f, TextAlignmentOptions.Center, ButtonMaterialPath);
-            var rect = (RectTransform)label.transform;
-            rect.anchorMin = new Vector2(0.215f, 0.06f);
-            rect.anchorMax = new Vector2(0.85f, 0.13f);
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 14f;
-            label.fontSizeMax = 34f;
-            return label;
-        }
-
-        /// <summary>Adds (or replaces) only the level labels on the open scene's existing cards - no full rebuild, so
-        /// nothing else of a hand-tuned panel changes.</summary>
-        [MenuItem("AlienDefense/Setup/HUD/Add Tower Card Level Labels (Open Scene)")]
-        public static string AddLevelLabelsToOpenScene()
-        {
-            var view = Object.FindFirstObjectByType<TowerChoiceView>(FindObjectsInactive.Include);
-            if (view == null)
-            {
-                return "[TowerChoicePanelBuilder] No TowerChoiceView in the open scene.";
-            }
-
-            var so = new SerializedObject(view);
-            SerializedProperty images = so.FindProperty("_cardImages");
-            var levels = new TMP_Text[3];
-            int added = 0;
-            for (int i = 0; i < 3 && i < images.arraySize; i++)
-            {
-                var image = images.GetArrayElementAtIndex(i).objectReferenceValue as Image;
-                if (image == null)
-                {
-                    continue;
-                }
-
-                Transform old = image.transform.Find("LevelText");
-                if (old != null)
-                {
-                    Undo.DestroyObjectImmediate(old.gameObject);
-                }
-
-                levels[i] = BuildLevelLabel(image.rectTransform);
-                added++;
-            }
-
-            AssignArray(so, "_levelTexts", levels);
-            so.ApplyModifiedPropertiesWithoutUndo();
-            EditorUtility.SetDirty(view);
-            EditorSceneManager.MarkSceneDirty(view.gameObject.scene);
-            return "[TowerChoicePanelBuilder] " + added + " level labels on " + view.gameObject.scene.name + ".";
         }
 
         /// <summary>Gives each TowerDefinition its card artwork, matched by the tower's own name.</summary>

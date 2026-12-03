@@ -15,6 +15,8 @@ MonoBehaviour:
   _id: card_mortar
   _displayName: Mortar Tower upgrade card
   _description: Upgrade part required for the Mortar Tower
-  _icon: {fileID: 21300000, guid: f8071b9a806924746a3ead9b92ac2480, type: 3}
+  _icon: {fileID: 21300000, guid: 17037fda685baa947b4103686103046d, type: 3}
   _rarity: 0
+  _kind: 0
   _headerColor: {r: 0.1, g: 0.62, b: 0.78, a: 1}
+  _containerRewards: []

@@ -34,12 +34,22 @@ namespace AlienDefense.Environment
         [Tooltip("Animator float parameter driving the Idle<->Walk transition. Left at 0 while idle, 1 while walking.")]
         private string _speedParameter = "Speed";
 
+        [SerializeField]
+        [Tooltip("Optional Animator bool set while the animal idles head-down (grazing / eating). Ignored if the controller has no such parameter.")]
+        private string _grazeParameter = "Graze";
+
+        [SerializeField, Range(0f, 1f)]
+        [Tooltip("Chance that an idle stop is spent grazing.")]
+        private float _grazeChance = 0.6f;
+
         private Vector3 _home;
         private Vector3 _target;
         private float _idleTimer;
         private bool _isWalking;
         private int _speedParamHash;
         private bool _hasSpeedParam;
+        private int _grazeParamHash;
+        private bool _hasGrazeParam;
 
         /// <summary>Editor/bulk-setup helper so callers (e.g. a pen-building script) can set the tunables right
         /// after AddComponent without going through SerializedObject.</summary>
@@ -58,6 +68,8 @@ namespace AlienDefense.Environment
 
             _speedParamHash = Animator.StringToHash(_speedParameter);
             _hasSpeedParam = _animator != null && HasParameter(_animator, _speedParamHash);
+            _grazeParamHash = Animator.StringToHash(_grazeParameter);
+            _hasGrazeParam = _animator != null && !string.IsNullOrEmpty(_grazeParameter) && HasParameter(_animator, _grazeParamHash);
         }
 
         private void Start()
@@ -109,6 +121,10 @@ namespace AlienDefense.Environment
             _isWalking = false;
             _idleTimer = Random.Range(_minIdleSeconds, _maxIdleSeconds);
             SetSpeed(0f);
+            if (_hasGrazeParam)
+            {
+                _animator.SetBool(_grazeParamHash, Random.value < _grazeChance);
+            }
         }
 
         private void PickNewTarget()
@@ -117,6 +133,10 @@ namespace AlienDefense.Environment
             _target = _home + new Vector3(offset.x, 0f, offset.y);
             _isWalking = true;
             SetSpeed(1f);
+            if (_hasGrazeParam)
+            {
+                _animator.SetBool(_grazeParamHash, false);
+            }
         }
 
         private void SetSpeed(float value)

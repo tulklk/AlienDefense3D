@@ -70,6 +70,10 @@ namespace AlienDefense.UI.BaseBuilding
         private BaseBuildingPopupView _popup;
 
         [SerializeField]
+        [Tooltip("Optional. Research Lab, opened instead of the building popup when the built Research Center is tapped.")]
+        private AlienDefense.UI.Research.ResearchPanelPresenter _researchPanel;
+
+        [SerializeField]
         private BaseCompletionBannerView _banner;
 
         [SerializeField]
@@ -134,6 +138,12 @@ namespace AlienDefense.UI.BaseBuilding
 
         public void Initialize(ApplicationServices services)
         {
+            // The menu camera only ever draws its clear colour: every menu tab is covered by the full-screen menu
+            // background (Screen Space Overlay UI needs no camera) and the Base tab has its own camera. Measured on a
+            // Redmi Note 14 (Mali-G57, 60 Hz mode): it cost ~6 ms of GPU per frame (16.8 -> 10.8 ms with it off),
+            // which made the menu miss vsync on ~10% of frames. So it stays off on every tab.
+            if (_menuCamera != null) _menuCamera.enabled = false;
+
             _services = services;
             _base = services != null ? services.BaseProgression : null;
             _profile = services != null ? services.PlayerProfileService : null;
@@ -151,6 +161,13 @@ namespace AlienDefense.UI.BaseBuilding
                 _popup.CloseRequested = ClosePopup;
                 _popup.StartRequested = HandleStart;
                 _popup.FinishRequested = HandleFinish;
+            }
+
+            if (_researchPanel != null)
+            {
+                _researchPanel.Initialize(services, OpenResearchCenterPopup);
+                _researchPanel.OpenChanged -= HandleResearchOpenChanged;
+                _researchPanel.OpenChanged += HandleResearchOpenChanged;
             }
 
             // Already open when services arrive (the tab was entered first): start now.
@@ -219,9 +236,10 @@ namespace AlienDefense.UI.BaseBuilding
         {
             Unsubscribe();
             _popup?.Close();
+            _researchPanel?.Close();
 
             if (_worldRoot != null) _worldRoot.SetActive(false);
-            if (_menuCamera != null) _menuCamera.enabled = true;
+            // _menuCamera stays off (see Initialize).
             if (_menuBackground != null) _menuBackground.SetActive(true);
         }
 
@@ -451,7 +469,7 @@ namespace AlienDefense.UI.BaseBuilding
 
         private void HandleWorldTap(Vector2 screenPosition)
         {
-            if (_popup != null && _popup.IsOpen)
+            if ((_popup != null && _popup.IsOpen) || (_researchPanel != null && _researchPanel.IsOpen))
             {
                 return;
             }
@@ -475,7 +493,72 @@ namespace AlienDefense.UI.BaseBuilding
             }
         }
 
+        /// <summary>Android back on the Base tab: closes the Research Lab or the building popup. True when it did.</summary>
+        public bool TryHandleBack()
+        {
+            if (_researchPanel != null && _researchPanel.TryHandleBack())
+            {
+                return true;
+            }
+
+            if (_popup != null && _popup.IsOpen)
+            {
+                ClosePopup();
+                return true;
+            }
+
+            return false;
+        }
+
         private void OpenPopup(BaseBuildingView view)
+        {
+            if (view != null && view.Definition != null && TryOpenResearch(view))
+            {
+                return;
+            }
+
+            OpenBuildingPopup(view);
+        }
+
+        /// <summary>The built Research Center opens the Research Lab; its own upgrade popup is one button away
+        /// (ResearchPanel > Research Center). Not built yet: the normal construction popup.</summary>
+        private bool TryOpenResearch(BaseBuildingView view)
+        {
+            if (_researchPanel == null || !_researchPanel.IsAvailable || _base == null
+                || view.Definition.Type != BaseBuildingType.Research || _base.GetState(view.Definition.Id).Level <= 0)
+            {
+                return false;
+            }
+
+            _selected = null;
+            _researchPanel.Open();
+            _audio?.PlaySfx(_openClip);
+            return true;
+        }
+
+        // The building bubbles live on their own layer above the panel; hide them so they cannot be tapped through it.
+        private void HandleResearchOpenChanged(bool open)
+        {
+            if (_indicatorLayer != null)
+            {
+                _indicatorLayer.gameObject.SetActive(!open);
+            }
+        }
+
+        private void OpenResearchCenterPopup()
+        {
+            for (int i = 0; i < _buildingViews.Length; i++)
+            {
+                BaseBuildingView view = _buildingViews[i];
+                if (view != null && view.Definition != null && view.Definition.Type == BaseBuildingType.Research)
+                {
+                    OpenBuildingPopup(view);
+                    return;
+                }
+            }
+        }
+
+        private void OpenBuildingPopup(BaseBuildingView view)
         {
             if (_popup == null || view == null || view.Definition == null || _base == null)
             {
@@ -509,8 +592,19 @@ namespace AlienDefense.UI.BaseBuilding
             definition.TryGetLevel(level, out BuildingLevelDefinition current);
             bool hasNext = definition.TryGetNextLevel(level, out BuildingLevelDefinition next);
 
-            _popup.SetHeader(level > 0 ? $"{definition.DisplayName} Lvl {level}" : definition.DisplayName,
-                definition.Description);
+            bool premium = _popup.IsPremium;
+            if (premium)
+            {
+                // Premium V2: the name in the header, the level as a chip under the building artwork ("Lv. 0 > Lv. 1")
+                _popup.SetHeader(definition.DisplayName, definition.Description);
+                int target = building ? level + 1 : hasNext ? next.Level : level;
+                _popup.SetHero(definition.Icon, $"Lv. {level}", target > level ? $"Lv. {target}" : null);
+            }
+            else
+            {
+                _popup.SetHeader(level > 0 ? $"{definition.DisplayName} Lvl {level}" : definition.DisplayName,
+                    definition.Description);
+            }
 
             bool isProducer = definition.Type == BaseBuildingType.Production;
 
@@ -548,8 +642,15 @@ namespace AlienDefense.UI.BaseBuilding
                 for (int i = 0; i < statuses.Count; i++)
                 {
                     RequirementStatus status = statuses[i];
-                    _popup.AddRequirement(ResolveRequirementIcon(status), FormatRequirement(status), status.Satisfied,
-                        BuildGoAction(status));
+                    if (premium)
+                    {
+                        AddPremiumRequirement(status);
+                    }
+                    else
+                    {
+                        _popup.AddRequirement(ResolveRequirementIcon(status), FormatRequirement(status), status.Satisfied,
+                            BuildGoAction(status));
+                    }
                 }
             }
 
@@ -561,13 +662,30 @@ namespace AlienDefense.UI.BaseBuilding
             if (building)
             {
                 int cost = _base.GetFinishNowGemCost(definition.Id, now);
-                _popup.SetStart(true, false, FormatDuration(saved.GetRemaining(now)));
-                _popup.SetFinish(cost > 0, _profile != null && _profile.Gems >= cost, $"Finish  {cost}");
+                TimeSpan remaining = saved.GetRemaining(now);
+                _popup.SetConstructionTime(null);
+                if (premium)
+                {
+                    // Under construction: progress bar + FINISH NOW (the timer is no longer a disabled START button)
+                    long total = saved.ConstructionCompleteUtcTicks - saved.ConstructionStartUtcTicks;
+                    float progress = total > 0 ? 1f - (float)(remaining.Ticks / (double)total) : 0f;
+                    _popup.SetProgress(Mathf.Clamp01(progress), $"{FormatDuration(remaining)} remaining");
+                    _popup.SetStart(false, false, string.Empty);
+                    _popup.SetFinish(cost > 0, _profile != null && _profile.Gems >= cost, $"FINISH NOW  {cost}");
+                }
+                else
+                {
+                    _popup.SetStart(true, false, FormatDuration(remaining));
+                    _popup.SetFinish(cost > 0, _profile != null && _profile.Gems >= cost, $"Finish  {cost}");
+                }
+
                 return;
             }
 
+            _popup.SetProgress(-1f, null);
             if (!hasNext)
             {
+                _popup.SetConstructionTime(null);
                 _popup.SetStart(false, false, string.Empty);
                 _popup.SetFinish(false, false, string.Empty);
                 return;
@@ -575,13 +693,15 @@ namespace AlienDefense.UI.BaseBuilding
 
             bool requirementsMet = _base.Requirements.AreAllSatisfied(next);
             bool busy = _base.IsBuilderBusy(now);
-            string verb = level > 0 ? "Upgrade" : "Start";
-            string startLabel = busy ? "Builder Busy" : $"{verb} {FormatDuration(TimeSpan.FromSeconds(next.ConstructionSeconds))}";
+            string duration = FormatDuration(TimeSpan.FromSeconds(next.ConstructionSeconds));
+            _popup.SetConstructionTime(duration);
+            string verb = premium ? (level > 0 ? "UPGRADE" : "START") : (level > 0 ? "Upgrade" : "Start");
+            string startLabel = busy ? (premium ? "BUILDER BUSY" : "Builder Busy") : premium ? $"{verb} \u00B7 {duration}" : $"{verb} {duration}";
             _popup.SetStart(true, requirementsMet && !busy, startLabel);
 
             int instantCost = _base.GetGemCostForSeconds(next.ConstructionSeconds);
             _popup.SetFinish(instantCost > 0, requirementsMet && !busy && _profile != null && _profile.Gems >= instantCost,
-                $"Finish  {instantCost}");
+                premium ? $"FINISH {instantCost}" : $"Finish  {instantCost}");
         }
 
         /// <summary>One row per bonus stat, showing the value the player has now and what the next level adds.</summary>
@@ -616,6 +736,12 @@ namespace AlienDefense.UI.BaseBuilding
 
                 Sprite icon = stat.Icon != null ? stat.Icon : _powerIcon;
                 string value = FormatNumber(stat.Value, stat.IsPercent);
+                if (level == 0 && bonusSection && _popup.IsPremium)
+                {
+                    // not built yet: the whole value is what building it adds ("+100" in green, as the upgrade gain)
+                    delta = "+" + value;
+                    value = null;
+                }
 
                 if (bonusSection)
                 {
@@ -626,6 +752,53 @@ namespace AlienDefense.UI.BaseBuilding
                     _popup.AddProduction(icon, stat.DisplayName, delta != null ? value + "  " + delta : value);
                 }
             }
+        }
+
+        /// <summary>Premium V2 requirement card: title + red / green detail line, or "owned / required" with a bar for
+        /// countable requirements. Same statuses, same GO actions as the one-line rows.</summary>
+        private void AddPremiumRequirement(RequirementStatus status)
+        {
+            Sprite icon = ResolveRequirementIcon(status);
+            Action go = BuildGoAction(status);
+            int required = status.Requirement.RequiredValue;
+            switch (status.Requirement.Type)
+            {
+                case BuildingRequirementType.BuildingLevel:
+                    _popup.AddRequirement(icon, BuildingName(status.Requirement.TargetId),
+                        status.Satisfied ? $"Level {required} reached" : $"Requires Level {required}", null, -1f, status.Satisfied, go);
+                    return;
+                case BuildingRequirementType.CampaignLevel:
+                    _popup.AddRequirement(icon, "Campaign", status.DisplayLabel, null, -1f, status.Satisfied, go);
+                    return;
+                case BuildingRequirementType.PlayerLevel:
+                    _popup.AddRequirement(icon, "Player Level", status.Satisfied ? $"Level {required} reached" : $"Requires Level {required}",
+                        null, -1f, status.Satisfied, go);
+                    return;
+                case BuildingRequirementType.Material:
+                case BuildingRequirementType.Currency:
+                case BuildingRequirementType.Gems:
+                    _popup.AddRequirement(icon, status.DisplayLabel, null,
+                        $"{CurrencyFormatter.Format(status.Owned)} / {CurrencyFormatter.Format(status.Required)}",
+                        status.Required > 0 ? status.Owned / (float)status.Required : 1f, status.Satisfied, go);
+                    return;
+                default:
+                    _popup.AddRequirement(icon, status.DisplayLabel, null, null, -1f, status.Satisfied, go);
+                    return;
+            }
+        }
+
+        private string BuildingName(string buildingId)
+        {
+            for (int i = 0; i < _buildingViews.Length; i++)
+            {
+                BaseBuildingView view = _buildingViews[i];
+                if (view != null && view.Definition != null && view.Definition.Id == buildingId)
+                {
+                    return view.Definition.DisplayName;
+                }
+            }
+
+            return buildingId;
         }
 
         private static float FindStat(BuildingLevelDefinition level, string statId)
@@ -777,7 +950,7 @@ namespace AlienDefense.UI.BaseBuilding
 
             if (_shownGoal != null && _shownGoal.BuildingId == definition.Id && newLevel >= _shownGoal.Level)
             {
-                _questTracker?.Bind(GoalText(_shownGoal, definition, 1), null);
+                _questTracker?.Bind(GoalTitle(_shownGoal, definition), 1, 1, null);
                 _questTracker?.PlayCompleted();
                 _questHoldUntil = Time.unscaledTime + 1.6f;
             }
@@ -819,15 +992,15 @@ namespace AlienDefense.UI.BaseBuilding
 
             _shownGoal = goal;
             string id = definition.Id;
-            _questTracker.Bind(GoalText(goal, definition, 0), () => FocusBuilding(id));
+            _questTracker.Bind(GoalTitle(goal, definition), 0, 1, () => FocusBuilding(id));
         }
 
-        private static string GoalText(BaseBuildingGoal goal, BaseBuildingDefinition definition, int done)
+        /// <summary>"Build Central Building Lv. 1" (the tracker adds "0/1" itself).</summary>
+        private static string GoalTitle(BaseBuildingGoal goal, BaseBuildingDefinition definition)
         {
-            string label = !string.IsNullOrWhiteSpace(goal.LabelOverride)
+            return !string.IsNullOrWhiteSpace(goal.LabelOverride)
                 ? goal.LabelOverride
-                : $"Build {definition.DisplayName} lvl. {goal.Level}";
-            return $"{label} ({done}/1)";
+                : $"Build {definition.DisplayName} Lv. {goal.Level}";
         }
 
         // ------------------------------------------------------------------ Formatting

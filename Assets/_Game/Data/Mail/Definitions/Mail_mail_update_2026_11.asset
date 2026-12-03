@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085ab1b8e20f88f43858df838f2fdce6, type: 3}
+  m_Name: Mail_mail_update_2026_11
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Mail.MailDefinition
+  _mailId: mail_update_2026_11
+  _templateId: bundled
+  _category: 3
+  _status: 2
+  _devSample: 0
+  _sender: Development Team
+  _subject: 'Update: Galactic Shop & Mail'
+  _previewText: A new Shop, Special Offers, Premium and this mailbox.
+  _body: '<b>Update - November 2026</b>
+
+
+    <color=#FF9B4A><b>Galactic Shop:</b></color>
+    every tab was redrawn - Construction Queue, Campaign Packs, Crystals, Resource
+    Packs, Weekly / Monthly Cards and Premium.
+
+
+    <color=#FF9B4A><b>Special Offers:</b></color>
+    the Base Special Pack with a free daily gift box, a weekly purchase limit and
+    a tower of your choice.
+
+
+    <color=#FF9B4A><b>Galactic Mail:</b></color> announcements,
+    event results and rewards now arrive here. Use <b>Read &amp; Claim All</b> to
+    collect everything at once.
+
+
+    <color=#7CF0FF><b>Improvements:</b></color>
+    clearer reward tiles, centred Premium panel and many layout fixes.
+
+
+    Thank
+    you for defending the galaxy!'
+  _bannerId: 
+  _priority: 5
+  _pinned: 0
+  _deliverAtUtc: 2026-11-30T00:00:00Z
+  _expiresAtUtc: 
+  _sourceType: 
+  _sourceId: 
+  _attachments: []

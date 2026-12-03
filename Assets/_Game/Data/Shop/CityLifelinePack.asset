@@ -19,11 +19,11 @@ MonoBehaviour:
   _subtitle: 
   _description: 
   _benefits: 
-  _art: {fileID: 21300000, guid: 30254c1a69568194f8979a60b4aab464, type: 3}
+  _art: {fileID: 21300000, guid: 306c2914cee839d40b4ceef65879c8af, type: 3}
   _secondaryArt: {fileID: 0}
   _theme: {r: 0.17254902, g: 0.5254902, b: 0.9019608, a: 1}
   _themeDark: {r: 0.08627451, g: 0.30588236, b: 0.68235296, a: 1}
-  _priceVnd: 119000
+  _priceVnd: 27000
   _originalPriceVnd: 0
   _discountPercent: 1055
   _purchaseLimit: 1
@@ -39,27 +39,34 @@ MonoBehaviour:
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: wood
     Amount: 5000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 1
     ItemId: 
     Amount: 50000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: volt_drip
     Amount: 1000
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
   - Type: 2
     ItemId: microcircuit
     Amount: 40
     Icon: {fileID: 0}
     Tag: 
     Label: 
+    Tint: {r: 0, g: 0, b: 0, a: 0}
+  _towerChoice: 0
+  _dailyRewards: []

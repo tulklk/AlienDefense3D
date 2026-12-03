@@ -17,7 +17,7 @@ Pilot a UFO, use its tractor beam to pick up energy and abduct vulnerable zombie
 
 ## Current development build
 
-The GitHub gameplay snapshot contains the first three campaign scenes. The December 3, 2026 development snapshot includes the systems below.
+This repository contains the December 3, 2026 development snapshot, including all five campaign stages. Online features depend on the configured Unity Gaming Services environment.
 
 | System | What is in the development build |
 | --- | --- |
@@ -31,9 +31,9 @@ The GitHub gameplay snapshot contains the first three campaign scenes. The Decem
 - **Data-driven gameplay.** ScriptableObject definitions hold level, tower and progression data. Match-time tower upgrades and permanent progression are managed separately. [Level definition](Assets/_Game/Scripts/Runtime/Data/LevelDefinition.cs) · [Tower definition](Assets/_Game/Scripts/Runtime/Towers/TowerDefinition.cs)
 - **Application and battle lifecycles.** Composition roots wire shared services at startup and set up per-battle systems when a level loads. C# events connect gameplay state to UI presenters. [Application root](Assets/_Game/Scripts/Runtime/Core/ApplicationCompositionRoot.cs) · [Level root](Assets/_Game/Scripts/Runtime/Core/LevelCompositionRoot.cs)
 - **Persistence and online services.** Versioned local JSON saves support migrations and backup recovery. The development build uses Unity Gaming Services and JavaScript Cloud Code for online features such as campaign score validation. [Save service](Assets/_Game/Scripts/Runtime/Save/SaveService.cs)
-- **Tooling and tests.** Unity Editor tools build and configure scenes, UI and prefabs. Unity Test Framework covers Edit Mode and Play Mode, and Node.js tests cover Cloud Code in the development build. [Unity tests](Assets/_Game/Scripts/Tests)
+- **Tooling and tests.** Unity Editor tools build and configure scenes, UI and prefabs. Unity Test Framework covers Edit Mode and Play Mode, and Offline Node.js tests cover Cloud Code. [Unity tests](Assets/_Game/Scripts/Tests) · [Cloud Code tests](Backend/UGS/CloudCode/tests)
 
-## Run the GitHub snapshot
+## Run in Unity
 
 1. Install Git LFS and clone this repository. Run `git lfs pull` from the project folder to fetch the tracked 3D models.
 2. Open the project in Unity Hub with **Unity 6000.3.21f1** and let Unity import the assets. Install **Android Build Support** if you plan to create an Android build.

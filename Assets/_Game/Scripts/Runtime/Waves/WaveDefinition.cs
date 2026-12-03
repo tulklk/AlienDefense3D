@@ -25,6 +25,20 @@ namespace AlienDefense.Waves
         public bool HasPreparationOverride => _preparationDurationOverride >= 0f;
         public float PreparationDurationOverride => _preparationDurationOverride;
 
+        /// <summary>In-memory wave for a game mode (HideAndDontSave: never ends up in a scene or asset). The level
+        /// destroys it when it unloads.</summary>
+        public static WaveDefinition CreateRuntime(string id, string displayName, EnemySpawnGroup[] groups, float preparationOverride)
+        {
+            WaveDefinition wave = CreateInstance<WaveDefinition>();
+            wave.hideFlags = HideFlags.HideAndDontSave;
+            wave.name = id;
+            wave._id = id;
+            wave._displayName = displayName;
+            wave._spawnGroups = groups;
+            wave._preparationDurationOverride = preparationOverride;
+            return wave;
+        }
+
         public EnemySpawnGroup GetSpawnGroup(int index)
         {
             return _spawnGroups[index];

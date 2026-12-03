@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_003_QuantumEngineer
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_003
+  _displayName: Quantum Engineer
+  _description: Field-repair saucer with two articulated robot arms, construction
+    lights and a cyan scanner sweep.
+  _rarity: 1
+  _sortOrder: 2
+  _icon: {fileID: 21300000, guid: 3a9379e018a729948983f51ad2ad2ca5, type: 3}
+  _hullPrefab: {fileID: 9195669247596814363, guid: 33cea972429c9f74b887c4abda161537,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 43ea6a33d4f0474418e54cf7508020a8, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1}
+  _stabilizeHull: 0
+  _themeColor: {r: 0.3, g: 0.9, b: 0.5, a: 1}
+  _cardItem: {fileID: 11400000, guid: 38025e0bce7ac0240925690befd903e4, type: 2}
+  _cardArt: {fileID: 21300000, guid: 5be01bfc00e001940a2b932e6ceb577d, type: 3}
+  _abilities:
+  - Id: ab_003_quantum_magnet
+    DisplayName: Quantum Magnet
+    Description: Energy orbs fly to the saucer faster.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: edfd0f5c87dd870419582850fc8610a6, type: 3}
+    GameplaySystem: Energy pickups / Magnet
+    Trigger: Passive
+    Effect: Pickup pull speed up
+    ProposedValue: +20%
+    Cooldown: '-'
+    Stacking: Adds to the Magnet skill
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_003_rapid_assembly
+    DisplayName: Rapid Assembly
+    Description: Towers finish construction faster.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: bebf812d7cd91f0488528886fb5e7320, type: 3}
+    GameplaySystem: BuildService construction
+    Trigger: Tower build started
+    Effect: Construction time down
+    ProposedValue: -20%
+    Cooldown: '-'
+    Stacking: Multiplies with research
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_003_overclock_protocol
+    DisplayName: Overclock Protocol
+    Description: Your next tower upgrade costs less energy.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: 73d96451fed692545a0b13bda4a7651c, type: 3}
+    GameplaySystem: In-battle tower upgrades
+    Trigger: Every 60 s
+    Effect: Next upgrade energy cost down
+    ProposedValue: -2 energy
+    Cooldown: 60 s
+    Stacking: Does not bank (one charge)
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  _beam:
+    Enabled: 1
+    Beam: {r: 0.1, g: 0.95, b: 0.72, a: 1}
+    Core: {r: 0.65, g: 1.1, b: 1.1, a: 1}
+    Flow: {r: 0.35, g: 1.1, b: 1.2, a: 1}
+    FlowSpeed: 2.2
+    FlowDensity: 24
+    PulseSpeed: 1
+    PulseAmount: 0.08
+    GroundGlow: {r: 0.1, g: 0.95, b: 0.72, a: 0.2}
+    TopGlow: {r: 0.71999997, g: 1.08, b: 1.08, a: 0.9}
+    Sparks: {r: 0.4, g: 1, b: 0.95, a: 1}
+    Streaks: {r: 0.61, g: 1, b: 0.9675, a: 1}
+    Ring: {r: 0.2, g: 1, b: 0.86, a: 0.9}
+    Ripple: {r: 0.6, g: 1, b: 1, a: 0.85}
+    RippleSpeed: 1.15
+    Rim: {fileID: 2100000, guid: 6cbad9ac885c4604894853a62165da7f, type: 2}
+    RimSpin: -14
+    Aura: {fileID: 0}
+    AuraPulse: 0.4
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 2194662926531681027, guid: f9a87c09082a24940b1a19fcec740e6b,
+      type: 3}
+    ThemeFx: {fileID: 4574146259173359112, guid: 09bdd49294a74d34bbae1d798f60e50e,
+      type: 3}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 0fd24fdbe183edd4e8b870370115af4b, type: 3}
+    Handle: {fileID: 21300000, guid: bfb7e72145583d544af2a1ea6d7b4bfc, type: 3}
+    Emblem: {fileID: 21300000, guid: 3a9379e018a729948983f51ad2ad2ca5, type: 3}
+    Accent: {r: 0.2, g: 1, b: 0.86, a: 1}
+    Secondary: {r: 0.6, g: 1, b: 1, a: 1}
+    Ring: {fileID: 21300000, guid: 4f28224315d628f4982499efda3cd4e7, type: 3}
+    RingSpin: -38
+    Halo: {fileID: 0}
+    HaloPulse: 0.4
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Resource harvesting and construction
+  _acquisition: 2
+  _proposedAmount: 900
+  _acquisitionApproved: 0

@@ -63,6 +63,23 @@ namespace AlienDefense.Pickups
             "radius is added on top, so keep this modest or road clusters spill into the verges.")]
         private float _roadLateralSpread = 1.5f;
 
+        [SerializeField]
+        [Tooltip("Off (default): road clusters use the level's main enemy path only (Levels 1-3). On: they are spread " +
+            "over every enemy path of the level, each picked in proportion to its length.")]
+        private bool _useAllEnemyPaths;
+
+        [Header("Distribution zones (optional)")]
+        [SerializeField, Range(0f, 1f)]
+        [Tooltip("Share of clusters placed in the zones below (taken before the road share). 0 or no zones = the " +
+            "original road / open-ground split.")]
+        private float _zoneShare;
+
+        [SerializeField]
+        [Tooltip("Named strips where clusters gather (along an avenue, beside the base...). A zone cluster's centre " +
+            "lands on the From-To segment, up to Spread metres to either side; zones are picked by Weight. The same " +
+            "reachability / ground / obstacle checks apply, and the level's cluster totals are unchanged.")]
+        private ScatterZone[] _zones = System.Array.Empty<ScatterZone>();
+
         [SerializeField, Min(0f)]
         [Tooltip("Padding kept clear inside the level bounds, so clusters never land hard against the edge where " +
             "the camera can't comfortably frame them.")]
@@ -102,6 +119,30 @@ namespace AlienDefense.Pickups
         public float MinGroundY => _minGroundY;
         public int EnergyPerPickup => _energyPerPickup;
         public int ExperienceReward => _experienceReward;
+        public bool UseAllEnemyPaths => _useAllEnemyPaths;
+        public float ZoneShare => _zones != null && _zones.Length > 0 ? _zoneShare : 0f;
+        public int ZoneCount => _zones?.Length ?? 0;
+
+        public ScatterZone GetZone(int index) => _zones[index];
+
+        /// <summary>A strip of ground where Energy clusters gather (world XZ, metres).</summary>
+        [System.Serializable]
+        public sealed class ScatterZone
+        {
+            [Tooltip("Shown in validation reports, e.g. \"Centre Left\".")]
+            public string Label = "Zone";
+
+            public Vector2 From;
+            public Vector2 To;
+
+            [Min(0f)]
+            [Tooltip("Metres to either side of the segment a cluster centre may sit.")]
+            public float Spread = 1.5f;
+
+            [Min(0f)]
+            [Tooltip("Relative chance of this zone being picked.")]
+            public float Weight = 1f;
+        }
 
         /// <summary>Most balls that may be on the ground at once - whole clusters' worth.</summary>
         public int MaxAlive => _maxClusters * _clusterSize;

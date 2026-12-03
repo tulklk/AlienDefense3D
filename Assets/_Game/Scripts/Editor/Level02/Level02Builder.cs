@@ -406,7 +406,23 @@ namespace AlienDefense.EditorTools
             // heading has turned 20 degrees, so enemies (who walk straight between waypoints) follow the hairpins.
             if (anchors.TryGetValue("EnemyPath", out Anchor pathAnchor))
             {
-                Transform path = pathAnchor.Transform;
+                RebuildEnemyPath(pathAnchor.Transform, terrain);
+            }
+
+            // Build nodes: the eight dots of the minimap reference, beside the route.
+            if (anchors.TryGetValue("BuildNodes", out Anchor nodesAnchor))
+            {
+                PlaceBuildNodes(gameplay, nodesAnchor, terrain);
+            }
+
+            PlaceEndAreaAndMinimap(gameplay, objectives, anchors, terrain);
+        }
+
+        /// <summary>EnemyPath3D waypoints resampled from the smoothed main route (PrepareRoads must have run). Shared
+        /// by the full build and the in-place Farm Expansion V2 apply.</summary>
+        private static void RebuildEnemyPath(Transform path, Terrain terrain)
+        {
+            {
                 path.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
                 for (int i = path.childCount - 1; i >= 0; i--)
                 {
@@ -458,13 +474,10 @@ namespace AlienDefense.EditorTools
                 Report.Add("Enemy path (main route): " + waypoints.Length + " waypoints from " + MainRoad.Length + " spline control points, "
                     + length.ToString("F0") + " m, spawn inside the enemy barn at " + EnemySpawnXZ + ", ends at the base target " + BaseTargetXZ + ".");
             }
+        }
 
-            // Build nodes: the eight dots of the minimap reference, beside the route.
-            if (anchors.TryGetValue("BuildNodes", out Anchor nodesAnchor))
-            {
-                PlaceBuildNodes(gameplay, nodesAnchor, terrain);
-            }
-
+        private static void PlaceEndAreaAndMinimap(Transform gameplay, Transform objectives, Dictionary<string, Anchor> anchors, Terrain terrain)
+        {
             // END area (minimap top): the enemy spawn inside the barn and the boss spawn in the barn courtyard.
             // Plain transforms for designers and the report; the real spawn is EnemyPath's first waypoint.
             var endArea = new GameObject("EndArea_Level02").transform;

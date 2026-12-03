@@ -75,6 +75,18 @@ namespace AlienDefense.Save
 
                 case 5:
                     return MigrateV5ToV6(data);
+                case 6:
+                    return MigrateV6ToV7(data);
+                case 7:
+                    return MigrateV7ToV8(data);
+                case 8:
+                    return MigrateV8ToV9(data);
+                case 9:
+                    return MigrateV9ToV10(data);
+                case 10:
+                    return MigrateV10ToV11(data);
+                case 11:
+                    return MigrateV11ToV12(data);
 
                 default:
                     Debug.LogError($"[SaveMigrationPipeline] No migration step defined from version {data.SaveVersion}.");
@@ -186,6 +198,94 @@ namespace AlienDefense.Save
             }
 
             data.SaveVersion = 6;
+            return data;
+        }
+
+        /// <summary>Research Center (meta roadmap phase 2): an empty research record - nothing researched yet.</summary>
+        private static PlayerProfileSaveData MigrateV6ToV7(PlayerProfileSaveData data)
+        {
+            if (data.Research == null)
+            {
+                data.Research = new ResearchSaveData();
+            }
+
+            if (data.Research.Levels == null)
+            {
+                data.Research.Levels = new System.Collections.Generic.List<ResearchLevelSaveData>();
+            }
+
+            data.SaveVersion = 7;
+            return data;
+        }
+
+        /// <summary>UFO evolution (meta roadmap phase 3): an empty record - the starting UFO, nothing evolved.</summary>
+        private static PlayerProfileSaveData MigrateV7ToV8(PlayerProfileSaveData data)
+        {
+            if (data.UfoEvolution == null)
+            {
+                data.UfoEvolution = new UfoEvolutionSaveData();
+            }
+
+            if (data.UfoEvolution.Unlocked == null)
+            {
+                data.UfoEvolution.Unlocked = new System.Collections.Generic.List<string>();
+            }
+
+            data.SaveVersion = 8;
+            return data;
+        }
+
+        /// <summary>Tower Collection NEW badges: an empty list - towers unlocked before this version are not "new".</summary>
+        private static PlayerProfileSaveData MigrateV8ToV9(PlayerProfileSaveData data)
+        {
+            if (data.NewTowerIds == null)
+            {
+                data.NewTowerIds = new System.Collections.Generic.List<string>();
+            }
+
+            data.SaveVersion = 9;
+            return data;
+        }
+
+        /// <summary>Galactic Missions + personal leaderboard records: empty records. Nothing existing is touched;
+        /// MissionService back-fills lifetime counters from Statistics once (LifetimeSeeded).</summary>
+        private static PlayerProfileSaveData MigrateV9ToV10(PlayerProfileSaveData data)
+        {
+            data.Missions ??= new MissionsSaveData();
+            data.Leaderboard ??= new LeaderboardSaveData();
+            SaveValidator.RepairMissions(data);
+            SaveValidator.RepairLeaderboard(data);
+            data.SaveVersion = 10;
+            return data;
+        }
+
+        /// <summary>Galactic V2: previous-best / last-win fields, privacy sync flag and season history start empty;
+        /// the legacy single daily quest is honoured up to today (LegacyQuestCutoffUtcTicks) so a completed but
+        /// unclaimed legacy reward is never lost. Campaign data is untouched.</summary>
+        private static PlayerProfileSaveData MigrateV10ToV11(PlayerProfileSaveData data)
+        {
+            data.Missions ??= new MissionsSaveData();
+            data.Leaderboard ??= new LeaderboardSaveData();
+            data.Leaderboard.SeasonHistory ??= new System.Collections.Generic.List<SeasonResultSaveData>();
+            if (data.Missions.LegacyQuestCutoffUtcTicks <= 0 && data.DailyQuest != null && data.DailyQuest.DayResetUtcTicks > 0)
+            {
+                data.Missions.LegacyQuestCutoffUtcTicks = System.DateTime.UtcNow.Ticks;
+            }
+
+            SaveValidator.RepairMissions(data);
+            SaveValidator.RepairLeaderboard(data);
+            data.SaveVersion = 11;
+            return data;
+        }
+
+        /// <summary>v12: account ownership + name sources. The owner stays EMPTY (legacy save) - only AccountSaveStore
+        /// assigns it, from the authenticated Player ID, with a journal. NameSource stays LegacyDefault ("unknown"): the
+        /// name service decides at runtime whether the existing name was typed by the player (kept) or a default /
+        /// mirrored online name (may be replaced by the Google name).</summary>
+        private static PlayerProfileSaveData MigrateV11ToV12(PlayerProfileSaveData data)
+        {
+            data.Account ??= new AccountSaveData();
+            data.SaveVersion = 12;
             return data;
         }
     }

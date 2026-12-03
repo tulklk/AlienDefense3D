@@ -98,6 +98,13 @@ namespace AlienDefense.Building
         /// <param name="canComplete">Deposit plus what the player carries covers the cost - shows the arrow.</param>
         public void SetCost(int deposited, int cost, bool canComplete)
         {
+            SetCost(deposited, cost, canComplete, false);
+        }
+
+        /// <param name="ready">An empty node charged past its minimum: Choose Tower is available, and the badge now
+        /// counts toward the node's storage (saving up for a stronger tower) - the deposit turns green.</param>
+        public void SetCost(int deposited, int cost, bool canComplete, bool ready)
+        {
             bool show = cost > 0;
             if (_costBadgeRoot != null)
             {
@@ -106,7 +113,10 @@ namespace AlienDefense.Building
 
             if (_costText != null && show)
             {
-                _costText.text = Mathf.Min(deposited, cost) + "/" + cost;
+                int shown = Mathf.Min(deposited, cost);
+                _costText.text = ready
+                    ? "<color=#5CFFB0>" + shown + "</color>/" + cost
+                    : shown + "/" + cost;
             }
 
             SetArrowVisible(show && canComplete);

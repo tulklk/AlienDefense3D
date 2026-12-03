@@ -122,7 +122,8 @@ namespace AlienDefense.Tests.EditMode
             (SaveMigrationPipeline.MigrationOutcome outcome, PlayerProfileSaveData result) = SaveMigrationPipeline.Migrate(data);
 
             Assert.AreEqual(SaveMigrationPipeline.MigrationOutcome.Migrated, outcome);
-            Assert.AreEqual(4, result.SaveVersion);
+            // The pipeline chains every step up to the current version; this test checks the V3 -> V4 step's data.
+            Assert.AreEqual(SaveConstants.CurrentSaveVersion, result.SaveVersion);
             Assert.AreEqual(50, result.LevelProgress[0].BestRemainingHpPercent);
             Assert.AreEqual(1, result.LevelProgress[1].BestRemainingHpPercent);
             Assert.AreEqual(100, result.LevelProgress[2].BestRemainingHpPercent);

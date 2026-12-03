@@ -53,3 +53,9 @@ MonoBehaviour:
   - ItemId: volt_drip
     Amount: 150
   _recipeCoins: 2000
+  _visualPrefab: {fileID: 8429773176325612970, guid: 39156f70c395a4947b4aff78bca8e575,
+    type: 3}
+  _rarityVisuals: []
+  _visualOffset: {x: 0, y: 0, z: 0}
+  _visualEulerOffset: {x: 0, y: 0, z: 0}
+  _visualScale: {x: 1, y: 1, z: 1}

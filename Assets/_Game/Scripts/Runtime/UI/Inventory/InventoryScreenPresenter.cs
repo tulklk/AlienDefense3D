@@ -31,6 +31,11 @@ namespace AlienDefense.UI.Inventory
             "it); shown only while this tab is.")]
         private GameObject _backdrop;
 
+        [SerializeField, Min(0.5f)]
+        [Tooltip("How much of the UFO image the model fills (1 = fits with a margin). The garage default overfills, " +
+            "which cut the saucer's rim off at both sides of this smaller image.")]
+        private float _ufoFrameFill = 1.45f;
+
         private InventoryService _inventory;
         private UiViewPool<InvItemCardView> _equipmentPool;
         private UiViewPool<InvItemCardView> _artifactPool;
@@ -55,10 +60,13 @@ namespace AlienDefense.UI.Inventory
 
         public InventoryTab ActiveTab => _activeTab;
 
+        private AlienDefense.Meta.Saucers.SaucerService _saucers;
+
         // ================================================================== lifecycle
 
         public void Initialize(ApplicationServices services)
         {
+            _saucers = services?.Saucers;
             _inventory = services?.Inventory;
             if (_view == null || _inventory == null)
             {
@@ -114,6 +122,7 @@ namespace AlienDefense.UI.Inventory
             _initialized = true;
             Subscribe();
             ShowTab(_defaultTab);
+            _ufoPreview?.ApplyEquipment(_inventory); // the shared preview UFO (Profile too) wears the saved loadout from the start
         }
 
         private void OnEnable()
@@ -127,6 +136,8 @@ namespace AlienDefense.UI.Inventory
             Subscribe();
             if (_view.UfoPreview != null && _ufoPreview != null)
             {
+                _ufoPreview.ApplySaucer(_saucers?.Equipped); // the equipped saucer look (Hangar previews put it back on close)
+                _ufoPreview.SetFrameFillOverride(_ufoFrameFill);
                 _ufoPreview.ShowOn(_view.UfoPreview);
             }
 
@@ -140,6 +151,7 @@ namespace AlienDefense.UI.Inventory
             if (_ufoPreview != null && _view != null)
             {
                 _ufoPreview.HideFrom(_view.UfoPreview); // the preview camera renders only while this tab is shown
+                _ufoPreview.SetFrameFillOverride(0f); // Profile keeps its own framing
             }
 
             if (_activeTab == InventoryTab.Materials)
@@ -268,6 +280,7 @@ namespace AlienDefense.UI.Inventory
             }
 
             BindUfoArea();
+            _ufoPreview?.ApplyEquipment(_inventory); // the 3D parts follow the loadout (no-op when unchanged)
             BindFilterBar();
             switch (_activeTab)
             {

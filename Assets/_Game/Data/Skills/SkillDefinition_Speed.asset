@@ -13,46 +13,61 @@ MonoBehaviour:
   m_Name: SkillDefinition_Speed
   m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Data.SkillDefinition
   _type: 1
-  _displayName: "T\u1ED1c \u0111\u1ED9"
+  _displayName: Speed
   _icon: {fileID: 21300000, guid: 12dbd6bf2e9d4384588012701f425e1b, type: 3}
   _ranks:
-  - Description: "T\u1ED1c \u0111\u1ED9 10%"
+  - Description: Speed +10%
     RadiusMultiplier: 0
     SpeedBonusPercent: 0.1
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1ED1c \u0111\u1ED9 15%"
+  - Description: Speed +15%
     RadiusMultiplier: 0
     SpeedBonusPercent: 0.15
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1ED1c \u0111\u1ED9 20%"
+  - Description: Speed +20%
     RadiusMultiplier: 0
     SpeedBonusPercent: 0.2
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1ED1c \u0111\u1ED9 25%"
+  - Description: Speed +25%
     RadiusMultiplier: 0
     SpeedBonusPercent: 0.25
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0
-  - Description: "T\u1ED1c \u0111\u1ED9 30%"
+  - Description: Speed +30%
     RadiusMultiplier: 0
     SpeedBonusPercent: 0.3
     CapacityMax: 0
     MissileDamageMultiplier: 0
+    MissileCount: 0
+    MissileSplashRadius: 0
+    MissileSplashDamage: 0
     MissileRangeMultiplier: 0
     MagnetRadiusBonusPercent: 0
     MagnetPullSpeedBonusPercent: 0

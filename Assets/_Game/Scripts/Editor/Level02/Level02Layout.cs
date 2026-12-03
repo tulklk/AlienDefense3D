@@ -30,10 +30,14 @@ namespace AlienDefense.EditorTools
         // Widened on 2026-10-11 (user: bigger map, enough absorbable props to max every skill): +16 m behind the base
         // (+X) and +14 m on both sides (Z). Was X -36..38, Z -30..30 with the rim at X 41.5 / Z 33. The route,
         // buildings and BuildNodes keep their positions; the new ring is countryside for the pickup fields.
-        private const float MinX = -36f; // the enemy barn door: the UFO never flies into the barn
-        private const float MaxX = 54f;
-        private const float MinZ = -44f;
-        private const float MaxZ = 44f;
+        // 2026-11-16 (user): the playable area runs cliff to cliff on all four sides. Cliff foot (inner edge, measured):
+        // X -50.3 / 57.1, Z +-47.2. Top and sides keep ~1.7 m off the cliff; the bottom (+X) keeps 5 m because the
+        // follow camera sits 15 m further +X and would end up inside the rising cliff band. The UFO can now fly over
+        // the enemy barn (top edge).
+        private const float MinX = -48.5f;
+        private const float MaxX = 52f;
+        private const float MinZ = -45.5f;
+        private const float MaxZ = 45.5f;
 
         /// <summary>Height of the playable ground (terrain units). Level_01 plays around y = 3.</summary>
         private const float GroundY = 2f;
@@ -67,17 +71,24 @@ namespace AlienDefense.EditorTools
             new Vector2(-1.3f, -1f), new Vector2(-1.5f, 3.5f), new Vector2(-1.6f, 8f), new Vector2(-1.5f, 12f),
             new Vector2(-1.4f, 16f), new Vector2(0.06f, 19.54f), new Vector2(3.6f, 21f),              // right hook (centre 3.6, 16; r 5)
             new Vector2(7.14f, 19.54f), new Vector2(8.6f, 16f),
-            new Vector2(9.1f, 11.5f), new Vector2(11.2f, 7.3f), new Vector2(14.8f, 4.5f),             // first bend
-            new Vector2(18f, 4f), new Vector2(21f, 4f),                                              // start stem -> base (START)
+            // Farm Expansion V2 (2026-11-16): instead of turning straight to the base, the route now runs a third
+            // long pass down the village (run D, x = 9), U-turns past the market corner and climbs a fourth pass
+            // beside the fish lake (run E, x = 19) into the base. 150 m -> ~197 m, same spawn, same base target.
+            new Vector2(8.95f, 11.5f), new Vector2(9f, 7f), new Vector2(9f, 2.5f), new Vector2(9f, -2f),   // run D
+            new Vector2(9f, -6.5f), new Vector2(9f, -11f), new Vector2(9f, -15.5f),
+            new Vector2(10.46f, -19.04f), new Vector2(14f, -20.5f), new Vector2(17.54f, -19.04f),      // lake U-turn (centre 14, -15.5; r 5)
+            new Vector2(19f, -15.5f), new Vector2(19f, -11f), new Vector2(19f, -6.5f),                 // run E, along the fish lake
+            new Vector2(19.2f, -2.5f), new Vector2(20f, 1f), new Vector2(21f, 4f),                     // final approach -> base (START)
         };
 
-        /// <summary>Short decorative spurs (not on the minimap, not walked by enemies). Index 0 is the scooter's lane.</summary>
+        /// <summary>Short decorative spurs (not on the minimap, not walked by enemies). Index 0 is the farm delivery
+        /// truck's service loop through the Livestock District (see FarmExpansionContent.DeliveryLoop).</summary>
         private static readonly Vector2[][] SideRoads =
         {
-            // Stem -> market square (bottom-left village).
-            new[] { new Vector2(19.5f, 2.2f), new Vector2(17.5f, -3f), new Vector2(13.5f, -7f), new Vector2(10f, -10.5f), new Vector2(9f, -13f) },
-            // Stem -> blue farmhouse (bottom-right).
-            new[] { new Vector2(20.5f, 6.2f), new Vector2(21.5f, 11f), new Vector2(22.5f, 16f), new Vector2(23f, 19.2f) },
+            // Livestock District service loop: market stalls -> feed storage / Grand Barn and back.
+            new[] { new Vector2(15f, 13.8f), new Vector2(28f, 13.8f), new Vector2(29.8f, 15.1f), new Vector2(28f, 16.4f), new Vector2(15f, 16.4f), new Vector2(13.2f, 15.1f), new Vector2(15f, 13.8f) },
+            // Run E -> fish lake pier (decorative spur).
+            new[] { new Vector2(21.4f, -19.5f), new Vector2(23.2f, -19.2f), new Vector2(24.6f, -19f) },
             // U-turn -> red barn doors (top-left).
             new[] { new Vector2(-13.2f, -18f), new Vector2(-16.5f, -21f), new Vector2(-20.2f, -22.6f) },
             // Upper-right bend -> water tower (top-right).
@@ -112,7 +123,12 @@ namespace AlienDefense.EditorTools
         {
             new Clearing(26.5f, 4f, 8.5f, 7f, 8f, GroundKind.LightDirt, true),        // base / player start clearing
             new Clearing(-36f, 7f, 7.5f, 7f, 0f, GroundKind.DarkDirt, true),          // enemy barn courtyard (END)
-            new Clearing(9f, -13f, 5.5f, 4.5f, -8f, GroundKind.LightDirt, true),      // market square
+            new Clearing(24.4f, 11.3f, 3.8f, 1.8f, 0f, GroundKind.LightDirt, true),   // market by the base (moved off run D, V2)
+            new Clearing(16.7f, 24f, 3.2f, 3.8f, 0f, GroundKind.DarkDirt, false),     // pig farm mud (V2)
+            new Clearing(25.4f, 23.5f, 3.2f, 3.6f, 0f, GroundKind.DarkDirt, false),   // cattle yard, trampled (V2)
+            new Clearing(33.6f, 15.6f, 3.8f, 2.6f, 0f, GroundKind.LightDirt, false),  // feed storage yard (V2)
+            new Clearing(-8.4f, -8.2f, 3.2f, 2.6f, 0f, GroundKind.DryGrass, false),   // chicken run (V2)
+            new Clearing(30f, -19f, 7.2f, 8.2f, 0f, GroundKind.DryGrass, false),      // fish lake shore (V2)
             new Clearing(29f, -22f, 5.2f, 3.6f, 0f, GroundKind.DarkDirt, false),      // windmill yard
             new Clearing(-28.5f, 24.5f, 4.2f, 3.6f, 15f, GroundKind.LightDirt, false), // water tower yard
             new Clearing(31f, 14.5f, 5.6f, 3.6f, 0f, GroundKind.DarkDirt, false),     // emergency corner
@@ -120,7 +136,7 @@ namespace AlienDefense.EditorTools
             new Clearing(-19.6f, -22.8f, 2.4f, 4f, 0f, GroundKind.DarkDirt, false),   // red barn doors
             new Clearing(23f, 19f, 4.4f, 2.4f, 0f, GroundKind.LightDirt, false),      // farmhouse yard
             new Clearing(33.2f, 18.6f, 3.6f, 2.2f, 0f, GroundKind.DarkDirt, false),   // storage barn yard
-            new Clearing(6f, -2.5f, 3f, 2.6f, 20f, GroundKind.LightDirt, false),      // stone well at the first bend
+            new Clearing(3.9f, 8.4f, 2.2f, 2f, 20f, GroundKind.LightDirt, false),     // stone well between the runs (V2)
             // Irregular worn patches (traffic, livestock, work areas).
             new Clearing(35.5f, -26.5f, 3.6f, 2.4f, 30f, GroundKind.DryGrass, false),
             new Clearing(20f, -27.5f, 3.2f, 2f, -10f, GroundKind.DryGrass, false),
@@ -145,8 +161,8 @@ namespace AlienDefense.EditorTools
         private static readonly Vector2 BaseTargetXZ = new Vector2(21f, 4f);
 
         /// <summary>Offsets from the base target copied from Level_01 (player base model, landing pad, player start).</summary>
-        private static readonly Vector2 PlayerBaseOffset = new Vector2(4.8f, 0.35f);
-        private static readonly Vector2 LandingOffset = new Vector2(13.5f, -1.9f);
+        private static readonly Vector2 PlayerBaseOffset = new Vector2(4.8f, 0f);  // on the camera axis through the base target (UFO Base HQ alignment, 2026-11-18)
+        private static readonly Vector2 LandingOffset = new Vector2(13.5f, 0f);    // was (13.5, -1.9): 2.25 m off the axis, made the base look rotated
         private static readonly Vector2 PlayerStartOffset = new Vector2(-1.3f, 0.8f);
 
         /// <summary>Route END (minimap top): the enemy barn. Enemies spawn inside it and leave through the door.</summary>
@@ -154,36 +170,41 @@ namespace AlienDefense.EditorTools
         private static readonly Vector2 EndAreaXZ = new Vector2(-36f, 7f);
         private static readonly Vector2 BossAreaXZ = new Vector2(-33f, 7f);
 
-        /// <summary>Eight BuildNodes = the eight dark dots of the minimap reference, in route order from START to END.
-        /// Each sits 5.1-6.7 m from the road centre line (its 3.4 m ring clears the 5.2 m road by 0.8-2.4 m), on the
-        /// inside of a bend or between the two long runs, and at least 10 m from any other node.</summary>
+        /// <summary>BuildNodes, START (base) to END (barn). The first eight are the original minimap dots (02 moved off
+        /// run D); Farm Expansion V2 adds five for the longer route, mixing roles on purpose: a single-run node (10,
+        /// lake run only), two-run nodes (02, 09, 13 between parallel runs), spawn pressure (11) and a corner (12). Each clears the 5.2 m road and keeps >= 8 m from other nodes.</summary>
         private static readonly Vector2[] BuildNodeXZ =
         {
-            new Vector2(17f, 9.4f),     // 01 beside the start stem, right of the base
-            new Vector2(12.8f, -0.6f),  // 02 left of the first bend
+            new Vector2(17f, 9.4f),     // 01 base approach + top of run D
+            new Vector2(14f, -6f),      // 02 between run D and run E (V2: was 12.8, -0.6 - now on run D)
             new Vector2(3.6f, 14.8f),   // 03 inside the right hook
             new Vector2(-6.6f, 15f),    // 04 between the runs, right
             new Vector2(-6.6f, -3f),    // 05 between the runs, centre
             new Vector2(-8f, -13.5f),   // 06 inside the left U-turn
             new Vector2(-19.8f, -7.5f), // 07 above the upper run, left
             new Vector2(-21f, 11f),     // 08 inside the upper-right bend, near the end
+            new Vector2(4f, -1f),       // 09 V2: between the lower run and run D
+            new Vector2(24.4f, -2.6f),  // 10 V2: beside the final approach, single-run coverage
+            new Vector2(-31f, 1.5f),    // 11 V2: barn courtyard exit (spawn pressure)
+            new Vector2(-18.5f, -21.5f),// 12 V2: red barn yard, end of the upper run + left U-turn
+            new Vector2(4f, -12.5f),    // 13 V2: between the lower run and run D, near the lake U-turn
         };
 
         /// <summary>Radius kept free of props around a BuildNode (ring 1.7 m + tower + walking room).</summary>
         private const float BuildNodeClearRadius = 3.4f;
 
         // Zone anchors the dressing is built around.
-        private static readonly Vector2 MarketSquareXZ = new Vector2(9f, -13f);
-        private static readonly Vector2 WindmillXZ = new Vector2(29f, -22.5f);
+        private static readonly Vector2 MarketSquareXZ = new Vector2(24.4f, 11.3f); // V2: off run D, by the base
+        private static readonly Vector2 WindmillXZ = new Vector2(35.6f, -28.2f); // V2: the fish lake took its yard
         private static readonly Vector2 WaterTowerXZ = new Vector2(-28.5f, 24.5f);
         private static readonly Vector2 ChurchXZ = new Vector2(-32.5f, -6.5f);
         private static readonly Vector2 RedBarnXZ = new Vector2(-28.5f, -23f);
         private static readonly Vector2 RedBarnYardXZ = new Vector2(-19.6f, -22.8f);
         private static readonly Vector2 EmergencyCornerXZ = new Vector2(31f, 14.5f);
         private static readonly Vector2 StorageYardXZ = new Vector2(33.2f, 18.6f);
-        private static readonly Vector2 CoopXZ = new Vector2(15.5f, 25.5f);
+        private static readonly Vector2 CoopXZ = new Vector2(-9.2f, -8.4f); // V2: chicken run between the runs
         private static readonly Vector2 EnemyBarnXZ = new Vector2(-42.5f, 7f);
-        private static readonly Vector2 BendTreeXZ = new Vector2(6.4f, 4.6f);
+        private static readonly Vector2 BendTreeXZ = new Vector2(4.4f, 3.6f); // V2: run D passes the old spot
 
         // ------------------------------------------------------------------ landmarks and buildings
 
@@ -221,24 +242,24 @@ namespace AlienDefense.EditorTools
         private static readonly BuildingSpot[] Buildings =
         {
             // Bottom-right: farmhouse, storage barn, coop, emergency tower (right of the start stem).
-            new BuildingSpot(Landmark.FarmHouseBlue, 23f, 23.5f, 180f, 1f, 0, "FarmHouse_Fields"),
+            // V2: FarmHouse_Fields removed - the cattle ranch of the Livestock District uses its plot.
             new BuildingSpot(Landmark.ChickenCoop, CoopXZ.x, CoopXZ.y, 200f),
             new BuildingSpot(Landmark.BarnWhite, 33.5f, 24.8f, 180f, 0.95f, 0, "Barn_Storage"),
             new BuildingSpot(Landmark.SiloRed, 37.4f, 18.4f, 0f, 1f),
             new BuildingSpot(Landmark.House, 4f, 27f, 180f, 1f, 3, "House_Hook"),
-            new BuildingSpot(Landmark.WindPump, 36.8f, 9.4f, 250f, 1f, 0, "EmergencyTower"),
+            new BuildingSpot(Landmark.WindPump, 44.6f, 6.7f, 250f, 1f, 0, "EmergencyTower"), // was 36.8, 9.4 (square UFO base, 2026-11-18)
 
             // Bottom-left: central village - market, houses, store, stone well, windmill.
-            new BuildingSpot(Landmark.House, 21.5f, -9.8f, FaceRoad, 1f, 0, "House_Village_01"),
+            new BuildingSpot(Landmark.House, 42.8f, -1.2f, FaceRoad, 1f, 0, "House_Village_01"), // clear of the square UFO base (was 34.5, then 41)
             new BuildingSpot(Landmark.StoreYellow, 31f, -8.8f, 0f, 0.85f, 0, "Store_Village"),
             new BuildingSpot(Landmark.House, 4f, -24f, FaceRoad, 1f, 1, "House_Village_02"),
-            new BuildingSpot(Landmark.House, 16.5f, -25f, FaceRoad, 1f, 2, "House_Village_03"),
-            new BuildingSpot(Landmark.MarketStall, 4.5f, -17f, 48f, 1f, 0, "MarketStall_01"),
-            new BuildingSpot(Landmark.MarketStall, 10.5f, -19.2f, -14f, 1f, 1, "MarketStall_02"),
-            new BuildingSpot(Landmark.MarketStall, 15.2f, -15.2f, -70f, 1f, 2, "MarketStall_03"),
-            new BuildingSpot(Landmark.WellStone, 6f, -2.5f, 30f, 1f),
+            new BuildingSpot(Landmark.House, 21.6f, -27.6f, FaceRoad, 1f, 2, "House_Village_03"),
+            new BuildingSpot(Landmark.MarketStall, 4.1f, -17.3f, 48f, 1f, 0, "MarketStall_01"),
+            new BuildingSpot(Landmark.MarketStall, 21.6f, 12.4f, -14f, 1f, 1, "MarketStall_02"),  // between the square UFO base and the delivery lane
+            new BuildingSpot(Landmark.MarketStall, 44f, -7.5f, 90f, 1f, 2, "MarketStall_03"),       // village lane south end
+            new BuildingSpot(Landmark.WellStone, 3.9f, 8.4f, 30f, 1f),
             new BuildingSpot(Landmark.Windmill, WindmillXZ.x, WindmillXZ.y, 200f, 1.3f, 0, "Windmill"),
-            new BuildingSpot(Landmark.Well, 3.6f, -10.8f, 0f, 1f),
+            new BuildingSpot(Landmark.Well, 3.9f, -6.4f, 0f, 1f),
 
             // Top-left: farm village - church (front to the camera), red barn, houses, silo, well.
             new BuildingSpot(Landmark.Church, ChurchXZ.x, ChurchXZ.y, 90f, 1f, 0, "Church"),

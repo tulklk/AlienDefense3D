@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085ab1b8e20f88f43858df838f2fdce6, type: 3}
+  m_Name: Mail_dev_sample_long
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Mail.MailDefinition
+  _mailId: dev_sample_long
+  _templateId: dev_sample
+  _category: 2
+  _status: 2
+  _devSample: 1
+  _sender: Galactic Command (QA)
+  _subject: Long Transmission
+  _previewText: A very long message to test scrolling.
+  _body: '<b>Long transmission (QA)</b>
+
+
+    <color=#FF9B4A><b>Section 1:</b></color>
+    This paragraph checks wrapping, scrolling and readability of long developer notes
+    in the mail detail screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    <color=#FF9B4A><b>Section 2:</b></color> This paragraph checks wrapping,
+    scrolling and readability of long developer notes in the mail detail screen.
+    It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section
+    3:</b></color> This paragraph checks wrapping, scrolling and readability of long
+    developer notes in the mail detail screen. It contains <b>bold</b>, <i>italic</i>
+    and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section 4:</b></color>
+    This paragraph checks wrapping, scrolling and readability of long developer notes
+    in the mail detail screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    <color=#FF9B4A><b>Section 5:</b></color> This paragraph checks wrapping,
+    scrolling and readability of long developer notes in the mail detail screen.
+    It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section
+    6:</b></color> This paragraph checks wrapping, scrolling and readability of long
+    developer notes in the mail detail screen. It contains <b>bold</b>, <i>italic</i>
+    and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section 7:</b></color>
+    This paragraph checks wrapping, scrolling and readability of long developer notes
+    in the mail detail screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    <color=#FF9B4A><b>Section 8:</b></color> This paragraph checks wrapping,
+    scrolling and readability of long developer notes in the mail detail screen.
+    It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section
+    9:</b></color> This paragraph checks wrapping, scrolling and readability of long
+    developer notes in the mail detail screen. It contains <b>bold</b>, <i>italic</i>
+    and <color=#7CF0FF>coloured</color> words.
+
+
+    <color=#FF9B4A><b>Section 10:</b></color>
+    This paragraph checks wrapping, scrolling and readability of long developer notes
+    in the mail detail screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    <color=#FF9B4A><b>Section 11:</b></color> This paragraph checks
+    wrapping, scrolling and readability of long developer notes in the mail detail
+    screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    <color=#FF9B4A><b>Section 12:</b></color> This paragraph checks
+    wrapping, scrolling and readability of long developer notes in the mail detail
+    screen. It contains <b>bold</b>, <i>italic</i> and <color=#7CF0FF>coloured</color>
+    words.
+
+
+    Unsafe tags are shown as text: <link="x">link</link> <sprite=0>'
+  _bannerId: 
+  _priority: 0
+  _pinned: 0
+  _deliverAtUtc: 2026-11-25T00:00:00Z
+  _expiresAtUtc: 
+  _sourceType: 
+  _sourceId: 
+  _attachments: []

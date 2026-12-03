@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085ab1b8e20f88f43858df838f2fdce6, type: 3}
+  m_Name: Mail_dev_sample_daily_login
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Mail.MailDefinition
+  _mailId: dev_sample_daily_login
+  _templateId: dev_sample
+  _category: 6
+  _status: 2
+  _devSample: 1
+  _sender: Galactic Command (QA)
+  _subject: Daily Login Rewards
+  _previewText: Here are the rewards you did not claim.
+  _body: 'The <b>Daily Login</b> event is over.
+
+    Here are the rewards you did
+    not claim.'
+  _bannerId: 
+  _priority: 0
+  _pinned: 0
+  _deliverAtUtc: 2026-11-30T08:00:00Z
+  _expiresAtUtc: 2026-12-30T08:00:00Z
+  _sourceType: 
+  _sourceId: 
+  _attachments:
+  - Type: 1
+    ItemId: 
+    Amount: 200
+  - Type: 3
+    ItemId: volt_drip
+    Amount: 50
+  - Type: 3
+    ItemId: key_equipment
+    Amount: 2
+  - Type: 3
+    ItemId: key_artifact_epic
+    Amount: 1
+  - Type: 3
+    ItemId: speedup_5m
+    Amount: 5

@@ -52,6 +52,7 @@ namespace AlienDefense.Tests.EditMode
         {
             const int rewardValue = 4;
             const int experienceValue = 2;
+            const int dropValue = 1; // the ball carries EnergyDropValue (1 by default), not RewardResource
 
             // --- Energy/XP services (the ONLY funnel to reward) ---
             var wallet = new EnergyWalletService();
@@ -83,6 +84,7 @@ namespace AlienDefense.Tests.EditMode
             SetPrivateField(definition, "_maxHealth", 10f);
             SetPrivateField(definition, "_rewardResource", rewardValue);
             SetPrivateField(definition, "_experienceReward", experienceValue);
+            SetPrivateField(definition, "_energyDropValue", dropValue);
             SetPrivateField(definition, "_prefab", enemyPrefabController);
 
             var enemyRegistry = new EnemyRegistry();
@@ -93,6 +95,9 @@ namespace AlienDefense.Tests.EditMode
 
             // --- Act: spawn and kill the enemy (Defeated) ---
             EnemyController enemy = enemyFactory.Spawn(definition, enemyPath, Vector3.zero, Quaternion.identity);
+            // EditMode never runs Awake on AddComponent / Instantiate; a real prefab runs it AFTER its serialized fields exist.
+            // Awake is where EnemyController subscribes to EnemyHealth.Died, so the test reproduces that lifecycle step.
+            typeof(EnemyController).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(enemy, null);
             Assert.IsNotNull(enemy);
 
             enemy.ApplyDebugDamage(9999f);
@@ -102,7 +107,7 @@ namespace AlienDefense.Tests.EditMode
             Assert.AreEqual(1, pickupRegistry.Count, "Defeated must drop exactly one EnergyPickup.");
 
             EnergyPickupController pickup = pickupRegistry.GetAt(0);
-            Assert.AreEqual(rewardValue, pickup.Value, "The dropped pickup's value must match the enemy's RewardResource.");
+            Assert.AreEqual(dropValue, pickup.Value, "The dropped pickup carries the enemy's EnergyDropValue, not its RewardResource.");
 
             // --- Act: the UFO tractor-beams the dropped pickup all the way to Collected ---
             var anchorObject = new GameObject("Anchor");
@@ -124,7 +129,7 @@ namespace AlienDefense.Tests.EditMode
             Object.DestroyImmediate(socketObject);
 
             Assert.AreEqual(0, pickupRegistry.Count, "A Collected pickup must unregister itself.");
-            Assert.AreEqual(rewardValue, wallet.CurrentEnergy, "Only actually collecting the pickup grants Energy.");
+            Assert.AreEqual(dropValue, wallet.CurrentEnergy, "Only actually collecting the pickup grants Energy.");
             Assert.AreEqual(experienceValue, progression.CurrentExperience,
                 "Only actually collecting the pickup grants XP, and by the enemy's separate ExperienceReward - not its RewardResource.");
         }

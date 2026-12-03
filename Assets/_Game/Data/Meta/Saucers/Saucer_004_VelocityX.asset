@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37797fb7d9519d244aa0407d1589325a, type: 3}
+  m_Name: Saucer_004_VelocityX
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerDefinition
+  _id: saucer_004
+  _displayName: Velocity X
+  _description: Teardrop racer with side intakes, twin rear turbines and orange racing
+    stripes.
+  _rarity: 1
+  _sortOrder: 3
+  _icon: {fileID: 21300000, guid: 5bcdb79d36545dc47bbbb0c0fe7a403f, type: 3}
+  _hullPrefab: {fileID: 3759858945707902334, guid: 2eddc68c3eaea834a9746bef288cd92e,
+    type: 3}
+  _keepBaseHull: 0
+  _glassMaterial: {fileID: 2100000, guid: 282a9c1b3e5ffac4c838c72055994922, type: 2}
+  _canopyScale: {x: 1, y: 1, z: 1.05}
+  _stabilizeHull: 1
+  _themeColor: {r: 0.3, g: 0.6, b: 1, a: 1}
+  _cardItem: {fileID: 11400000, guid: 5918a0b37398b0144af964918cb83f62, type: 2}
+  _cardArt: {fileID: 21300000, guid: 46617939457e1e245aa8b681f570dd3f, type: 3}
+  _abilities:
+  - Id: ab_004_turbo_drive
+    DisplayName: Turbo Drive
+    Description: The saucer flies faster.
+    StarRequired: 1
+    Icon: {fileID: 21300000, guid: 845a7969f98ed844ea601682eb484f07, type: 3}
+    GameplaySystem: MetaModifierService MoveSpeed
+    Trigger: Passive
+    Effect: Flight speed up
+    ProposedValue: +5%
+    Cooldown: '-'
+    Stacking: Through the MoveSpeed cap
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_004_afterburner
+    DisplayName: Afterburner
+    Description: Abducting a zombie gives a quick speed burst.
+    StarRequired: 3
+    Icon: {fileID: 21300000, guid: 0a2a063b7f30b4b4392671433885574e, type: 3}
+    GameplaySystem: Abduction / Speed
+    Trigger: Zombie abducted
+    Effect: Flight speed up
+    ProposedValue: +20% for 2 s
+    Cooldown: 6 s
+    Stacking: Refreshes
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: 
+  - Id: ab_004_supersonic_pulse
+    DisplayName: Supersonic Pulse
+    Description: Flying at full speed releases a pulse that slows nearby zombies.
+    StarRequired: 5
+    Icon: {fileID: 21300000, guid: d62e52973afff0d49926f3ebd71e5af3, type: 3}
+    GameplaySystem: Speed / status effects (Slow)
+    Trigger: 3 s at full speed
+    Effect: Slow regular zombies in 4 m
+    ProposedValue: -25% for 1.5 s
+    Cooldown: 12 s
+    Stacking: Boss CC resistance applies
+    Modes: Campaign, Events (not Arena / leaderboard runs until approved)
+    Dependency: UFO-side status application
+  _beam:
+    Enabled: 1
+    Beam: {r: 0.25, g: 0.55, b: 1.3, a: 1}
+    Core: {r: 0.95, g: 0.98, b: 1.25, a: 1}
+    Flow: {r: 1.1, g: 1.1, b: 1.2, a: 1}
+    FlowSpeed: 3.4
+    FlowDensity: 28
+    PulseSpeed: 1
+    PulseAmount: 0.05
+    GroundGlow: {r: 0.1923077, g: 0.42307696, b: 1, a: 0.2}
+    TopGlow: {r: 0.96, g: 0.984, b: 1.2, a: 0.9}
+    Sparks: {r: 0.7, g: 0.85, b: 1, a: 1}
+    Streaks: {r: 0.805, g: 0.90250003, b: 1, a: 1}
+    Ring: {r: 0.32, g: 0.58, b: 1, a: 0.9}
+    Ripple: {r: 0.85, g: 0.92, b: 1, a: 0.85}
+    RippleSpeed: 1.15
+    Rim: {fileID: 2100000, guid: 04cb38bcb6769d44fad34537aa914abf, type: 2}
+    RimSpin: -14
+    Aura: {fileID: 0}
+    AuraPulse: 0.4
+    RingFx: {fileID: 0}
+    TakeoffFx: {fileID: 574793420024945741, guid: 625f279d561342443be1f613518a6ed0,
+      type: 3}
+    ThemeFx: {fileID: 6788136968026310358, guid: a23e9970b8e7ac64ab06ad568cdebda6,
+      type: 3}
+    Seal: {fileID: 0}
+    SealSpin: 20
+    SealInner: {fileID: 0}
+  _joystick:
+    Enabled: 1
+    Base: {fileID: 21300000, guid: 9f23443e5f393c84dac64f5d721db833, type: 3}
+    Handle: {fileID: 21300000, guid: b1b4e8d4e92f8c84683c005c8243a335, type: 3}
+    Emblem: {fileID: 21300000, guid: 5bcdb79d36545dc47bbbb0c0fe7a403f, type: 3}
+    Accent: {r: 0.32, g: 0.58, b: 1, a: 1}
+    Secondary: {r: 0.85, g: 0.92, b: 1, a: 1}
+    Ring: {fileID: 21300000, guid: 4f28224315d628f4982499efda3cd4e7, type: 3}
+    RingSpin: -38
+    Halo: {fileID: 0}
+    HaloPulse: 0.4
+    Runes: {fileID: 0}
+    RuneSpin: 25
+    Spark: {fileID: 0}
+    Orbiters: 0
+    OrbitSpeed: 90
+    Sweep: {fileID: 0}
+  _specialization: Movement and agility
+  _acquisition: 2
+  _proposedAmount: 900
+  _acquisitionApproved: 0

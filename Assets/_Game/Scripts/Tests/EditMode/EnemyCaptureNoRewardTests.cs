@@ -97,6 +97,9 @@ namespace AlienDefense.Tests.EditMode
             SetPrivateField(controller, "_health", health);
             SetPrivateField(controller, "_movement", movement);
             SetPrivateField(controller, "_captureController", captureController);
+            // EditMode never runs Awake on AddComponent / Instantiate; a real prefab runs it AFTER its serialized fields exist.
+            // Awake is where EnemyController subscribes to EnemyHealth.Died, so the test reproduces that lifecycle step.
+            typeof(EnemyController).GetMethod("Awake", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
 
             var definition = CreateSilently(() => ScriptableObject.CreateInstance<EnemyDefinition>());
             _scriptableObjects.Add(definition);

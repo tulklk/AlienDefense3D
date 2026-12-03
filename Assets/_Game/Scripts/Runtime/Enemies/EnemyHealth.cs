@@ -35,6 +35,7 @@ namespace AlienDefense.Enemies
         private bool _isEncounterImmune;
         private EnemyDefense _defense;
         private EnemyShield _shield;
+        private float _incomingDamageMultiplier = 1f;
 
         public void Initialize(float maximumHealth)
         {
@@ -63,9 +64,27 @@ namespace AlienDefense.Enemies
             _isEncounterImmune = value;
         }
 
+        /// <summary>Scales every DamageInfo hit before defense / shield (account bonus "Boss Damage" on mini and final
+        /// bosses). Back to 1 on Initialize / ResetState, so a pooled enemy never keeps it.</summary>
+        public void SetIncomingDamageMultiplier(float multiplier)
+        {
+            _incomingDamageMultiplier = Mathf.Max(0f, multiplier);
+        }
+
+        private float _statusDamageMultiplier = 1f;
+
+        /// <summary>Extra damage taken while a status says so (e.g. a Cryo mastery freeze: +10%). Owned by
+        /// EnemyStatusController only - separate from SetIncomingDamageMultiplier, which the waves use for bosses.</summary>
+        public void SetStatusDamageMultiplier(float multiplier)
+        {
+            _statusDamageMultiplier = Mathf.Max(0f, multiplier);
+        }
+
         public void ResetState()
         {
             CurrentHealth = MaximumHealth;
+            _incomingDamageMultiplier = 1f;
+            _statusDamageMultiplier = 1f;
             _diedFired = false;
             KillVfxOverride = null;
             _isCaptureImmune = false;
@@ -102,7 +121,7 @@ namespace AlienDefense.Enemies
 
         public bool TryApplyDamage(in DamageInfo damageInfo)
         {
-            float amount = damageInfo.Amount;
+            float amount = damageInfo.Amount * _incomingDamageMultiplier * _statusDamageMultiplier;
 
             if (_defense != null)
             {

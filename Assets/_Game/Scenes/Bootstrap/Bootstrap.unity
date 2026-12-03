@@ -153,7 +153,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 423.45346, y: -5.4474955}
+  m_AnchoredPosition: {x: 423.45346, y: -4.6203036}
   m_SizeDelta: {x: 215, y: 56}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1175263009
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 2100000, guid: e9e52d0ef8cc52e4493216ad6605ef82, type: 2}
-  m_Color: {r: 0.55, g: 0.93, b: 1, a: 0.6890722}
+  m_Color: {r: 0.55, g: 0.93, b: 1, a: 0.74090207}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -228,10 +228,11 @@ MonoBehaviour:
   _levelCatalog: {fileID: 11400000, guid: 8c36aaf10fe2db1448210fd22e205db0, type: 2}
   _playerProfileDefaults: {fileID: 11400000, guid: 3c8b14591e3afce4390a9374d63245bf,
     type: 2}
-  _towerCatalog: {fileID: 0}
+  _towerCatalog: {fileID: 11400000, guid: 161aa18ad0fcc2b49b80bc9de97e9dd6, type: 2}
   _metaItemCatalog: {fileID: 11400000, guid: 0bf05f529565481699f9960e66fc7270, type: 2}
   _baseBuildingCatalog: {fileID: 11400000, guid: 7fd23bec711abbf4bafc64f1863bccd7,
     type: 2}
+  _metaContent: {fileID: 11400000, guid: 601e753e4af193d43b1227a8ee03a0b3, type: 2}
   _bootstrapUICamera: {fileID: 1876543203}
 --- !u!4 &1265190013
 Transform:
@@ -271,7 +272,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 552921997, guid: f4e8c2a91b3d4f6e8a0b1c2d3e4f5678, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -5.4474955
+      value: -4.6203036
       objectReference: {fileID: 0}
     - target: {fileID: 1043898330, guid: f4e8c2a91b3d4f6e8a0b1c2d3e4f5678, type: 3}
       propertyPath: m_LocalScale.x
@@ -287,11 +288,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1969739830, guid: f4e8c2a91b3d4f6e8a0b1c2d3e4f5678, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1177.5283
+      value: 1283.1818
       objectReference: {fileID: 0}
     - target: {fileID: 1969739830, guid: f4e8c2a91b3d4f6e8a0b1c2d3e4f5678, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 2092.2715
+      value: 2280
       objectReference: {fileID: 0}
     - target: {fileID: 2025903028, guid: f4e8c2a91b3d4f6e8a0b1c2d3e4f5678, type: 3}
       propertyPath: m_text
@@ -421,7 +422,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 439.45346, y: -5.4474955}
+  m_AnchoredPosition: {x: 439.45346, y: -4.6203036}
   m_SizeDelta: {x: 140, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1437939603
@@ -437,7 +438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 2100000, guid: e9e52d0ef8cc52e4493216ad6605ef82, type: 2}
-  m_Color: {r: 0.8, g: 0.98, b: 1, a: 0.8106732}
+  m_Color: {r: 0.8, g: 0.98, b: 1, a: 0.87164944}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

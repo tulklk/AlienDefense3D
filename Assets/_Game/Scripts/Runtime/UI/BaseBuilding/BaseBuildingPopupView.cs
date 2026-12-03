@@ -100,6 +100,58 @@ namespace AlienDefense.UI.BaseBuilding
         [SerializeField, Min(0f)]
         private float _minPanelHeight = 760f;
 
+        [Header("Premium V2 (optional - built by AlienDefense/Base/UI 1)")]
+        [SerializeField]
+        [Tooltip("Building artwork on a holo platform with the level chip under it.")]
+        private GameObject _heroRoot;
+
+        [SerializeField]
+        private Image _heroIcon;
+
+        [SerializeField]
+        [Tooltip("\"Lv. 0\" - the current level.")]
+        private TMP_Text _levelFrom;
+
+        [SerializeField]
+        [Tooltip("Arrow + \"Lv. 1\" - hidden at max level.")]
+        private GameObject _levelArrow;
+
+        [SerializeField]
+        private TMP_Text _levelTo;
+
+        [SerializeField]
+        [Tooltip("\"Construction Time  5s\" row (hidden while building or at max level).")]
+        private GameObject _timeRow;
+
+        [SerializeField]
+        private TMP_Text _timeValue;
+
+        [SerializeField]
+        [Tooltip("Construction progress bar shown while the building is under construction.")]
+        private GameObject _progressRoot;
+
+        [SerializeField]
+        private Image _progressFill;
+
+        [SerializeField]
+        private TMP_Text _progressRemaining;
+
+        [SerializeField]
+        [Tooltip("\"Complete the requirements to continue.\" - shown while a requirement is missing.")]
+        private GameObject _requirementsHint;
+
+        [SerializeField]
+        [Tooltip("Footer layout: two buttons side by side (pair width, centre offset) or one centred (single width). 0 = untouched.")]
+        private float _footerPairWidth;
+
+        [SerializeField]
+        private float _footerHalfGap = 218f;
+
+        [SerializeField]
+        private float _footerSingleWidth = 860f;
+
+        private bool _anyMissing;
+
         private int _fittedSignature = -1;
         private string _fittedDescription;
 
@@ -113,6 +165,9 @@ namespace AlienDefense.UI.BaseBuilding
         public System.Action FinishRequested;
 
         public bool IsOpen => _root != null && _root.activeSelf;
+
+        /// <summary>True when the Premium V2 layout is built (hero, level chip, progress bar).</summary>
+        public bool IsPremium => _heroRoot != null;
 
         private void Awake()
         {
@@ -243,18 +298,89 @@ namespace AlienDefense.UI.BaseBuilding
 
         public void BeginRequirements()
         {
+            _anyMissing = false;
             _requirementPool?.Begin();
         }
 
         public void AddRequirement(Sprite icon, string label, bool satisfied, System.Action go)
         {
+            _anyMissing |= !satisfied;
             _requirementPool?.Take()?.Bind(icon, label, satisfied, go);
+        }
+
+        /// <param name="amount">"0 / 10" for countable requirements, null otherwise.</param>
+        /// <param name="progress01">Bar fill for countable requirements; negative hides the bar.</param>
+        public void AddRequirement(Sprite icon, string title, string detail, string amount, float progress01, bool satisfied,
+            System.Action go)
+        {
+            _anyMissing |= !satisfied;
+            _requirementPool?.Take()?.Bind(icon, title, detail, amount, progress01, satisfied, go);
         }
 
         public void EndRequirements()
         {
             _requirementPool?.End();
-            SetActive(_requirementsSection, _requirementPool != null && _requirementPool.ActiveCount > 0);
+            bool any = _requirementPool != null && _requirementPool.ActiveCount > 0;
+            SetActive(_requirementsSection, any);
+            SetActive(_requirementsHint, any && _anyMissing);
+        }
+
+        // ------------------------------------------------------------------ Premium V2
+
+        /// <param name="fromLevel">Current level text ("Lv. 0").</param>
+        /// <param name="toLevel">Next level text ("Lv. 1"); null at max level (arrow hidden).</param>
+        public void SetHero(Sprite icon, string fromLevel, string toLevel)
+        {
+            if (_heroIcon != null)
+            {
+                _heroIcon.sprite = icon;
+                _heroIcon.enabled = icon != null;
+            }
+
+            if (_levelFrom != null)
+            {
+                _levelFrom.text = fromLevel;
+            }
+
+            bool next = !string.IsNullOrEmpty(toLevel);
+            SetActive(_levelArrow, next);
+            if (_levelTo != null)
+            {
+                _levelTo.gameObject.SetActive(next);
+                _levelTo.text = toLevel;
+            }
+        }
+
+        /// <summary>Null or empty hides the row.</summary>
+        public void SetConstructionTime(string duration)
+        {
+            bool show = !string.IsNullOrEmpty(duration);
+            SetActive(_timeRow, show);
+            if (show && _timeValue != null)
+            {
+                _timeValue.text = duration;
+            }
+        }
+
+        /// <summary>Negative progress hides the bar.</summary>
+        public void SetProgress(float progress01, string remaining)
+        {
+            bool show = progress01 >= 0f;
+            SetActive(_progressRoot, show);
+            if (!show)
+            {
+                return;
+            }
+
+            if (_progressFill != null)
+            {
+                _progressFill.fillAmount = Mathf.Clamp01(progress01);
+            }
+
+            if (_progressRemaining != null)
+            {
+                _progressRemaining.text = remaining;
+            }
         }
 
         // ------------------------------------------------------------------ Buttons
@@ -271,6 +397,8 @@ namespace AlienDefense.UI.BaseBuilding
             {
                 _startLabel.text = label;
             }
+
+            LayoutFooter();
         }
 
         public void SetFinish(bool visible, bool interactable, string label)
@@ -285,6 +413,35 @@ namespace AlienDefense.UI.BaseBuilding
             {
                 _finishLabel.text = label;
             }
+
+            LayoutFooter();
+        }
+
+        /// <summary>Two visible buttons share the footer; a single one is centred and wide.</summary>
+        private void LayoutFooter()
+        {
+            if (_footerPairWidth <= 0f)
+            {
+                return;
+            }
+
+            bool start = _startButton != null && _startButton.gameObject.activeSelf;
+            bool finish = _finishButton != null && _finishButton.gameObject.activeSelf;
+            if (start)
+            {
+                PlaceFooter((RectTransform)_startButton.transform, finish ? -_footerHalfGap : 0f, finish ? _footerPairWidth : _footerSingleWidth);
+            }
+
+            if (finish)
+            {
+                PlaceFooter((RectTransform)_finishButton.transform, start ? _footerHalfGap : 0f, start ? _footerPairWidth : _footerSingleWidth);
+            }
+        }
+
+        private static void PlaceFooter(RectTransform rt, float x, float width)
+        {
+            rt.anchoredPosition = new Vector2(x, rt.anchoredPosition.y);
+            rt.sizeDelta = new Vector2(width, rt.sizeDelta.y);
         }
 
         /// <summary>Called last in every refresh, so it is also where the panel height is fitted to the content.</summary>
@@ -306,7 +463,10 @@ namespace AlienDefense.UI.BaseBuilding
             int signature = (_bonusPool != null ? _bonusPool.ActiveCount : 0)
                 + (_productionPool != null ? _productionPool.ActiveCount : 0) * 16
                 + (_requirementPool != null ? _requirementPool.ActiveCount : 0) * 256
-                + (isMax ? 4096 : 0);
+                + (isMax ? 4096 : 0)
+                + (_timeRow != null && _timeRow.activeSelf ? 8192 : 0)
+                + (_progressRoot != null && _progressRoot.activeSelf ? 16384 : 0)
+                + (_requirementsHint != null && _requirementsHint.activeSelf ? 32768 : 0);
             string description = _descriptionText != null ? _descriptionText.text : null;
             if (signature == _fittedSignature && ReferenceEquals(description, _fittedDescription))
             {

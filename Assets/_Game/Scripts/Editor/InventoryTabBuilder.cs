@@ -463,7 +463,7 @@ namespace AlienDefense.EditorTools
             RectTransform content = Box("InventoryContentArea", root);
             content.anchorMin = Vector2.zero;
             content.anchorMax = Vector2.one;
-            content.offsetMin = new Vector2(0f, SubTabHeight + 8f);
+            content.offsetMin = new Vector2(0f, SubTabHeight + 8f + BottomNavPolishTool.NavPopClearance);
             content.offsetMax = new Vector2(0f, -(UfoAreaHeight + BarHeight));
             view.ContentGroup = content.gameObject.AddComponent<CanvasGroup>();
 
@@ -483,7 +483,7 @@ namespace AlienDefense.EditorTools
             tabs.anchorMin = new Vector2(0.5f, 0f);
             tabs.anchorMax = new Vector2(0.5f, 0f);
             tabs.pivot = new Vector2(0.5f, 0f);
-            tabs.anchoredPosition = new Vector2(0f, 8f);
+            tabs.anchoredPosition = new Vector2(0f, 8f + BottomNavPolishTool.NavPopClearance); // clear of the popped nav tile
             tabs.sizeDelta = new Vector2(1040f, SubTabHeight - 8f);
             Image tabsBg = Img("Bg", tabs, panelCyan, true, Hex("#2C7EDB"));
             Stretch(tabsBg.rectTransform);
@@ -741,6 +741,7 @@ namespace AlienDefense.EditorTools
         private static InvMergeView BuildMerge(RectTransform root)
         {
             RectTransform overlay = Box("ArtifactMerge", root);
+            BottomNavPolishTool.MakeModalLayer(overlay.gameObject); // must cover the bottom nav, which draws over the tab content
             overlay.anchorMin = Vector2.zero;
             overlay.anchorMax = Vector2.one;
             overlay.offsetMin = new Vector2(0f, -250f); // over the main bottom navigation
@@ -849,6 +850,7 @@ namespace AlienDefense.EditorTools
         private static InventoryPopupsView BuildPopups(RectTransform root)
         {
             RectTransform layer = Box("PopupLayer", root);
+            BottomNavPolishTool.MakeModalLayer(layer.gameObject); // must cover the bottom nav, which draws over the tab content
             layer.anchorMin = Vector2.zero;
             layer.anchorMax = Vector2.one;
             layer.offsetMin = new Vector2(0f, -260f);

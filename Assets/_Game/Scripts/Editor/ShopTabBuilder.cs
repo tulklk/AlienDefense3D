@@ -306,8 +306,8 @@ namespace AlienDefense.EditorTools
             so.FindProperty("_secondaryArt").objectReferenceValue = d.Art2;
             so.FindProperty("_theme").colorValue = Hex(d.Theme ?? "#2E8BEB");
             so.FindProperty("_themeDark").colorValue = Hex(d.ThemeDark ?? "#1747A6");
-            so.FindProperty("_priceVnd").intValue = d.Price;
-            so.FindProperty("_originalPriceVnd").intValue = d.Original;
+            so.FindProperty("_priceVnd").intValue = AlienDefense.EditorTools.Shop.ShopPriceTable.For(d.Id, d.Price); // menu 63 table
+            so.FindProperty("_originalPriceVnd").intValue = AlienDefense.EditorTools.Shop.ShopPriceTable.Has(d.Id) ? 0 : d.Original;
             so.FindProperty("_discountPercent").intValue = d.Discount;
             so.FindProperty("_purchaseLimit").intValue = d.Limit;
             so.FindProperty("_oneTime").boolValue = d.OneTime;

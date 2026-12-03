@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085ab1b8e20f88f43858df838f2fdce6, type: 3}
+  m_Name: Mail_mail_welcome_commander
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Mail.MailDefinition
+  _mailId: mail_welcome_commander
+  _templateId: bundled
+  _category: 1
+  _status: 2
+  _devSample: 0
+  _sender: Galactic Command
+  _subject: Welcome, Commander!
+  _previewText: Your saucer is fuelled and the base is waiting for orders.
+  _body: '<b>Welcome to Alien Defense, Commander!</b>
+
+
+    Galactic Command is glad
+    to have you aboard. Your saucer is fuelled, the base is online and the zombie
+    hordes are already marching on the colonies.
+
+
+    <color=#FFD24A><b>Your first
+    orders</b></color>
+
+    - Build towers along the enemy route and upgrade them
+    between waves.
+
+    - Use your saucer''s tractor beam to lift scrap and energy
+    from the battlefield.
+
+    - Return to the base to research, evolve your UFO
+    and expand the colony.
+
+
+    This mailbox keeps announcements, event results
+    and rewards in one place. Check it after every mission!'
+  _bannerId: 
+  _priority: 10
+  _pinned: 0
+  _deliverAtUtc: 2026-01-01T00:00:00Z
+  _expiresAtUtc: 
+  _sourceType: 
+  _sourceId: 
+  _attachments: []

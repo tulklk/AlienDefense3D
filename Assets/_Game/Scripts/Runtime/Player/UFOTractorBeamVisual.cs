@@ -20,6 +20,12 @@ namespace AlienDefense.Player
         private static readonly int BeamColorId = Shader.PropertyToID("_BeamColor");
         private static readonly int FlowSpeedId = Shader.PropertyToID("_FlowSpeed");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int CoreColorId = Shader.PropertyToID("_CoreColor");
+        private static readonly int FlowColorId = Shader.PropertyToID("_FlowColor");
+        private static readonly int FlowDensityId = Shader.PropertyToID("_FlowDensity");
+        private static readonly int PulseSpeedId = Shader.PropertyToID("_PulseSpeed");
+        private static readonly int PulseAmountId = Shader.PropertyToID("_PulseAmount");
 
         [Header("Cone (top small -> bottom wide, scaled via Transform only)")]
         [SerializeField]
@@ -130,10 +136,8 @@ namespace AlienDefense.Player
 
         [Header("XP Popup")]
         [SerializeField]
-        [Tooltip("Optional. Spawned (Instantiate, never pooled - these are rare, roughly once per Energy Pickup " +
-            "or Prop/animal absorbed) once per XP-granting absorption, showing '+N XP'. See " +
-            "HandleEnergyPickupCollected/HandlePropAbsorbed - amount comes from the source's own ExperienceValue/" +
-            "ExperienceReward, never guessed here.")]
+        [Tooltip("Optional. Pooled popup shown once per XP-granting absorption ('+N XP', amount from the source's " +
+            "own ExperienceValue/ExperienceReward) and for battle loot ('+N' with the resource icon, ShowLootPopup).")]
         private XpPopupView _xpPopupPrefab;
 
         [SerializeField]
@@ -209,6 +213,8 @@ namespace AlienDefense.Player
                 _outerBaseColor = _beamConeOuter.sharedMaterial.GetColor(BeamColorId);
             }
 
+            ApplyConeProfile(); // a saucer beam applied before (re)initialisation keeps its colours
+
             if (_groundRing != null)
             {
                 _groundRingBaseScale = _groundRing.transform.localScale;
@@ -229,6 +235,11 @@ namespace AlienDefense.Player
                 _groundRipple.sharedMaterial.HasProperty(BaseColorId))
             {
                 _rippleBaseColor = _groundRipple.sharedMaterial.GetColor(BaseColorId);
+            }
+
+            if (_profile != null && _profile.Enabled)
+            {
+                _rippleBaseColor = _profile.Ripple; // a saucer beam applied before (re)initialisation keeps its ripple colour
             }
 
             if (_beamConeInner != null)
@@ -355,7 +366,7 @@ namespace AlienDefense.Player
             }
 
             _rippleProgress = 0f;
-            _groundRippleTween = DOTween.To(() => _rippleProgress, ApplyGroundRipple, 1f, _groundRippleDuration)
+            _groundRippleTween = DOTween.To(() => _rippleProgress, ApplyGroundRipple, 1f, RippleDuration)
                 .SetEase(Ease.OutSine) // bursts out of the centre, then eases as it reaches the rim
                 .SetLoops(-1, LoopType.Restart);
         }
@@ -379,6 +390,7 @@ namespace AlienDefense.Player
 
             Color color = _rippleBaseColor;
             color.a *= Mathf.Clamp01(alpha);
+            _rippleBlock ??= new MaterialPropertyBlock();
             _rippleBlock.SetColor(BaseColorId, color);
             _groundRipple.SetPropertyBlock(_rippleBlock);
         }
@@ -501,6 +513,8 @@ namespace AlienDefense.Player
             SetWorldHeight(_beamParticles != null ? _beamParticles.transform : null, baseWorldY);
             SetWorldHeight(_beamStreakParticles != null ? _beamStreakParticles.transform : null, baseWorldY);
             SetWorldHeight(_beamOrbParticles != null ? _beamOrbParticles.transform : null, baseWorldY);
+            SetWorldHeight(_themeFx != null ? _themeFx.transform : null, baseWorldY);
+            PlaceRingFx();
 
             _beamSparkAttractor?.SetMaxHeight(visualLength);
             _beamStreakAttractor?.SetMaxHeight(visualLength);
@@ -610,6 +624,10 @@ namespace AlienDefense.Player
             ApplyParticleShapeRadius(_beamParticles, visualRadius * 0.8f);
             ApplyParticleShapeRadius(_beamStreakParticles, visualRadius * 0.8f);
             ApplyParticleShapeRadius(_beamOrbParticles, visualRadius * 0.8f);
+            _lastVisualRadius = visualRadius;
+            ApplyThemeFxRadius();
+            _lastRingRadius = radius;
+            ApplyRingFxRadius();
 
             // Keeps each attractor's hard cone-taper clamp synced to the real visual radius, so particles that
             // rise toward the (much narrower) top can never end up outside BeamConeOuter's actual silhouette.
@@ -744,13 +762,70 @@ namespace AlienDefense.Player
             Vector3 basePosition = _xpPopupSpawnAnchor != null ? _xpPopupSpawnAnchor.position : transform.position;
             Vector3 spawnPosition = basePosition + Vector3.up * 0.6f;
 
-            XpPopupView popup = Instantiate(_xpPopupPrefab);
-            popup.Show(amount, spawnPosition, _camera);
+            XpPopupView popup = AcquirePopup();
+            popup.Show(amount, spawnPosition, _camera, _releaseXpPopup);
+        }
+
+        /// <summary>"+N" with a resource icon (battle loot: DNA, Boss Core, Scrap...) rising from
+        /// <paramref name="worldPosition"/>. Shares the XP popup pool, so it allocates nothing after warm-up.</summary>
+        public void ShowLootPopup(Sprite icon, int amount, Vector3 worldPosition)
+        {
+            if (_xpPopupPrefab == null || amount <= 0)
+            {
+                return;
+            }
+
+            XpPopupView popup = AcquirePopup();
+            popup.ShowLoot(amount, icon, worldPosition + Vector3.up * 0.9f, _camera, _releaseXpPopup);
+        }
+
+        private XpPopupView AcquirePopup()
+        {
+            XpPopupView popup = null;
+            while (popup == null && _xpPopupPool.Count > 0)
+            {
+                popup = _xpPopupPool.Pop(); // null if the scene already destroyed it
+            }
+
+            if (popup == null)
+            {
+                popup = Instantiate(_xpPopupPrefab);
+            }
+            else
+            {
+                popup.gameObject.SetActive(true);
+            }
+
+            _releaseXpPopup ??= ReleaseXpPopup;
+            return popup;
+        }
+
+        // Finished popups wait here, inactive, for the next absorption instead of being destroyed and rebuilt.
+        private readonly System.Collections.Generic.Stack<XpPopupView> _xpPopupPool =
+            new System.Collections.Generic.Stack<XpPopupView>(16);
+
+        private System.Action<XpPopupView> _releaseXpPopup;
+
+        private void ReleaseXpPopup(XpPopupView popup)
+        {
+            if (this != null && popup != null)
+            {
+                _xpPopupPool.Push(popup);
+            }
         }
 
         private void HandleBeamEnabledChanged(bool isEnabled)
         {
             _isBeamEnabled = isEnabled;
+            if (_themeFx != null && _themeFx.activeSelf != isEnabled)
+            {
+                _themeFx.SetActive(isEnabled);
+            }
+
+            if (_ringFx != null && _ringFx.activeSelf != isEnabled)
+            {
+                _ringFx.SetActive(isEnabled);
+            }
 
             if (_groundGlow != null)
             {
@@ -842,6 +917,316 @@ namespace AlienDefense.Player
                 _controller.BeamEnabledChanged -= HandleBeamEnabledChanged;
                 _controller.BeamGeometryChanged -= HandleBeamGeometryChanged;
             }
+        }
+
+        // ================================================================== saucer beam profile (visual only)
+
+        private GameObject _themeFx;
+        private ParticleSystem[] _themeFxSystems = System.Array.Empty<ParticleSystem>();
+        private float[] _themeFxRadiusFraction = System.Array.Empty<float>();
+        private GameObject _ringFx;
+        private ParticleSystem[] _ringFxSystems = System.Array.Empty<ParticleSystem>();
+        private float[] _ringFxRadiusFraction = System.Array.Empty<float>();
+        private readonly System.Collections.Generic.List<BeamGroundLayer> _groundLayers = new System.Collections.Generic.List<BeamGroundLayer>(4);
+        private Renderer _tintedRingDisc;
+        private float _lastVisualRadius = -1f;
+        private float _lastRingRadius = -1f;
+        private MaterialPropertyBlock _tintBlock;
+
+        /// <summary>The ring's own textured disc: the ring object's renderer, or (level scenes: BeamGroundRing is
+        /// an empty root holding RingDisc + RingRipple) its first child renderer that is neither the ripple nor one
+        /// of the profile layers.</summary>
+        public Renderer GroundRingDisc
+        {
+            get
+            {
+                if (_groundRing == null) return null;
+                Renderer own = _groundRing.GetComponent<Renderer>();
+                if (own != null) return own;
+                foreach (Renderer r in _groundRing.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r != _groundRipple && r.GetComponent<BeamGroundLayer>() == null && r.GetComponent<ParticleSystem>() == null) return r;
+                }
+
+                return null;
+            }
+        }
+
+        /// <summary>The equipped saucer's beam look (Galactic Saucer Hangar). Colours go through
+        /// MaterialPropertyBlocks (shared materials untouched): cone, glows, sparks AND the ground capture ring +
+        /// ripple. The rarity layers (theme particles, ring rim / aura / seals, ring-edge particles) are
+        /// instantiated once here. Null / disabled = the authored default (identity green) beam. Never changes the
+        /// capture radius, rate, targets or anything else gameplay reads. Call once per battle (LevelCompositionRoot).</summary>
+        public void ApplyProfile(AlienDefense.Meta.Saucers.SaucerBeamProfile profile)
+        {
+            ClearProfileLayers();
+            if (profile == null || !profile.Enabled)
+            {
+                return;
+            }
+
+            _tintBlock ??= new MaterialPropertyBlock();
+            _profile = profile;
+            ApplyConeProfile();
+
+            TintRenderer(_groundGlow, profile.GroundGlow);
+            TintRenderer(_beamTopGlow, profile.TopGlow);
+            TintParticles(_beamParticles, profile.Sparks);
+            TintParticles(_beamStreakParticles, profile.Streaks);
+
+            // ground capture ring + ripple
+            Renderer disc = GroundRingDisc;
+            if (disc != null)
+            {
+                disc.GetPropertyBlock(_tintBlock);
+                _tintBlock.SetColor(BaseColorId, profile.Ring);
+                _tintBlock.SetColor(ColorId, profile.Ring);
+                disc.SetPropertyBlock(_tintBlock);
+                _tintedRingDisc = disc;
+            }
+
+            _rippleBaseColor = profile.Ripple;
+            ApplyGroundRipple(_rippleProgress);
+            if (_groundRippleTween != null)
+            {
+                RestartGroundRipple(); // picks up the profile's ripple speed
+            }
+
+            if (profile.ThemeFx != null)
+            {
+                _themeFx = Instantiate(profile.ThemeFx, transform, false);
+                _themeFx.name = "BeamThemeFx";
+                _themeFx.transform.localPosition = new Vector3(0f, _hasBeamBaseLocalY ? _beamBaseLocalY : -1.5f, 0f);
+                SetLayerRecursive(_themeFx.transform, gameObject.layer);
+                _themeFxSystems = _themeFx.GetComponentsInChildren<ParticleSystem>(true);
+                _themeFxRadiusFraction = new float[_themeFxSystems.Length];
+                for (int i = 0; i < _themeFxSystems.Length; i++)
+                {
+                    _themeFxRadiusFraction[i] = _themeFxSystems[i].shape.radius; // authored as a fraction of the visual radius
+                }
+
+                ApplyThemeFxRadius();
+                _themeFx.SetActive(_isBeamEnabled || _controller == null);
+            }
+
+            if (profile.RingFx != null)
+            {
+                _ringFx = Instantiate(profile.RingFx, transform, false);
+                _ringFx.name = "BeamRingFx";
+                SetLayerRecursive(_ringFx.transform, gameObject.layer);
+                _ringFxSystems = _ringFx.GetComponentsInChildren<ParticleSystem>(true);
+                _ringFxRadiusFraction = new float[_ringFxSystems.Length];
+                for (int i = 0; i < _ringFxSystems.Length; i++)
+                {
+                    _ringFxRadiusFraction[i] = _ringFxSystems[i].shape.radius; // authored as a fraction of the ring radius
+                }
+
+                ApplyRingFxRadius();
+                PlaceRingFx();
+                _ringFx.SetActive(_isBeamEnabled || _controller == null);
+            }
+
+            // Ring layers, bottom to top. Sizes are fractions of the ring disc; textures are drawn like the ring's
+            // own (rim at RingTextureRimRadius of the quad), so a fraction of 1 lands on the capture rim.
+            AddGroundLayer(BeamGroundLayer.Create(disc, profile.Aura, "BeamRingAura", 1f, 0.004f, 0f, profile.AuraPulse, 0.45f, 1));
+            AddGroundLayer(BeamGroundLayer.Create(disc, profile.Rim, "BeamRingRim", 1f, 0.008f, profile.RimSpin, 0f, 0f, 2));
+            AddGroundLayer(BeamGroundLayer.Create(disc, profile.Seal, "BeamSeal", 0.86f * RingTextureRimRadius, 0.012f, profile.SealSpin, 0f, 0f, 3));
+            AddGroundLayer(BeamGroundLayer.Create(disc, profile.SealInner, "BeamSealInner", 0.5f * RingTextureRimRadius, 0.016f, -profile.SealSpin * 1.6f, 0f, 0f, 4));
+        }
+
+        private void AddGroundLayer(BeamGroundLayer layer)
+        {
+            if (layer != null) _groundLayers.Add(layer);
+        }
+
+        private AlienDefense.Meta.Saucers.SaucerBeamProfile _profile;
+
+        /// <summary>Seconds for one ripple, sped up by the saucer profile (rarer saucers ripple faster).</summary>
+        private float RippleDuration => _profile != null && _profile.Enabled
+            ? _groundRippleDuration / Mathf.Max(0.25f, _profile.RippleSpeed)
+            : _groundRippleDuration;
+
+        private void ApplyConeProfile()
+        {
+            if (_profile == null || !_profile.Enabled || _beamConeOuter == null)
+            {
+                return;
+            }
+
+            _outerBlock ??= new MaterialPropertyBlock();
+            _beamConeOuter.GetPropertyBlock(_outerBlock);
+            _outerBaseColor = _profile.Beam;
+            _outerBlock.SetColor(BeamColorId, ScaleAlpha(_outerBaseColor, _displayedIntensity));
+            _outerBlock.SetColor(CoreColorId, _profile.Core);
+            _outerBlock.SetColor(FlowColorId, _profile.Flow);
+            _outerBlock.SetFloat(FlowSpeedId, _profile.FlowSpeed);
+            _outerBlock.SetFloat(FlowDensityId, _profile.FlowDensity);
+            _outerBlock.SetFloat(PulseSpeedId, _profile.PulseSpeed);
+            _outerBlock.SetFloat(PulseAmountId, _profile.PulseAmount);
+            _beamConeOuter.SetPropertyBlock(_outerBlock);
+        }
+
+        private void ClearProfileLayers()
+        {
+            bool hadProfile = _profile != null;
+            if (hadProfile)
+            {
+                // back to the authored default beam
+                if (_beamConeOuter != null)
+                {
+                    _beamConeOuter.SetPropertyBlock(null);
+                    _outerBlock?.Clear();
+                    if (_beamConeOuter.sharedMaterial != null) _outerBaseColor = _beamConeOuter.sharedMaterial.GetColor(BeamColorId);
+                    ApplyIntensity(_displayedIntensity);
+                }
+
+                foreach (Renderer r in new Renderer[]
+                {
+                    _groundGlow != null ? _groundGlow.GetComponent<Renderer>() : null, _beamTopGlow != null ? _beamTopGlow.GetComponent<Renderer>() : null,
+                    _beamParticles != null ? _beamParticles.GetComponent<Renderer>() : null, _beamStreakParticles != null ? _beamStreakParticles.GetComponent<Renderer>() : null,
+                    _tintedRingDisc,
+                })
+                {
+                    if (r != null) r.SetPropertyBlock(null);
+                }
+
+                _rippleBaseColor = _groundRipple != null && _groundRipple.sharedMaterial != null && _groundRipple.sharedMaterial.HasProperty(BaseColorId)
+                    ? _groundRipple.sharedMaterial.GetColor(BaseColorId)
+                    : Color.white;
+            }
+
+            _profile = null;
+            _tintedRingDisc = null;
+            if (hadProfile)
+            {
+                ApplyGroundRipple(_rippleProgress);
+                if (_groundRippleTween != null) RestartGroundRipple(); // back to the authored speed
+            }
+
+            DestroyLayer(_themeFx);
+            DestroyLayer(_ringFx);
+            foreach (BeamGroundLayer layer in _groundLayers)
+            {
+                DestroyLayer(layer != null ? layer.gameObject : null);
+            }
+
+            _groundLayers.Clear();
+            _themeFx = null;
+            _ringFx = null;
+            _themeFxSystems = System.Array.Empty<ParticleSystem>();
+            _themeFxRadiusFraction = System.Array.Empty<float>();
+            _ringFxSystems = System.Array.Empty<ParticleSystem>();
+            _ringFxRadiusFraction = System.Array.Empty<float>();
+        }
+
+        private static void DestroyLayer(GameObject go)
+        {
+            if (go == null) return;
+            if (Application.isPlaying) Destroy(go);
+            else DestroyImmediate(go); // Editor tests / captures
+        }
+
+        private void ApplyThemeFxRadius()
+        {
+            if (_lastVisualRadius <= 0f)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _themeFxSystems.Length; i++)
+            {
+                if (_themeFxSystems[i] == null) continue;
+                ParticleSystem.ShapeModule shape = _themeFxSystems[i].shape;
+                shape.radius = Mathf.Max(0.05f, _themeFxRadiusFraction[i] * _lastVisualRadius);
+            }
+        }
+
+        private void ApplyRingFxRadius()
+        {
+            if (_lastRingRadius <= 0f)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _ringFxSystems.Length; i++)
+            {
+                if (_ringFxSystems[i] == null) continue;
+                ParticleSystem.ShapeModule shape = _ringFxSystems[i].shape;
+                shape.radius = Mathf.Max(0.05f, _ringFxRadiusFraction[i] * _lastRingRadius);
+            }
+        }
+
+        /// <summary>Ring-edge particles sit on the ring itself (which follows the terrain), not at the beam's
+        /// fixed ground anchor.</summary>
+        private void PlaceRingFx()
+        {
+            if (_ringFx == null)
+            {
+                return;
+            }
+
+            if (_groundRing != null && _groundRing.activeInHierarchy)
+            {
+                _ringFx.transform.SetPositionAndRotation(_groundRing.transform.position + Vector3.up * 0.03f, Quaternion.identity);
+            }
+            else
+            {
+                _ringFx.transform.localPosition = new Vector3(0f, _hasBeamBaseLocalY ? _beamBaseLocalY : -1.5f, 0f);
+            }
+        }
+
+        /// <summary>The decorative layers currently on the ground ring (tests / captures).</summary>
+        public System.Collections.Generic.IReadOnlyList<BeamGroundLayer> GroundLayers => _groundLayers;
+        public GameObject RingFxInstance => _ringFx;
+
+        private void TintRenderer(GameObject target, Color color)
+        {
+            Renderer r = target != null ? target.GetComponent<Renderer>() : null;
+            if (r == null)
+            {
+                return;
+            }
+
+            r.GetPropertyBlock(_tintBlock);
+            _tintBlock.SetColor(BaseColorId, color);
+            _tintBlock.SetColor(ColorId, color);
+            r.SetPropertyBlock(_tintBlock);
+        }
+
+        private void TintParticles(ParticleSystem ps, Color color)
+        {
+            if (ps == null)
+            {
+                return;
+            }
+
+            ParticleSystem.MainModule main = ps.main;
+            main.startColor = Color.white;
+            ParticleSystem.ColorOverLifetimeModule col = ps.colorOverLifetime;
+            if (col.enabled && col.color.mode == ParticleSystemGradientMode.Gradient && col.color.gradient != null)
+            {
+                Gradient g = col.color.gradient;
+                GradientColorKey[] keys = g.colorKeys;
+                for (int i = 0; i < keys.Length; i++) keys[i].color = Color.white; // keep the alpha fade, lose the old hue
+                var white = new Gradient();
+                white.SetKeys(keys, g.alphaKeys);
+                col.color = new ParticleSystem.MinMaxGradient(white);
+            }
+
+            Renderer r = ps.GetComponent<Renderer>();
+            if (r != null)
+            {
+                r.GetPropertyBlock(_tintBlock);
+                _tintBlock.SetColor(BaseColorId, color);
+                _tintBlock.SetColor(ColorId, color);
+                r.SetPropertyBlock(_tintBlock);
+            }
+        }
+
+        private static void SetLayerRecursive(Transform t, int layer)
+        {
+            t.gameObject.layer = layer;
+            for (int i = 0; i < t.childCount; i++) SetLayerRecursive(t.GetChild(i), layer);
         }
 
         private void OnDestroy()

@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad68d3ca8d01f054bbfd923ca0f65da8, type: 3}
+  m_Name: Mode_daily_challenge_b
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.LiveOps.GameModeDefinition
+  _modeId: daily_challenge_b
+  _kind: 4
+  _configurationVersion: 1
+  _titleKey: mode.daily_challenge_b.title
+  _title: DAILY CHALLENGE
+  _descriptionKey: mode.daily_challenge_b.desc
+  _description: Today's rules are the same for every commander.
+  _ruleKeys:
+  - mode.daily_challenge_b.rule0
+  - mode.daily_challenge_b.rule1
+  _rules:
+  - Clear all 10 waves.
+  - Only 6 towers can be built.
+  _mapLevelId: level_03
+  _waveSource: 1
+  _waves:
+    Pool:
+    - Enemy: {fileID: 11400000, guid: 4e7129b2e7cbd8a4783a1efd1bc68c4c, type: 2}
+      Weight: 3
+      UnlockWave: 1
+    - Enemy: {fileID: 11400000, guid: 3be98f892cf71594d976d5cba914508e, type: 2}
+      Weight: 2.7777777
+      UnlockWave: 2
+    - Enemy: {fileID: 11400000, guid: 456d57b4beedaf24da7a343130be312d, type: 2}
+      Weight: 2.5555556
+      UnlockWave: 2
+    - Enemy: {fileID: 11400000, guid: bbc3efc6a54f27c459a7b30a6a056d63, type: 2}
+      Weight: 2.3333333
+      UnlockWave: 3
+    - Enemy: {fileID: 11400000, guid: e4e4f4649bd1795438e450c9baba82d7, type: 2}
+      Weight: 2.1111112
+      UnlockWave: 4
+    - Enemy: {fileID: 11400000, guid: 3dd1284e1fa9c974a807a214ace5c094, type: 2}
+      Weight: 1.8888888
+      UnlockWave: 4
+    - Enemy: {fileID: 11400000, guid: aff01f1bf4fef2940ad14e6a4dbf6391, type: 2}
+      Weight: 1.6666666
+      UnlockWave: 5
+    - Enemy: {fileID: 11400000, guid: 86bcfa63e3a341e4899ab79f470b6e15, type: 2}
+      Weight: 1.4444444
+      UnlockWave: 6
+    - Enemy: {fileID: 11400000, guid: 43cdf1b094682e5498489602d5005976, type: 2}
+      Weight: 1.2222222
+      UnlockWave: 6
+    - Enemy: {fileID: 11400000, guid: 30d4af70123ffa1438fb5b57fc5013ad, type: 2}
+      Weight: 1
+      UnlockWave: 7
+    BaseCount: 9
+    CountGrowthPerWave: 1.3
+    MaxCountPerWave: 28
+    SpawnInterval: 1.1
+    MinSpawnInterval: 0.5
+    IntervalDecayPerWave: 0.025
+    PreparationSeconds: 4
+    Elites:
+    - {fileID: 11400000, guid: 43cdf1b094682e5498489602d5005976, type: 2}
+    - {fileID: 11400000, guid: 30d4af70123ffa1438fb5b57fc5013ad, type: 2}
+    EliteStartWave: 4
+    EliteEvery: 3
+    MaxElitesPerWave: 4
+    MilestoneBosses:
+    - {fileID: 11400000, guid: abd279de87f4d61468ca596882eb541b, type: 2}
+    - {fileID: 11400000, guid: 045094afb6a28b445acb6496cf1a6297, type: 2}
+    - {fileID: 11400000, guid: a87cabe52a3824047b4ee2c6afad4c97, type: 2}
+    MilestoneEvery: 5
+    MaxWaves: 10
+    HealthStepPerWave: 0.12
+    MaxHealthMultiplier: 6
+  _bossHunt: {fileID: 0}
+  _victory: 0
+  _targetWaves: 10
+  _timeLimitSeconds: 0
+  _startingResource: -1
+  _healthMultiplier: 1
+  _speedMultiplier: 1
+  _damageMultiplier: 1
+  _allowedTowerIds: []
+  _maxTowers: 6
+  _maxTowerLevel: 0
+  _objectives: []
+  _difficulties:
+  - Difficulty: 0
+    HealthMultiplier: 1
+    SpeedMultiplier: 1
+    DamageMultiplier: 1
+    RecommendedPower: 0
+  _defaultEnergyCost: 5
+  _defaultAttemptsPerDay: 3
+  _minPlayerLevel: 1
+  _requiredLevelId: level_02
+  _leaderboardId: 
+  _cardArt: {fileID: 21300000, guid: 0322d9a4221c49d4ebf5d75c2a8b395a, type: 3}
+  _icon: {fileID: 21300000, guid: 74f6d49c0e28e054584c98d57eb5073d, type: 3}
+  _accent: {r: 0.3, g: 0.95, b: 0.55, a: 1}

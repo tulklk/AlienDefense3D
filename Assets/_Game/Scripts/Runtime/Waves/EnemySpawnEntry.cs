@@ -18,5 +18,12 @@ namespace AlienDefense.Waves
         public int Count => _count;
 
         public bool IsValid => _enemyDefinition != null && _count > 0;
+
+        /// <summary>Game modes (endless survival, boss hunt...) build their waves in memory from a template; the
+        /// definition is a shared asset reference, never modified.</summary>
+        public static EnemySpawnEntry CreateRuntime(EnemyDefinition definition, int count)
+        {
+            return new EnemySpawnEntry { _enemyDefinition = definition, _count = Mathf.Max(1, count) };
+        }
     }
 }

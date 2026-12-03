@@ -33,26 +33,39 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 964d1d0bf1c2c1e4183211cfa2ee276e, type: 2}
   - {fileID: 11400000, guid: 9d79ab93ddb48a846a84e5c7263a61f1, type: 2}
   - {fileID: 11400000, guid: 34c15833d4e807545b466468d69e9c28, type: 2}
+  - {fileID: 11400000, guid: 9af82c0edb0c3ec4f807d960049c2fa1, type: 2}
+  - {fileID: 11400000, guid: faf8fcd5810f7ab4691eb6de1828ef89, type: 2}
+  - {fileID: 11400000, guid: d298d4208899b574c8f7b4c7022f69f0, type: 2}
+  - {fileID: 11400000, guid: b7bf6b12f0d026548b6499d59bb2de01, type: 2}
+  - {fileID: 11400000, guid: 05bbb8be10c63b5408279d7150d1cd9e, type: 2}
+  - {fileID: 11400000, guid: 24c9db2461f66e74485edad487709875, type: 2}
+  - {fileID: 11400000, guid: 2e5ca723756cb7041b92775bb6e11dba, type: 2}
+  - {fileID: 11400000, guid: 4efce4dd9f90c1b4aa34f463586a4783, type: 2}
+  - {fileID: 11400000, guid: 9a3e93c2ffc15f04daa5fd38bd571742, type: 2}
+  - {fileID: 11400000, guid: 49190fab0347d4246a9f2e8de4453b4f, type: 2}
+  - {fileID: 11400000, guid: 1d1774639a3415840967dfdd646216f5, type: 2}
+  - {fileID: 11400000, guid: 14a19144acc41334886c264f1bcc5f95, type: 2}
+  - {fileID: 11400000, guid: a69220799a9847147ad10fdc0c4dc854, type: 2}
   _offerCycleHours: 168
   _vipDailyGems: 100
   _gemIcon: {fileID: 21300000, guid: a202e06c9c2fdce4e80178e0291703e3, type: 3}
   _coinIcon: {fileID: 21300000, guid: 50b6f41324ed46c46b0a574873fcbdbf, type: 3}
-  _constructionQueueIcon: {fileID: 21300000, guid: c17af2ef6b0647c4d8e823398fc49939,
+  _constructionQueueIcon: {fileID: 21300000, guid: bca1374c4da7ada45b84398c9f8eccd7,
     type: 3}
-  _vipIcon: {fileID: 21300000, guid: 81ccf85230272034ba126d6f4ea8a1a4, type: 3}
-  _privilegeIcon: {fileID: 21300000, guid: 9ba735be4f1f2364fa90dd4384957c3e, type: 3}
+  _vipIcon: {fileID: 21300000, guid: 615ffcb5d1bfbde4d9b4939a1077cb94, type: 3}
+  _privilegeIcon: {fileID: 21300000, guid: 642bb98457064dd4b8c539b9e9a90d0b, type: 3}
   _itemIcons:
   - ItemId: wood
-    Icon: {fileID: 21300000, guid: 24a00b84560c34b45a7b594325fc8574, type: 3}
+    Icon: {fileID: 21300000, guid: 2dd78b3a6f1daa240895d7450e9611b8, type: 3}
     Name: Wood
   - ItemId: volt_drip
-    Icon: {fileID: 21300000, guid: bac1a0e0033331842b4ac200ee50c08d, type: 3}
+    Icon: {fileID: 21300000, guid: e0dba501ceb98194db573ab8b8a2a9fa, type: 3}
     Name: Volt Drip
   - ItemId: rare_atom
-    Icon: {fileID: 21300000, guid: e9ea24910121c4e46bad34d349464d73, type: 3}
+    Icon: {fileID: 21300000, guid: 855abbba103971140a0daf336ac67c02, type: 3}
     Name: Evolution Coin
   - ItemId: microcircuit
-    Icon: {fileID: 21300000, guid: 517771ea4e415064fbf22cc08faeac61, type: 3}
+    Icon: {fileID: 21300000, guid: ad3e5ddaaa1f31147b454f63744b1d33, type: 3}
     Name: Microcircuit
   - ItemId: card_turret
     Icon: {fileID: 21300000, guid: 9b47d97294833854582d5a0b32c22abf, type: 3}
@@ -69,3 +82,52 @@ MonoBehaviour:
   - ItemId: card_ufo
     Icon: {fileID: 21300000, guid: 74815771b6abfc14fbcaa9e822bff306, type: 3}
     Name: UFO Base upgrade card
+  - ItemId: key_equipment
+    Icon: {fileID: 21300000, guid: aaef1a77c3c40984883bd2100d656d7c, type: 3}
+    Name: Equipment Chest Key
+  - ItemId: key_artifact_epic
+    Icon: {fileID: 21300000, guid: 1d746e3ea23577d4e84fd667900cdf09, type: 3}
+    Name: Artifact Epic Key
+  - ItemId: tower_wrench
+    Icon: {fileID: 21300000, guid: d1bb2749ef78f6744a554dda0314bd6f, type: 3}
+    Name: Tower Wrench
+  - ItemId: blue_mushroom
+    Icon: {fileID: 21300000, guid: d23001cb4bb3cbd4cad2619667381b25, type: 3}
+    Name: Blue Mushroom
+  - ItemId: speedup_5m
+    Icon: {fileID: 21300000, guid: 690202a7780eb844c8517e769e88e38f, type: 3}
+    Name: Speed-Up 5m
+  - ItemId: speedup_1m
+    Icon: {fileID: 21300000, guid: 690202a7780eb844c8517e769e88e38f, type: 3}
+    Name: Speed-Up 1m
+  - ItemId: card_bloom
+    Icon: {fileID: 21300000, guid: 81faf05190b59d043a84fde68365479a, type: 3}
+    Name: Bloom Plasma upgrade card
+  - ItemId: card_cryo
+    Icon: {fileID: 21300000, guid: 33dc8c74f515c5548a6a90cd3f05d848, type: 3}
+    Name: Cryo Obelisk upgrade card
+  - ItemId: card_gatling
+    Icon: {fileID: 21300000, guid: 1f4938a467e614d4c9491987d7e11d53, type: 3}
+    Name: Graveyard Gatling upgrade card
+  - ItemId: card_omega
+    Icon: {fileID: 21300000, guid: a347518b25d680a4b8180d60eb8e1847, type: 3}
+    Name: Omega Annihilator upgrade card
+  - ItemId: card_plasma_reactor
+    Icon: {fileID: 21300000, guid: 343c580ea4412a544977f492ae7e49cf, type: 3}
+    Name: Plasma Reactor upgrade card
+  - ItemId: card_pumpkin
+    Icon: {fileID: 21300000, guid: fdab5defbee8dc6459d75a2fd7ad0eea, type: 3}
+    Name: Pumpkin Soul Cannon upgrade card
+  - ItemId: card_quantum_missile
+    Icon: {fileID: 21300000, guid: 53f428bc08967cb4aa4a37dd10aa3436, type: 3}
+    Name: Quantum Missile upgrade card
+  - ItemId: card_singularity
+    Icon: {fileID: 21300000, guid: df5a9449653fdf145879a46008b15a8f, type: 3}
+    Name: Singularity upgrade card
+  - ItemId: card_storm_coil
+    Icon: {fileID: 21300000, guid: dd0a958098a235e439d4c9aa65832a44, type: 3}
+    Name: Storm Coil upgrade card
+  _showValueClaims: 0
+  _showOfferCountdown: 0
+  _valueTable: {fileID: 11400000, guid: 0e47da924dd5c2c429a39c05a893fb68, type: 2}
+  _specialGiftGems: 20

@@ -117,6 +117,13 @@ namespace AlienDefense.Towers
 
         public void PlayConstruction(float duration)
         {
+            PlayConstruction(duration, 0f);
+        }
+
+        /// <summary>Starts the line at <paramref name="fromProgress"/> (0-1) instead of the ground: an upgrade sweep
+        /// keeps the lower part of the tower visible, so the tower never vanishes while its model changes.</summary>
+        public void PlayConstruction(float duration, float fromProgress)
+        {
             if (!_effectEnabled || !EnsureInitialized() || _renderers.Length == 0)
             {
                 return;
@@ -128,7 +135,7 @@ namespace AlienDefense.Towers
 
             IsPlaying = true;
             _pulse = 0f;
-            _progress = 0f;
+            _progress = Mathf.Clamp01(fromProgress);
             ApplyBlock();
             StartParticles();
 
@@ -148,6 +155,24 @@ namespace AlienDefense.Towers
         /// <summary>Reserved for a lighter upgrade flourish; intentionally not wired to upgrades yet.</summary>
         public void PlayUpgradeEffect()
         {
+        }
+
+        /// <summary>Builds the given model from now on (a tower's visual phase changed). Any reveal in progress is
+        /// finished first so no renderer is left on a build material; the renderer list is re-read on the next play.</summary>
+        public void SetVisualRoot(Transform visualRoot)
+        {
+            if (visualRoot == null || visualRoot == _visualRoot)
+            {
+                return;
+            }
+
+            if (_initialized)
+            {
+                CompleteImmediately();
+            }
+
+            _visualRoot = visualRoot;
+            _initialized = false;
         }
 
         private void SetProgress(float value)

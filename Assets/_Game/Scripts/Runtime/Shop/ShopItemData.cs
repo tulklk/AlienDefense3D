@@ -76,6 +76,12 @@ namespace AlienDefense.Shop
         [SerializeField]
         private ShopRewardData[] _rewards = new ShopRewardData[0];
 
+        [SerializeField, Tooltip("Special Offers: Item rewards with the Base card id (card_ufo) become the card of the tower the " +
+            "player picked with \"Tap to change the Tower\" (ShopService.ResolveReward).")]
+        private bool _towerChoice;
+
+        public bool TowerChoice => _towerChoice;
+
         public string ProductId => _productId;
         public ShopCategory Category => _category;
         public ShopCardLayout Layout => _layout;
@@ -96,6 +102,13 @@ namespace AlienDefense.Shop
         public bool FirstPurchaseDouble => _firstPurchaseDouble;
         public string UnlockLevelId => _unlockLevelId;
         public string LockedLabel => _lockedLabel;
+        [Header("Daily claim (privilege cards)")]
+        [SerializeField, Tooltip("Privilege cards: rewards the player can claim once per (UTC) day while the card is active.")]
+        private ShopRewardData[] _dailyRewards = new ShopRewardData[0];
+
+        public int DailyRewardCount => _dailyRewards != null ? _dailyRewards.Length : 0;
+        public ShopRewardData GetDailyReward(int index) => _dailyRewards[index];
+
         public int RewardCount => _rewards != null ? _rewards.Length : 0;
         public ShopRewardData GetReward(int index) => _rewards[index];
 

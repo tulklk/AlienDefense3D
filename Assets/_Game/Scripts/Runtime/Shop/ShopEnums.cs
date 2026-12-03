@@ -1,6 +1,7 @@
 namespace AlienDefense.Shop
 {
-    /// <summary>The Shop's bottom category bar, in display order.</summary>
+    /// <summary>The Shop's categories. Serialized by number - append only. The bar's visual order is the tab
+    /// GameObjects' sibling order (Special Offers sits second, after Construction Queue).</summary>
     public enum ShopCategory
     {
         ConstructionQueue = 0,
@@ -9,6 +10,8 @@ namespace AlienDefense.Shop
         WeeklyMonthlyCards = 3,
         ResourcePacks = 4,
         Crystals = 5,
+        /// <summary>Added 2026-11-29. No product is approved yet: the tab shows the "coming soon" showcase.</summary>
+        SpecialOffers = 6,
     }
 
     /// <summary>What one reward line grants. Items cover every inventory stack the game has (tower cards, the UFO
@@ -35,6 +38,10 @@ namespace AlienDefense.Shop
         Privilege = 3,
         Resource = 4,
         Crystal = 5,
+        /// <summary>Special Offers: one tier row (rewards + price). Added 2026-11-29.</summary>
+        SpecialTier = 6,
+        /// <summary>Special Offers: the "get all tiers" strip. Added 2026-11-29.</summary>
+        SpecialBundle = 7,
     }
 
     public enum ShopItemState

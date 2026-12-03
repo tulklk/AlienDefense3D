@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_PlasmaReactor
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_plasma_reactor
+  _displayName: Plasma Reactor
+  _icon: {fileID: 21300000, guid: d77beae838acb0d47b921fbf69194975, type: 3}
+  _statsIcon: {fileID: 21300000, guid: bf61a6cf296c70c478343c6ee37061fc, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 51ff7ce8f4e7275409a75b3b48bcef67, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Radiates unstable plasma energy around itself, continuously damaging
+    every enemy that enters its field.
+  _cardTagline: Constant energy damage
+  _cardPreviewSprite: {fileID: 21300000, guid: 0f60c45096e68ee4bb6a49ad737bcde7, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_plasma_reactor
+  _damageTypeLabel: Plasma
+  _prefab: {fileID: 6171785530919239617, guid: b14ec9eba65724541a3f3118580a65f1, type: 3}
+  _buildCost: 170
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 1
+  _projectileDefinition: {fileID: 0}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 2
+  _element: 5
+  _previewPrefab: {fileID: 3452528387001792440, guid: d0ee9eed2590b8e40b6e043b8d9ef392,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 5893903107150297733, guid: d2f5402fcb6d4a140999e7e9abbbd627, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6898192
+  - Model: {fileID: 8808098473778096327, guid: 8badbabb365de3d4dae5a87eb97d9722, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.7312083
+  - Model: {fileID: 4283335009902029148, guid: 6228a9d1363b13f4ba4e90522323e4f1, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.77259755
+  _mechanics:
+    Kind: 3
+    DamageType: 1
+    CritChance: 0.04
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 1
+    ChainRange: 3
+    ChainMultipliers: []
+    OverchargeChance: 0
+    OverchargeBonus: 0
+    PulseEnergy: 12
+    PulseCooldown: 7
+    PulseDamageMultiplier: 4
+    PulseStatus: {fileID: 11400000, guid: 838ed99ac5aa338498170a1792fa8a47, type: 2}
+    MaxTargets: 8
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 14
+      Value: 1
+      Label: Plasma Pulse cool-down -1 s.
+    - Level: 10
+      Kind: 15
+      Value: 1
+      Label: Plasma Pulse slows 15% for 1 s.
+    UpgradeCostMultiplier: 1.35
+    EffectColor: {r: 0.30980393, g: 0.9019608, b: 1, a: 1}
+    EffectColorSecondary: {r: 0.72156864, g: 0.36078432, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: 30bc2fd1fcf332843a3ddb552c2491be, type: 2}
+    ImpactVfx: {fileID: 0}
+    Signature: Burns everything around it twice a second; 12 burns charge a Plasma
+      Pulse (x4).
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: bd3131ae5c8203e4a8467734b6d6c347,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 14
+    _damage: 6
+    _range: 4.5
+    _attacksPerSecond: 2
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 162
+    _energyCost: 20
+    _damage: 9.6
+    _range: 4.8
+    _attacksPerSecond: 2
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 297
+    _energyCost: 61
+    _damage: 15
+    _range: 5.1
+    _attacksPerSecond: 2
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

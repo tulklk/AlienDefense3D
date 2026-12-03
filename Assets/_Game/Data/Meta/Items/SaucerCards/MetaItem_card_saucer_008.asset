@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dadc9b700f184033be02272dcb7dd652, type: 3}
+  m_Name: MetaItem_card_saucer_008
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.MetaItemDefinition
+  _id: card_saucer_008
+  _displayName: Cryo Titan Card
+  _description: Collect Cryo Titan Cards to unlock this saucer and raise its stars.
+  _icon: {fileID: 21300000, guid: bed07eedc51219f45af2a791773a4e2a, type: 3}
+  _rarity: 3
+  _kind: 0
+  _headerColor: {r: 0.68, g: 0.36, b: 1, a: 1}
+  _containerRewards: []

@@ -1,0 +1,18 @@
+{
+  "statements": [
+    {
+      "Sid": "DenyPlayerFriendRelationshipWrites",
+      "Resource": "urn:ugs:social:/*/relationships**",
+      "Principal": "Player",
+      "Action": ["Write"],
+      "Effect": "Deny"
+    },
+    {
+      "Sid": "DenyPlayerFriendMessages",
+      "Resource": "urn:ugs:social:/*/message",
+      "Principal": "Player",
+      "Action": ["Write"],
+      "Effect": "Deny"
+    }
+  ]
+}

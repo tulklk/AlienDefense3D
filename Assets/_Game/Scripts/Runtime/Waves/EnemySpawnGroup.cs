@@ -98,6 +98,18 @@ namespace AlienDefense.Waves
 
         public bool IsValid => Count > 0;
 
+        /// <summary>In-memory group for a generated wave (game modes). Not an asset; nothing is saved.</summary>
+        public static EnemySpawnGroup CreateRuntime(EnemySpawnEntry[] entries, float delayBeforeGroup, float spawnInterval, bool interleave)
+        {
+            return new EnemySpawnGroup
+            {
+                _entries = entries ?? Array.Empty<EnemySpawnEntry>(),
+                _delayBeforeGroup = Mathf.Max(0f, delayBeforeGroup),
+                _spawnInterval = Mathf.Max(0.05f, spawnInterval),
+                _interleaveEntries = interleave,
+            };
+        }
+
         public EnemySpawnEntry GetEntry(int index)
         {
             EnsureLegacyMigrated();

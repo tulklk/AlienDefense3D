@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56adda0a22ee3194289c74863f8a49aa, type: 3}
+  m_Name: SaucerCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Meta.Saucers.SaucerCatalog
+  _saucers:
+  - {fileID: 11400000, guid: f9072b50e508ff34888114342405cd02, type: 2}
+  - {fileID: 11400000, guid: 0098d0ede8ec5ad47a441fff5e702bef, type: 2}
+  - {fileID: 11400000, guid: 0075524fef6b3ad4496528c55d4e2632, type: 2}
+  - {fileID: 11400000, guid: 95461e26c2f768e48818e9906a56370b, type: 2}
+  - {fileID: 11400000, guid: 73a86a5772ead014aa043db3a91f419c, type: 2}
+  - {fileID: 11400000, guid: b57f5e130740d504885493ef34c05e4e, type: 2}
+  - {fileID: 11400000, guid: e072ad6d1ae7d3b4590ffe270dd7d589, type: 2}
+  - {fileID: 11400000, guid: d63dbbe22400206408a026b276514625, type: 2}
+  - {fileID: 11400000, guid: b2dfc5786181c76469f5f36b9a8353fc, type: 2}
+  - {fileID: 11400000, guid: ea5727b308e0d7e4bae1bf75b85bb470, type: 2}
+  - {fileID: 11400000, guid: bb11af9dfeb13874e91cd2bbb828ba53, type: 2}
+  - {fileID: 11400000, guid: 6046a5060d8ebc4489ac8cfb0058b1b1, type: 2}
+  - {fileID: 11400000, guid: 7daeed8494212fc468e89850024433d8, type: 2}
+  - {fileID: 11400000, guid: f6a7fd89a42098f4982e132ae21b255d, type: 2}
+  - {fileID: 11400000, guid: 204de7ef6244a0e4a91619fb1f3e8bb2, type: 2}
+  _progression: {fileID: 11400000, guid: ddfcc7e6633da224da51bbb3b232ade9, type: 2}

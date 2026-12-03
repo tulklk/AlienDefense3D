@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e91c1eaa00231b347aa50b5847a67931, type: 3}
+  m_Name: TowerDefinition_StormCoil
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Towers.TowerDefinition
+  _id: tower_storm_coil
+  _displayName: Storm Coil
+  _icon: {fileID: 21300000, guid: ead60b159714c8347956c6bbc282855e, type: 3}
+  _statsIcon: {fileID: 21300000, guid: 6ee64971168de0b44a06debf396100bc, type: 3}
+  _statsTypeIcon: {fileID: 21300000, guid: 82ccf7aeb1ee12641af30ea8304239ad, type: 3}
+  _choiceCardSprite: {fileID: 0}
+  _description: Discharges chained lightning that jumps between nearby enemies, becoming
+    increasingly effective against clustered waves.
+  _cardTagline: Chain lightning specialist
+  _cardPreviewSprite: {fileID: 21300000, guid: 54ad3f5e2d5eec14daf3be522a0b422b, type: 3}
+  _cardPreview:
+    Yaw: 25
+    Pitch: 12
+    FieldOfView: 25
+    Scale: 1
+    Offset: {x: 0, y: 0}
+    TurretPath: 
+    TurretEuler: {x: 0, y: 0, z: 0}
+    GunPath: 
+    GunEuler: {x: 0, y: 0, z: 0}
+  _upgradeCardItemId: card_storm_coil
+  _damageTypeLabel: Electric
+  _prefab: {fileID: 6171785530919239617, guid: c8e2b2c4c97358b4cb19e9f6f61c8a34, type: 3}
+  _buildCost: 170
+  _sellPercentage: 0.5
+  _unlockCost: 200
+  _defaultTargetingMode: 1
+  _projectileDefinition: {fileID: 0}
+  _attackBehavior: 0
+  _statusEffectOnHit: {fileID: 0}
+  _splashRadius: 0
+  _rarity: 2
+  _element: 3
+  _previewPrefab: {fileID: 4224280683848303856, guid: 7ee9c5a852bca674f8893e3596c2edc2,
+    type: 3}
+  _preview:
+    Scale: 0
+    YOffset: 0
+    OverrideRotation: 0
+    RotationY: 0
+    CameraDistanceMultiplier: 0
+    DisableAutoRotate: 0
+    EnableVfx: 0
+  _phaseVisuals:
+  - Model: {fileID: 2437240028980030804, guid: 6c8afbe5ceaf45d43bb3117ec9e694e4, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.58336556
+  - Model: {fileID: 2210847619518382299, guid: 1341e9557627a6d418c88e63f665ecf1, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.61836743
+  - Model: {fileID: 5212717688248409889, guid: d490959520d15b54981fbf718c95872e, type: 3}
+    Position: {x: 0, y: 0, z: 0}
+    Rotation: {x: 0, y: 0, z: 0}
+    Scale: 0.6533694
+  _mechanics:
+    Kind: 2
+    DamageType: 1
+    CritChance: 0.07
+    Cycle: []
+    SplashRadius: 0
+    SplashFraction: 0
+    AreaStatus: {fileID: 0}
+    HitStatus: {fileID: 0}
+    FreezeStatus: {fileID: 0}
+    FreezeChance: 0
+    MasteryFreezeStatus: {fileID: 0}
+    DotStatus: {fileID: 0}
+    DotSpreadStatus: {fileID: 0}
+    DotFractionPerTick: 0
+    DeathBurstFraction: 0
+    DeathBurstRadius: 0
+    BossBonus: 0
+    BurstShots: 0
+    BurstCooldown: 0
+    ChainTargets: 4
+    ChainRange: 3
+    ChainMultipliers:
+    - 0.75
+    - 0.55
+    - 0.4
+    OverchargeChance: 0.1
+    OverchargeBonus: 0.2
+    PulseEnergy: 0
+    PulseCooldown: 0
+    PulseDamageMultiplier: 0
+    PulseStatus: {fileID: 0}
+    MaxTargets: 0
+    FieldRadius: 0
+    FieldDuration: 0
+    FieldTick: 0.5
+    FieldStatus: {fileID: 0}
+    FieldExtendPerKill: 0
+    FieldMaxExtend: 0
+    DamageGrowth: 1.08
+    IntervalReduction: 0.08
+    RangeBonus: {x: 0.03, y: 0.06, z: 0.1}
+    Perks:
+    - Level: 5
+      Kind: 7
+      Value: 1
+      Label: +1 chain target.
+    - Level: 10
+      Kind: 8
+      Value: 0.5
+      Label: The final chain jump deals +50%.
+    UpgradeCostMultiplier: 1.35
+    EffectColor: {r: 0.30980393, g: 0.9019608, b: 1, a: 1}
+    EffectColorSecondary: {r: 1, g: 1, b: 1, a: 1}
+    SpecialVfx: {fileID: 11400000, guid: a015884278da48e45a687d6206bd342d, type: 2}
+    ImpactVfx: {fileID: 11400000, guid: fd40b1344d9f76041b7eacb989496c6d, type: 2}
+    Signature: 'Chains to 4 enemies (100 / 75 / 55 / 40%). 10% Overcharge: +1 target,
+      +20%.'
+    SpecialName: 
+  _muzzleVfxDefinition: {fileID: 11400000, guid: a2607995f2ebbd24f8b1d9edbab39b11,
+    type: 2}
+  _muzzleVfxPhase2: {fileID: 0}
+  _muzzleVfxPhase3: {fileID: 0}
+  _levels:
+  - _upgradeCost: 0
+    _energyCost: 14
+    _damage: 20
+    _range: 8
+    _attacksPerSecond: 0.8
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 162
+    _energyCost: 20
+    _damage: 32
+    _range: 8.4
+    _attacksPerSecond: 0.848
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1
+  - _upgradeCost: 297
+    _energyCost: 61
+    _damage: 50
+    _range: 8.8
+    _attacksPerSecond: 0.92
+    _turretRotationSpeed: 0
+    _activeMuzzles: 1

@@ -1,0 +1,2305 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac82eb2cad5bb1846b9864a20ed01601, type: 3}
+  m_Name: MissionCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Missions.MissionCatalog
+  _missions:
+  - Id: d_zombie_hunter
+    Category: 0
+    Title: Zombie Hunter
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 150
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+  - Id: d_energy_collector
+    Category: 0
+    Title: Energy Collector
+    Description: Absorb {0} Energy with the beam
+    Icon: 1
+    Objective: 2
+    Target: 200
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+  - Id: d_tower_engineer
+    Category: 0
+    Title: Tower Engineer
+    Description: Build {0} towers in battle
+    Icon: 2
+    Objective: 3
+    Target: 6
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 250
+      HideUntilUnlocked: 0
+  - Id: d_tower_upgrader
+    Category: 0
+    Title: Tower Upgrader
+    Description: Upgrade towers {0} times in battle
+    Icon: 3
+    Objective: 4
+    Target: 4
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 250
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: scrap
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: d_alien_defender
+    Category: 0
+    Title: Alien Defender
+    Description: Win {0} campaign level
+    Icon: 4
+    Objective: 5
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 400
+      HideUntilUnlocked: 0
+  - Id: d_boss_slayer
+    Category: 0
+    Title: Boss Slayer
+    Description: Defeat {0} boss or mini boss
+    Icon: 5
+    Objective: 1
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 0
+      ItemId: zombie_dna
+      Amount: 15
+      HideUntilUnlocked: 0
+  - Id: d_perfect_guardian
+    Category: 0
+    Title: Perfect Guardian
+    Description: Win a level with {1}%+ base HP
+    Icon: 6
+    Objective: 6
+    Target: 1
+    Param: 80
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: bio_sample
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: d_mission_specialist
+    Category: 0
+    Title: Mission Specialist
+    Description: Complete {0} other daily missions
+    Icon: 7
+    Objective: 40
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 20
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: w_zombie_extermination
+    Category: 1
+    Title: Zombie Extermination
+    Description: Defeat {0} zombies this week
+    Icon: 0
+    Objective: 0
+    Target: 1500
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+  - Id: w_tower_mastery
+    Category: 1
+    Title: Tower Mastery
+    Description: Build {0} towers this week
+    Icon: 2
+    Objective: 3
+    Target: 40
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1200
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: scrap
+      Amount: 10
+      HideUntilUnlocked: 0
+  - Id: w_tower_tuning
+    Category: 1
+    Title: Tower Tuning
+    Description: Upgrade towers {0} times this week
+    Icon: 3
+    Objective: 4
+    Target: 30
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1200
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: alien_tech
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: w_campaign_defender
+    Category: 1
+    Title: Campaign Defender
+    Description: Win {0} campaign levels this week
+    Icon: 4
+    Objective: 5
+    Target: 7
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 2000
+      HideUntilUnlocked: 0
+  - Id: w_boss_hunter
+    Category: 1
+    Title: Boss Hunter
+    Description: Defeat {0} bosses or mini bosses
+    Icon: 5
+    Objective: 1
+    Target: 8
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: w_perfect_defense
+    Category: 1
+    Title: Perfect Defense
+    Description: Win {0} levels with the base untouched
+    Icon: 6
+    Objective: 7
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: w_energy_specialist
+    Category: 1
+    Title: Energy Specialist
+    Description: Absorb {0} Energy this week
+    Icon: 1
+    Objective: 2
+    Target: 2000
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+  - Id: w_base_development
+    Category: 1
+    Title: Base Development
+    Description: Complete {0} research levels
+    Icon: 8
+    Objective: 30
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 50
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1000
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: alien_tech
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: c_l1_clear
+    Category: 2
+    Title: First Contact
+    Description: 'Level 1: defend the Alien Base and win'
+    Icon: 11
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_01
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_01
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: c_l1_boss
+    Category: 2
+    Title: 'First Contact: Boss Defeated'
+    Description: 'Level 1: defeat the final boss in a winning run'
+    Icon: 5
+    Objective: 8
+    Target: 1
+    Param: 0
+    LevelId: level_01
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_01
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 1
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+  - Id: c_l1_strategy
+    Category: 2
+    Title: 'First Contact: Tower Strategy'
+    Description: 'Level 1: win after {1}+ tower upgrades in one run'
+    Icon: 3
+    Objective: 9
+    Target: 1
+    Param: 8
+    LevelId: level_01
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_01
+    Rewards:
+    - Kind: 0
+      ItemId: scrap
+      Amount: 10
+      HideUntilUnlocked: 0
+  - Id: c_l1_perfect
+    Category: 2
+    Title: 'First Contact: Perfect Clear'
+    Description: 'Level 1: win with the base untouched'
+    Icon: 6
+    Objective: 20
+    Target: 1
+    Param: 100
+    LevelId: level_01
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_01
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: c_l2_clear
+    Category: 2
+    Title: Farm Guardian
+    Description: 'Level 2: defend the Alien Base and win'
+    Icon: 11
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_02
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_02
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1000
+      HideUntilUnlocked: 0
+  - Id: c_l2_boss
+    Category: 2
+    Title: 'Farm Guardian: Boss Defeated'
+    Description: 'Level 2: defeat the final boss in a winning run'
+    Icon: 5
+    Objective: 8
+    Target: 1
+    Param: 0
+    LevelId: level_02
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_02
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 1
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 600
+      HideUntilUnlocked: 0
+  - Id: c_l2_strategy
+    Category: 2
+    Title: 'Farm Guardian: Tower Strategy'
+    Description: 'Level 2: win after {1}+ tower upgrades in one run'
+    Icon: 3
+    Objective: 9
+    Target: 1
+    Param: 10
+    LevelId: level_02
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_02
+    Rewards:
+    - Kind: 0
+      ItemId: scrap
+      Amount: 20
+      HideUntilUnlocked: 0
+  - Id: c_l2_perfect
+    Category: 2
+    Title: 'Farm Guardian: Perfect Clear'
+    Description: 'Level 2: win with the base untouched'
+    Icon: 6
+    Objective: 20
+    Target: 1
+    Param: 100
+    LevelId: level_02
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_02
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: c_l3_clear
+    Category: 2
+    Title: Tropical Defender
+    Description: 'Level 3: defend the Alien Base and win'
+    Icon: 11
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_03
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+  - Id: c_l3_boss
+    Category: 2
+    Title: 'Tropical Defender: Boss Defeated'
+    Description: 'Level 3: defeat the final boss in a winning run'
+    Icon: 5
+    Objective: 8
+    Target: 1
+    Param: 0
+    LevelId: level_03
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 1
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 900
+      HideUntilUnlocked: 0
+  - Id: c_l3_strategy
+    Category: 2
+    Title: 'Tropical Defender: Tower Strategy'
+    Description: 'Level 3: win after {1}+ tower upgrades in one run'
+    Icon: 3
+    Objective: 9
+    Target: 1
+    Param: 12
+    LevelId: level_03
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 0
+      ItemId: scrap
+      Amount: 30
+      HideUntilUnlocked: 0
+  - Id: c_l3_perfect
+    Category: 2
+    Title: 'Tropical Defender: Perfect Clear'
+    Description: 'Level 3: win with the base untouched'
+    Icon: 6
+    Objective: 20
+    Target: 1
+    Param: 100
+    LevelId: level_03
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: c_l4_clear
+    Category: 2
+    Title: City Protector
+    Description: 'Level 4: defend the Alien Base and win'
+    Icon: 11
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_04
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 2000
+      HideUntilUnlocked: 0
+  - Id: c_l4_boss
+    Category: 2
+    Title: 'City Protector: Boss Defeated'
+    Description: 'Level 4: defeat the final boss in a winning run'
+    Icon: 5
+    Objective: 8
+    Target: 1
+    Param: 0
+    LevelId: level_04
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 1
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 1200
+      HideUntilUnlocked: 0
+  - Id: c_l4_strategy
+    Category: 2
+    Title: 'City Protector: Tower Strategy'
+    Description: 'Level 4: win after {1}+ tower upgrades in one run'
+    Icon: 3
+    Objective: 9
+    Target: 1
+    Param: 14
+    LevelId: level_04
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 0
+      ItemId: scrap
+      Amount: 40
+      HideUntilUnlocked: 0
+  - Id: c_l4_perfect
+    Category: 2
+    Title: 'City Protector: Perfect Clear'
+    Description: 'Level 4: win with the base untouched'
+    Icon: 6
+    Objective: 20
+    Target: 1
+    Param: 100
+    LevelId: level_04
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: c_l5_clear
+    Category: 2
+    Title: Atlantis Guardian
+    Description: 'Level 5: defend the Alien Base and win'
+    Icon: 11
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_05
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_05
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 2500
+      HideUntilUnlocked: 0
+  - Id: c_l5_boss
+    Category: 2
+    Title: 'Atlantis Guardian: Boss Defeated'
+    Description: 'Level 5: defeat the final boss in a winning run'
+    Icon: 5
+    Objective: 8
+    Target: 1
+    Param: 0
+    LevelId: level_05
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_05
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 1
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+  - Id: c_l5_strategy
+    Category: 2
+    Title: 'Atlantis Guardian: Tower Strategy'
+    Description: 'Level 5: win after {1}+ tower upgrades in one run'
+    Icon: 3
+    Objective: 9
+    Target: 1
+    Param: 16
+    LevelId: level_05
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_05
+    Rewards:
+    - Kind: 0
+      ItemId: scrap
+      Amount: 50
+      HideUntilUnlocked: 0
+  - Id: c_l5_perfect
+    Category: 2
+    Title: 'Atlantis Guardian: Perfect Clear'
+    Description: 'Level 5: win with the base untouched'
+    Icon: 6
+    Objective: 20
+    Target: 1
+    Param: 100
+    LevelId: level_05
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_05
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: a_first_victory
+    Category: 3
+    Title: First Victory
+    Description: Win your first battle
+    Icon: 4
+    Objective: 5
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: a_zombie_exterminator_1
+    Category: 3
+    Title: Zombie Exterminator
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 500
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: zombie_exterminator
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_zombie_exterminator_2
+    Category: 3
+    Title: Zombie Exterminator
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 2500
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: zombie_exterminator
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_zombie_exterminator_3
+    Category: 3
+    Title: Zombie Exterminator
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 10000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: zombie_exterminator
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_zombie_exterminator_4
+    Category: 3
+    Title: Zombie Exterminator
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 40000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: zombie_exterminator
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_master_builder_1
+    Category: 3
+    Title: Master Builder
+    Description: Build {0} towers in battle
+    Icon: 2
+    Objective: 3
+    Target: 50
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: master_builder
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_master_builder_2
+    Category: 3
+    Title: Master Builder
+    Description: Build {0} towers in battle
+    Icon: 2
+    Objective: 3
+    Target: 250
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: master_builder
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_master_builder_3
+    Category: 3
+    Title: Master Builder
+    Description: Build {0} towers in battle
+    Icon: 2
+    Objective: 3
+    Target: 1000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: master_builder
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_master_builder_4
+    Category: 3
+    Title: Master Builder
+    Description: Build {0} towers in battle
+    Icon: 2
+    Objective: 3
+    Target: 4000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: master_builder
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_perfect_commander_1
+    Category: 3
+    Title: Perfect Commander
+    Description: Win {0} levels with the base untouched
+    Icon: 6
+    Objective: 7
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: perfect_commander
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_perfect_commander_2
+    Category: 3
+    Title: Perfect Commander
+    Description: Win {0} levels with the base untouched
+    Icon: 6
+    Objective: 7
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: perfect_commander
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_perfect_commander_3
+    Category: 3
+    Title: Perfect Commander
+    Description: Win {0} levels with the base untouched
+    Icon: 6
+    Objective: 7
+    Target: 15
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: perfect_commander
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_perfect_commander_4
+    Category: 3
+    Title: Perfect Commander
+    Description: Win {0} levels with the base untouched
+    Icon: 6
+    Objective: 7
+    Target: 40
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: perfect_commander
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_boss_destroyer_1
+    Category: 3
+    Title: Boss Destroyer
+    Description: Defeat {0} bosses or mini bosses
+    Icon: 5
+    Objective: 1
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: boss_destroyer
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_boss_destroyer_2
+    Category: 3
+    Title: Boss Destroyer
+    Description: Defeat {0} bosses or mini bosses
+    Icon: 5
+    Objective: 1
+    Target: 25
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: boss_destroyer
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_boss_destroyer_3
+    Category: 3
+    Title: Boss Destroyer
+    Description: Defeat {0} bosses or mini bosses
+    Icon: 5
+    Objective: 1
+    Target: 100
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: boss_destroyer
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_boss_destroyer_4
+    Category: 3
+    Title: Boss Destroyer
+    Description: Defeat {0} bosses or mini bosses
+    Icon: 5
+    Objective: 1
+    Target: 300
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: boss_destroyer
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_galactic_collector_1
+    Category: 3
+    Title: Galactic Collector
+    Description: Absorb {0} Energy
+    Icon: 1
+    Objective: 2
+    Target: 2000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_collector
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_galactic_collector_2
+    Category: 3
+    Title: Galactic Collector
+    Description: Absorb {0} Energy
+    Icon: 1
+    Objective: 2
+    Target: 10000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_collector
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_galactic_collector_3
+    Category: 3
+    Title: Galactic Collector
+    Description: Absorb {0} Energy
+    Icon: 1
+    Objective: 2
+    Target: 50000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_collector
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_galactic_collector_4
+    Category: 3
+    Title: Galactic Collector
+    Description: Absorb {0} Energy
+    Icon: 1
+    Objective: 2
+    Target: 200000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_collector
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_ufo_engineer_1
+    Category: 3
+    Title: UFO Engineer
+    Description: Upgrade or craft UFO equipment {0} times
+    Icon: 10
+    Objective: 32
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: ufo_engineer
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_ufo_engineer_2
+    Category: 3
+    Title: UFO Engineer
+    Description: Upgrade or craft UFO equipment {0} times
+    Icon: 10
+    Objective: 32
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: ufo_engineer
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_ufo_engineer_3
+    Category: 3
+    Title: UFO Engineer
+    Description: Upgrade or craft UFO equipment {0} times
+    Icon: 10
+    Objective: 32
+    Target: 15
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: ufo_engineer
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_ufo_engineer_4
+    Category: 3
+    Title: UFO Engineer
+    Description: Upgrade or craft UFO equipment {0} times
+    Icon: 10
+    Objective: 32
+    Target: 40
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: ufo_engineer
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_alien_scientist_1
+    Category: 3
+    Title: Alien Scientist
+    Description: Complete {0} research levels
+    Icon: 8
+    Objective: 30
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: alien_scientist
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_alien_scientist_2
+    Category: 3
+    Title: Alien Scientist
+    Description: Complete {0} research levels
+    Icon: 8
+    Objective: 30
+    Target: 10
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: alien_scientist
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_alien_scientist_3
+    Category: 3
+    Title: Alien Scientist
+    Description: Complete {0} research levels
+    Icon: 8
+    Objective: 30
+    Target: 30
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: alien_scientist
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_alien_scientist_4
+    Category: 3
+    Title: Alien Scientist
+    Description: Complete {0} research levels
+    Icon: 8
+    Objective: 30
+    Target: 80
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: alien_scientist
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_base_commander_1
+    Category: 3
+    Title: Base Commander
+    Description: Complete {0} base constructions
+    Icon: 9
+    Objective: 31
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: base_commander
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_base_commander_2
+    Category: 3
+    Title: Base Commander
+    Description: Complete {0} base constructions
+    Icon: 9
+    Objective: 31
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: base_commander
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_base_commander_3
+    Category: 3
+    Title: Base Commander
+    Description: Complete {0} base constructions
+    Icon: 9
+    Objective: 31
+    Target: 15
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: base_commander
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_base_commander_4
+    Category: 3
+    Title: Base Commander
+    Description: Complete {0} base constructions
+    Icon: 9
+    Objective: 31
+    Target: 40
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: base_commander
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_earth_defender_1
+    Category: 3
+    Title: Earth Defender
+    Description: Clear {0} campaign levels
+    Icon: 11
+    Objective: 21
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: earth_defender
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_earth_defender_2
+    Category: 3
+    Title: Earth Defender
+    Description: Clear {0} campaign levels
+    Icon: 11
+    Objective: 21
+    Target: 2
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: earth_defender
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_earth_defender_3
+    Category: 3
+    Title: Earth Defender
+    Description: Clear {0} campaign levels
+    Icon: 11
+    Objective: 21
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: earth_defender
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_earth_defender_4
+    Category: 3
+    Title: Earth Defender
+    Description: Clear {0} campaign levels
+    Icon: 11
+    Objective: 21
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: earth_defender
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_elite_commander_1
+    Category: 3
+    Title: Elite Commander
+    Description: Reach commander level {0}
+    Icon: 13
+    Objective: 22
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: elite_commander
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_elite_commander_2
+    Category: 3
+    Title: Elite Commander
+    Description: Reach commander level {0}
+    Icon: 13
+    Objective: 22
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: elite_commander
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_elite_commander_3
+    Category: 3
+    Title: Elite Commander
+    Description: Reach commander level {0}
+    Icon: 13
+    Objective: 22
+    Target: 8
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: elite_commander
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_elite_commander_4
+    Category: 3
+    Title: Elite Commander
+    Description: Reach commander level {0}
+    Icon: 13
+    Objective: 22
+    Target: 12
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: elite_commander
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_galactic_warrior_1
+    Category: 3
+    Title: Galactic Warrior
+    Description: Reach {0} Combat Power
+    Icon: 3
+    Objective: 23
+    Target: 1000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_warrior
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_galactic_warrior_2
+    Category: 3
+    Title: Galactic Warrior
+    Description: Reach {0} Combat Power
+    Icon: 3
+    Objective: 23
+    Target: 2500
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_warrior
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_galactic_warrior_3
+    Category: 3
+    Title: Galactic Warrior
+    Description: Reach {0} Combat Power
+    Icon: 3
+    Objective: 23
+    Target: 5000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_warrior
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_galactic_warrior_4
+    Category: 3
+    Title: Galactic Warrior
+    Description: Reach {0} Combat Power
+    Icon: 3
+    Objective: 23
+    Target: 8000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: galactic_warrior
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_social_commander_1
+    Category: 3
+    Title: Social Commander
+    Description: Have {0} friends in your alliance
+    Icon: 12
+    Objective: 50
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: social_commander
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_social_commander_2
+    Category: 3
+    Title: Social Commander
+    Description: Have {0} friends in your alliance
+    Icon: 12
+    Objective: 50
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: social_commander
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_social_commander_3
+    Category: 3
+    Title: Social Commander
+    Description: Have {0} friends in your alliance
+    Icon: 12
+    Objective: 50
+    Target: 15
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: social_commander
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_social_commander_4
+    Category: 3
+    Title: Social Commander
+    Description: Have {0} friends in your alliance
+    Icon: 12
+    Objective: 50
+    Target: 30
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: social_commander
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_generous_commander_1
+    Category: 3
+    Title: Generous Commander
+    Description: Send {0} energy gifts to friends
+    Icon: 1
+    Objective: 51
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: generous_commander
+    Tier: 1
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: a_generous_commander_2
+    Category: 3
+    Title: Generous Commander
+    Description: Send {0} energy gifts to friends
+    Icon: 1
+    Objective: 51
+    Target: 25
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: generous_commander
+    Tier: 2
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1500
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: a_generous_commander_3
+    Category: 3
+    Title: Generous Commander
+    Description: Send {0} energy gifts to friends
+    Icon: 1
+    Objective: 51
+    Target: 100
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: generous_commander
+    Tier: 3
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 4000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 8
+      HideUntilUnlocked: 0
+  - Id: a_generous_commander_4
+    Category: 3
+    Title: Generous Commander
+    Description: Send {0} energy gifts to friends
+    Icon: 1
+    Objective: 51
+    Target: 300
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: generous_commander
+    Tier: 4
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 10000
+      HideUntilUnlocked: 0
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+  - Id: a_atlantis_conqueror
+    Category: 3
+    Title: Atlantis Conqueror
+    Description: Win Level 5 - The Lost Atlantis
+    Icon: 12
+    Objective: 20
+    Target: 1
+    Param: 0
+    LevelId: level_05
+    MissionPoints: 0
+    Group: 
+    Tier: 4
+    Secret: 1
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 20
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: d_event_runner
+    Category: 0
+    Title: Event Runner
+    Description: Finish {0} event battle
+    Icon: 4
+    Objective: 10
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 200
+      HideUntilUnlocked: 0
+  - Id: d_daily_challenger
+    Category: 0
+    Title: Daily Challenger
+    Description: Win today's Daily Challenge
+    Icon: 13
+    Objective: 12
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: d_gift_collector
+    Category: 0
+    Title: Gift Collector
+    Description: Claim {0} energy gifts from friends
+    Icon: 1
+    Objective: 52
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: 
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 150
+      HideUntilUnlocked: 0
+  - Id: w_event_veteran
+    Category: 1
+    Title: Event Veteran
+    Description: Finish {0} event battles this week
+    Icon: 4
+    Objective: 10
+    Target: 10
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 1000
+      HideUntilUnlocked: 0
+  - Id: w_boss_hunt
+    Category: 1
+    Title: Boss Hunt Champion
+    Description: Defeat {0} Boss Hunt bosses this week
+    Icon: 5
+    Objective: 11
+    Target: 2
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 10
+      HideUntilUnlocked: 0
+  - Id: w_survivor
+    Category: 1
+    Title: Survivor
+    Description: Clear wave {0} in Endless Survival
+    Icon: 6
+    Objective: 13
+    Target: 15
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 800
+      HideUntilUnlocked: 0
+  - Id: e_battles
+    Category: 4
+    Title: Event Challenger
+    Description: Finish {0} event battles
+    Icon: 4
+    Objective: 10
+    Target: 5
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 500
+      HideUntilUnlocked: 0
+  - Id: e_zombies
+    Category: 4
+    Title: Horde Breaker
+    Description: Defeat {0} zombies
+    Icon: 0
+    Objective: 0
+    Target: 1000
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 600
+      HideUntilUnlocked: 0
+  - Id: e_survival_10
+    Category: 4
+    Title: Hold the Line
+    Description: Clear wave {0} in Endless Survival
+    Icon: 6
+    Objective: 13
+    Target: 10
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+  - Id: e_survival_25
+    Category: 4
+    Title: Last Stand
+    Description: Clear wave {0} in Endless Survival
+    Icon: 12
+    Objective: 13
+    Target: 25
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 15
+      HideUntilUnlocked: 0
+  - Id: e_boss
+    Category: 4
+    Title: Overlord Slayer
+    Description: Defeat {0} Boss Hunt boss
+    Icon: 5
+    Objective: 11
+    Target: 1
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_04
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 10
+      HideUntilUnlocked: 0
+  - Id: e_daily
+    Category: 4
+    Title: Challenge Accepted
+    Description: Win {0} Daily Challenges
+    Icon: 13
+    Objective: 12
+    Target: 3
+    Param: 0
+    LevelId: 
+    MissionPoints: 0
+    Group: 
+    Tier: 0
+    Secret: 0
+    UnlockLevelId: level_03
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 10
+      HideUntilUnlocked: 0
+  _milestones:
+  - Id: daily_1
+    Category: 0
+    PointsRequired: 40
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 400
+      HideUntilUnlocked: 0
+  - Id: daily_2
+    Category: 0
+    PointsRequired: 80
+    Rewards:
+    - Kind: 0
+      ItemId: zombie_dna
+      Amount: 20
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: scrap
+      Amount: 5
+      HideUntilUnlocked: 0
+  - Id: daily_3
+    Category: 0
+    PointsRequired: 120
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 2
+      HideUntilUnlocked: 0
+    - Kind: 1
+      ItemId: 
+      Amount: 300
+      HideUntilUnlocked: 0
+  - Id: daily_4
+    Category: 0
+    PointsRequired: 160
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 3
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: mutant_dna
+      Amount: 1
+      HideUntilUnlocked: 0
+  - Id: weekly_1
+    Category: 1
+    PointsRequired: 100
+    Rewards:
+    - Kind: 1
+      ItemId: 
+      Amount: 2000
+      HideUntilUnlocked: 0
+  - Id: weekly_2
+    Category: 1
+    PointsRequired: 200
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 5
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: zombie_dna
+      Amount: 30
+      HideUntilUnlocked: 0
+  - Id: weekly_3
+    Category: 1
+    PointsRequired: 300
+    Rewards:
+    - Kind: 0
+      ItemId: boss_core
+      Amount: 2
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: mutant_dna
+      Amount: 3
+      HideUntilUnlocked: 0
+  - Id: weekly_4
+    Category: 1
+    PointsRequired: 400
+    Rewards:
+    - Kind: 2
+      ItemId: 
+      Amount: 10
+      HideUntilUnlocked: 0
+    - Kind: 0
+      ItemId: bio_sample
+      Amount: 3
+      HideUntilUnlocked: 0
+  _schedule:
+    DailyResetHourUtc: 0
+    WeeklyResetDay: 1
+  _balanceApproved: 0
+  _balanceNote: 'PROPOSED balance (2026-11-20) - pending approval. Daily: 8 missions
+    x 20 pts, milestones 40/80/120/160. Weekly: 8 missions x 50 pts, milestones 100/200/300/400.
+    Gem ceiling ~5/day + ~20/week + one-time campaign/achievement gems.'

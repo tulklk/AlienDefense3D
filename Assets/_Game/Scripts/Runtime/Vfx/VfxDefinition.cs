@@ -27,7 +27,14 @@ namespace AlienDefense.Vfx
         [SerializeField, Min(0)]
         private int _poolMaximumSize = 32;
 
+        [Header("Budget")]
+        [SerializeField, Min(0)]
+        [Tooltip("0 = no limit. Otherwise at most this many copies play at once; further requests are skipped while " +
+            "the budget is full (a busy fight never stacks dozens of the same hit flash). Purely visual.")]
+        private int _maxConcurrent;
+
         public string Id => _id;
+        public int MaxConcurrent => _maxConcurrent;
         public PooledVfx Prefab => _prefab;
         public float Lifetime => _lifetime;
         public int PoolPrewarmCount => _poolPrewarmCount;
