@@ -9,7 +9,9 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
+/[Pp]rofilerCaptures/
 /[Rr]ecordings/
+/TowerPreviewCaptures/
 
 # Never ignore Asset meta data
 !/[Aa]ssets/**/*.meta
@@ -43,6 +45,7 @@ sysinfo.txt
 # Builds
 *.apk
 *.aab
+*.apks
 *.unitypackage
 *.app
 
@@ -63,10 +66,9 @@ crashlytics-build.properties
 .idea/
 .vscode/
 *.sln.docstates
-*.suo
-*.user
 *.userosscache
 *.sln.iml
+/.claude/settings.local.json
 
 ## ================================
 ## Local editor temp logs
@@ -81,6 +83,8 @@ crashlytics-build.properties
 /[Aa]ssets/_Game/[Ss]cenes/[Bb]ackups.meta
 /[Aa]ssets/_Game/[Ss]haders/[Bb]ackup/
 /[Aa]ssets/_Game/[Ss]haders/[Bb]ackup.meta
+/Backend/UGS/AccessControl/backups/
+/Docs/Mail/Reports/migration_dry_run_*.json
 
 ## ================================
 ## Unity Android / local editor leftovers
@@ -115,3 +119,14 @@ crashlytics-build.properties
 ehthumbs.db
 Thumbs.db
 desktop.ini
+
+## ================================
+## Local environment files and Android signing keys
+## ================================
+.env
+.env.*
+*.env
+*.env.*
+!*.env.example
+*.keystore
+*.jks
