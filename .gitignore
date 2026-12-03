@@ -84,9 +84,29 @@ crashlytics-build.properties
 /[Aa]ssets/_Game/[Ss]haders/[Bb]ackup/
 /[Aa]ssets/_Game/[Ss]haders/[Bb]ackup.meta
 /Backend/UGS/AccessControl/backups/
-/Docs/Mail/Reports/migration_dry_run_*.json
-/Docs/**/Review/
 /Assets/Plugins/Android/mainTemplate.gradle.backup*
+
+## ================================
+## Local project notes, reports and operations
+## ================================
+/ALIEN_DEFENSE_META_ROADMAP.md
+/CAMPAIGN_20_LEVELS_BLUEPRINT.md
+/GAME_OVERVIEW_FOR_AI.md
+/TOWER_CONCEPT_PRODUCTION_SHEET.md
+/Docs/*
+!/Docs/Portfolio/
+/Production/
+/Assets/_Game/EditorReports/Equipment/
+/Assets/_Game/EditorReports/Equipment.meta
+/Assets/_Game/EditorReports/MobilePerformance/
+/Assets/_Game/EditorReports/MobilePerformance.meta
+/Assets/_Game/EditorReports/TowerBalance/
+/Assets/_Game/EditorReports/TowerBalance.meta
+/Assets/_Game/EditorReports/UpgradeCards/
+/Assets/_Game/EditorReports/UpgradeCards.meta
+/Backend/UGS/*.md
+/Backend/UGS/CloudCode/live/
+/Backend/UGS/MailAdmin/
 
 ## ================================
 ## Unity Android / local editor leftovers
