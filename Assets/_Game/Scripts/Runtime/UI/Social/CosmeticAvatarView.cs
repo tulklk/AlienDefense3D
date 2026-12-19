@@ -37,10 +37,52 @@ namespace AlienDefense.UI.Social
             rt.anchorMax = solo ? new Vector2(0.5f + h, 0.5f + h) : _openingMax;
         }
 
-        /// <summary>Plays the animation profiles of the shown avatar / frame (premium slots 11-20); other ids are static.</summary>
+        private string _avatarId;
+        private bool _characterMotion = true;
+
+        /// <summary>Plays the animation of the shown avatar / frame (premium slots 11-20) in three layers: the character itself
+        /// (AvatarCharacterAnimator on the portrait), the background VFX and the frame VFX (CosmeticFxPlayer). Other ids are static.</summary>
         public void SetEffects(string avatarId, string frameId)
         {
             if (_fx != null) _fx.Play(avatarId, frameId);
+            _avatarId = avatarId;
+            ApplyCharacter();
+        }
+
+        /// <summary>Character motion switch (reduced motion); the effect player's own reduced-motion flag also freezes it.</summary>
+        public void SetCharacterMotion(bool on)
+        {
+            _characterMotion = on;
+            ApplyCharacter();
+        }
+
+        public AvatarCharacterAnimator Character => _portrait != null ? _portrait.GetComponent<AvatarCharacterAnimator>() : null;
+
+        private void ApplyCharacter()
+        {
+            if (_portrait == null) return;
+            CosmeticFxLibrary library = _fx != null ? _fx.Library : null;
+            AvatarAnimationProfile profile = library != null && library.Characters != null && _portrait.sprite != null && _portrait.enabled
+                ? library.Characters.Find(_avatarId) : null;
+            AvatarCharacterAnimator anim = _portrait.GetComponent<AvatarCharacterAnimator>();
+            if (profile == null)
+            {
+                if (anim != null) anim.Stop();
+                return;
+            }
+
+            if (anim == null) anim = _portrait.gameObject.AddComponent<AvatarCharacterAnimator>();
+            AvatarCharacterAnimator.Quality quality = _fx.CurrentTier == CosmeticFxPlayer.Tier.Full ? AvatarCharacterAnimator.Quality.Full : AvatarCharacterAnimator.Quality.Lite;
+            anim.Play(profile, library, quality, _characterMotion && _fx.CurrentTier != CosmeticFxPlayer.Tier.Static, _fx);
+        }
+
+        /// <summary>Adds an effect player on this display when it has none (collection grid tiles), with the same layout rules as the
+        /// builder-made ones: the player lives on the display rect and overlays the portrait / frame images.</summary>
+        public void EnsureFx(CosmeticFxLibrary library, CosmeticFxPlayer.Tier tier)
+        {
+            if (_fx != null || library == null) return;
+            _fx = gameObject.AddComponent<CosmeticFxPlayer>();
+            _fx.Configure(library, (RectTransform)transform, _portrait, _frame, tier);
         }
 
         public void Set(Sprite portrait, Sprite frame)

@@ -21534,6 +21534,7 @@ MonoBehaviour:
   _mainPanel: {fileID: 1111474274}
   _victoryVfx: {fileID: 631706149}
   _celebration: {fileID: 0}
+  _alien: {fileID: 0}
   _levelText: {fileID: 1514846566}
   _resultText: {fileID: 1195497237}
   _leaders: {fileID: 298948865}
@@ -130805,6 +130806,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 531969455}
   m_Mesh: {fileID: 4300000, guid: c0ea7ea44244dba438cc230486d85d30, type: 2}
+--- !u!1 &532293555
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 532293556}
+  m_Layer: 0
+  m_Name: KeepClear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &532293556
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 532293555}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 683777483}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.2142857, y: 0.12857142}
+  m_AnchorMax: {x: 0.78571427, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &532533861
 GameObject:
   m_ObjectHideFlags: 0
@@ -172941,6 +172977,101 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 683284451}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &683777482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 683777483}
+  - component: {fileID: 683777486}
+  - component: {fileID: 683777485}
+  - component: {fileID: 683777484}
+  m_Layer: 0
+  m_Name: VictoryAlienDisplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &683777483
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683777482}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 532293556}
+  m_Father: {fileID: 1603678816}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &683777484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683777482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44ed7da9cd048454392c5abafb34ba99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.UI.VictoryAlienDisplay
+  _image: {fileID: 683777485}
+  _prefab: {fileID: 7057425037997780365, guid: 9a55c9c89352f194a978749da9bd56d8, type: 3}
+  _celebration: {fileID: 1603678818}
+  _panel: {fileID: 1176265617}
+  _headerInset: 70
+  _height: {x: 120, y: 360}
+  _topMargin: 14
+  _enterDelay: 0.3
+  _layer: 18
+--- !u!114 &683777485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683777482}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 2100000, guid: a5017b9c82e3840408585c3e67e4cae7, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 0
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &683777486
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683777482}
+  m_CullTransparentMesh: 1
 --- !u!1 &683833473
 GameObject:
   m_ObjectHideFlags: 0
@@ -236999,6 +237130,78 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 942673597}
   m_CullTransparentMesh: 1
+--- !u!21 &943218733
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MAT_MinimapRadarScan (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
+    (instance) (instance)
+  m_Shader: {fileID: 4800000, guid: 612e883bb2ccbf74db1b6c28f54a68ab, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseAlpha: 0.06
+    - _ColorMask: 15
+    - _RectHeight: 250
+    - _ScanIntensity: 0.45
+    - _ScanLineIntensity: 0
+    - _ScanLineWidth: 0.025
+    - _ScanOffset: 0
+    - _ScanSoftness: 1
+    - _ScanSpeed: 0.35
+    - _ScanWidth: 0.34
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _StripeCount: 42
+    - _StripeStrength: 0
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _BaseTint: {r: 0.043, g: 0.431, b: 0.169, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ScanColor: {r: 0.66, g: 1, b: 0.78, a: 1}
+    - _ScanHotColor: {r: 0.93, g: 1, b: 0.95, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &943341813
 GameObject:
   m_ObjectHideFlags: 0
@@ -280788,77 +280991,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1148584032}
   m_PrefabAsset: {fileID: 0}
---- !u!21 &1149497634
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: MAT_MinimapRadarScan (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-    (instance) (instance) (instance) (instance) (instance) (instance) (instance)
-  m_Shader: {fileID: 4800000, guid: 612e883bb2ccbf74db1b6c28f54a68ab, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Ints: []
-    m_Floats:
-    - _BaseAlpha: 0.06
-    - _ColorMask: 15
-    - _RectHeight: 250
-    - _ScanIntensity: 0.45
-    - _ScanLineIntensity: 0
-    - _ScanLineWidth: 0.025
-    - _ScanOffset: 0
-    - _ScanSoftness: 1
-    - _ScanSpeed: 0.35
-    - _ScanWidth: 0.34
-    - _Stencil: 0
-    - _StencilComp: 8
-    - _StencilOp: 0
-    - _StencilReadMask: 255
-    - _StencilWriteMask: 255
-    - _StripeCount: 42
-    - _StripeStrength: 0
-    - _UseUIAlphaClip: 0
-    m_Colors:
-    - _BaseTint: {r: 0.043, g: 0.431, b: 0.169, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ScanColor: {r: 0.66, g: 1, b: 0.78, a: 1}
-    - _ScanHotColor: {r: 0.93, g: 1, b: 0.95, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &1150196188
 GameObject:
   m_ObjectHideFlags: 0
@@ -372806,7 +372938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 1149497634}
+  m_Material: {fileID: 943218733}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -389489,6 +389621,7 @@ RectTransform:
   m_Children:
   - {fileID: 1727250351}
   - {fileID: 1129731256}
+  - {fileID: 683777483}
   - {fileID: 1176265617}
   - {fileID: 1235479827}
   - {fileID: 1107718438}
@@ -389518,6 +389651,7 @@ MonoBehaviour:
   _mainPanel: {fileID: 1176265617}
   _victoryVfx: {fileID: 1129731257}
   _celebration: {fileID: 1603678818}
+  _alien: {fileID: 683777484}
   _levelText: {fileID: 1737224980}
   _resultText: {fileID: 1376278880}
   _leaders: {fileID: 63360541}
@@ -389605,6 +389739,7 @@ MonoBehaviour:
   _auraPulsePeriod: 2.6
   _sparkleArea: {fileID: 314601572}
   _sparkleInterval: 0.32
+  _keepClear: {fileID: 532293556}
   _fireworksLayer: {fileID: 1235479827}
   _panel: {fileID: 1176265617}
   _atlas: {fileID: 2800000, guid: 75728ee089e492f48b2aa72bee10e191, type: 3}

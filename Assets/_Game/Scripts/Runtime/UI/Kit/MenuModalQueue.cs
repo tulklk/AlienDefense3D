@@ -14,6 +14,10 @@ namespace AlienDefense.UI.Kit
 
         public MenuModal Current => _current;
 
+        /// <summary>Presentation hooks (popup open / close sounds).</summary>
+        public event System.Action<MenuModal> Opened;
+        public event System.Action<MenuModal> Closed;
+
         public bool HasOpenModal => _current != null && _current.gameObject.activeInHierarchy;
 
         public void Request(MenuModal modal)
@@ -50,6 +54,7 @@ namespace AlienDefense.UI.Kit
             }
 
             _current = null;
+            Closed?.Invoke(modal);
             while (_pending.Count > 0)
             {
                 MenuModal next = _pending[0];
@@ -66,6 +71,7 @@ namespace AlienDefense.UI.Kit
         {
             _current = modal;
             modal.gameObject.SetActive(true);
+            Opened?.Invoke(modal);
         }
     }
 }

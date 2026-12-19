@@ -316,6 +316,7 @@ namespace AlienDefense.EditorTools.Mail
             SceneManager.MoveGameObjectToScene(holder, preview);
             GameObject copy = Object.Instantiate(source, holder.transform);
             copy.SetActive(true);
+            AlienDefense.UI.Social.AvatarCharacterAnimator.CopyPoses(source, copy); // live avatar pose (runtime state is not cloned)
             try
             {
                 Canvas canvas = copy.GetComponent<Canvas>();

@@ -5,6 +5,8 @@
         "AlienDefense.Runtime",
         "Unity.TextMeshPro",
         "Unity.InputSystem",
+        "Unity.2D.Sprite.Editor",
+        "Unity.2D.Animation.Runtime",
         "UnityEngine.UI",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Core.Runtime",

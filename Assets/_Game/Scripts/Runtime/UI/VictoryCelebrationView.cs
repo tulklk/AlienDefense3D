@@ -38,7 +38,7 @@ namespace AlienDefense.UI
             public float Life;
             public float Size;
             public float Phase;
-            public int Kind;           // spark: 0 streak, 1 twinkle dot | flash/ring: 0 flash, 1 ring
+            public int Kind;           // spark: 0 streak, 1 twinkle dot, 2 star, 3 confetti | flash/ring: 0 flash, 1 ring
             public float Spin;
         }
 
@@ -94,6 +94,10 @@ namespace AlienDefense.UI
         [SerializeField, Range(0.1f, 2f)]
         [Tooltip("Average seconds between two sparkles.")]
         private float _sparkleInterval = 0.32f;
+
+        [SerializeField]
+        [Tooltip("Optional. No sparkle appears inside this rect (the alien's face).")]
+        private RectTransform _keepClear;
 
         [Header("Fireworks")]
         [SerializeField]
@@ -229,6 +233,7 @@ namespace AlienDefense.UI
             DestroySprite(_starSprite);
             DestroySprite(_dotSprite);
             DestroySprite(_streakSprite);
+            DestroySprite(_confettiSprite);
         }
 
         private static void DestroySprite(Sprite sprite)
@@ -305,7 +310,7 @@ namespace AlienDefense.UI
                 if (p != null)
                 {
                     Rect area = _sparkleArea.rect;
-                    p.Position = new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax));
+                    p.Position = KeepClear(new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax)), area);
                     p.Velocity = new Vector2(Random.Range(-4f, 4f), Random.Range(12f, 28f));
                     p.Life = Random.Range(0.8f, 1.5f);
                     p.Size = Random.Range(28f, 58f);
@@ -338,6 +343,68 @@ namespace AlienDefense.UI
                 p.Rect.sizeDelta = new Vector2(p.Size, p.Size) * (0.35f + 0.65f * bell);
                 p.Rect.Rotate(0f, 0f, p.Spin * dt);
                 p.Renderer.SetAlpha(bell * bell);
+            }
+        }
+
+        /// <summary>Moves a sparkle that would land on the alien's face out to the nearer side of it.</summary>
+        private Vector2 KeepClear(Vector2 position, Rect area)
+        {
+            if (_keepClear == null || !_keepClear.gameObject.activeInHierarchy)
+            {
+                return position;
+            }
+
+            Rect r = _keepClear.rect;
+            Vector2 min = _sparkleArea.InverseTransformPoint(_keepClear.TransformPoint(r.min));
+            Vector2 max = _sparkleArea.InverseTransformPoint(_keepClear.TransformPoint(r.max));
+            if (position.x > min.x && position.x < max.x && position.y > min.y && position.y < max.y)
+            {
+                position.x = position.x < (min.x + max.x) * 0.5f ? Random.Range(area.xMin, min.x) : Random.Range(max.x, area.xMax);
+            }
+
+            return position;
+        }
+
+        // ------------------------------------------------------------------ the alien's cheer
+
+        /// <summary>A fist at the top of its swing: a small flash, golden stars and gold / cyan / purple confetti thrown up and away
+        /// from the face. Uses the fireworks' pools; confetti fades before it could fall over the header.</summary>
+        public void CheerBurst(Vector3 worldPosition, int side, bool big)
+        {
+            if (!_playing || _fireworksLayer == null || !PanelBounds(out _, out _, out float top, out _))
+            {
+                return;
+            }
+
+            _confettiFloor = top - 40f;
+            Vector2 centre = _fireworksLayer.InverseTransformPoint(worldPosition);
+            SpawnFlash(centre, big ? 190f : 130f, 0.3f, Color.Lerp(_softWhite, Pick(0), 0.4f), 0f, 0);
+            int stars = _resolved == Quality.Low ? 3 : big ? 6 : 4;
+            int confetti = _resolved == Quality.Low ? 3 : big ? 9 : 5;
+            float baseAngle = side < 0 ? 125f : 55f; // up and outward
+            for (int i = 0; i < stars + confetti; i++)
+            {
+                Particle p = Acquire(_sparks, _sparks.Length);
+                if (p == null)
+                {
+                    return;
+                }
+
+                bool star = i < stars;
+                float spread = star ? Mathf.Lerp(-40f, 80f, (i + Random.value) / stars) * -side : Random.Range(-30f, 55f) * -side;
+                float angle = (baseAngle + spread) * Mathf.Deg2Rad;
+                p.Kind = star ? 2 : 3;
+                p.Position = centre;
+                p.Velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (star ? Random.Range(260f, 420f) : Random.Range(300f, 560f));
+                p.Life = star ? Random.Range(0.55f, 0.85f) : Random.Range(1f, 1.5f);
+                p.Size = star ? Random.Range(30f, 50f) : Random.Range(10f, 15f);
+                p.Phase = Random.Range(0f, 6.28f);
+                p.Spin = Random.Range(-260f, 260f);
+                p.Image.sprite = star ? _starSprite : _confettiSprite;
+                p.Image.color = star ? Color.Lerp(Pick(0), _softWhite, Random.value * 0.6f) : Pick(i % 3 == 0 ? 0 : i % 3 == 1 ? 2 : 4);
+                p.Rect.sizeDelta = Vector2.zero;
+                p.Rect.localEulerAngles = new Vector3(0f, 0f, Random.Range(0f, 360f));
+                Show(p);
             }
         }
 
@@ -605,6 +672,20 @@ namespace AlienDefense.UI
                     p.Rect.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(p.Velocity.y, p.Velocity.x) * Mathf.Rad2Deg);
                     p.Renderer.SetAlpha(fade);
                 }
+                else if (p.Kind == 2)
+                {
+                    float size = p.Size * Mathf.Min(1f, u * 6f) * (1f - 0.4f * u);
+                    p.Rect.sizeDelta = new Vector2(size, size);
+                    p.Rect.Rotate(0f, 0f, p.Spin * 0.4f * dt);
+                    p.Renderer.SetAlpha(fade);
+                }
+                else if (p.Kind == 3)
+                {
+                    p.Velocity.y -= 170f * dt;
+                    p.Rect.sizeDelta = new Vector2(p.Size, p.Size * 1.5f * Mathf.Max(0.15f, Mathf.Abs(Mathf.Cos(p.Age * 9f + p.Phase)))); // flutter
+                    p.Rect.Rotate(0f, 0f, p.Spin * dt);
+                    p.Renderer.SetAlpha(fade * Mathf.Clamp01((p.Position.y - _confettiFloor) / 40f));
+                }
                 else
                 {
                     float size = p.Size * (1f - 0.5f * u);
@@ -674,12 +755,15 @@ namespace AlienDefense.UI
         public static readonly RectInt StarCell = new RectInt(0, 64, 64, 64);
         public static readonly RectInt DotCell = new RectInt(64, 64, 64, 64);
         public static readonly RectInt StreakCell = new RectInt(128, 64, 128, 64);
+        private static readonly RectInt ConfettiCell = new RectInt(60, 188, 8, 8); // the solid core of the glow: a flat paper chip
 
         private Sprite _glowSprite;
         private Sprite _ringSprite;
         private Sprite _starSprite;
         private Sprite _dotSprite;
         private Sprite _streakSprite;
+        private Sprite _confettiSprite;
+        private float _confettiFloor;
 
         private Sprite Cut(RectInt cell)
         {
@@ -701,6 +785,7 @@ namespace AlienDefense.UI
             _starSprite = Cut(StarCell);
             _dotSprite = Cut(DotCell);
             _streakSprite = Cut(StreakCell);
+            _confettiSprite = Cut(ConfettiCell);
             if (_nextGlow != null && _nextGlow.sprite == null)
             {
                 _nextGlow.sprite = _glowSprite;
@@ -873,6 +958,8 @@ namespace AlienDefense.UI
         }
 
 #if UNITY_EDITOR
+        public void EditorSetKeepClear(RectTransform keepClear) => _keepClear = keepClear;
+
         public void EditorSetup(VictoryRaysGraphic raysMain, VictoryRaysGraphic raysSoft, Image aura, RectTransform sparkleArea,
             RectTransform fireworksLayer, RectTransform panel, Image nextGlow, Texture2D atlas)
         {

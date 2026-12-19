@@ -42,6 +42,7 @@ namespace AlienDefense.Core
         private LevelLaunchContext _levelLaunchContext;
         private PlayerProfileService _playerProfileService;
         private SettingsService _settingsService;
+        private AlienDefense.Audio.GalacticAudio _audio;
         private SaveFileRepository _saveRepository;
         private AccountSaveStore _accountStore;
         private AlienDefense.Online.Accounts.AccountFeatureGates _accountGates;
@@ -149,6 +150,11 @@ namespace AlienDefense.Core
             PlayerProfileSaveData profileData = saveService.LoadOrCreateDefault(playerProfileDefaults, firstLevelId);
             _playerProfileService = new PlayerProfileService(saveService, profileData);
             _settingsService = new SettingsService(_playerProfileService);
+            // Galactic Audio lives on this DontDestroyOnLoad object: music carries across scenes, settings drive the buses
+            _audio = gameObject.AddComponent<AlienDefense.Audio.GalacticAudio>();
+            _audio.Configure(metaContent != null ? metaContent.Audio : null);
+            _settingsService.AttachGalacticAudio(_audio);
+            _audio.PlayMusic(AlienDefense.Audio.MusicCue.Loading);
             _playEnergy = playerProfileDefaults != null
                 ? new AlienDefense.Economy.PlayEnergyService(_playerProfileService, playerProfileDefaults.MaxPlayEnergy,
                     playerProfileDefaults.PlayEnergyCostPerLevel, playerProfileDefaults.PlayEnergyRegenMinutes)
@@ -341,6 +347,7 @@ namespace AlienDefense.Core
                 _settingsService, _towerCatalog, _pendingRewards, _playEnergy, _playerLevels, _metaItemCatalog, _baseBuildingCatalog,
                 _pendingObjectiveReveal, _metaContent, _menuIntent, _personalBestNote, _playerAuthentication, _onlineLeaderboard, _playerNames, _friends, _friendsProvider,
                 _accounts, _social, _liveOps);
+            Services.Audio = _audio;
         }
 
         /// <summary>Another account's save became active (sign out / returning sign-in / session replaced): rebuild the
@@ -388,6 +395,13 @@ namespace AlienDefense.Core
             if (scene.name == SceneNames.Bootstrap)
             {
                 return;
+            }
+
+            if (_audio != null)
+            {
+                _audio.StopWorldSounds(); // nothing from the previous scene keeps sounding
+                if (IsMenuScene(scene.name)) _audio.PlayMusic(AlienDefense.Audio.MusicCue.MainMenu);
+                AlienDefense.Audio.SceneAudioHooks.Wire(scene, _audio);
             }
 
             LoadingOverlayCleanup.DestroyAllRuntimeInstances();

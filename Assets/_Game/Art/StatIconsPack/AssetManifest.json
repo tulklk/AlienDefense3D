@@ -1,0 +1,657 @@
+{
+  "pack": "Galactic Defense Stat Icons Pack",
+  "sprite_count": 50,
+  "notes": "Suggested presentation mappings only. Verify against actual stat IDs. Blast may be reused for Omega Blast if appropriate. DOTDamage and Burn have similar flame motifs.",
+  "sprites": [
+    {
+      "stat": "ShotDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_ShotDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        162,
+        164
+      ]
+    },
+    {
+      "stat": "MissileDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_MissileDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        168,
+        177
+      ]
+    },
+    {
+      "stat": "AreaDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_AreaDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        199,
+        191
+      ]
+    },
+    {
+      "stat": "SplashDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_SplashDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        190,
+        180
+      ]
+    },
+    {
+      "stat": "ChainDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_ChainDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        146,
+        177
+      ]
+    },
+    {
+      "stat": "DOTDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_DOTDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        171,
+        194
+      ]
+    },
+    {
+      "stat": "FireRange",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_FireRange.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        200,
+        208
+      ]
+    },
+    {
+      "stat": "AttackInterval",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_AttackInterval.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        189,
+        190
+      ]
+    },
+    {
+      "stat": "Radius",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Radius.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        194,
+        195
+      ]
+    },
+    {
+      "stat": "Duration",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Duration.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        152,
+        190
+      ]
+    },
+    {
+      "stat": "Health",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Health.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        189,
+        169
+      ]
+    },
+    {
+      "stat": "HealthBonus",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_HealthBonus.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        184,
+        173
+      ]
+    },
+    {
+      "stat": "FreezeChance",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_FreezeChance.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        178,
+        190
+      ]
+    },
+    {
+      "stat": "FreezeDuration",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_FreezeDuration.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        191,
+        192
+      ]
+    },
+    {
+      "stat": "ChainTargets",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_ChainTargets.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        187,
+        183
+      ]
+    },
+    {
+      "stat": "SlowingGravity",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_SlowingGravity.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        200,
+        186
+      ]
+    },
+    {
+      "stat": "PulseInterval",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_PulseInterval.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        218,
+        161
+      ]
+    },
+    {
+      "stat": "CriticalChance",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_CriticalChance.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        189,
+        173
+      ]
+    },
+    {
+      "stat": "CriticalDamage",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_CriticalDamage.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        212,
+        199
+      ]
+    },
+    {
+      "stat": "LargestCrowd",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_LargestCrowd.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        212,
+        209
+      ]
+    },
+    {
+      "stat": "FieldDuration",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_FieldDuration.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        227,
+        200
+      ]
+    },
+    {
+      "stat": "Burn",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Burn.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        180,
+        202
+      ]
+    },
+    {
+      "stat": "Poison",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Poison.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        153,
+        197
+      ]
+    },
+    {
+      "stat": "Blast",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Blast.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        212,
+        200
+      ]
+    },
+    {
+      "stat": "Defense",
+      "variant": "standalone",
+      "path": "StatIcons/T_DefenseStat_Defense.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        186,
+        203
+      ]
+    },
+    {
+      "stat": "ShotDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_ShotDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        235
+      ]
+    },
+    {
+      "stat": "MissileDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_MissileDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        235
+      ]
+    },
+    {
+      "stat": "AreaDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_AreaDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        232,
+        235
+      ]
+    },
+    {
+      "stat": "SplashDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_SplashDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        235
+      ]
+    },
+    {
+      "stat": "ChainDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_ChainDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        235
+      ]
+    },
+    {
+      "stat": "DOTDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_DOTDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        235,
+        238
+      ]
+    },
+    {
+      "stat": "FireRange",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_FireRange_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        234
+      ]
+    },
+    {
+      "stat": "AttackInterval",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_AttackInterval_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        232,
+        233
+      ]
+    },
+    {
+      "stat": "Radius",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Radius_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        238
+      ]
+    },
+    {
+      "stat": "Duration",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Duration_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        238
+      ]
+    },
+    {
+      "stat": "Health",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Health_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        226
+      ]
+    },
+    {
+      "stat": "HealthBonus",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_HealthBonus_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        226
+      ]
+    },
+    {
+      "stat": "FreezeChance",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_FreezeChance_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        232,
+        226
+      ]
+    },
+    {
+      "stat": "FreezeDuration",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_FreezeDuration_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        226
+      ]
+    },
+    {
+      "stat": "ChainTargets",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_ChainTargets_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        226
+      ]
+    },
+    {
+      "stat": "SlowingGravity",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_SlowingGravity_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        235,
+        219
+      ]
+    },
+    {
+      "stat": "PulseInterval",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_PulseInterval_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        219
+      ]
+    },
+    {
+      "stat": "CriticalChance",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_CriticalChance_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        232,
+        220
+      ]
+    },
+    {
+      "stat": "CriticalDamage",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_CriticalDamage_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        220
+      ]
+    },
+    {
+      "stat": "LargestCrowd",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_LargestCrowd_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        220
+      ]
+    },
+    {
+      "stat": "FieldDuration",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_FieldDuration_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        235,
+        236
+      ]
+    },
+    {
+      "stat": "Burn",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Burn_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        236
+      ]
+    },
+    {
+      "stat": "Poison",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Poison_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        232,
+        236
+      ]
+    },
+    {
+      "stat": "Blast",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Blast_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        234,
+        236
+      ]
+    },
+    {
+      "stat": "Defense",
+      "variant": "tile",
+      "path": "StatTiles/T_DefenseStat_Defense_Tile.png",
+      "size": [
+        256,
+        256
+      ],
+      "source_crop_size": [
+        233,
+        236
+      ]
+    }
+  ]
+}

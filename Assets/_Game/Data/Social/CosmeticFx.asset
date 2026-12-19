@@ -1653,3 +1653,4 @@ MonoBehaviour:
       Front: 1
       Light: 0
       Points: []
+  _characters: {fileID: 11400000, guid: 2b0ee43245735314382c1d94161020e2, type: 2}

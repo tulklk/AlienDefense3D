@@ -80,6 +80,10 @@ namespace AlienDefense.UI.Social
     {
         [SerializeField] private Sprite[] _sprites = Array.Empty<Sprite>();
         [SerializeField] private List<CosmeticFxProfile> _profiles = new List<CosmeticFxProfile>();
+        [Tooltip("Character animation of the premium avatars (per-part motion inside the portrait). Written by AlienDefense/Cosmetics/7.")]
+        [SerializeField] private AvatarAnimationLibrary _characters;
+
+        public AvatarAnimationLibrary Characters => _characters;
 
         public Sprite Sprite(CosmeticFxSprite s) => (int)s < _sprites.Length ? _sprites[(int)s] : null;
 
@@ -103,6 +107,8 @@ namespace AlienDefense.UI.Social
             _sprites = sprites;
             _profiles = profiles;
         }
+
+        public void EditorSetCharacters(AvatarAnimationLibrary characters) => _characters = characters;
 #endif
     }
 }

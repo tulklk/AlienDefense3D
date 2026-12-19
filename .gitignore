@@ -141,6 +141,7 @@ crashlytics-build.properties
 ehthumbs.db
 Thumbs.db
 desktop.ini
+desktop.ini.meta
 
 ## ================================
 ## Local environment files and Android signing keys
@@ -152,3 +153,31 @@ desktop.ini
 !*.env.example
 *.keystore
 *.jks
+
+## ================================
+## Third-party audio (repository is public): packs under the Asset Store EULA, attribution or unverified terms stay local.
+## Only CC0 sounds are committed (Kenney; the Qvantor clips in use were added with git add -f).
+## ================================
+/Assets/Abrar - Cosmic Music Pack/
+/Assets/Abrar - Cosmic Music Pack.meta
+/Assets/AmazingSFX/
+/Assets/AmazingSFX.meta
+/Assets/Cartoon Game Sound 2.0/
+/Assets/Cartoon Game Sound 2.0.meta
+/Assets/Laser Weapons Sound Pack/
+/Assets/Laser Weapons Sound Pack.meta
+/Assets/Soma Animus/
+/Assets/Soma Animus.meta
+/Assets/Universe Sounds Free Pack/
+/Assets/Universe Sounds Free Pack.meta
+/Assets/ZombieHorrorPackageFree/
+/Assets/ZombieHorrorPackageFree.meta
+/Assets/chisper-spaceships-ufos-machine-hums/
+
+## Art sources the game does not use
+/Assets/AlienVictory_PurpleAvatar_Kit/Source/
+/Assets/AlienVictory_PurpleAvatar_Kit/Source.meta
+/Assets/_Game/Art/StatIconsPack/StatTiles/
+/Assets/_Game/Art/StatIconsPack/StatTiles.meta
+/Assets/_Game/Art/StatIconsPack/Reference/
+/Assets/_Game/Art/StatIconsPack/Reference.meta

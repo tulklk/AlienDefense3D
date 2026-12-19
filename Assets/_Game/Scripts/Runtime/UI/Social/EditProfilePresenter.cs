@@ -184,6 +184,8 @@ namespace AlienDefense.UI.Social
                 Sprite frame = _tab == Tab.Frame ? _art.Frame(d.Id) : null;
                 _view.Tile(i).Bind(i, portrait, frame, CosmeticCatalog.RarityColor(d.Rarity), has, d.Id == equipped, d.Id == selected, T("cos.equipped", "EQUIPPED"),
                     d.IsPurchasable ? CurrencyIcon(d) : null, d.IsPurchasable ? Num(d.Price) : null, d.IsAnimated);
+                // animated items move in the grid too (lite quality); avatars 01-10 are fully static (no character motion at all)
+                _view.SetTileEffects(i, _tab == Tab.Avatar && d.IsAnimated ? d.Id : null, _tab == Tab.Frame && d.IsAnimated ? d.Id : null);
             }
 
             _view.TrimTiles(_items.Count);

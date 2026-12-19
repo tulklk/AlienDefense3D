@@ -22,10 +22,17 @@ namespace AlienDefense.UI.Defense
         public const string About = "About";
         public const string AboutTower = "About tower";
         public const string LevelUp = "Level Up";
+        public const string UpgradeRequirements = "Upgrade Requirements";
+        public const string CombatCharacteristics = "Combat Characteristics";
+        public const string NotEnoughBoth = "Not enough Coins and Upgrade Cards";
+        public const string NotOwned = "Tower not owned";
+        public const string UpgradeUnavailable = "Upgrade currently unavailable";
         public const string Unlock = "Unlock";
         public const string MaxLevel = "MAX LEVEL";
         public const string Max = "MAX";
         public const string LevelFormat = "Lvl. {0}";
+        /// <summary>Defense popup level plate ("Level 1", shown upper case); the battle tower choice keeps LevelFormat.</summary>
+        public const string LevelLabel = "Level {0}";
         public const string UpgradeBonus = "Upgrade bonus";
         public const string Locked = "Locked";
         public const string NotEnoughCoins = "Not enough Coins";
@@ -197,6 +204,29 @@ namespace AlienDefense.UI.Defense
         public Sprite Crit;
         public Sprite Health;
         public Sprite Bonus;
+
+        // Galactic Defense V2 stat icons (Art/StatIconsPack/StatIcons): one sprite per stat meaning. Each falls back to the
+        // shared slot above when unassigned, so an old scene still shows an icon. Assigned by AlienDefense/Setup/Defense UI 1.
+        public Sprite MissileDamage;
+        public Sprite SplashDamage;
+        public Sprite ChainDamage;
+        public Sprite ChainTargets;
+        public Sprite DotDamage;
+        public Sprite Radius;
+        public Sprite Duration;
+        public Sprite FieldDuration;
+        public Sprite PulseInterval;
+        public Sprite FreezeChance;
+        public Sprite FreezeDuration;
+        public Sprite SlowingGravity;
+        public Sprite CritDamage;
+        public Sprite HealthBonus;
+        public Sprite LargestCrowd;
+        public Sprite Blast;
+        public Sprite Mastery;
+
+        /// <summary>The specific icon when assigned, otherwise the shared fallback slot.</summary>
+        public static Sprite Or(Sprite specific, Sprite fallback) => specific != null ? specific : fallback;
     }
 
     /// <summary>Turns tower / base data into display stats. No tower is special-cased by name: what a tower shows
@@ -292,14 +322,14 @@ namespace AlienDefense.UI.Defense
             };
 
             entry.Full.Add(new DefenseStat { Icon = entry.TypeIcon, Label = DefenseStrings.DamageType, Value = tower.DamageTypeLabel, Tooltip = DefenseStrings.TipDamageType });
-            entry.Full.Add(new DefenseStat { Icon = icons.Target, Label = DefenseStrings.Target, Value = TargetName(tower.DefaultTargetingMode), Tooltip = DefenseStrings.TipTarget });
+            entry.Full.Add(new DefenseStat { Icon = tower.DefaultTargetingMode == TargetingMode.LargestCrowd ? DefenseStatIcons.Or(icons.LargestCrowd, icons.Target) : icons.Target, Label = DefenseStrings.Target, Value = TargetName(tower.DefaultTargetingMode), Tooltip = DefenseStrings.TipTarget });
             entry.Full.Add(damage);
             entry.Full.Add(interval);
 
             StatusEffectDefinition status = tower.AttackBehavior == TowerAttackBehavior.Status ? tower.StatusEffectOnHit : null;
             if (tower.AttackBehavior == TowerAttackBehavior.Splash && tower.SplashRadius > 0f)
             {
-                entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaRadius, Value = Number(tower.SplashRadius) });
+                entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.Radius, icons.Area), Label = DefenseStrings.AreaRadius, Value = Number(tower.SplashRadius) });
             }
 
             if (status != null)
@@ -307,7 +337,7 @@ namespace AlienDefense.UI.Defense
                 if (status.Type == StatusEffectType.Slow)
                 {
                     entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowPower, Value = Percent(status.Magnitude) });
-                    entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowDuration, Value = Seconds(status.Duration) });
+                    entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeDuration, icons.Freeze), Label = DefenseStrings.SlowDuration, Value = Seconds(status.Duration) });
                 }
 
                 StatusEffectDefinition proc = status.ProcEffect;
@@ -316,8 +346,8 @@ namespace AlienDefense.UI.Defense
                     string hits = status.ProcMinHits == status.ProcMaxHits
                         ? status.ProcMinHits + " hits"
                         : status.ProcMinHits + "-" + status.ProcMaxHits + " hits";
-                    entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeAfter, Value = hits, Tooltip = DefenseStrings.TipFreeze });
-                    entry.Full.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeDuration, Value = Seconds(proc.Duration) });
+                    entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeChance, icons.Freeze), Label = DefenseStrings.FreezeAfter, Value = hits, Tooltip = DefenseStrings.TipFreeze });
+                    entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeDuration, icons.Freeze), Label = DefenseStrings.FreezeDuration, Value = Seconds(proc.Duration) });
                 }
             }
 
@@ -331,7 +361,7 @@ namespace AlienDefense.UI.Defense
             if (config != null)
             {
                 entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritChance, Value = Percent(config.CritChance) });
-                entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritDamageShort, Value = Percent(critDamage) });
+                entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.CritDamage, icons.Crit), Label = DefenseStrings.CritDamageShort, Value = Percent(critDamage) });
             }
 
             // Core: the two numbers that define the tower. A status tower leads with what its effect does.
@@ -340,7 +370,7 @@ namespace AlienDefense.UI.Defense
             {
                 entry.Core.Add(interval);
                 entry.Core.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowPower, Value = Percent(status.Magnitude) });
-                entry.Core.Add(new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeDuration, Value = Seconds(status.ProcEffect.Duration) });
+                entry.Core.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeDuration, icons.Freeze), Label = DefenseStrings.FreezeDuration, Value = Seconds(status.ProcEffect.Duration) });
             }
             else if (tower.AttackBehavior == TowerAttackBehavior.Splash)
             {
@@ -371,9 +401,9 @@ namespace AlienDefense.UI.Defense
 
             var shot = new DefenseStat { Icon = icons.Damage, Label = DefenseStrings.ShotDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipShotDamage };
             var speed = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.AttackInterval, Value = Seconds(interval) };
-            var reach = new DefenseStat { Icon = icons.Range, Label = m.Kind == TowerMechanicKind.Aura ? DefenseStrings.Radius : DefenseStrings.FireRange, Value = Number(range) };
+            var reach = new DefenseStat { Icon = m.Kind == TowerMechanicKind.Aura ? DefenseStatIcons.Or(icons.Radius, icons.Range) : icons.Range, Label = m.Kind == TowerMechanicKind.Aura ? DefenseStrings.Radius : DefenseStrings.FireRange, Value = Number(range) };
             var type = new DefenseStat { Icon = entry.TypeIcon, Label = DefenseStrings.DamageType, Value = string.IsNullOrEmpty(tower.DamageTypeLabel) ? m.DamageType.ToString() : tower.DamageTypeLabel, Tooltip = DefenseStrings.TipDamageType };
-            var target = new DefenseStat { Icon = icons.Target, Label = DefenseStrings.Target, Value = m.Kind == TowerMechanicKind.Aura ? "All in Radius" : TargetName(tower.DefaultTargetingMode), Tooltip = DefenseStrings.TipTarget };
+            var target = new DefenseStat { Icon = tower.DefaultTargetingMode == TargetingMode.LargestCrowd ? DefenseStatIcons.Or(icons.LargestCrowd, icons.Target) : icons.Target, Label = DefenseStrings.Target, Value = m.Kind == TowerMechanicKind.Aura ? "All in Radius" : TargetName(tower.DefaultTargetingMode), Tooltip = DefenseStrings.TipTarget };
 
             entry.Full.Add(type);
             entry.Full.Add(target);
@@ -385,15 +415,15 @@ namespace AlienDefense.UI.Defense
                     float radius = m.FieldRadius * (1f + m.GetPerk(TowerPerkKind.FieldRadius, levelIndex));
                     float slow = m.FieldStatus != null ? 1f - m.FieldStatus.Magnitude : 0f;
                     var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipArea };
-                    var gravity = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.SlowingGravity, Value = "-" + Percent(slow), Tooltip = DefenseStrings.TipSlowingGravity };
-                    var size = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.Radius, Value = Number(radius) };
+                    var gravity = new DefenseStat { Icon = DefenseStatIcons.Or(icons.SlowingGravity, icons.Freeze), Label = DefenseStrings.SlowingGravity, Value = "-" + Percent(slow), Tooltip = DefenseStrings.TipSlowingGravity };
+                    var size = new DefenseStat { Icon = DefenseStatIcons.Or(icons.Radius, icons.Area), Label = DefenseStrings.Radius, Value = Number(radius) };
                     entry.Core.Add(area);
                     entry.Core.Add(gravity);
                     entry.Core.Add(size);
                     entry.Full.Add(area);
                     entry.Full.Add(gravity);
                     entry.Full.Add(size);
-                    entry.Full.Add(new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.FieldDuration, Value = Seconds(m.FieldDuration) });
+                    entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.FieldDuration, icons.Interval), Label = DefenseStrings.FieldDuration, Value = Seconds(m.FieldDuration) });
                     entry.Full.Add(speed);
                     entry.Full.Add(reach);
                     break;
@@ -404,12 +434,12 @@ namespace AlienDefense.UI.Defense
                     float perSecond = damage * now.AttacksPerSecond * m.GetAttackSpeedMultiplier(levelIndex);
                     float cooldown = Mathf.Max(0.5f, m.PulseCooldown - m.GetPerk(TowerPerkKind.PulseCooldown, levelIndex));
                     var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipArea };
-                    var pulse = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.PulseInterval, Value = Seconds(cooldown), Tooltip = DefenseStrings.TipPulse };
+                    var pulse = new DefenseStat { Icon = DefenseStatIcons.Or(icons.PulseInterval, icons.Interval), Label = DefenseStrings.PulseInterval, Value = Seconds(cooldown), Tooltip = DefenseStrings.TipPulse };
                     entry.Core.Add(area);
                     entry.Core.Add(pulse);
                     entry.Core.Add(reach);
                     entry.Full.Add(area);
-                    entry.Full.Add(new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.PulseDamage, Value = Number(damage * m.PulseDamageMultiplier), Tooltip = DefenseStrings.TipPulse });
+                    entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.Blast, icons.Burst), Label = DefenseStrings.PulseDamage, Value = Number(damage * m.PulseDamageMultiplier), Tooltip = DefenseStrings.TipPulse });
                     entry.Full.Add(pulse);
                     entry.Full.Add(reach);
                     break;
@@ -419,8 +449,8 @@ namespace AlienDefense.UI.Defense
                 {
                     float firstJump = m.ChainMultipliers != null && m.ChainMultipliers.Length > 0 ? m.ChainMultipliers[0] : 0.5f;
                     int targets = m.ChainTargets + Mathf.RoundToInt(m.GetPerk(TowerPerkKind.ChainTargets, levelIndex));
-                    var chainCount = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.ChainTargets, Value = targets.ToString(CultureInfo.InvariantCulture), Tooltip = DefenseStrings.TipChain };
-                    var chainDamage = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.ChainDamage, Value = Number(damage * firstJump), Tooltip = DefenseStrings.TipChain };
+                    var chainCount = new DefenseStat { Icon = DefenseStatIcons.Or(icons.ChainTargets, icons.Burst), Label = DefenseStrings.ChainTargets, Value = targets.ToString(CultureInfo.InvariantCulture), Tooltip = DefenseStrings.TipChain };
+                    var chainDamage = new DefenseStat { Icon = DefenseStatIcons.Or(icons.ChainDamage, icons.Burst), Label = DefenseStrings.ChainDamage, Value = Number(damage * firstJump), Tooltip = DefenseStrings.TipChain };
                     entry.Core.Add(shot);
                     entry.Core.Add(hasSpecial ? chainDamage : chainCount);
                     entry.Core.Add(speed);
@@ -430,7 +460,7 @@ namespace AlienDefense.UI.Defense
                     entry.Full.Add(chainDamage);
                     if (m.OverchargeChance > 0f)
                     {
-                        entry.Full.Add(new DefenseStat { Icon = icons.Bonus, Label = DefenseStrings.Overcharge, Value = Percent(m.OverchargeChance) });
+                        entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.ChainDamage, icons.Bonus), Label = DefenseStrings.Overcharge, Value = Percent(m.OverchargeChance) });
                     }
 
                     entry.Full.Add(reach);
@@ -443,8 +473,8 @@ namespace AlienDefense.UI.Defense
                     if (m.DotStatus != null)
                     {
                         float perSecond = damage * m.DotFractionPerTick / Mathf.Max(0.05f, m.DotStatus.TickInterval);
-                        var dot = new DefenseStat { Icon = icons.Burst, Label = DefenseStrings.DotDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipDot };
-                        var duration = new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.Duration, Value = Seconds(m.DotStatus.Duration) };
+                        var dot = new DefenseStat { Icon = DefenseStatIcons.Or(icons.DotDamage, icons.Burst), Label = DefenseStrings.DotDamage, Value = Number(perSecond) + "/s", Tooltip = DefenseStrings.TipDot };
+                        var duration = new DefenseStat { Icon = DefenseStatIcons.Or(icons.Duration, icons.Interval), Label = DefenseStrings.Duration, Value = Seconds(m.DotStatus.Duration) };
                         entry.Core.Add(shot);
                         entry.Core.Add(dot);
                         entry.Core.Add(duration);
@@ -454,14 +484,14 @@ namespace AlienDefense.UI.Defense
                         entry.Full.Add(duration);
                         if (m.DeathBurstFraction > 0f)
                         {
-                            entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.SeedBurst, Value = Number(damage * m.DeathBurstFraction * (1f + m.GetPerk(TowerPerkKind.DeathBurst, levelIndex))) });
+                            entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.SplashDamage, icons.Area), Label = DefenseStrings.SeedBurst, Value = Number(damage * m.DeathBurstFraction * (1f + m.GetPerk(TowerPerkKind.DeathBurst, levelIndex))) });
                         }
                     }
                     else if (m.FreezeStatus != null)
                     {
                         float freezeTime = m.FreezeStatus.Duration + m.GetPerk(TowerPerkKind.FreezeDuration, levelIndex);
-                        var chance = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeChance, Value = Percent(m.FreezeChance), Tooltip = DefenseStrings.TipFreezeChance };
-                        var length = new DefenseStat { Icon = icons.Freeze, Label = DefenseStrings.FreezeDurationLabel, Value = Seconds(freezeTime) };
+                        var chance = new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeChance, icons.Freeze), Label = DefenseStrings.FreezeChance, Value = Percent(m.FreezeChance), Tooltip = DefenseStrings.TipFreezeChance };
+                        var length = new DefenseStat { Icon = DefenseStatIcons.Or(icons.FreezeDuration, icons.Freeze), Label = DefenseStrings.FreezeDurationLabel, Value = Seconds(freezeTime) };
                         entry.Core.Add(shot);
                         entry.Core.Add(chance);
                         entry.Core.Add(length);
@@ -477,7 +507,7 @@ namespace AlienDefense.UI.Defense
                     else if (m.AreaStatus != null && splashRadius > 0f)
                     {
                         var area = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipArea };
-                        var size = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.Radius, Value = Number(splashRadius) };
+                        var size = new DefenseStat { Icon = DefenseStatIcons.Or(icons.Radius, icons.Area), Label = DefenseStrings.Radius, Value = Number(splashRadius) };
                         entry.Core.Add(area);
                         entry.Core.Add(speed);
                         entry.Core.Add(size);
@@ -492,21 +522,21 @@ namespace AlienDefense.UI.Defense
                     else if (m.BossBonus > 0f)
                     {
                         float splash = m.SplashFraction > 0f ? damage * m.SplashFraction : 0f;
-                        var missile = new DefenseStat { Icon = icons.Damage, Label = DefenseStrings.MissileDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipShotDamage };
-                        var splashStat = new DefenseStat { Icon = icons.Area, Label = DefenseStrings.SplashDamage, Value = Number(splash) };
+                        var missile = new DefenseStat { Icon = DefenseStatIcons.Or(icons.MissileDamage, icons.Damage), Label = DefenseStrings.MissileDamage, Value = Number(damage), Delta = damageDelta, Tooltip = DefenseStrings.TipShotDamage };
+                        var splashStat = new DefenseStat { Icon = DefenseStatIcons.Or(icons.SplashDamage, icons.Area), Label = DefenseStrings.SplashDamage, Value = Number(splash) };
                         entry.Core.Add(missile);
                         entry.Core.Add(splashStat);
                         entry.Core.Add(speed);
                         entry.Full.Add(missile);
                         entry.Full.Add(splashStat);
-                        entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaRadius, Value = Number(splashRadius) });
+                        entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.Radius, icons.Area), Label = DefenseStrings.AreaRadius, Value = Number(splashRadius) });
                         entry.Full.Add(speed);
                     }
                     else if (hasSpecial)
                     {
                         var blast = new DefenseStat
                         {
-                            Icon = icons.Burst, Label = specialName, Value = Number(damage * special.DamageMultiplier),
+                            Icon = DefenseStatIcons.Or(icons.Blast, icons.Burst), Label = specialName, Value = Number(damage * special.DamageMultiplier),
                             Tooltip = string.Format(CultureInfo.InvariantCulture, DefenseStrings.TipSpecial, cycleLength),
                         };
                         entry.Core.Add(shot);
@@ -517,7 +547,7 @@ namespace AlienDefense.UI.Defense
                         entry.Full.Add(speed);
                         if (splashRadius > 0f)
                         {
-                            entry.Full.Add(new DefenseStat { Icon = icons.Area, Label = DefenseStrings.AreaRadius, Value = Number(splashRadius * special.RadiusMultiplier) });
+                            entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.Radius, icons.Area), Label = DefenseStrings.AreaRadius, Value = Number(splashRadius * special.RadiusMultiplier) });
                         }
                     }
                     else
@@ -553,7 +583,7 @@ namespace AlienDefense.UI.Defense
             {
                 entry.Full.Add(new DefenseStat
                 {
-                    Icon = icons.Burst, Label = specialName, Value = Number(damage * special.DamageMultiplier),
+                    Icon = DefenseStatIcons.Or(icons.Blast, icons.Burst), Label = specialName, Value = Number(damage * special.DamageMultiplier),
                     Tooltip = string.Format(CultureInfo.InvariantCulture, DefenseStrings.TipSpecial, cycleLength),
                 });
             }
@@ -564,7 +594,7 @@ namespace AlienDefense.UI.Defense
             }
 
             entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritChance, Value = Percent(crit) });
-            entry.Full.Add(new DefenseStat { Icon = icons.Crit, Label = DefenseStrings.CritDamageShort, Value = Percent(critDamage) });
+            entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.CritDamage, icons.Crit), Label = DefenseStrings.CritDamageShort, Value = Percent(critDamage) });
 
             if (m.Perks != null)
             {
@@ -579,7 +609,7 @@ namespace AlienDefense.UI.Defense
                     bool active = levelIndex + 1 >= perk.Level;
                     entry.Full.Add(new DefenseStat
                     {
-                        Icon = icons.Bonus,
+                        Icon = DefenseStatIcons.Or(icons.Mastery, icons.Bonus),
                         Label = string.Format(CultureInfo.InvariantCulture, DefenseStrings.Mastery, perk.Level),
                         Value = active ? DefenseStrings.MasteryActive : DefenseStrings.MasteryLocked,
                         Tooltip = perk.Label,
@@ -607,7 +637,7 @@ namespace AlienDefense.UI.Defense
             };
             var bonusStat = new DefenseStat
             {
-                Icon = icons.Bonus, Label = DefenseStrings.HealthBonus, Value = "+" + Percent(bonus),
+                Icon = DefenseStatIcons.Or(icons.HealthBonus, icons.Bonus), Label = DefenseStrings.HealthBonus, Value = "+" + Percent(bonus),
                 Delta = service.IsMaxLevel ? null : "+" + Percent(nextBonus - bonus),
             };
             entry.Core.Add(healthStat);
@@ -644,7 +674,7 @@ namespace AlienDefense.UI.Defense
                 string state = card.EventState == TowerEventState.ComingSoon ? DefenseStrings.StatusSoon
                     : card.EventState == TowerEventState.Ended ? DefenseStrings.StatusEnded
                     : DefenseStrings.StatusActive;
-                entry.Full.Add(new DefenseStat { Icon = icons.Interval, Label = DefenseStrings.Status, Value = state });
+                entry.Full.Add(new DefenseStat { Icon = DefenseStatIcons.Or(icons.Duration, icons.Interval), Label = DefenseStrings.Status, Value = state });
             }
 
             entry.Core.Add(damageType);

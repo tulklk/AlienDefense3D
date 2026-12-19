@@ -106,6 +106,7 @@ namespace AlienDefense.EditorTools
             else
             {
                 report.AppendLine(UpgradePopup(popup, preview));
+                report.AppendLine(DefenseUi.DefensePremiumUi.Apply(menu)); // keep the Galactic Defense V2 layout
                 EditorSceneManager.MarkSceneDirty(menu);
                 EditorSceneManager.SaveScene(menu);
             }

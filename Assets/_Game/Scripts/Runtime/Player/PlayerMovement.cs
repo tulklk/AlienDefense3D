@@ -30,6 +30,10 @@ namespace AlienDefense.Player
         private Terrain[] _terrains;
 
         private Vector3 _currentVelocity;
+
+        /// <summary>Current flight speed as a 0..1 share of the base move speed (engine sound pitch / volume).</summary>
+        public float Speed01 => _definition != null && _definition.MoveSpeed > 0.01f
+            ? Mathf.Clamp01(_currentVelocity.magnitude / _definition.MoveSpeed) : 0f;
         private bool _isInitialized;
         private bool _movementEnabled = true;
         private float _speedMultiplier = 1f;

@@ -44,6 +44,8 @@ namespace AlienDefense.UI.Social
 
         public CosmeticFxLibrary Library => _library;
         public bool IsPlaying => _runs.Count > 0;
+        public bool ReducedMotion => _reducedMotion;
+        public Tier CurrentTier => _tier;
 
         public void Configure(CosmeticFxLibrary library, RectTransform root, Image portrait, Image frame, Tier tier)
         {
@@ -120,12 +122,16 @@ namespace AlienDefense.UI.Social
         private void Add(CosmeticFxProfile profile, bool both)
         {
             if (profile == null) return;
+            // Avatar Animation V2: avatars with a character profile move INSIDE the portrait (AvatarCharacterAnimator) and get shines
+            // on their own reflective parts, so the V1 whole-portrait breathe and the full-portrait light sweep across the face are off.
+            bool character = _library.Characters != null && profile.Id != null && _library.Characters.Find(profile.Id) != null;
             foreach (CosmeticFxLayer layer in profile.Layers)
             {
                 if (layer == null || (_tier == Tier.Light && !layer.Light)) continue;
+                if (character && layer.Kind == CosmeticFxKind.Sweep && layer.Target == CosmeticFxTarget.Portrait) continue;
                 if (layer.Kind == CosmeticFxKind.Breathe)
                 {
-                    if (_portrait != null && layer.Target == CosmeticFxTarget.Portrait && !_breathing)
+                    if (!character && _portrait != null && layer.Target == CosmeticFxTarget.Portrait && !_breathing)
                     {
                         _portraitPos = _portrait.rectTransform.anchoredPosition;
                         _portraitScale = _portrait.rectTransform.localScale;

@@ -37,6 +37,21 @@ namespace AlienDefense.UI.Social
             if (_button != null) _button.onClick.AddListener(() => Clicked?.Invoke(_index));
         }
 
+        /// <summary>Live animation of the tile art (Light tier: only the light layers, max 4 particles each). Non-animated ids stop.</summary>
+        public void SetEffects(CosmeticFxLibrary library, string avatarId, string frameId, bool reducedMotion)
+        {
+            if (_display == null) return;
+            _display.EnsureFx(library, CosmeticFxPlayer.Tier.Light);
+            if (_display.Fx == null) return;
+            _display.Fx.SetReducedMotion(reducedMotion);
+            _display.SetEffects(avatarId, frameId);
+        }
+
+        public void SetReducedMotion(bool reduced)
+        {
+            if (_display != null && _display.Fx != null) _display.Fx.SetReducedMotion(reduced);
+        }
+
         public void Bind(int index, Sprite portrait, Sprite frame, Color rarity, bool owned, bool equipped, bool selected, string equippedText,
             Sprite priceIcon = null, string priceText = null, bool animated = false)
         {

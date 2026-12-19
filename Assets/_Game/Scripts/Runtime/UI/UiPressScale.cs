@@ -25,8 +25,14 @@ namespace AlienDefense.UI
             transform.localScale = Vector3.one;
         }
 
+        /// <summary>Audio hook (Galactic Audio plays the click): raised on every press of a kit button, with whether it can act.
+        /// A narrow static event like EnemyController.AnyResolved - presentation only, no gameplay listens to it.</summary>
+        public static event System.Action<Component, bool> AnyPressed;
+
         public void OnPointerDown(PointerEventData eventData)
         {
+            var selectable = GetComponent<UnityEngine.UI.Selectable>();
+            AnyPressed?.Invoke(this, selectable == null || selectable.IsInteractable());
             ScaleTo(_pressedScale);
         }
 

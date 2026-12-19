@@ -140,6 +140,8 @@ Backend/UGS/CloudCode/tests/   # offline Node.js tests for Cloud Code
 3. Open [`Bootstrap.unity`](Assets/_Game/Scenes/Bootstrap/Bootstrap.unity), press **Play** and choose the first stage on the campaign map.
 4. Tests: **Window → General → Test Runner** in Unity, or `node --test Backend/UGS/CloudCode/tests` for the backend.
 
+> **Audio:** this public repository includes only the CC0 sounds (Kenney, Qvantor). The music and other third-party sound packs are not redistributed here, so those cues are silent in a fresh clone.
+
 ---
 
 ## 🚧 Project status

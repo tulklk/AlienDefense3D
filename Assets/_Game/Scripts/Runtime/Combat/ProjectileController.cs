@@ -294,6 +294,11 @@ namespace AlienDefense.Combat
             }
 
             PlayImpact(visualHitPosition);
+            // impact sound of the tower that fired (audio component added at build time; no lookup when it has none)
+            if (_damageInfo.Source != null && _damageInfo.Source.TryGetComponent(out AlienDefense.Towers.TowerAudioEmitter emitter))
+            {
+                emitter.OnImpact(visualHitPosition);
+            }
             _hitHandler?.OnProjectileHit(_hitTag, _target, transform.position, _damageInfo);
 
             Despawn();

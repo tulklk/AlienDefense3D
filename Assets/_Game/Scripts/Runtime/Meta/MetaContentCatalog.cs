@@ -48,6 +48,11 @@ namespace AlienDefense.Meta
         [Tooltip("Galactic Mail Center (bundled mail, art, approval gates). Empty = no mailbox.")]
         private AlienDefense.Mail.MailCatalog _mail;
 
+        [SerializeField]
+        [Tooltip("Galactic Audio (music states, sound events, bus levels, tower sound profiles). Empty = silent game.")]
+        private AlienDefense.Audio.AudioCatalog _audio;
+
+        public AlienDefense.Audio.AudioCatalog Audio => _audio;
         public AlienDefense.Meta.Saucers.SaucerCatalog Saucers => _saucers;
         public AlienDefense.Mail.MailCatalog Mail => _mail;
         public AlienDefense.LiveOps.GameModeCatalog GameModes => _gameModes;

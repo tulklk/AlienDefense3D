@@ -20,6 +20,9 @@ namespace AlienDefense.UI.Rewards
     /// One Update drives everything (cards, sparkles); nothing allocates per frame.</summary>
     public sealed class ChestRewardPopupView : MonoBehaviour
     {
+        /// <summary>Raised when the reveal opens (chest / reward fanfare).</summary>
+        public event Action Shown;
+
         private enum State { Hidden, Revealing, Ready, Closing }
 
         [Header("Root")]
@@ -188,6 +191,7 @@ namespace AlienDefense.UI.Rewards
 
             _theme = theme ?? _clearTheme;
             gameObject.SetActive(true);
+            Shown?.Invoke();
             transform.SetAsLastSibling();
             BuildCards();
             Layout();

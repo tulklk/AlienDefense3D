@@ -219,6 +219,7 @@ namespace AlienDefense.EditorTools
             if (!defeat)
             {
                 ApplyCelebration(view); // animated rays, sparkles, fireworks, Next glow (VictoryPanelBuilder.Celebration)
+                AlienDefense.EditorTools.VictoryAlien.VictoryAlienPanelSetup.AddTo(view); // the rigged alien behind the header
                 AlienDefense.EditorTools.Galactic.GalacticVictoryStripBuilder.AddTo(view); // "Mission complete ... claim in Missions"
             }
 

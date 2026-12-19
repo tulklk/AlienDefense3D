@@ -48,6 +48,10 @@ namespace AlienDefense.UI
                  "reveal, cleared on Next.")]
         private VictoryCelebrationView _celebration;
 
+        [SerializeField]
+        [Tooltip("Optional (victory only). The rigged alien cheering behind the header.")]
+        private VictoryAlienDisplay _alien;
+
         [Header("Header")]
         [SerializeField]
         private TMP_Text _levelText;
@@ -643,6 +647,11 @@ namespace AlienDefense.UI
                 _celebration.Play();
             }
 
+            if (_alien != null)
+            {
+                _alien.Play(); // ignored while it already plays: a re-show never restarts the cheer
+            }
+
             _introSequence.Insert(0.55f, FadeIn(_levelText, 0.25f));
             _introSequence.Insert(0.70f, FadeIn(_resultText, 0.25f));
 
@@ -882,6 +891,11 @@ namespace AlienDefense.UI
             if (_celebration != null)
             {
                 _celebration.Stop(); // fireworks still flying are cleared before the scene changes
+            }
+
+            if (_alien != null)
+            {
+                _alien.Stop();
             }
 
             NextClicked?.Invoke();

@@ -11,6 +11,7 @@ namespace AlienDefense.Settings
     {
         private readonly PlayerProfileService _profileService;
         private AudioService _audioService;
+        private GalacticAudio _galacticAudio;
 
         public GameSettings Current { get; private set; }
 
@@ -28,6 +29,13 @@ namespace AlienDefense.Settings
         public void AttachAudioService(AudioService audioService)
         {
             _audioService = audioService;
+            ApplyAudioSettings(Current);
+        }
+
+        /// <summary>The app-wide Galactic Audio engine follows Master / Music / SFX (0 = muted) for the whole run.</summary>
+        public void AttachGalacticAudio(GalacticAudio audio)
+        {
+            _galacticAudio = audio;
             ApplyAudioSettings(Current);
         }
 
@@ -98,6 +106,7 @@ namespace AlienDefense.Settings
 
         private void ApplyAudioSettings(GameSettings settings)
         {
+            _galacticAudio?.SetVolumes(settings.MasterVolume, settings.MusicVolume, settings.SfxVolume);
             if (_audioService == null)
             {
                 return;

@@ -101,6 +101,9 @@ namespace AlienDefense.Core
         /// <summary>Phase 4 LiveOps (events, game modes, config, analytics, onboarding). App-lifetime hub; null without the app root.</summary>
         public AlienDefense.LiveOps.LiveOpsHub LiveOps { get; }
 
+        /// <summary>App-wide Galactic Audio engine (music, SFX pools, loops). Same instance for every scene bundle; may be null in tests.</summary>
+        public AlienDefense.Audio.GalacticAudio Audio { get; internal set; }
+
         /// <summary>Galactic Mail Center (inbox, claims, badges). Null without a profile or a MailCatalog.</summary>
         public AlienDefense.Mail.MailService Mail { get; }
 

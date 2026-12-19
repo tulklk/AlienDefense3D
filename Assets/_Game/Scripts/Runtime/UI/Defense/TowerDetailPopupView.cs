@@ -108,6 +108,26 @@ namespace AlienDefense.UI.Defense
         [SerializeField] private CanvasGroup _toast;
         [SerializeField] private TMP_Text _toastText;
 
+        [Header("Premium V2 (optional - AlienDefense/Setup/Defense UI 1)")]
+        [SerializeField] private Image _coinBar;
+        [SerializeField] private Image _cardBar;
+        [Tooltip("Why LEVEL UP cannot run right now (from the upgrade check); hidden when it can.")]
+        [SerializeField] private TMP_Text _reasonText;
+        [SerializeField] private Image _levelUpImage;
+        [SerializeField] private Sprite _levelUpReadySprite;
+        [SerializeField] private Sprite _levelUpBlockedSprite;
+        [Tooltip("About page: damage type, target and the Core numbers of the tower (real data, no new stats).")]
+        [SerializeField] private Transform _aboutTraitsRoot;
+        [SerializeField] private TowerStatCellView _aboutTraitTemplate;
+        [Tooltip("Plate behind the Upgrade bonus line; shown and hidden with it.")]
+        [SerializeField] private GameObject _bonusPlate;
+        [Tooltip("Previous / next arrows y (panel coordinates) per page: Core, Full, About. Empty = untouched.")]
+        [SerializeField] private float[] _arrowYByPage = Array.Empty<float>();
+        [SerializeField] private Color _barReady = new Color(0.45f, 0.95f, 0.3f, 1f);
+        [SerializeField] private Color _barShort = new Color(1f, 0.62f, 0.28f, 1f);
+
+        private UiViewPool<TowerStatCellView> _aboutPool;
+        private readonly System.Collections.Generic.List<DefenseStat> _traits = new System.Collections.Generic.List<DefenseStat>();
         private UiViewPool<TowerStatCellView> _corePool;
         private UiViewPool<TowerStatCellView> _fullPool;
         private Tween _openTween;
@@ -137,6 +157,10 @@ namespace AlienDefense.UI.Defense
             _wired = true;
             _corePool = new UiViewPool<TowerStatCellView>(_coreCellTemplate, _coreCellRow);
             _fullPool = new UiViewPool<TowerStatCellView>(_fullCellTemplate, _fullGrid);
+            if (_aboutTraitTemplate != null && _aboutTraitsRoot != null)
+            {
+                _aboutPool = new UiViewPool<TowerStatCellView>(_aboutTraitTemplate, _aboutTraitsRoot);
+            }
             if (_closeButton != null) _closeButton.onClick.AddListener(() => CloseRequested?.Invoke());
             if (_backdropButton != null) _backdropButton.onClick.AddListener(() => CloseRequested?.Invoke());
             if (_previousButton != null) _previousButton.onClick.AddListener(() => PreviousRequested?.Invoke());
@@ -234,7 +258,7 @@ namespace AlienDefense.UI.Defense
 
             if (_title != null) _title.text = entry.Title;
 
-            string level = entry.IsUnlocked ? string.Format(DefenseStrings.LevelFormat, entry.LevelIndex + 1)
+            string level = entry.IsUnlocked ? string.Format(DefenseStrings.LevelLabel, entry.LevelIndex + 1)
                 : entry.UnlockSource == TowerUnlockSource.Event ? DefenseStrings.EventTower
                 : DefenseStrings.Locked;
             if (_coreLevel != null) _coreLevel.text = level;
@@ -297,6 +321,10 @@ namespace AlienDefense.UI.Defense
 
             FillCells(_corePool, entry.Core);
             FillCells(_fullPool, entry.Full);
+            if (_aboutPool != null)
+            {
+                FillCells(_aboutPool, AboutTraits(entry));
+            }
             if (_aboutText != null) _aboutText.text = string.IsNullOrEmpty(entry.About) ? DefenseStrings.AboutFallback : entry.About;
 
             if (_upgradePanel != null) _upgradePanel.SetActive(entry.CanProgress);
@@ -307,6 +335,7 @@ namespace AlienDefense.UI.Defense
             else if (_bonusText != null)
             {
                 _bonusText.gameObject.SetActive(false);
+                if (_bonusPlate != null) _bonusPlate.SetActive(false);
             }
         }
 
@@ -389,14 +418,74 @@ namespace AlienDefense.UI.Defense
                 if (_levelUpArrow != null) _levelUpArrow.SetActive(entry.IsUnlocked);
 
                 // Stays tappable when unaffordable so the tap can say why; it only looks disabled.
-                if (_levelUpGroup != null) _levelUpGroup.alpha = affordable ? 1f : 0.45f;
+                bool sprites = _levelUpImage != null && _levelUpReadySprite != null && _levelUpBlockedSprite != null;
+                if (sprites) _levelUpImage.sprite = affordable ? _levelUpReadySprite : _levelUpBlockedSprite;
+                if (_levelUpGroup != null) _levelUpGroup.alpha = affordable || sprites ? 1f : 0.45f;
+                SetBar(_coinBar, entry.OwnedCoins, entry.RequiredCoins);
+                if (needsCards) SetBar(_cardBar, entry.OwnedCards, entry.RequiredCards);
+                if (_reasonText != null)
+                {
+                    string reason = affordable ? null : BlockReason(entry, coinsOk, cardsOk);
+                    _reasonText.gameObject.SetActive(!string.IsNullOrEmpty(reason));
+                    _reasonText.text = reason;
+                }
+            }
+            else if (_reasonText != null)
+            {
+                _reasonText.gameObject.SetActive(false);
             }
 
             if (_bonusText != null)
             {
                 _bonusText.gameObject.SetActive(!entry.IsBase);
+                if (_bonusPlate != null) _bonusPlate.SetActive(!entry.IsBase);
                 _bonusText.text = DefenseStrings.UpgradeBonus + "  <color=#FFD84A>+" + DefenseStatBuilder.Percent(entry.UpgradeBonus) + "</color>";
             }
+        }
+
+        /// <summary>The player-facing reason LEVEL UP / UNLOCK cannot run, read from the real upgrade check.</summary>
+        public static string BlockReason(DefenseEntry entry, bool coinsOk, bool cardsOk)
+        {
+            if (!entry.IsUnlocked) return coinsOk ? null : DefenseStrings.NotEnoughCoins;
+            switch (entry.UpgradeCheck)
+            {
+                case MetaUpgradeResult.Success:
+                case MetaUpgradeResult.MaxLevel:
+                    return null;
+                case MetaUpgradeResult.InsufficientCoins:
+                case MetaUpgradeResult.InsufficientCards:
+                    return !coinsOk && !cardsOk ? DefenseStrings.NotEnoughBoth : !coinsOk ? DefenseStrings.NotEnoughCoins : DefenseStrings.NotEnoughCards;
+                case MetaUpgradeResult.Locked:
+                    return DefenseStrings.NotOwned;
+                default:
+                    return DefenseStrings.UpgradeUnavailable;
+            }
+        }
+
+        /// <summary>Fill = owned / required (visual only, clamped; the text keeps the real numbers). Required 0 = full.</summary>
+        private void SetBar(Image bar, int owned, int required)
+        {
+            if (bar == null) return;
+            bar.fillAmount = required > 0 ? Mathf.Clamp01(owned / (float)required) : 1f;
+            bar.color = owned >= required ? _barReady : _barShort;
+        }
+
+        /// <summary>About page lines: the tower's damage type and target (from Full) followed by its Core numbers.</summary>
+        private System.Collections.Generic.List<DefenseStat> AboutTraits(DefenseEntry entry)
+        {
+            _traits.Clear();
+            for (int i = 0; i < entry.Full.Count; i++)
+            {
+                string label = entry.Full[i].Label;
+                if (label == DefenseStrings.DamageType || label == DefenseStrings.Target) _traits.Add(entry.Full[i]);
+            }
+
+            for (int i = 0; i < entry.Core.Count; i++)
+            {
+                if (!_traits.Contains(entry.Core[i])) _traits.Add(entry.Core[i]);
+            }
+
+            return _traits;
         }
 
         // The DOTween UI module is not referenced by this assembly, so CanvasGroup / RectTransform tweens go through
@@ -463,6 +552,15 @@ namespace AlienDefense.UI.Defense
                 if (_tabImages[i] != null)
                 {
                     _tabImages[i].sprite = i == (int)page ? _tabSelected : _tabNormal;
+                }
+            }
+
+            // arrows sit on the picture on Core, beside the page heading elsewhere (never over a stat card)
+            if ((int)page < _arrowYByPage.Length)
+            {
+                foreach (Button arrow in new[] { _previousButton, _nextButton })
+                {
+                    if (arrow != null && arrow.transform is RectTransform rt) rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, _arrowYByPage[(int)page]);
                 }
             }
 

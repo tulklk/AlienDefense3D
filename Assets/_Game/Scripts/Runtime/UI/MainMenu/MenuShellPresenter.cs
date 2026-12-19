@@ -9,6 +9,9 @@ namespace AlienDefense.UI.MainMenu
 {
     public sealed class MenuShellPresenter : MonoBehaviour
     {
+        /// <summary>Raised after the bottom-nav tab really changed (music / tab sound).</summary>
+        public event System.Action<MenuTab> TabChanged;
+
         [SerializeField]
         private MenuShellView _view;
 
@@ -176,6 +179,7 @@ namespace AlienDefense.UI.MainMenu
             }
 
             _activeTab = tab;
+            TabChanged?.Invoke(tab);
 
             if (_view != null)
             {

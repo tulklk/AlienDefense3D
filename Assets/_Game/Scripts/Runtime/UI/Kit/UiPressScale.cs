@@ -33,8 +33,12 @@ namespace AlienDefense.UI.Kit
             transform.localScale = _rest;
         }
 
+        /// <summary>Audio hook (Galactic Audio plays the click), raised on every press with whether the button can act.</summary>
+        public static event System.Action<Component, bool> AnyPressed;
+
         public void OnPointerDown(PointerEventData eventData)
         {
+            AnyPressed?.Invoke(this, _selectable == null || _selectable.IsInteractable());
             if (_selectable != null && !_selectable.IsInteractable()) return;
             _target = _pressedScale;
             _animating = true;

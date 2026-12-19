@@ -1,0 +1,953 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b42ab027e39f7cd4599557f5d0069903, type: 3}
+  m_Name: GalacticAudioCatalog
+  m_EditorClassIdentifier: AlienDefense.Runtime::AlienDefense.Audio.AudioCatalog
+  _cues:
+  - Id: ui.click
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: fad338efc7839d641ae491eaaeb20c82, type: 3}
+    - {fileID: 8300000, guid: 3d15c9479e5c9e34584936423e25b354, type: 3}
+    - {fileID: 8300000, guid: f1b4a3aee8b42044bb9111a41211db07, type: 3}
+    - {fileID: 8300000, guid: 92df8495cdcd03843acab50fb2687a6c, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.04
+    MaxConcurrent: 3
+    Priority: 64
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.tab
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 936a9d4a722155645b0b471dcd7c8519, type: 3}
+    - {fileID: 8300000, guid: 0f1c8dd751dca69468d9999e1929a660, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.08
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.popup.open
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: f55372519250ff44297fd17319892a6f, type: 3}
+    - {fileID: 8300000, guid: 0562afbfcdef7a648b4a6304ab8d63c3, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.1
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.popup.close
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 194d6d6e2d0a3004b80e96f80c6eee63, type: 3}
+    - {fileID: 8300000, guid: 6a993b277d61a0549866e467ee22b93d, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.1
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.confirm
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: aaae5ef0d97f5ff8461497f4b5fcf598, type: 3}
+    - {fileID: 8300000, guid: 826871050437c99f2e87ab0a5520ddc3, type: 3}
+    - {fileID: 8300000, guid: 54a04ace1c5dd9f00d365cff875cda53, type: 3}
+    Volume: 0.6
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.1
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.cancel
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 00806a0bb3f581e0852239e3d09033cc, type: 3}
+    - {fileID: 8300000, guid: de48d6f478e486b11a39025b5befe863, type: 3}
+    - {fileID: 8300000, guid: 7df7a0d74b0dc21f5afa231bcd83c09b, type: 3}
+    Volume: 0.4
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.12
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.error
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 4df32ee91690aff25d13df94f9c33890, type: 3}
+    - {fileID: 8300000, guid: 191b816653b06ce488be6c12de1faa4b, type: 3}
+    - {fileID: 8300000, guid: 624fffd5e3f1dc82471a6e45b8aca71e, type: 3}
+    Volume: 0.55
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.3
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ui.notification
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: ddbf5f1fdff31f037372b8f10d3ba046, type: 3}
+    - {fileID: 8300000, guid: 08c258c7c54f505c35f0ec5b243aecc0, type: 3}
+    - {fileID: 8300000, guid: ea7914ad9da6dd5679733242853935ce, type: 3}
+    Volume: 0.55
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.5
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.coin
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: 5255fc4a402b6f5fc0b29ae620c21fbb, type: 3}
+    - {fileID: 8300000, guid: 46e2df6223b4cfc5ad9d86aca60746ef, type: 3}
+    - {fileID: 8300000, guid: dac83c018a123e993080a5e099b30bcf, type: 3}
+    Volume: 0.6
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.06
+    MaxConcurrent: 4
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.common
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: c7a2cb8e5a47e909f5cd80e39542bd59, type: 3}
+    - {fileID: 8300000, guid: 15ebfd0d23ffd3b0e63f8368dd2005f4, type: 3}
+    - {fileID: 8300000, guid: 31411e9be5dbcd1abdd3686222c5c439, type: 3}
+    Volume: 0.7
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.rare
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: af2810caac059c99503b45c90ad92d52, type: 3}
+    - {fileID: 8300000, guid: f26862c391b49045b99259c46880372d, type: 3}
+    - {fileID: 8300000, guid: 3419f0eea4eea0e4ce60fd01ede2fbc6, type: 3}
+    Volume: 0.75
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.3
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.levelup
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: f0981e45c903b594601d009825794d9f, type: 3}
+    - {fileID: 8300000, guid: 55c69b07c4b1798ad823dada45745915, type: 3}
+    - {fileID: 8300000, guid: 1f4d7e22749d0888620c10af3d0774a4, type: 3}
+    Volume: 0.8
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.5
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.quest
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: 51e239f1a92a0441caa926184b3e59ac, type: 3}
+    - {fileID: 8300000, guid: d3d9539a99333c4bc55c676d29da7d0d, type: 3}
+    - {fileID: 8300000, guid: 3155e5b2b26d6a41cab69e582830ef90, type: 3}
+    Volume: 0.75
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.5
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: reward.chest
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: af2810caac059c99503b45c90ad92d52, type: 3}
+    - {fileID: 8300000, guid: f26862c391b49045b99259c46880372d, type: 3}
+    - {fileID: 8300000, guid: 3419f0eea4eea0e4ce60fd01ede2fbc6, type: 3}
+    Volume: 0.8
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.8
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.hover.loop
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: dea0ad1ab7838364b8a1bf63df073fb0, type: 3}
+    Volume: 0.4
+    Pitch: {x: 1, y: 1}
+    Cooldown: 0.05
+    MaxConcurrent: 3
+    Priority: 40
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.power.on
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: f88ea72d8912dd4459a1ecd1eeec04c9, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.beam.start
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: 125cad1439b4bf245ade7f5a36de09f2, type: 3}
+    Volume: 0.4
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.25
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.beam.loop
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: f9f930a43ab1d1a42b4af93789570e10, type: 3}
+    Volume: 0.45
+    Pitch: {x: 1, y: 1}
+    Cooldown: 0.05
+    MaxConcurrent: 3
+    Priority: 40
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.beam.stop
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: 948f7f7b3bc8a704bafaee71d3f6f3dd, type: 3}
+    Volume: 0.3
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.25
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.absorb
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: b30e7d342341812449105ba4896332cf, type: 3}
+    - {fileID: 8300000, guid: 86815998a97fc414b9b481b08f91a5ef, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.12
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.absorb.prop
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: f777e5815f9fab026da3bf2a544590bf, type: 3}
+    - {fileID: 8300000, guid: 39c734618e99398a248c24592f25f0b0, type: 3}
+    - {fileID: 8300000, guid: af7af319ec36f590219b5d74b82764b1, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.12
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.energy
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: 3532a23e42ba89c903bacdaa40b1d647, type: 3}
+    - {fileID: 8300000, guid: 07b6687018c6f6480206a5c354af5598, type: 3}
+    - {fileID: 8300000, guid: 150dfdaa5c7a062c9a9f2e346988cc5f, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.05
+    MaxConcurrent: 4
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.missile
+    Bus: 3
+    Clips:
+    - {fileID: 8300000, guid: 17f3805d11575844d85b49435bac1572, type: 3}
+    - {fileID: 8300000, guid: 380a61624a607f042ab5e96218f37633, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: ufo.cargo.full
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: 4df32ee91690aff25d13df94f9c33890, type: 3}
+    - {fileID: 8300000, guid: 191b816653b06ce488be6c12de1faa4b, type: 3}
+    - {fileID: 8300000, guid: 624fffd5e3f1dc82471a6e45b8aca71e, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 1.2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.build
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 26269d0ca189580f193f1a9cdf7a4ba7, type: 3}
+    - {fileID: 8300000, guid: 141ebe1af39f53d59752c2e8299c5474, type: 3}
+    - {fileID: 8300000, guid: 705e65a5befded9281caec5ed3bb48e2, type: 3}
+    Volume: 0.7
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.15
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.upgrade
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: f0981e45c903b594601d009825794d9f, type: 3}
+    - {fileID: 8300000, guid: 55c69b07c4b1798ad823dada45745915, type: 3}
+    - {fileID: 8300000, guid: 1f4d7e22749d0888620c10af3d0774a4, type: 3}
+    Volume: 0.65
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.sell
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 5255fc4a402b6f5fc0b29ae620c21fbb, type: 3}
+    - {fileID: 8300000, guid: 46e2df6223b4cfc5ad9d86aca60746ef, type: 3}
+    - {fileID: 8300000, guid: dac83c018a123e993080a5e099b30bcf, type: 3}
+    Volume: 0.6
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.2
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.countdown
+    Bus: 1
+    Clips:
+    - {fileID: 8300000, guid: a5c1217fed6f1b241a81fff80f88cb15, type: 3}
+    Volume: 0.6
+    Pitch: {x: 1, y: 1}
+    Cooldown: 0.5
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.wave.start
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: bb7ec78307977b54b99abcf4e1f744d8, type: 3}
+    Volume: 0.65
+    Pitch: {x: 1, y: 1}
+    Cooldown: 2
+    MaxConcurrent: 3
+    Priority: 20
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.wave.complete
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: 51e239f1a92a0441caa926184b3e59ac, type: 3}
+    - {fileID: 8300000, guid: d3d9539a99333c4bc55c676d29da7d0d, type: 3}
+    - {fileID: 8300000, guid: 3155e5b2b26d6a41cab69e582830ef90, type: 3}
+    Volume: 0.55
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 1
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.wave.final
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 9fc03a91b5216b74394a6166059d68f2, type: 3}
+    Volume: 0.6
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 2
+    MaxConcurrent: 3
+    Priority: 20
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.boss.warning
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 00b37e91686d81b4394848ebaac0aa21, type: 3}
+    Volume: 0.7
+    Pitch: {x: 1, y: 1}
+    Cooldown: 5
+    MaxConcurrent: 3
+    Priority: 10
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.base.hit
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 11c0988523cebcf49a93e4e7f9497cd9, type: 3}
+    - {fileID: 8300000, guid: e640f32102dd3c546b0cd6f1874df9d2, type: 3}
+    - {fileID: 8300000, guid: bdc44ac0098b9104ab00b71063ca7f87, type: 3}
+    - {fileID: 8300000, guid: 94e1398bff46a7644afef43c9735d232, type: 3}
+    - {fileID: 8300000, guid: 6bd113e9729c37a46b05831de61b407d, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.5
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.base.critical
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: a7696a2bf114ed3438fefac35ec6ec66, type: 3}
+    Volume: 0.65
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 5
+    MaxConcurrent: 3
+    Priority: 20
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.victory
+    Bus: 5
+    Clips:
+    - {fileID: 8300000, guid: f0981e45c903b594601d009825794d9f, type: 3}
+    - {fileID: 8300000, guid: 55c69b07c4b1798ad823dada45745915, type: 3}
+    - {fileID: 8300000, guid: 1f4d7e22749d0888620c10af3d0774a4, type: 3}
+    Volume: 0.85
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 3
+    MaxConcurrent: 3
+    Priority: 5
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: combat.defeat
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 7e1d93a9c4a822b47a3b04349b1bb3c2, type: 3}
+    Volume: 0.7
+    Pitch: {x: 1, y: 1}
+    Cooldown: 3
+    MaxConcurrent: 3
+    Priority: 5
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: enemy.zombie.groan
+    Bus: 4
+    Clips:
+    - {fileID: 8300000, guid: f462d308fc6a648b288adb78161502a5, type: 3}
+    - {fileID: 8300000, guid: 824a492d546744169b7e4460926ebb2a, type: 3}
+    - {fileID: 8300000, guid: 69812e02fdf6c421a938309cc2d45922, type: 3}
+    - {fileID: 8300000, guid: 8b8be6e6b3dd044d782ae23b59519a28, type: 3}
+    Volume: 0.3
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 4
+    MaxConcurrent: 1
+    Priority: 128
+    Spatial: 0
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: enemy.zombie.death
+    Bus: 4
+    Clips:
+    - {fileID: 8300000, guid: 5b29b0de6b62747e68ebf332c8811f35, type: 3}
+    - {fileID: 8300000, guid: 4ab62cbf20de44a4582c40ed442be13a, type: 3}
+    - {fileID: 8300000, guid: fb7fbee5d5ed64bd1a8ca1ad242ba7eb, type: 3}
+    - {fileID: 8300000, guid: 381951b7e211640659f2659520c3145b, type: 3}
+    Volume: 0.4
+    Pitch: {x: 1, y: 1.2}
+    Cooldown: 0.09
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: enemy.boss.roar
+    Bus: 4
+    Clips:
+    - {fileID: 8300000, guid: b7284155518ed4dbe918cab5ae88013a, type: 3}
+    - {fileID: 8300000, guid: 503cac27b8c114382ba06293cf68902c, type: 3}
+    - {fileID: 8300000, guid: 7d76f8d46388e4a88a47beac2f2f0bc6, type: 3}
+    Volume: 0.9
+    Pitch: {x: 0.72, y: 0.8}
+    Cooldown: 3
+    MaxConcurrent: 1
+    Priority: 10
+    Spatial: 1
+    SpatialBlend: 0.3
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: enemy.boss.death
+    Bus: 4
+    Clips:
+    - {fileID: 8300000, guid: 6c5183068ed5af144b806ae996fe0938, type: 3}
+    - {fileID: 8300000, guid: 4073b73cb7614c24a8f571743e4d94cf, type: 3}
+    Volume: 0.9
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 1
+    MaxConcurrent: 1
+    Priority: 10
+    Spatial: 1
+    SpatialBlend: 0.3
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.laser.light
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 5ff5bd936a30a904da907f35c8dd382e, type: 3}
+    - {fileID: 8300000, guid: 8154f5e18ea48164e9cb0132012cf432, type: 3}
+    - {fileID: 8300000, guid: e0894d72d41ebbe49b525ac71176337b, type: 3}
+    - {fileID: 8300000, guid: 5dbc74a65da58144aa0a20190bcd4909, type: 3}
+    Volume: 0.42
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.05
+    MaxConcurrent: 4
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.laser.heavy
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 18d6a007b013c9d4ebf7f7c44e1e5f06, type: 3}
+    - {fileID: 8300000, guid: 45e5a2d015897d34780787ab6e691387, type: 3}
+    - {fileID: 8300000, guid: 1c70a865ec8b17d4fa26c76eb6f17c4c, type: 3}
+    - {fileID: 8300000, guid: 1c296947519a8ef4380c5302267cf26d, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.08
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.zap
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: b594be67b80e13847bd259680c288adb, type: 3}
+    - {fileID: 8300000, guid: 4a70a51cec7bc384893f02a1e3a77abc, type: 3}
+    - {fileID: 8300000, guid: 8f18374a927e7aa46bc165dbb7bea39a, type: 3}
+    - {fileID: 8300000, guid: eb7e9c7b20fe8bd48a568d408b6117b2, type: 3}
+    - {fileID: 8300000, guid: 914161f2b6a93c24f85564e0264da1a0, type: 3}
+    Volume: 0.42
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.05
+    MaxConcurrent: 4
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.small
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 8ab4480717e3d11468163c6b524e793d, type: 3}
+    - {fileID: 8300000, guid: 9384640713e47aa4996f07364f933a9b, type: 3}
+    - {fileID: 8300000, guid: f52943d7e26ef8a4e95b94065c166a35, type: 3}
+    - {fileID: 8300000, guid: 46d6d5d208ccfbc4f9010677762a88ca, type: 3}
+    - {fileID: 8300000, guid: 477e63620e7eab646a4a8baa0c6b379f, type: 3}
+    Volume: 0.32
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.05
+    MaxConcurrent: 4
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.large
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 0456e047a269f6a4da435c68c9cdca56, type: 3}
+    - {fileID: 8300000, guid: 164de8a8c95089346bada02674a66138, type: 3}
+    - {fileID: 8300000, guid: b5735a8f0065ff647b574219e7580e2f, type: 3}
+    - {fileID: 8300000, guid: 303e8a14d4400dc46acebc903082f4fe, type: 3}
+    - {fileID: 8300000, guid: 2c835d16d3e14664f9d3f078981da626, type: 3}
+    Volume: 0.5
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.1
+    MaxConcurrent: 2
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.ice
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: f44ad29a2d4f3fb48b4eb51303ad00ca, type: 3}
+    - {fileID: 8300000, guid: d609a4cc032a94c4aa1973e245e7699d, type: 3}
+    - {fileID: 8300000, guid: f1094fbd51438cb4184da6afbd2f7239, type: 3}
+    Volume: 0.42
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.08
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.slime
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: b30e7d342341812449105ba4896332cf, type: 3}
+    - {fileID: 8300000, guid: 86815998a97fc414b9b481b08f91a5ef, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.1
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.pulse
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 8a343cb2e5bf24d129408aa2696dd0ce, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.5
+    MaxConcurrent: 2
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.gravity
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 9fc03a91b5216b74394a6166059d68f2, type: 3}
+    Volume: 0.42
+    Pitch: {x: 0.8, y: 0.9}
+    Cooldown: 0.8
+    MaxConcurrent: 2
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: tower.missile
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 50238a32333496c46bf4f0eef34ca63c, type: 3}
+    - {fileID: 8300000, guid: ffa45816b43df074790e9986c5b85b3c, type: 3}
+    - {fileID: 8300000, guid: b590eb6e51c172d4ea06202230bf8177, type: 3}
+    Volume: 0.48
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.12
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: impact.explosion
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: ed22dada7876ab74e817add4c63a6dce, type: 3}
+    - {fileID: 8300000, guid: 1235380eb3f07ff40965b7c5698ac689, type: 3}
+    - {fileID: 8300000, guid: 95509f52796be0644a204efa885416b8, type: 3}
+    - {fileID: 8300000, guid: e8089892805ad74488a651384490a09c, type: 3}
+    - {fileID: 8300000, guid: 2f34036feb61d7e4d88924d362cd2f4f, type: 3}
+    Volume: 0.45
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.06
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: impact.big
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 6c5183068ed5af144b806ae996fe0938, type: 3}
+    - {fileID: 8300000, guid: 4073b73cb7614c24a8f571743e4d94cf, type: 3}
+    Volume: 0.55
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.25
+    MaxConcurrent: 2
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: impact.zap
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 11c0988523cebcf49a93e4e7f9497cd9, type: 3}
+    - {fileID: 8300000, guid: bdc44ac0098b9104ab00b71063ca7f87, type: 3}
+    - {fileID: 8300000, guid: 6bd113e9729c37a46b05831de61b407d, type: 3}
+    Volume: 0.25
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.06
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: impact.ice
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 6121ebafdf82faa48b875c0eeaea1765, type: 3}
+    - {fileID: 8300000, guid: 476e5bd99a7957e42ae29ac7d5624114, type: 3}
+    - {fileID: 8300000, guid: a9f89a3e386c9104a9f2cad6119c5274, type: 3}
+    - {fileID: 8300000, guid: f90e9add33f156a4d87564c53f465136, type: 3}
+    - {fileID: 8300000, guid: 0898b67c72aee6e4cb7c3f6b6ab58469, type: 3}
+    - {fileID: 8300000, guid: b28fd07867d8aff49a2dc587548d5398, type: 3}
+    Volume: 0.35
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.06
+    MaxConcurrent: 3
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  - Id: impact.slime
+    Bus: 2
+    Clips:
+    - {fileID: 8300000, guid: 86815998a97fc414b9b481b08f91a5ef, type: 3}
+    Volume: 0.35
+    Pitch: {x: 0.96, y: 1.04}
+    Cooldown: 0.08
+    MaxConcurrent: 2
+    Priority: 128
+    Spatial: 1
+    SpatialBlend: 0.6
+    MinDistance: 15
+    MaxDistance: 80
+  _music:
+  - Cue: 1
+    Clip: {fileID: 8300000, guid: 4c6c8a410b5772b4b860d19920fd667b, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 2
+    Clip: {fileID: 8300000, guid: a4c6d33d860746f4f897d5a7316f06f4, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 3
+    Clip: {fileID: 8300000, guid: 816b6eab58d24c646a55f35fb63b0f1f, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 10
+    Clip: {fileID: 8300000, guid: 208d77c9f382b874fb4f4b717f74c3bb, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 11
+    Clip: {fileID: 8300000, guid: 486166e37f63a27418057c62e8259787, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 12
+    Clip: {fileID: 8300000, guid: cd8f2744e56f1b948a405f01ac9bd54a, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 13
+    Clip: {fileID: 8300000, guid: 0ef39fc92837ad34fb18d97e49983bf5, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 14
+    Clip: {fileID: 8300000, guid: 4c6c8a410b5772b4b860d19920fd667b, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 15
+    Clip: {fileID: 8300000, guid: f76a4299c55d8fb45bb69bb2e45015d0, type: 3}
+    Volume: 0.85
+    Loop: 0
+  - Cue: 20
+    Clip: {fileID: 8300000, guid: 6460ec8cc6913b24db1b2c5deace2b2b, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 21
+    Clip: {fileID: 8300000, guid: 4ce5a18c2d4fe234797a92b76b82e5bc, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 22
+    Clip: {fileID: 8300000, guid: cd8f2744e56f1b948a405f01ac9bd54a, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 23
+    Clip: {fileID: 8300000, guid: 486166e37f63a27418057c62e8259787, type: 3}
+    Volume: 0.85
+    Loop: 1
+  - Cue: 24
+    Clip: {fileID: 8300000, guid: 0ef39fc92837ad34fb18d97e49983bf5, type: 3}
+    Volume: 0.85
+    Loop: 1
+  _buses:
+  - Bus: 0
+    Level: 0.6
+  - Bus: 1
+    Level: 0.65
+  - Bus: 2
+    Level: 0.55
+  - Bus: 3
+    Level: 0.4
+  - Bus: 4
+    Level: 0.3
+  - Bus: 5
+    Level: 0.7
+  - Bus: 6
+    Level: 0.25
+  _towers:
+  - TowerId: tower_blaster
+    Attack: tower.laser.light
+    Impact: impact.zap
+    MinInterval: 0.08
+  - TowerId: tower_frost
+    Attack: tower.ice
+    Impact: impact.ice
+    MinInterval: 0.1
+  - TowerId: tower_mortar
+    Attack: tower.laser.heavy
+    Impact: impact.explosion
+    MinInterval: 0.15
+  - TowerId: tower_pumpkin
+    Attack: tower.laser.heavy
+    Impact: impact.explosion
+    MinInterval: 0.2
+  - TowerId: tower_gatling
+    Attack: tower.small
+    Impact: 
+    MinInterval: 0.1
+  - TowerId: tower_bloom
+    Attack: tower.slime
+    Impact: impact.slime
+    MinInterval: 0.15
+  - TowerId: tower_storm_coil
+    Attack: tower.zap
+    Impact: impact.zap
+    MinInterval: 0.1
+  - TowerId: tower_cryo
+    Attack: tower.ice
+    Impact: impact.ice
+    MinInterval: 0.12
+  - TowerId: tower_singularity
+    Attack: tower.gravity
+    Impact: 
+    MinInterval: 0.8
+  - TowerId: tower_arc_tesla
+    Attack: tower.zap
+    Impact: impact.zap
+    MinInterval: 0.1
+  - TowerId: tower_plasma_reactor
+    Attack: tower.pulse
+    Impact: 
+    MinInterval: 0.6
+  - TowerId: tower_quantum_missile
+    Attack: tower.missile
+    Impact: impact.explosion
+    MinInterval: 0.15
+  - TowerId: tower_omega
+    Attack: tower.large
+    Impact: impact.big
+    MinInterval: 0.2
+  _defaultTower:
+    TowerId: default
+    Attack: tower.laser.light
+    Impact: impact.zap
+    MinInterval: 0.1
+  _musicFade: 1.5

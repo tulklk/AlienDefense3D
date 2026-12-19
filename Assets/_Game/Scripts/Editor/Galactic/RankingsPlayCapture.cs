@@ -87,16 +87,31 @@ namespace AlienDefense.EditorTools.Galactic
         private static void MenuSocialV2() => Start(SocialV2);
 
         public const string BaseV2 = "BaseV2";
+        public const string DefenseV2 = "DefenseV2";
+        public const string TileFx = "CosmeticTileFx";
+        public const string AvatarAnim = "AvatarAnimV2";
+
+        [MenuItem("AlienDefense/UI/Player Profile/Capture Avatar Animation V2 (Play mode, real data, 20 avatars)", false, 47)]
+        private static void MenuAvatarAnim() => Start(AvatarAnim);
+
+        [MenuItem("AlienDefense/UI/Player Profile/Capture Edit Profile tile animations (Play mode, real data)", false, 46)]
+        private static void MenuTileFx() => Start(TileFx);
+
+        [MenuItem("AlienDefense/Setup/Defense UI 2. Capture Defense Premium V2 (Play mode, real data + labelled fixtures)", false, 402)]
+        private static void MenuDefenseV2() => Start(DefenseV2);
 
         [MenuItem("AlienDefense/Base/UI 2. Capture Premium Base UI V2 (Play mode, real data + labelled fixtures)", false, 302)]
         private static void MenuBaseV2() => Start(BaseV2);
 
-        private static bool IsProfileTag(string tag) => tag == ProfileBefore || tag == ProfileAfter || tag == ProfileV21 || tag == SocialV2 || tag == RankingsV5 || tag == BaseV2;
+        private static bool IsProfileTag(string tag) => tag == ProfileBefore || tag == ProfileAfter || tag == ProfileV21 || tag == SocialV2 || tag == RankingsV5 || tag == BaseV2 || tag == DefenseV2 || tag == TileFx || tag == AvatarAnim;
 
         private static string Dir(string tag) => tag == V3Tag ? V3Root : tag == V4Tag ? V4Root
             : tag == ProfileBefore ? ProfileRoot + "/before" : tag == ProfileAfter ? ProfileRoot + "/after"
             : tag == ProfileV21 ? "Docs/Profile/Review/FinalPolishV21" : tag == SocialV2 ? "Docs/Social/Review/FriendsPremiumV2" : tag == RankingsV5 ? "Docs/Galactic/Review/RankingsV5/" + EditorPrefs.GetString(PrefTag + ".sub", "after")
-            : tag == BaseV2 ? "Docs/Base/Review/PremiumUIV2" : Path.Combine(Root, tag);
+            : tag == BaseV2 ? "Docs/Base/Review/PremiumUIV2"
+            : tag == TileFx ? "Docs/Profile/Review/TileFx"
+            : tag == AvatarAnim ? "Docs/Profile/Review/AvatarAnimV2/play"
+            : tag == DefenseV2 ? "Docs/Defense/Review/PremiumUIV2/" + EditorPrefs.GetString(PrefTag + ".sub", "after") : Path.Combine(Root, tag);
 
         private static string Tag => EditorPrefs.GetString(PrefTag, "after");
 
@@ -503,7 +518,7 @@ namespace AlienDefense.EditorTools.Galactic
             Log.Add(when + ": popup open=" + (root != null && root.activeInHierarchy) + ", preview=" + (name != null ? name.text : "?") + ", action=" + (action != null ? action.text : "?") + ", active fx players=" + fx);
         }
 
-        private static Step[] Steps => Tag == V3Tag ? StepsV3 : Tag == V4Tag ? StepsV4 : Tag == ProfileV21 ? StepsProfileV21 : Tag == SocialV2 ? StepsSocialV2 : Tag == RankingsV5 ? StepsRankingsV5 : Tag == BaseV2 ? StepsBaseV2 : IsProfileTag(Tag) ? StepsProfile : StepsV2;
+        private static Step[] Steps => Tag == V3Tag ? StepsV3 : Tag == V4Tag ? StepsV4 : Tag == ProfileV21 ? StepsProfileV21 : Tag == SocialV2 ? StepsSocialV2 : Tag == RankingsV5 ? StepsRankingsV5 : Tag == BaseV2 ? StepsBaseV2 : Tag == DefenseV2 ? StepsDefenseV2 : Tag == TileFx ? StepsTileFx : Tag == AvatarAnim ? StepsAvatarAnim : IsProfileTag(Tag) ? StepsProfile : StepsV2;
 
         // Rankings V5 polish: the real Rankings popup (whole canvas), every main tab + a second filter; nothing is submitted
         private static readonly Step[] StepsRankingsV5 =
@@ -544,6 +559,239 @@ namespace AlienDefense.EditorTools.Galactic
             C("08_MaxLevel_Fixture", () => { }, 0.5, false, copy => BaseFixture(copy, 2)),
             S("close", () => BasePresenterCall("ClosePopup"), 0.5),
         };
+
+        // Galactic Defense Premium V2: the real Defense tab on the real save (open / switch / scroll only - nothing is bought,
+        // unlocked or levelled); every entry of the catalog gets its Core Stats shot, special towers Full Stats + About.
+        // Edit Profile collection: animated tiles (two frames of the Avatar tab, then the Frame tab) - opening / tabs only
+        private static readonly Step[] StepsTileFx =
+        {
+            S("open", () => ProfileP()?.Open(), 3.0),
+            new Step { Name = "01_AvatarTiles_A", Act = () => SocialP()?.OpenEditProfile(false), Wait = 2.0, WholeCanvas = true },
+            new Step { Name = "02_AvatarTiles_B", Act = () => { }, Wait = 0.45, WholeCanvas = true },
+            new Step { Name = "03_FrameTiles_A", Act = () => TapEditTab(1), Wait = 1.5, WholeCanvas = true },
+            new Step { Name = "04_FrameTiles_B", Act = () => { }, Wait = 0.45, WholeCanvas = true },
+            new Step { Name = "05_FrameTiles_Bottom", Act = () => ScrollEdit(0f), Wait = 1.0, WholeCanvas = true },
+            new Step { Name = "06_AvatarTiles_Bottom_A", Act = () => { TapEditTab(0); ScrollEdit(0f); }, Wait = 1.2, WholeCanvas = true },
+            new Step { Name = "07_AvatarTiles_Bottom_B", Act = () => { }, Wait = 1.7, WholeCanvas = true },
+        };
+
+        // Premium Avatar Animation V2: every avatar 01-20 selected (preview only - nothing bought / equipped) in the real Edit Profile
+        // at 1080x2400. Animated ones get two extra frozen QA poses (blink, signature mid) so the stills show the per-part motion.
+        private static Step[] _stepsAvatarAnim;
+
+        private static Step[] StepsAvatarAnim
+        {
+            get
+            {
+                if (_stepsAvatarAnim != null) return _stepsAvatarAnim;
+                var list = new List<Step>
+                {
+                    new Step { Name = "00_CommanderProfile_Card", Act = () => { ProfileP()?.Open(); }, Wait = 3.0, WholeCanvas = true },
+                    S("log_profile", () => LogAnimators("profile open"), 0.2),
+                    new Step { Name = "00b_EditProfile_Open", Act = () => SocialP()?.OpenEditProfile(false), Wait = 2.0, WholeCanvas = true },
+                };
+                for (int n = 1; n <= 20; n++)
+                {
+                    string id = "a_" + n.ToString("000"), tag = n.ToString("00");
+                    float scroll = n <= 9 ? 1f : n <= 15 ? 0.5f : 0f;
+                    list.Add(new Step
+                    {
+                        Name = tag + "_" + id + "_live", Act = () => { PreviewAnim()?.QaHold(false); ScrollEdit(scroll); TapId(id); }, Wait = 1.3, WholeCanvas = true,
+                        Crops = new[] { (tag + "_" + id + "_live_crop", new[] { EW + "Preview" }) }
+                    });
+                    list.Add(S("log_" + id, () => LogAnimators(id), 0.1));
+                    if (n <= 10) continue;
+                    list.Add(new Step
+                    {
+                        Name = tag + "_" + id + "_blink", Act = () => { var a = PreviewAnim(); a?.QaHold(true); a?.QaPose(1f, true, -1f); }, Wait = 0.3, WholeCanvas = true,
+                        Crops = new[] { (tag + "_" + id + "_blink_crop", new[] { EW + "Preview" }) }
+                    });
+                    list.Add(new Step
+                    {
+                        Name = tag + "_" + id + "_signature", Act = () => { var a = PreviewAnim(); a?.QaHold(true); a?.QaPose(1f, false, 0.4f); }, Wait = 0.3, WholeCanvas = true,
+                        Crops = new[] { (tag + "_" + id + "_signature_crop", new[] { EW + "Preview" }) }
+                    });
+                }
+
+                list.Add(new Step { Name = "21_Grid_Premium_Tiles", Act = () => { PreviewAnim()?.QaHold(false); ScrollEdit(0f); }, Wait = 1.5, WholeCanvas = true });
+                list.Add(S("log_grid", () => LogAnimators("grid bottom"), 0.1));
+                list.Add(new Step { Name = "22_FrameTab_NoCharacter", Act = () => TapEditTab(1), Wait = 1.2, WholeCanvas = true });
+                list.Add(S("log_frames", () => LogAnimators("frame tab"), 0.1));
+                return _stepsAvatarAnim = list.ToArray();
+            }
+        }
+
+        private static AlienDefense.UI.Social.AvatarCharacterAnimator PreviewAnim()
+        {
+            AlienDefense.UI.Social.EditProfileView v = EditV();
+            var prev = v != null ? new SerializedObject(v).FindProperty("_preview").objectReferenceValue as AlienDefense.UI.Social.CosmeticAvatarView : null;
+            return prev != null ? prev.Character : null;
+        }
+
+        /// <summary>Real runtime state of every character animator in the scene (what is animating, quality, grid size).</summary>
+        private static void LogAnimators(string when)
+        {
+            var all = Object.FindObjectsByType<AlienDefense.UI.Social.AvatarCharacterAnimator>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            var parts = new List<string>();
+            foreach (var a in all)
+            {
+                if (a.Profile == null) continue;
+                string path = a.transform.parent != null ? a.transform.parent.name + "/" + a.name : a.name;
+                parts.Add(a.Profile.Id + "@" + path + " " + a.CurrentQuality + (a.IsAnimating ? " animating" : " idle") + " verts=" + a.VertexCount);
+            }
+
+            Log.Add("[anim " + when + "] " + all.Length + " animators, " + parts.Count + " with a profile: " + string.Join(" | ", parts));
+        }
+
+        private static Step[] _stepsDefense;
+
+        private static Step[] StepsDefenseV2
+        {
+            get
+            {
+                if (_stepsDefense != null) return _stepsDefense;
+                var list = new List<Step>
+                {
+                    S("open", () => Object.FindFirstObjectByType<AlienDefense.UI.MainMenu.MenuShellPresenter>()?.SwitchTab(AlienDefense.UI.MainMenu.MenuTab.Defense), 3.5),
+                    C("01_Collection", () => DefScroll(1f), 1.0, true),
+                    C("02_Collection_Bottom_GetCard", () => DefScroll(0f), 1.0, true),
+                    C("03_CritDamage_Info", () => { DefScroll(1f); DefViewButton("_critInfoButton"); }, 1.0),
+                    S("crit_close", () => DefViewButton("_critTooltipDismiss"), 0.5),
+                };
+                for (int i = 0; i < 14; i++)
+                {
+                    int index = i;
+                    list.Add(C("1" + (i < 10 ? "0" : "") + i + "_Core_Entry" + i, () => DefOpen(index), 1.6, i == 4));
+                }
+
+                string[] full = { "tower_singularity", "tower_arc_tesla", "tower_cryo", "tower_quantum_missile", "tower_storm_coil", "tower_omega" };
+                foreach (string id in full)
+                {
+                    string t = id;
+                    list.Add(C("30_Full_" + t.Replace("tower_", ""), () => { DefOpenId(t); DefTab(1); }, 1.4));
+                }
+
+                list.Add(C("31_Full_Singularity_Tooltip", () => { DefOpenId("tower_singularity"); DefTab(1); DefHelp(); }, 1.2));
+                foreach (string id in new[] { "tower_singularity", "tower_arc_tesla", "tower_omega" })
+                {
+                    string t = id;
+                    list.Add(C("40_About_" + t.Replace("tower_", ""), () => { DefOpenId(t); DefTab(2); }, 1.6, t == "tower_singularity"));
+                }
+
+                // SIMULATION ONLY (the canvas copy): states the real save cannot show without spending resources
+                list.Add(C("50_Upgrade_Ready_Fixture", () => { DefOpenId("tower_arc_tesla"); }, 1.4, false, copy => DefUpgradeFixture(copy, false)));
+                list.Add(C("51_MaxLevel_Fixture", () => { }, 0.5, false, copy => DefUpgradeFixture(copy, true)));
+                list.Add(S("close", () => DefPopupButton("_closeButton"), 0.5));
+                return _stepsDefense = list.ToArray();
+            }
+        }
+
+        private static AlienDefense.UI.Defense.DefenseScreenPresenter DefPresenter() =>
+            Object.FindFirstObjectByType<AlienDefense.UI.Defense.DefenseScreenPresenter>(FindObjectsInactive.Include);
+
+        private static System.Collections.IList DefEntries()
+        {
+            var p = DefPresenter();
+            return p?.GetType().GetField("_entries", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(p) as System.Collections.IList;
+        }
+
+        private static void DefOpen(int index)
+        {
+            var p = DefPresenter();
+            System.Collections.IList entries = DefEntries();
+            if (p == null || entries == null || index >= entries.Count) { Log.Add("defense: entry " + index + " not found"); return; }
+            var e = (AlienDefense.UI.Defense.DefenseEntry)entries[index];
+            Log.Add("Entry" + index + " = " + e.Id + " (" + e.Title + ")");
+            p.GetType().GetMethod("OpenPopup", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.Invoke(p, new object[] { index });
+            DefTab(0);
+        }
+
+        private static void DefOpenId(string id)
+        {
+            System.Collections.IList entries = DefEntries();
+            for (int i = 0; entries != null && i < entries.Count; i++)
+            {
+                if (((AlienDefense.UI.Defense.DefenseEntry)entries[i]).Id == id) { DefOpen(i); return; }
+            }
+
+            Log.Add("defense: " + id + " not found");
+        }
+
+        private static void DefUpgradeFixture(GameObject copy, bool max)
+        {
+            var view = copy.GetComponentInChildren<AlienDefense.UI.Defense.TowerDetailPopupView>(true);
+            Transform up = view != null ? view.transform.Find("Panel/Frame/Content/CorePage/UpgradePanel") : null;
+            if (up == null) { Log.Add("fixture: upgrade panel not found"); return; }
+            Transform reason = up.Find("Reason");
+            if (reason != null) reason.gameObject.SetActive(false);
+            if (max)
+            {
+                up.Find("CostRow")?.gameObject.SetActive(false);
+                up.Find("LevelUpButton")?.gameObject.SetActive(false);
+                up.Find("MaxLabel")?.gameObject.SetActive(true);
+                if (view.transform.Find("Panel/Frame/Content/CorePage/LevelPlate/Level")?.GetComponent<TMP_Text>() is TMP_Text lv) lv.text = "Level 10";
+                return;
+            }
+
+            void Line(string group, string text)
+            {
+                if (up.Find("CostRow/" + group + "/Text")?.GetComponent<TMP_Text>() is TMP_Text t) t.text = text;
+                if (up.Find("CostRow/" + group + "/Body/Bar/Fill")?.GetComponent<Image>() is Image fill)
+                {
+                    fill.fillAmount = 1f;
+                    fill.color = new Color(0.45f, 0.95f, 0.3f, 1f);
+                }
+            }
+
+            Line("Coins", "800/270");
+            Line("Cards", "40/34");
+            if (up.Find("LevelUpButton")?.GetComponent<Image>() is Image b) b.sprite = AlienDefense.EditorTools.MenuUi.MenuUiFactory.Kit("Kit_Button_Green");
+        }
+
+        private static AlienDefense.UI.Defense.TowerDetailPopupView DefPopup() =>
+            Object.FindFirstObjectByType<AlienDefense.UI.Defense.TowerDetailPopupView>(FindObjectsInactive.Include);
+
+        private static void DefTab(int i)
+        {
+            var popup = DefPopup();
+            if (popup == null) return;
+            SerializedProperty tabs = new SerializedObject(popup).FindProperty("_tabButtons");
+            if (tabs != null && i < tabs.arraySize && tabs.GetArrayElementAtIndex(i).objectReferenceValue is Button b) b.onClick.Invoke();
+        }
+
+        private static void DefPopupButton(string field)
+        {
+            var popup = DefPopup();
+            if (popup != null && new SerializedObject(popup).FindProperty(field)?.objectReferenceValue is Button b) b.onClick.Invoke();
+        }
+
+        private static void DefViewButton(string field)
+        {
+            var view = Object.FindFirstObjectByType<AlienDefense.UI.Defense.DefenseScreenView>(FindObjectsInactive.Include);
+            if (view != null && new SerializedObject(view).FindProperty(field)?.objectReferenceValue is Button b) b.onClick.Invoke();
+            else Log.Add("defense: " + field + " not found");
+        }
+
+        private static void DefHelp()
+        {
+            var popup = DefPopup();
+            if (popup == null) return;
+            foreach (Button b in popup.GetComponentsInChildren<Button>(false))
+            {
+                if (b.name == "HelpButton" && b.isActiveAndEnabled) { b.onClick.Invoke(); return; }
+            }
+
+            Log.Add("defense: no help button visible");
+        }
+
+        private static void DefScroll(float normalized)
+        {
+            var view = Object.FindFirstObjectByType<AlienDefense.UI.Defense.DefenseScreenView>(FindObjectsInactive.Include);
+            ScrollRect sr = view != null ? view.transform.Find("DefenseRoot/Scroll")?.GetComponent<ScrollRect>() : null; // not the parked legacy list
+            if (sr == null) { Log.Add("defense: scroll not found"); return; }
+            Canvas.ForceUpdateCanvases();
+            sr.verticalNormalizedPosition = normalized;
+        }
 
         private static void BasePresenterCall(string method, params object[] args)
         {
@@ -700,7 +948,7 @@ namespace AlienDefense.EditorTools.Galactic
                 if (_step > 0)
                 {
                     Step prev = Steps[_step - 1];
-                    if (prev.Name != "open") Capture(prev);
+                    if (prev.Name != "open" && !prev.Name.StartsWith("log_", StringComparison.Ordinal)) Capture(prev); // log_ steps only record runtime state
                 }
 
                 if (_step >= Steps.Length)
@@ -864,7 +1112,7 @@ namespace AlienDefense.EditorTools.Galactic
             Directory.CreateDirectory(dir);
             bool v3 = Tag == V3Tag || Tag == V4Tag || IsProfileTag(Tag);
             bool menu = step.Name.StartsWith(v3 ? "01_MainMenu" : "18_", StringComparison.Ordinal);
-            GameObject source = menu ? MainCanvas() : step.WholeCanvas ? (Tag == BaseV2 ? BaseCanvas() : ProfileCanvas()) : Panel()?.gameObject;
+            GameObject source = menu ? MainCanvas() : step.WholeCanvas ? (Tag == BaseV2 ? BaseCanvas() : Tag == DefenseV2 ? DefenseCanvas() : ProfileCanvas()) : Panel()?.gameObject;
             if (source == null)
             {
                 Log.Add(step.Name + ": source not found");
@@ -1060,6 +1308,13 @@ namespace AlienDefense.EditorTools.Galactic
             tex.Apply();
             File.WriteAllBytes(file, tex.EncodeToPNG());
             Object.DestroyImmediate(tex);
+        }
+
+        private static GameObject DefenseCanvas()
+        {
+            var v = Object.FindFirstObjectByType<AlienDefense.UI.Defense.DefenseScreenView>(FindObjectsInactive.Include);
+            Canvas c = v != null ? v.GetComponentInParent<Canvas>(true) : null;
+            return c != null ? c.rootCanvas.gameObject : null;
         }
 
         private static GameObject BaseCanvas()

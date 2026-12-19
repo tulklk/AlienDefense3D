@@ -144,8 +144,25 @@ namespace AlienDefense.UI.Social
         }
 
         /// <summary>Settings > Reduced Motion: every effect player in the popup (preview, confirmation, reveal) shows static art.</summary>
+        private bool _reducedMotion;
+
+        /// <summary>Collection grid: the tile shows its own animation (same profiles as the preview, Light tier).</summary>
+        public void SetTileEffects(int index, string avatarId, string frameId)
+        {
+            if (index < 0 || index >= _tiles.Count) return;
+            CosmeticFxLibrary library = _preview != null && _preview.Fx != null ? _preview.Fx.Library : _revealFx != null ? _revealFx.Library : null;
+            _tiles[index].SetEffects(library, avatarId, frameId, _reducedMotion);
+        }
+
         public void SetReducedMotion(bool reduced)
         {
+            _reducedMotion = reduced;
+            _preview?.SetCharacterMotion(!reduced);
+            foreach (CosmeticTileView t in _tiles)
+            {
+                if (t != null) t.SetReducedMotion(reduced);
+            }
+
             _preview?.Fx?.SetReducedMotion(reduced);
             _confirmPreview?.Fx?.SetReducedMotion(reduced);
             _revealPreview?.Fx?.SetReducedMotion(reduced);
@@ -196,6 +213,7 @@ namespace AlienDefense.UI.Social
         public void SetPreview(Sprite portrait, Sprite frame, string avatarId, string frameId)
         {
             _preview?.Set(portrait, frame);
+            _preview?.SetCharacterMotion(!_reducedMotion);
             _preview?.SetEffects(avatarId, frameId);
         }
 

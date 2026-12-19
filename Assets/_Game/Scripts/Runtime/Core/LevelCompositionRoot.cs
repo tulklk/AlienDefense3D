@@ -269,6 +269,7 @@ namespace AlienDefense.Core
         private BuildLifecycleVfxController _buildLifecycleVfx;
         private GameplayAudioController _gameplayAudio;
         private TractorBeamAudioController _tractorBeamAudio;
+        private BattleAudioDirector _battleAudio;
         private ApplicationServices _applicationServices;
         private LevelDefinition _resolvedLevelDefinition;
         private string _resolvedLevelId;
@@ -830,6 +831,8 @@ namespace AlienDefense.Core
             _buildLifecycleVfx?.Unsubscribe();
             _gameplayAudio?.Unsubscribe();
             _tractorBeamAudio?.Unsubscribe();
+            _battleAudio?.Dispose();
+            _battleAudio = null;
             _tractorBeamVisual?.Unsubscribe();
             _applicationServices?.SettingsService?.DetachAudioService(_audioService);
             CombatStats?.Dispose();
@@ -1410,6 +1413,15 @@ namespace AlienDefense.Core
 
         private void InitializeAudioSystem()
         {
+            // Galactic Audio (app-wide engine): adaptive music, tower / UFO / enemy / flow sounds for this battle
+            AlienDefense.Audio.GalacticAudio galactic = _applicationServices?.Audio;
+            if (galactic != null)
+            {
+                _battleAudio = new BattleAudioDirector(galactic, ModeMusic());
+                PlayerMovement movement = _player != null ? _player.GetComponent<PlayerMovement>() : null;
+                _battleAudio.Initialize(_waveController, GameFlow, BaseHealth, BuildService, TowerUpgrade, TowerSell, _tractorBeamController, movement, _playerMissileController);
+            }
+
             if (_audioService == null)
             {
                 return;
@@ -1424,6 +1436,21 @@ namespace AlienDefense.Core
             {
                 _baseHeadquarters.AttachAudio(_audioService); // base damage fire loop follows the SFX volume
                 _baseHeadquarters.SetReducedMotion(_applicationServices?.SettingsService != null && _applicationServices.SettingsService.Current.ReducedMotion);
+            }
+        }
+
+        /// <summary>Event modes keep their own combat track; the campaign uses the regular Combat state.</summary>
+        private AlienDefense.Audio.MusicCue ModeMusic()
+        {
+            if (_modeRuntime == null || _modeRuntime.Mode == null) return AlienDefense.Audio.MusicCue.Combat;
+            switch (_modeRuntime.Mode.Kind)
+            {
+                case AlienDefense.LiveOps.GameModeKind.CosmicTreasure: return AlienDefense.Audio.MusicCue.EventTreasure;
+                case AlienDefense.LiveOps.GameModeKind.ZombieInvasion: return AlienDefense.Audio.MusicCue.EventInvasion;
+                case AlienDefense.LiveOps.GameModeKind.EndlessSurvival: return AlienDefense.Audio.MusicCue.Endless;
+                case AlienDefense.LiveOps.GameModeKind.Arena: return AlienDefense.Audio.MusicCue.Arena;
+                case AlienDefense.LiveOps.GameModeKind.ClanBoss: return AlienDefense.Audio.MusicCue.ClanBoss;
+                default: return AlienDefense.Audio.MusicCue.Combat;
             }
         }
 

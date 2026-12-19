@@ -109,11 +109,12 @@ namespace AlienDefense.EditorTools
             icons.FindPropertyRelative("Health").objectReferenceValue = DefenseUiSpritePainter.Load("icon_stat_heart");
             icons.FindPropertyRelative("Bonus").objectReferenceValue = LoadSprite(Art + "Play/HUD/icon-arrow-up-green.png");
             so.ApplyModifiedPropertiesWithoutUndo();
+            string premium = DefenseUi.DefensePremiumUi.Apply(scene); // Galactic Defense V2 look + official stat icons
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            return "[DefenseTabBuilder] Defense tab built. " + dataReport + " " + reviewReport;
+            return "[DefenseTabBuilder] Defense tab built. " + dataReport + " " + reviewReport + " " + premium;
         }
 
         // ------------------------------------------------------------------ data
